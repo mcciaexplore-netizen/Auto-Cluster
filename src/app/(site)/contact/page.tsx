@@ -192,13 +192,28 @@ export default async function ContactPage({
         <h2 className="text-[22px]">Getting here</h2>
         {/* The map itself now lives in "Address and contact" above — this
             is what's still actually missing, not a second copy of the map
-            placeholder. */}
-        <div className="mt-5 max-w-[560px]">
+            placeholder.
+
+            Two cards, not one: visitor logistics (directions/hours) and
+            procurement's business-registration ask (GST/CIN) are different
+            audiences with the same status — both genuinely absent from
+            every document and from the live site itself (CQ-59) — so they
+            sit side by side rather than inventing a reason to separate
+            them onto different pages. */}
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <EmptyState
             title="Directions, parking and opening hours"
             body="Driving directions, parking guidance and reception hours will be published here. For a sample drop-off, call ahead and we will confirm timings."
           />
+          <EmptyState
+            title="Business details for procurement"
+            body="Our GSTIN and any other registration numbers your procurement process needs will be published here once confirmed."
+          />
         </div>
+        <BuildNote question="CQ-59">
+          GST number, CIN/registration details and office hours don't appear in any document
+          supplied so far, nor on the current live site. Requested from ACDRI directly.
+        </BuildNote>
       </Section>
     </>
   )
