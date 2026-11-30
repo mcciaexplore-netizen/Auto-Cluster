@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { primaryCatalog } from '@/content/service-catalog'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
+import { facilities as allFacilities } from '@/content/facilities'
 import { serviceIdForCategory } from '@/content/services'
 import { serviceTiles } from '@/content/images'
 import { Container, PageHero, Section } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { StandardList } from '@/components/ui/SpecTable'
 import { CardImage } from '@/components/ui/Figure'
+import { ServicesSearch } from '@/components/blocks/ServicesSearch'
 import type { EquipmentCategory } from '@/lib/types'
 
 export const metadata: Metadata = {
@@ -49,6 +51,29 @@ export default async function ServicesPage({
 
       <Section tone="glow">
         <h2 className="sr-only">All facilities</h2>
+        <ServicesSearch
+          facilities={allFacilities}
+          equipment={equipment}
+          categories={categories}
+          extraLinks={[
+            {
+              key: 'venue-hire',
+              href: '/hall-booking',
+              label: 'Venue hire',
+              meta: 'Hall booking',
+              terms: [
+                'exhibition centre',
+                'auditorium',
+                'training & seminar hall',
+                'training seminar hall',
+                'book a hall',
+                'hall hire',
+              ],
+            },
+          ]}
+        />
+        {/* Breathing room before the grid below. */}
+        <div className="h-5" aria-hidden="true" />
         {/* `items-start`, against `card-grid`'s own default stretch: three of
             these eight have no isometric figure (Design Centre, Skill
             Development, Incubation Centre) — real content-pending pages,

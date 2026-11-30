@@ -175,7 +175,6 @@ export const mainNav: NavItem[] = [
   },
   { label: 'Careers', href: '/careers' },
   { label: 'Events', href: '/events' },
-  { label: 'Knowledge Centre', href: '/knowledge-centre' },
   { label: 'Tenders', href: '/tenders' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -213,7 +212,6 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
     heading: 'Institute',
     items: [
       { label: 'About ACDRI', href: '/about' },
-      { label: 'Knowledge Centre', href: '/knowledge-centre' },
       { label: 'Tenders', href: '/tenders' },
       { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/contact' },
