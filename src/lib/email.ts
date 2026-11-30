@@ -63,12 +63,18 @@ function fieldLines(enquiry: EnquiryRecord): string[] {
     tolerance: 'Tolerance',
     deliveryDate: 'Delivery date needed',
     processRequested: 'Technology / service',
+    approxSize: 'Approx. size',
+    specialRequirement: 'Special requirement',
+    cmmReportRequired: 'CMM report required',
     cadFileFormat: 'CAD file format',
     sampleDescription: 'Sample description',
+    batchId: 'Batch / identification no.',
     standardOrTest: 'Standard / test',
     sampleCount: 'Sample count',
     nablScope: 'NABL scope required',
     sampleReturnable: 'Sample returnable',
+    preConditioningRequired: 'Pre-conditioning required',
+    conditioningParameters: 'Conditioning parameters',
     witnessRequired: 'Witness required',
     witnessBody: 'Witnessing body',
     conformityRequired: 'Conformity statement',
@@ -77,7 +83,13 @@ function fieldLines(enquiry: EnquiryRecord): string[] {
     education: 'Education / qualification',
   }
   const display = (key: string, value: string | boolean) =>
-    key === 'applicantType' ? applicantTypeLabels[value as ApplicantType] ?? value : value
+    key === 'applicantType'
+      ? applicantTypeLabels[value as ApplicantType] ?? value
+      : typeof value === 'boolean'
+        ? value
+          ? 'Yes'
+          : 'No'
+        : value
 
   return [
     '',
@@ -98,6 +110,7 @@ export async function sendDepartmentNotification(enquiry: EnquiryRecord): Promis
       `Service:    ${service?.label ?? enquiry.department}`,
       `Name:       ${enquiry.name}`,
       `Company:    ${enquiry.company || '—'}${enquiry.companyType ? ` (${enquiry.companyType})` : ''}`,
+      enquiry.companyAddress ? `Address:    ${enquiry.companyAddress}` : '',
       enquiry.gstin ? `GSTIN:      ${enquiry.gstin}` : '',
       `Email:      ${enquiry.email}`,
       `Phone:      ${enquiry.phone}`,
@@ -178,6 +191,8 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
               `Amount:    ₹${booking.amount.toLocaleString('en-IN')}`,
               `Company:   ${booking.company.name}${booking.company.gstin ? ` (GSTIN ${booking.company.gstin})` : ''}`,
               `Contact:   ${booking.contact.name} · ${booking.contact.email} · ${booking.contact.phone}`,
+              `Event:     ${booking.event.name}`,
+              booking.event.description ? `Programme: ${booking.event.description}` : '',
               booking.expoType ? `Expo type: ${booking.expoType}` : '',
             ]
               .filter(Boolean)

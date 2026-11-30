@@ -50,6 +50,11 @@ const base = {
 
   company: z.string().trim().max(160).optional().or(z.literal('')),
 
+  /** "2. Address" on ACDRI's own 3D Printing and Prototype Production
+   * service request forms. Optional here — not every enquiry is a firm
+   * order yet. */
+  companyAddress: z.string().trim().max(300).optional().or(z.literal('')),
+
   /** From ACDRI's own service/sample-submission request forms — optional, not every enquirer is GST-registered. */
   gstin: z
     .string()
@@ -58,7 +63,9 @@ const base = {
     .regex(/^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/, 'Enter a valid 15-character GSTIN.')
     .optional()
     .or(z.literal('')),
-  companyType: z.enum(companyTypes).optional(),
+  // `.optional()` alone only accepts `undefined` — a <select> always submits
+  // a value, so the "Not specified" option's '' must be accepted too.
+  companyType: z.enum(companyTypes).optional().or(z.literal('')),
 
   email: z.string().trim().email('Enter an email address we can reply to.').max(200),
 
@@ -119,7 +126,13 @@ const manufacturingSchema = z.object({
   deliveryDate: z.string().trim().min(1, 'Enter the delivery date you need.'),
   /** From the 3D Printing and Prototype Production service request forms — which technology/process checkboxes were ticked, joined as text. */
   processRequested: z.string().trim().max(300).optional().or(z.literal('')),
-  cadFileFormat: z.enum(cadFileFormats).optional(),
+  /** "Approx. Size (mm)" on both service request forms. */
+  approxSize: z.string().trim().max(100).optional().or(z.literal('')),
+  /** "Colour / Finish / Special Requirement" (3D Printing) and "Special Requirement" (PPF). */
+  specialRequirement: z.string().trim().max(300).optional().or(z.literal('')),
+  /** "CMM Report Required: Yes / No" — Prototype Production service request form only. */
+  cmmReportRequired: z.boolean().default(false),
+  cadFileFormat: z.enum(cadFileFormats).optional().or(z.literal('')),
   /** Token from a prior POST /api/upload, if a drawing was attached. */
   cadFileToken: z.string().optional().or(z.literal('')),
 })
@@ -128,11 +141,16 @@ const testingSchema = z.object({
   ...base,
   kind: z.literal('testing'),
   sampleDescription: z.string().trim().min(1, 'Describe the sample.').max(1000),
+  /** "Batch / Identification No" on the sample submission form. */
+  batchId: z.string().trim().max(100).optional().or(z.literal('')),
   standardOrTest: z.string().trim().min(1, 'Enter the standard or test required.').max(300),
   sampleCount: z.string().trim().min(1, 'Enter how many samples.').max(50),
   nablScope: z.boolean().default(false),
   /** From the RPL/EV/ENV lab sample submission form (ACDRI/SRF/F-13). */
   sampleReturnable: z.boolean().default(false),
+  /** "Pre-conditioning as per respective standard required" on the same form. */
+  preConditioningRequired: z.boolean().default(false),
+  conditioningParameters: z.string().trim().max(300).optional().or(z.literal('')),
   witnessRequired: z.boolean().default(false),
   witnessBody: z.string().trim().max(200).optional().or(z.literal('')),
   conformityRequired: z.boolean().default(false),
@@ -221,6 +239,12 @@ export const hallBookingSchema = z.object({
       ),
   }),
   expoType: z.string().trim().max(100).optional().or(z.literal('')),
+  /** "Event name / nature of exhibition" and "short description of
+   * proposed programme" on ACDRI's own Exhibition Space Inquiry Form. */
+  event: z.object({
+    name: z.string().trim().min(2, 'Enter the event name or nature of the exhibition.').max(200),
+    description: z.string().trim().max(1000).optional().or(z.literal('')),
+  }),
 })
 
 export type HallBookingInput = z.infer<typeof hallBookingSchema>

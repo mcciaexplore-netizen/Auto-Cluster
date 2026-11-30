@@ -36,6 +36,7 @@ export interface EnquiryRecord extends Stamped {
   department: EnquiryDepartment
   name: string
   company: string
+  companyAddress: string
   gstin: string
   companyType: string
   email: string
@@ -65,15 +66,21 @@ function extraFields(input: EnquiryInput): Record<string, string | boolean> {
         tolerance: input.tolerance || '',
         deliveryDate: input.deliveryDate,
         processRequested: input.processRequested || '',
+        approxSize: input.approxSize || '',
+        specialRequirement: input.specialRequirement || '',
+        cmmReportRequired: input.cmmReportRequired,
         cadFileFormat: input.cadFileFormat || '',
       }
     case 'testing':
       return {
         sampleDescription: input.sampleDescription,
+        batchId: input.batchId || '',
         standardOrTest: input.standardOrTest,
         sampleCount: input.sampleCount,
         nablScope: input.nablScope,
         sampleReturnable: input.sampleReturnable,
+        preConditioningRequired: input.preConditioningRequired,
+        conditioningParameters: input.conditioningParameters || '',
         witnessRequired: input.witnessRequired,
         witnessBody: input.witnessBody || '',
         conformityRequired: input.conformityRequired,
@@ -111,6 +118,7 @@ export async function createEnquiry(
     department: service.department,
     name: input.name,
     company: input.company || '',
+    companyAddress: input.companyAddress || '',
     gstin: input.gstin || '',
     companyType: input.companyType || '',
     email: input.email,

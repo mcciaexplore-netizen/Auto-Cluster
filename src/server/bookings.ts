@@ -34,6 +34,7 @@ export interface Booking extends Stamped {
   tierLabel: string | null
   company: { name: string; gstin: string; address: string; state: string; pincode: string }
   contact: { name: string; email: string; phone: string }
+  event: { name: string; description: string }
   expoType: string
   amount: number
   status: BookingStatus
@@ -168,6 +169,7 @@ export async function createBookingOrder(
       pincode: input.company.pincode || '',
     },
     contact: input.contact,
+    event: { name: input.event.name, description: input.event.description || '' },
     expoType: input.expoType || '',
     amount: price,
     status: 'pending-payment',
