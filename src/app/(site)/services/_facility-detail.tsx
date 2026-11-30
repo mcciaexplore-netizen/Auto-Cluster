@@ -2,9 +2,9 @@ import Link from 'next/link'
 import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { site } from '@/content/site'
-import { facilityHeroImages } from '@/content/images'
+import { facilityHeroImages, facilityPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
-import { CardImage } from '@/components/ui/Figure'
+import { CardImage, Figure } from '@/components/ui/Figure'
 import { StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
@@ -15,6 +15,7 @@ import styles from './service.module.css'
 export function FacilityDetail({ facility }: { facility: Facility }) {
   const machines = facility.category ? getServiceEquipmentByCategory(facility.category) : []
   const enhanced = Boolean(facility.category)
+  const photos = facilityPhotos[facility.slug] ?? []
   const standards = [
     ...new Set([
       ...machines.flatMap((m) => m.standards),
@@ -72,6 +73,19 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           ) : (
             <Prose className="mt-5" paragraphs={facility.intro} />
           )}
+        </Section>
+      )}
+
+      {photos.length > 0 && (
+        <Section tone="white">
+          <h2 className="text-[22px]">Photos</h2>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+            {photos.map((photo) => (
+              <li key={photo.src}>
+                <Figure image={photo} />
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { site } from '@/content/site'
-import { aboutPhotos, badges } from '@/content/images'
+import { aboutPhotos, badges, boardPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
@@ -14,18 +14,38 @@ export const metadata: Metadata = {
     'Auto Cluster Development and Research Institute, established under the IIUS scheme of DIPP, Ministry of Commerce and Industry, with the initiative of MCCIA and support from PCMC and the Government of Maharashtra.',
 }
 
+// Roster and designations per ACDRI's own "BOD.pdf" — the prior list (carried
+// over from the old WordPress site) misnamed two directors (Sanjay Kirloskar,
+// S. G. Rajput) and misspelled a third (Regi → Reji Mathai).
+//
+// `slug` is where a real photo will go, once supplied: drop it in at
+// `/public/images/about/board/<slug>.jpg` and set `photo: boardPhotos[slug]`
+// below (see images.ts). Until then every member renders the same initials
+// placeholder rather than guessing a pairing — CQ-08's original problem was
+// exactly a photo matched to the wrong name.
 const board = [
-  { name: 'Dr. Vijay Suryawanshi (IAS)', role: 'Chairman — Commissioner, PCMC' },
-  { name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
-  { name: 'Mr. Sanjay Kirloskar', role: 'President, MCCIA' },
-  { name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner, PCMC' },
-  { name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
-  { name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { name: 'Mr. A. K. Jindal', role: 'Director' },
-  { name: 'Mr. S. G. Rajput', role: 'Joint Director of Industries, Pune Region' },
-  { name: 'Dr. Regi Mathai', role: 'Director, ARAI' },
-  { name: 'Prof. Sunil Bhirud', role: 'Director, COEP' },
+  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: 'Chairman — Commissioner, PCMC' },
+  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
+  { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
+  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
+  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
+  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner, PCMC' },
+  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Joint Director of Industries, Pune Region' },
+  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director, COEP' },
+  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director, Advisory, Tata AutoComp Systems' },
+  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President, MCCIA — Chairman, Tata AutoComp Systems' },
 ]
+
+/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder avatar. */
+function initials(name: string): string {
+  return name
+    .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+}
 
 export default function AboutPage() {
   return (
@@ -142,8 +162,8 @@ export default function AboutPage() {
       </Section>
 
       <Section id="vision-mission" tone="white">
-        <h2>Vision and mission</h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <h2>Vision, mission and quality policy</h2>
+        <div className="mt-6 grid gap-8 md:grid-cols-3">
           <div>
             <h3 className="text-solid label mb-3">Vision</h3>
             <p className="text-ink-700">
@@ -162,6 +182,16 @@ export default function AboutPage() {
               well-designed training programmes for employees and students, assist in
               technology transfer and the adoption of new technologies, and facilitate
               information sharing and continuous quality improvement.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-solid label mb-3">Quality policy</h3>
+            <p className="text-ink-700">
+              We commit to providing MSMEs and the automotive and engineering industries
+              with prototype development, testing, skill development, training and
+              exhibition centre facilities that meet applicable requirements with consistent
+              quality, confidentiality and reliability — achieved by working as a team, using
+              best practices, and continually improving for our customers' satisfaction.
             </p>
           </div>
         </div>
@@ -222,20 +252,34 @@ export default function AboutPage() {
       <Section id="board">
         <h2>Board of directors</h2>
         <ul className="mt-6 tile-grid gap-4 list-none m-0 p-0">
-          {board.map((member) => (
-            <li key={member.name} className="border border-rule rounded-md bg-white p-5">
-              <span className="block font-display font-semibold text-[16px] text-ink-900">
-                {member.name}
-              </span>
-              <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
-                {member.role}
-              </span>
-            </li>
-          ))}
+          {board.map((member) => {
+            const photo = boardPhotos[member.slug]
+            return (
+              <li key={member.slug} className="border border-rule rounded-md bg-white p-5">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-paper-2">
+                  {photo ? (
+                    <Image src={photo.src} alt="" fill sizes="64px" className="object-cover" />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center font-display text-[18px] font-semibold text-ink-400">
+                      {initials(member.name)}
+                    </span>
+                  )}
+                </div>
+                <span className="block mt-3 font-display font-semibold text-[16px] text-ink-900">
+                  {member.name}
+                </span>
+                <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
+                  {member.role}
+                </span>
+              </li>
+            )
+          })}
         </ul>
         <BuildNote question="CQ-08">
-          Headshots are withheld pending verification. In the current markup at least one
-          photograph is paired with the wrong name.
+          Photographs pending from ACDRI — each director currently shows an initials
+          placeholder rather than a guessed likeness. Add a file at
+          /public/images/about/board/&lt;slug&gt;.jpg and an entry in boardPhotos (images.ts)
+          once confirmed.
         </BuildNote>
       </Section>
 
