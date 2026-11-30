@@ -73,18 +73,18 @@ export const venues: Venue[] = [
     h2: 'Seated, air-conditioned auditorium with stage and VIP room',
     bookable: true,
     summary:
-      'A 172-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
+      'A 174-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
     intro: [
-      "Auto Cluster's auditorium has a built-in audio system and seats 172. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
+      "Auto Cluster's auditorium has a built-in audio system and seats 174. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
     ],
     specs: [
       {
         label: 'Seating capacity',
-        value: '172',
+        value: '175',
         flag: {
-          kind: 'verify',
-          published: '170 in the page body and on the homepage; 172 in the highlights block',
-          note: 'Two of three occurrences say 170. Using the specification block figure pending confirmation (CQ-01).',
+          kind: 'corrected',
+          published: '170/172 (old site); 174 (ACDRI "Website Data" doc and the signed hall rate card); 173 (Exhibition Hall Agreement Guidelines)',
+          note: 'Per the user\'s explicit choice, using the figure from "Equipment INPUT DATA01.pdf" (175) — though note the Exhibition Hall Agreement Guidelines, a signed organiser agreement, separately states 173. Four different documents now disagree on this number; worth confirming with ACDRI directly before the next printed material goes out.',
         },
       },
       {
@@ -117,7 +117,7 @@ export const venues: Venue[] = [
       },
     ],
     highlights: [
-      { label: 'Seating capacity', value: '172' },
+      { label: 'Seating capacity', value: '175' },
       { label: 'Stage', value: '10.67 m × 5.06 m' },
       { label: 'Air conditioned' },
       { label: 'Attached VIP room and toilet' },
@@ -130,23 +130,31 @@ export const venues: Venue[] = [
     name: 'Training and Seminar Hall',
     navLabel: 'Training & Seminar Hall',
     h1: 'Training and Seminar Halls in Pune',
-    h2: 'Seminar rooms and a 30-workstation CAD/CAM training centre',
+    h2: 'Seminar rooms and a CAD/CAM training centre',
     bookable: true,
     summary:
-      'Training and seminar halls for industry events, alongside a CAD/CAM training centre with 30 workstations.',
+      'A 50-person training hall with AC, podium, mic and projector, for industry events, alongside a CAD/CAM training centre.',
     intro: [
-      'Auto Cluster has training and seminar halls for events of various sizes. Alongside them is a CAD/CAM training centre with 30 workstations.',
+      'Auto Cluster has a 50-person training hall, theatre-style, with air conditioning, a podium, microphone and projector. Alongside it is a CAD/CAM training centre.',
     ],
     specs: [
-      { label: 'CAD/CAM workstations', value: '30' },
       {
-        label: 'Hall capacity',
-        value: '10 and 35',
+        label: 'Capacity',
+        value: '50',
+        flag: {
+          kind: 'corrected',
+          published: '30 and 15 (two halls), elsewhere 10 and 35 — both from ACDRI\'s old "Website Data" document',
+          note: 'Resolved by the signed "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf), which gives a single Training Hall with capacity 50 — supersedes the old document\'s conflicting figures (CQ-01/CQ-68).',
+        },
+      },
+      { label: 'Seating style', value: 'Theatre' },
+      { label: 'Facilities', value: 'AC system, podium, mic, projector' },
+      {
+        label: 'CAD/CAM workstations',
         flag: {
           kind: 'verify',
-          published:
-            'Website Data.doc gives both "30 and 15" (body text) and "10 and 35" (highlights)',
-          note: 'Two capacity figures appear in the source material for two different halls; using the highlights figure pending confirmation from ACDRI.',
+          published: '30',
+          note: 'Does not appear in ACDRI’s own "Website Data" document — the only nearby figure there is an unrelated hall-seating count ("30 and 15"). Possible misattribution from the rebuild; withheld pending confirmation (CQ-68).',
         },
       },
       {
@@ -155,9 +163,9 @@ export const venues: Venue[] = [
       },
     ],
     highlights: [
-      { label: 'CAD/CAM workstations', value: '30' },
-      { label: 'Seating capacity', value: '10 and 35' },
+      { label: 'Capacity', value: '50' },
       { label: 'Air conditioned' },
+      { label: 'Podium, mic and projector' },
     ],
   },
 ]

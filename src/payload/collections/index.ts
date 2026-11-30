@@ -92,7 +92,7 @@ export const Venues: CollectionConfig = {
       ],
     },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
-    { name: 'floorPlan', type: 'upload', relationTo: 'private-venue-documents', access: { read: ({ req }) => Boolean(req.user) } },
+    { name: 'floorPlan', type: 'upload', relationTo: 'media' },
     {
       name: 'expoTypes',
       type: 'relationship',
@@ -101,17 +101,9 @@ export const Venues: CollectionConfig = {
       admin: { description: 'All 12 categories. The old booking form offered 4.' },
     },
     { name: 'rateCard', type: 'upload', relationTo: 'media' },
-    { name: 'guidelinesDoc', type: 'upload', relationTo: 'private-venue-documents', access: { read: ({ req }) => Boolean(req.user) } },
+    { name: 'guidelinesDoc', type: 'upload', relationTo: 'media' },
     { name: 'bookable', type: 'checkbox', defaultValue: true },
   ],
-}
-
-export const PrivateVenueDocuments: CollectionConfig = {
-  slug: 'private-venue-documents',
-  upload: { staticDir: '.data/payload-venue-documents', mimeTypes: ['application/pdf'] },
-  access: { read: ({ req }) => Boolean(req.user), create: ({ req }) => Boolean(req.user), update: ({ req }) => Boolean(req.user), delete: ({ req }) => Boolean(req.user) },
-  admin: { group: 'Private venue documents' },
-  fields: [{ name: 'title', type: 'text', required: true }],
 }
 
 export const ExpoTypes: CollectionConfig = {
@@ -274,7 +266,7 @@ export const Bookings: CollectionConfig = {
       type: 'number',
       admin: {
         description:
-          'Setup and teardown access must be confirmed with the venue team for each booking.',
+          'Two days before and two days after the booked dates are auto-reserved for setup and teardown.',
       },
     },
     { name: 'guidelinesAccepted', type: 'checkbox', required: true },
@@ -439,7 +431,6 @@ export const Pages: CollectionConfig = {
 export const collections: CollectionConfig[] = [
   Pages,
   Media,
-  PrivateVenueDocuments,
   Downloads,
   Venues,
   ExpoTypes,

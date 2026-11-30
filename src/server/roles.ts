@@ -4,8 +4,9 @@ import type { Stamped } from './store'
 /**
  * The seven roles from the requirement list, and what each may do.
  *
- * Enquiry reads and writes also use canAccessEnquiryDepartment(), so a
- * scoped role cannot open another department's records by changing a URL.
+ * `hod` is scoped to a single department (`StaffUser.department`) — checked
+ * in `can()`, not just in the UI, so a HOD account can't see another
+ * department's enquiries by hitting the API directly.
  */
 export type Role =
   | 'super-admin'
@@ -49,7 +50,6 @@ export type Action =
   | 'enquiries:view'
   | 'enquiries:view-all-departments'
   | 'enquiries:update-status'
-  | 'enquiries:assign'
   | 'routing-map:view'
   | 'routing-map:edit'
   | 'staff:manage'
@@ -58,16 +58,13 @@ export type Action =
   | 'payments:record'
   | 'certificates:issue'
   | 'training:manage'
-  | 'events:manage'
-  | 'media:manage'
-  | 'rates:manage'
+  | 'halls:manage-availability'
 
 const GRANTS: Record<Role, Action[]> = {
   'super-admin': [
     'enquiries:view',
     'enquiries:view-all-departments',
     'enquiries:update-status',
-    'enquiries:assign',
     'routing-map:view',
     'routing-map:edit',
     'staff:manage',
@@ -75,17 +72,17 @@ const GRANTS: Record<Role, Action[]> = {
     'bookings:approve',
     'certificates:issue',
     'training:manage',
-    'events:manage', 'media:manage', 'rates:manage',
+    'halls:manage-availability',
     // Deliberately NOT 'payments:record' — see assertApprovalPaymentSeparation
     // below. Even the super-admin does not hold both sides of that split;
     // it exists to make the rule true structurally, not by convention.
   ],
-  marketing: ['enquiries:view', 'enquiries:view-all-departments', 'enquiries:update-status', 'enquiries:assign', 'routing-map:view'],
-  hod: ['enquiries:view', 'enquiries:update-status', 'enquiries:assign'],
-  'venue-manager': ['enquiries:view', 'bookings:approve'],
-  'training-coordinator': ['enquiries:view', 'training:manage', 'certificates:issue', 'events:manage'],
+  marketing: ['enquiries:view', 'enquiries:view-all-departments', 'enquiries:update-status', 'routing-map:view'],
+  hod: ['enquiries:view', 'enquiries:update-status'],
+  'venue-manager': ['enquiries:view', 'bookings:approve', 'halls:manage-availability'],
+  'training-coordinator': ['enquiries:view', 'training:manage', 'certificates:issue'],
   accounts: ['payments:record', 'audit-log:view'],
-  editor: ['events:manage', 'media:manage'],
+  editor: [],
 }
 
 export function can(user: Pick<StaffUser, 'role'>, action: Action): boolean {
@@ -113,18 +110,7 @@ function assertApprovalPaymentSeparation() {
 
 assertApprovalPaymentSeparation()
 
-/** A department restriction. Null does not grant access to every department. */
+/** For a HOD, the one department they may see. Null for every other role. */
 export function departmentScope(user: Pick<StaffUser, 'role' | 'department'>): EnquiryDepartment | null {
-  if (user.role === 'hod') return user.department
-  if (user.role === 'venue-manager') return 'venue'
-  if (user.role === 'training-coordinator') return 'training'
-  return null
-}
-
-export function canAccessEnquiryDepartment(
-  user: Pick<StaffUser, 'role' | 'department' | 'active'>,
-  department: EnquiryDepartment,
-): boolean {
-  if (!user.active || !can(user, 'enquiries:view')) return false
-  return can(user, 'enquiries:view-all-departments') || departmentScope(user) === department
+  return user.role === 'hod' ? user.department : null
 }

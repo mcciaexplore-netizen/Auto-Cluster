@@ -51,6 +51,7 @@ export type EquipmentCategory =
   | 'environmental'
   | 'rubber-polymer'
   | 'metrology'
+  | 'battery'
 
 export interface Equipment {
   slug: string
@@ -114,18 +115,10 @@ export interface Facility {
    * Capabilities). See environmental-testing for the one currently in use.
    */
   capabilities?: string[]
-  /**
-   * Overrides the fixed "equipped with the following chamber types" line
-   * under `capabilities` — that sentence only fits testing facilities.
-   * Design Centre's capabilities list is software, not chambers, for example.
-   */
-  capabilitiesNote?: string
   category?: EquipmentCategory
   isAccredited: boolean
   industries: string[]
   tests?: TestMethod[]
-  /** Overrides the "Tests conducted at Auto Cluster" heading above `tests`. */
-  testsHeading?: string
   projects?: string[]
   team?: string[]
   /** Set when the page still needs a verbatim capture from the live site. */
@@ -137,6 +130,17 @@ export interface TestMethod {
   body: string[]
   standards?: string[]
 }
+
+/**
+ * The merged Facilities + Equipment catalogue (`/services`).
+ *
+ * Kept as a union of the two existing record shapes, tagged with `kind`,
+ * rather than a new flattened type — `facilities.ts`/`equipment.ts` stay the
+ * single source of truth for their own fields, so this costs nothing to keep
+ * in sync and nothing is lost from either (team/tests/projects on the
+ * facility side, specs/standards/rate on the equipment side).
+ */
+export type CatalogItem = (Facility & { kind: 'facility' }) | (Equipment & { kind: 'equipment' })
 
 export interface Venue {
   slug: string
@@ -155,6 +159,7 @@ export interface Venue {
 export type EnquiryDepartment =
   | 'testing'
   | 'prototyping'
+  | 'ev'
   | 'venue'
   | 'training'
   | 'careers'

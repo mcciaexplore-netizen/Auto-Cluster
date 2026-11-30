@@ -4,10 +4,9 @@ import { site } from '@/content/site'
 import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
-import { EmptyState } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
-import { showBuildNotes } from '@/lib/flags'
+import { testimonials } from '@/content/testimonials'
 
 export const metadata: Metadata = {
   title: 'About ACDRI — Government-Promoted Automotive Cluster Institute in Pune',
@@ -87,7 +86,8 @@ export default function AboutPage() {
                 {site.accreditation.nabl}
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
-                NABL accreditation for our laboratory.
+                Certificate NABLT0926MH19496, for our Rubber Polymer, Environmental and
+                Battery/Cell testing laboratories.
               </p>
             </div>
           </li>
@@ -105,7 +105,9 @@ export default function AboutPage() {
                 {site.accreditation.iso}
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
-                Certified by TÜV, covering working conditions and customer satisfaction.
+                Certified by TÜV SÜD South Asia for the provision and management of engineering
+                services and facilities — development, inspection and testing, training
+                facilities, auditorium and exhibition centres.
               </p>
             </div>
           </li>
@@ -118,11 +120,6 @@ export default function AboutPage() {
                 height={aboutPhotos.isoCertificate.height}
                 className="w-20 h-auto rounded-sm border border-rule bg-white"
               />
-              {aboutPhotos.isoCertificate.needsPhotography && showBuildNotes && (
-                <span className="absolute left-1 top-1 font-mono text-[8px] tracking-[0.08em] uppercase bg-flag-warn-bg text-flag-warn-fg border border-flag-warn-edge rounded-sm px-1 py-0.5 leading-none">
-                  Needs photo
-                </span>
-              )}
             </div>
             <div className="min-w-0">
               <span className="label block">Certification record</span>
@@ -130,14 +127,15 @@ export default function AboutPage() {
                 ISO 9001 certificate
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
-                Issued by TÜV SÜD South Asia — the document behind the badge above.
+                Registration no. 99 100 18903, issued by TÜV SÜD South Asia — the document
+                behind the badge above.
               </p>
             </div>
           </li>
         </ul>
 
         <div className="mt-6">
-          <ButtonLink href="/facilities/nabl-scope" variant="secondary" size="sm">
+          <ButtonLink href="/services/nabl-scope" variant="secondary" size="sm">
             View our NABL scope
           </ButtonLink>
         </div>
@@ -241,14 +239,26 @@ export default function AboutPage() {
         </BuildNote>
       </Section>
 
-      <Section id="timeline" tone="white">
-        <h2 className="text-[22px]">Timeline</h2>
-        <div className="mt-5 max-w-[560px]">
-          <EmptyState
-            title="Milestones pending"
-            body="A timeline of the institute’s milestones is in preparation."
-          />
-        </div>
+      {/* Moved here from the retired Life at Auto Cluster section — it was
+          one of five announcement sub-pages there, all still "awaiting
+          capture" placeholders, and this is the only one with a home now. */}
+      <Section id="achievements" tone="white">
+        <h2 className="text-[22px]">What our customers say</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          Feedback from the companies, institutes and exhibitors who have used our facilities.
+        </p>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {testimonials.map((t) => (
+            <li key={`${t.name}-${t.company}`} className="border border-rule rounded-md bg-paper-2 p-5 flex flex-col">
+              <p className="text-[14.5px] leading-relaxed text-ink-700 m-0 grow">“{t.quote}”</p>
+              <div className="mt-4 pt-3 border-t border-rule">
+                <span className="block text-[13.5px] font-semibold text-ink-900">{t.name}</span>
+                {t.role && <span className="block text-[12px] text-ink-500">{t.role}</span>}
+                <span className="block text-[12px] text-ink-500">{t.company}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   )

@@ -6,14 +6,6 @@ import { globals } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-function requirePayloadSecret(): string {
-  const secret = process.env.PAYLOAD_SECRET
-  if (!secret) {
-    throw new Error('PAYLOAD_SECRET is not set.')
-  }
-  return secret
-}
-
 /**
  * Payload configuration.
  *
@@ -59,10 +51,7 @@ export default buildConfig({
   //
   // db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URI } }),
 
-  // Fails closed, matching src/server/auth.ts's STAFF_SESSION_SECRET check —
-  // an empty-string fallback here would sign every session/API key with a
-  // publicly-known secret the day this config is wired into next.config.mjs.
-  secret: requirePayloadSecret(),
+  secret: process.env.PAYLOAD_SECRET || '',
 
   typescript: { outputFile: path.resolve(dirname, '../lib/payload-types.ts') },
 

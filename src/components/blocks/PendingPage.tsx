@@ -53,7 +53,7 @@ export function PendingPage({
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/contact">Send an enquiry</ButtonLink>
-          <ButtonLink href="/equipment" variant="secondary">
+          <ButtonLink href="/services" variant="secondary">
             Browse equipment
           </ButtonLink>
         </div>

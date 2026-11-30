@@ -2,14 +2,12 @@ import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { departments, departmentLabels } from '@/lib/validation'
 import { serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
-import { equipment } from '@/content/equipment'
-import { facilities } from '@/content/facilities'
+import { getServiceItem } from '@/content/service-catalog'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { EmptyState } from '@/components/ui/Card'
 import { BuildNote } from '@/components/blocks/BuildNote'
 import { cn } from '@/lib/cn'
-import { OptionalMap } from '@/components/OptionalMap'
 
 export const metadata: Metadata = {
   title: 'Contact — Testing, Prototyping & Venue Enquiries',
@@ -25,13 +23,18 @@ export default async function ContactPage({
   const params = await searchParams
   const { address } = site
 
-  const machine = params.machine ? equipment.find((e) => e.slug === params.machine) : undefined
-  const facility = params.facility ? facilities.find((f) => f.slug === params.facility) : undefined
+  // `?machine=` and `?facility=` both resolve against the one merged
+  // catalogue now — the slugs never collide, so either param name reaches
+  // the right record regardless of which kind it actually is.
+  const resolved = params.machine
+    ? getServiceItem(params.machine)
+    : params.facility
+      ? getServiceItem(params.facility)
+      : undefined
 
   const serviceId =
     params.service ??
-    serviceIdForCategory(machine?.category) ??
-    serviceIdForCategory(facility?.category) ??
+    serviceIdForCategory(resolved?.category) ??
     (params.department ? serviceIdForDepartment(params.department) : undefined) ??
     'general'
 
@@ -126,10 +129,10 @@ export default async function ContactPage({
                   {site.email.marketing}
                 </a>
                 <a
-                  href={`mailto:${site.email.info}`}
+                  href={`mailto:${site.email.customerSupport}`}
                   className="text-[16px] text-brand-800 no-underline hover:underline"
                 >
-                  {site.email.info}
+                  {site.email.customerSupport}
                 </a>
               </div>
             </div>
@@ -137,7 +140,15 @@ export default async function ContactPage({
 
           <div>
             <h3 className="text-solid label mb-3">Find us</h3>
-            <OptionalMap src={address.mapsEmbedSrc} title={`Map showing ${address.organisation}`} />
+            <div className="rounded-md overflow-hidden border border-rule aspect-[2/1]">
+              <iframe
+                src={address.mapsEmbedSrc}
+                title={`Map showing ${address.organisation}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full border-0"
+              />
+            </div>
             <a
               href={address.mapsShareUrl}
               target="_blank"

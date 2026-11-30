@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { getStaffSession } from '@/server/auth'
 import { can } from '@/server/roles'
 import { logoutAction } from './actions'
-export const metadata = { robots: { index: false, follow: false } }
 
 /**
  * The staff console shell. Deliberately outside the `(site)` route group —
@@ -18,20 +17,19 @@ export default async function StaffLayout({ children }: { children: React.ReactN
     <>
       {user && (
         <header className="border-b border-rule bg-white">
-          <div className="max-w-[1100px] mx-auto px-6 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <nav className="flex flex-wrap items-center gap-5 text-[14px]">
-              <Link href="/staff" className="font-semibold text-brand-800 no-underline">
+          <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+              <Link href="/staff/enquiries" className="font-semibold text-brand-800 no-underline">
                 Auto Cluster · Staff
               </Link>
-              {(can(user, 'bookings:approve') || can(user, 'payments:record')) && <Link href="/staff/bookings">Bookings</Link>}
-              {can(user, 'bookings:approve') && <Link href="/staff/venues">Venue documents</Link>}
-              {can(user, 'rates:manage') && <Link href="/staff/rates">Rates</Link>}
-              {can(user, 'events:manage') && <Link href="/staff/events">Events</Link>}
-              {can(user, 'media:manage') && <Link href="/staff/media">Media</Link>}
-              {can(user, 'staff:manage') && <Link href="/staff/users">Staff accounts</Link>}
-              {can(user, 'enquiries:view') && <Link href="/staff/enquiries" className="text-ink-700 no-underline hover:text-brand-600">
+              <Link href="/staff/enquiries" className="text-ink-700 no-underline hover:text-brand-600">
                 Enquiries
-              </Link>}
+              </Link>
+              {can(user, 'halls:manage-availability') && (
+                <Link href="/staff/halls" className="text-ink-700 no-underline hover:text-brand-600">
+                  Halls
+                </Link>
+              )}
               {can(user, 'routing-map:view') && (
                 <Link
                   href="/staff/settings/routing"
@@ -46,7 +44,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
                 </Link>
               )}
             </nav>
-            <div className="flex flex-wrap items-center gap-4 text-[13px] text-ink-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-500">
               <span>
                 {user.name} · <span className="font-mono uppercase">{user.role}</span>
               </span>
@@ -59,7 +57,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
           </div>
         </header>
       )}
-      <main className="max-w-[1100px] min-w-0 mx-auto px-6 py-10">{children}</main>
+      <main className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10">{children}</main>
     </>
   )
 }

@@ -9,7 +9,7 @@ export const site = {
   name: 'Auto Cluster Development and Research Institute',
   shortName: 'Auto Cluster',
   abbr: 'ACDRI',
-  tagline: 'Testing, prototyping and exhibition facilities for Indian manufacturing.',
+  tagline: 'Enabling research, development and prototyping for India’s MSMEs.',
 
   // `||`, not `??`: an env var set to an empty string on the host still
   // isn't a usable URL, and `??` only falls back on null/undefined — an
@@ -25,13 +25,19 @@ export const site = {
   },
 
   /**
-   * Three addresses appear across the current site with no stated purpose.
-   * Department routing lives in src/lib/email.ts. CONTENT_QUESTIONS.md CQ-07.
+   * Resolved CONTENT_QUESTIONS.md CQ-07 — ACDRI's own "Website Data" document
+   * states the purpose of each address directly: marketing@/marketing2@ are
+   * the general contact-page addresses; customersupport@ is where every
+   * other department's enquiry form should land; admin2@ is specifically for
+   * exhibition, auditorium and training-hall *bookings* (the venue-hire
+   * service — see EMAIL_TO_VENUE in .env.example). Department routing lives
+   * in src/server/routing.ts.
    */
   email: {
     marketing: 'marketing@autoclusterpune.org',
     marketing2: 'marketing2@autoclusterpune.org',
-    info: 'info@autoclusterpune.org',
+    customerSupport: 'customersupport@autoclusterpune.org',
+    admin2: 'admin2@autoclusterpune.org',
   },
 
   address: {
@@ -84,74 +90,74 @@ export const site = {
  */
 export const mainNav: NavItem[] = [
   {
-    label: 'Facilities',
-    href: '/facilities',
+    label: 'Services',
+    href: '/services',
     children: [
       {
         label: 'Prototype Production Facility',
-        href: '/facilities/prototype-production-facility',
+        href: '/services/prototype-production-facility',
         description: 'VMC machining, fixturing, tooling and laser cutting',
       },
       {
         label: 'Rapid Prototyping',
-        href: '/facilities/rapid-prototyping',
+        href: '/services/rapid-prototyping',
         description: 'SLA, SLS, FDM and vacuum casting',
       },
       {
         label: 'Environmental Testing',
-        href: '/facilities/environmental-testing',
+        href: '/services/environmental-testing',
         description: 'Thermal shock, salt spray, humidity, water and dust ingress',
       },
       {
         label: 'Rubber & Polymer Testing',
-        href: '/facilities/rubber-polymer-testing',
+        href: '/services/rubber-polymer-testing',
         description: 'FTIR, TGA, DSC, UTM, ozone and weathering',
       },
       {
         label: 'Large Bed CMM & Metrology',
-        href: '/facilities/large-bed-cmm-services',
+        href: '/services/large-bed-cmm-services',
         description: 'Co-ordinate measuring for dies and large parts',
       },
-      { label: 'Design Centre', href: '/facilities/design-centre' },
-      { label: 'Skill Development', href: '/facilities/skill-development' },
-      { label: 'Incubation Centre', href: '/startups' },
       {
         label: 'Battery & Cell Testing Lab',
-        href: '/facilities/battery-cell-testing-lab',
+        href: '/services/battery-cell-testing-lab',
         description: 'NABL-accredited EV cell, module and battery pack testing',
       },
+      { label: 'Design Centre', href: '/services/design-centre' },
+      { label: 'Skill Development', href: '/services/skill-development' },
+      { label: 'Incubation Centre', href: '/services/incubation-centre' },
       {
         label: 'NABL Scope',
-        href: '/facilities/nabl-scope',
+        href: '/services/nabl-scope',
         description: 'Our accredited scope of testing',
+      },
+      {
+        label: 'Equipment catalogue',
+        href: '/services#equipment',
+        description: '30 machines with full specifications',
       },
     ],
   },
   {
-    label: 'Equipment',
-    href: '/equipment',
-    description: '30 machines with full specifications',
-  },
-  {
-    label: 'Venues',
-    href: '/venues',
+    label: 'Hall Booking',
+    href: '/hall-booking',
     children: [
       {
         label: 'Exhibition Centre',
-        href: '/venues/exhibition-centre',
+        href: '/hall-booking/exhibition-centre',
         description: '3,000 sq m across two halls, plus open display area',
       },
       {
         label: 'Auditorium',
-        href: '/venues/auditorium',
-        description: '172 seats, air conditioned, VIP room',
+        href: '/hall-booking/auditorium',
+        description: '174 seats, air conditioned, VIP room',
       },
       {
         label: 'Training & Seminar Hall',
-        href: '/venues/training-seminar-hall',
-        description: '30-workstation CAD/CAM training centre',
+        href: '/hall-booking/training-seminar-hall',
+        description: 'Seminar halls and a CAD/CAM training centre',
       },
-      { label: 'Book a venue', href: '/venues/book' },
+      { label: 'Book a hall', href: '/hall-booking/book' },
     ],
   },
   {
@@ -164,15 +170,13 @@ export const mainNav: NavItem[] = [
       { label: "MD's Message", href: '/about#md-message' },
       { label: 'Our Team', href: '/about#team' },
       { label: 'Board of Directors', href: '/about#board' },
-      { label: 'Timeline', href: '/about#timeline' },
+      { label: 'Our Achievements', href: '/about#achievements' },
     ],
   },
-  { label: 'Media', href: '/media' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Events', href: '/events' },
-  { label: 'Startups', href: '/startups' },
   { label: 'Knowledge Centre', href: '/knowledge-centre' },
   { label: 'Tenders', href: '/tenders' },
-  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -183,26 +187,25 @@ export const mainNav: NavItem[] = [
  */
 export const footerNav: { heading: string; items: NavItem[] }[] = [
   {
-    heading: 'Facilities',
+    heading: 'Services',
     items: [
-      { label: 'Prototype Production', href: '/facilities/prototype-production-facility' },
-      { label: 'Rapid Prototyping', href: '/facilities/rapid-prototyping' },
-      { label: 'Environmental Testing', href: '/facilities/environmental-testing' },
-      { label: 'Rubber & Polymer Testing', href: '/facilities/rubber-polymer-testing' },
-      { label: 'Large Bed CMM & Metrology', href: '/facilities/large-bed-cmm-services' },
-      { label: 'Battery & Cell Testing Lab', href: '/facilities/battery-cell-testing-lab' },
-      { label: 'Equipment catalogue', href: '/equipment' },
-      { label: 'NABL scope', href: '/facilities/nabl-scope' },
+      { label: 'Prototype Production', href: '/services/prototype-production-facility' },
+      { label: 'Rapid Prototyping', href: '/services/rapid-prototyping' },
+      { label: 'Environmental Testing', href: '/services/environmental-testing' },
+      { label: 'Rubber & Polymer Testing', href: '/services/rubber-polymer-testing' },
+      { label: 'Large Bed CMM & Metrology', href: '/services/large-bed-cmm-services' },
+      { label: 'Battery & Cell Testing Lab', href: '/services/battery-cell-testing-lab' },
+      { label: 'Equipment catalogue', href: '/services#equipment' },
+      { label: 'NABL scope', href: '/services/nabl-scope' },
     ],
   },
   {
-    heading: 'Venues',
+    heading: 'Hall Booking',
     items: [
-      { label: 'Exhibition Centre', href: '/venues/exhibition-centre' },
-      { label: 'Auditorium', href: '/venues/auditorium' },
-      { label: 'Training & Seminar Hall', href: '/venues/training-seminar-hall' },
-      { label: 'Book a venue', href: '/venues/book' },
-      { label: 'Rate card', href: '/rate-card' },
+      { label: 'Exhibition Centre', href: '/hall-booking/exhibition-centre' },
+      { label: 'Auditorium', href: '/hall-booking/auditorium' },
+      { label: 'Training & Seminar Hall', href: '/hall-booking/training-seminar-hall' },
+      { label: 'Book a hall', href: '/hall-booking/book' },
       { label: 'Events', href: '/events' },
     ],
   },
@@ -210,9 +213,6 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
     heading: 'Institute',
     items: [
       { label: 'About ACDRI', href: '/about' },
-      { label: 'Media', href: '/media' },
-      { label: 'Startups & incubation', href: '/startups' },
-      { label: 'Life at Auto Cluster', href: '/life-at-auto-cluster' },
       { label: 'Knowledge Centre', href: '/knowledge-centre' },
       { label: 'Tenders', href: '/tenders' },
       { label: 'Careers', href: '/careers' },
@@ -222,8 +222,8 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
 ]
 
 export const legalNav: NavItem[] = [
-  { label: 'Privacy policy', href: '/legal/privacy-policy' },
-  { label: 'Terms of use', href: '/legal/terms' },
+  { label: 'Data policy', href: '/legal/privacy-policy' },
+  { label: 'Terms and conditions', href: '/legal/terms' },
   { label: 'Accessibility', href: '/legal/accessibility' },
 ]
 
@@ -244,6 +244,7 @@ export const promoters = [
     src: '/logos/govt-india.png',
     width: 112,
     height: 112,
+    url: 'https://commerce.gov.in',
   },
   {
     caption: 'Government of Maharashtra',
@@ -251,6 +252,7 @@ export const promoters = [
     src: '/logos/maharashtra.png',
     width: 156,
     height: 112,
+    url: 'https://www.maharashtra.gov.in',
   },
   {
     caption: 'Pimpri-Chinchwad Municipal Corporation',
@@ -258,6 +260,7 @@ export const promoters = [
     src: '/logos/pcmc.png',
     width: 156,
     height: 112,
+    url: 'https://www.pcmcindia.gov.in',
   },
   {
     caption: 'Mahratta Chamber of Commerce, Industries and Agriculture',
@@ -265,6 +268,7 @@ export const promoters = [
     src: '/logos/mccia.png',
     width: 156,
     height: 112,
+    url: 'https://www.mcciapune.com',
   },
 ]
 
@@ -278,40 +282,33 @@ export const logo = {
 /**
  * Statistics with a verifiable source, and only those.
  *
- * The current homepage animates five counters that all render `1 +` — the real
- * figures exist only as JS animation targets. Those five stay off the page
- * until ACDRI supplies numbers (CONTENT_QUESTIONS.md CQ-57).
+ * Resolved CONTENT_QUESTIONS.md CQ-57 — these four figures were supplied by
+ * ACDRI directly, replacing the earlier placeholder set.
  */
 export const credentials = [
   {
-    key: 'Accreditation',
-    value: '17025',
-    note: 'NABL ISO/IEC 17025:2017',
-    source: 'Rubber & Polymer Testing Lab page',
-    // Animated on request. Worth knowing: this is the ISO/IEC standard
-    // number, not a quantity, so it climbs 0 -> 17025 alongside three tiles
-    // that are genuine counts. Set to false to hold it static.
+    key: 'Number of Clients',
+    value: '6000+',
+    note: 'OEMs, Tier I and MSMEs',
+    source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'RPL customers',
-    value: '900+',
-    note: '100+ added each year',
-    source: 'Rubber & Polymer Testing Lab page',
+    key: 'Number of Projects',
+    value: '600+',
+    source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Environmental testing',
-    value: '200+',
-    note: 'MSME, OEM and MNC customers',
-    source: 'Environmental Testing page',
+    key: 'Years of Experience',
+    value: '20+',
+    source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Exhibitions hosted',
-    value: '100+',
-    note: 'over ten years',
-    source: 'Exhibition Centre page',
+    key: 'NABL Approved Tests',
+    value: '120+',
+    source: 'Provided by ACDRI',
     countUp: true,
   },
 ]

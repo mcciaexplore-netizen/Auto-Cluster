@@ -2,10 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { logo, mainNav, site } from '@/content/site'
-import { categories as equipmentCategories } from '@/content/equipment'
 import { aboutPhotos, facilityHeroImages, venuePhotos } from '@/content/images'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
@@ -26,26 +24,20 @@ function buildMegaItems(
   return children.map((c) => ({ label: c.label, href: c.href, image: imageFor(c) }))
 }
 
-const facilitiesNav = mainNav.find((i) => i.href === '/facilities')
-const venuesNav = mainNav.find((i) => i.href === '/venues')
+const servicesNav = mainNav.find((i) => i.href === '/services')
+const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
-const lifeNav = mainNav.find((i) => i.href === '/life-at-auto-cluster')
 
-const equipmentMegaItems: MegaItem[] = equipmentCategories.map((c) => ({
-  label: c.label,
-  href: `/equipment?category=${c.id}`,
-  image: c.image,
-}))
-
-/* Only the five facilities that are also an equipment category — the same
-   five isometric illustrations as the Equipment menu above, under their
-   facility names rather than a second set of figures. Design Centre, Skill
-   Development, Incubation Centre and NABL Scope have no equipment category
-   and so no illustration; keeping them out of this list rather than
-   showing them with no image (or the previous item's) is what keeps the
-   panel the same compact height as every other mega menu. All nine still
-   show on /facilities itself, via "View all facilities" below. */
-const facilitiesMegaItems: MegaItem[] = buildMegaItems(facilitiesNav?.children ?? [], (c) =>
+/* Only the five facility children that are also an equipment category —
+   the same five isometric illustrations the old separate Equipment menu
+   used, under their facility names. Design Centre, Skill Development,
+   Incubation Centre, NABL Scope and the trailing "Equipment catalogue"
+   link have no illustration of their own and so no mega-menu image;
+   keeping them out of this list rather than showing them with no image
+   (or the previous item's) is what keeps the panel the same compact
+   height as every other mega menu. All eleven children still show on
+   /services itself, via "View all services" below. */
+const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
   facilityHeroImages[slugFromHref(c.href)],
 ).filter((item) => item.image)
 
@@ -63,17 +55,10 @@ const aboutMegaItems: MegaItem[] = buildMegaItems(aboutNav?.children ?? [], (c) 
   return undefined
 })
 
-/* No photography exists for this section at all — the staff photo used on
-   /about is the closest thing the library has to "life at Auto Cluster",
-   so every child shares it rather than the panel going blank. */
-const lifeMegaItems: MegaItem[] = buildMegaItems(lifeNav?.children ?? [], () => aboutPhotos.team)
-
 const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
-  '/facilities': { items: facilitiesMegaItems, viewAllLabel: 'View all facilities' },
-  '/equipment': { items: equipmentMegaItems, viewAllLabel: 'View all machines' },
-  '/venues': { items: venuesMegaItems, viewAllLabel: 'View all venues' },
+  '/services': { items: servicesMegaItems, viewAllLabel: 'View all services' },
+  '/hall-booking': { items: venuesMegaItems, viewAllLabel: 'View all halls' },
   '/about': { items: aboutMegaItems, viewAllLabel: 'View full page' },
-  '/life-at-auto-cluster': { items: lifeMegaItems, viewAllLabel: 'View full page' },
 }
 
 /**
@@ -84,9 +69,9 @@ const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
  * navigation items are dead links on the current site.
  */
 export function Header() {
-  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   return (
     /* The contact strip that used to sit above this now closes the page,
@@ -108,25 +93,40 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden xl:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-6 list-none m-0 p-0">
-            {mainNav.slice(0, 7).map((item) => {
+            {mainNav.slice(0, 6).map((item) => {
               const mega = megaMenus[item.href]
               return (
-                <li key={item.href} className="relative group">
+                <li
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => mega && setOpenMenu(item.href)}
+                  onMouseLeave={() => setOpenMenu((cur) => (cur === item.href ? null : cur))}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenMenu(null)
+                  }}
+                >
                   <Link
                     href={item.href}
-                    aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
+                    onFocus={() => mega && setOpenMenu(item.href)}
                     className="block py-2 text-[14.5px] text-ink-700 no-underline hover:text-brand-800"
                   >
                     {item.label}
                   </Link>
 
-                  {mega && (
+                  {/* Only the active item's panel is ever mounted, so two
+                      adjacent 640px-wide panels can never paint over each
+                      other mid-transition when the pointer moves quickly
+                      between nav items — the previous CSS-only
+                      group-hover/group-focus-within toggle left both
+                      visible during their 150ms opacity fade. */}
+                  {mega && openMenu === item.href && (
                     <NavMegaMenu
                       items={mega.items}
                       viewAllHref={item.href}
                       viewAllLabel={mega.viewAllLabel}
+                      onClose={() => setOpenMenu(null)}
                     />
                   )}
                 </li>
@@ -142,7 +142,7 @@ export function Header() {
 
           <button
             type="button"
-            className="xl:hidden inline-flex items-center justify-center size-11 rounded-md border border-rule-strong text-brand-800"
+            className="lg:hidden inline-flex items-center justify-center size-11 rounded-md border border-rule-strong text-brand-800"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -159,7 +159,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="xl:hidden border-t border-rule max-h-[75vh] overflow-y-auto"
+          className="lg:hidden border-t border-rule max-h-[75vh] overflow-y-auto"
         >
           <Container className="py-4">
             <nav aria-label="Mobile">
@@ -267,10 +267,12 @@ function NavMegaMenu({
   items,
   viewAllHref,
   viewAllLabel,
+  onClose,
 }: {
   items: MegaItem[]
   viewAllHref: string
   viewAllLabel: string
+  onClose: () => void
 }) {
   const firstWithImage = items.find((i) => i.image) ?? items[0]
   const [hoveredHref, setHoveredHref] = useState(firstWithImage.href)
@@ -282,14 +284,7 @@ function NavMegaMenu({
   }
 
   return (
-    <div
-      className={cn(
-        'absolute left-0 top-full pt-2 w-[640px] invisible opacity-0',
-        'group-hover:visible group-hover:opacity-100',
-        'group-focus-within:visible group-focus-within:opacity-100',
-        'transition-opacity duration-150',
-      )}
-    >
+    <div className="absolute left-0 top-full pt-2 w-[640px]">
       <div className="flex bg-white border border-rule rounded-md shadow-[var(--shadow-hover)] overflow-hidden">
         <ul className="w-[280px] shrink-0 border-r border-rule p-2 list-none m-0 flex flex-col">
           {items.map((item, i) => (
@@ -298,6 +293,7 @@ function NavMegaMenu({
                 href={item.href}
                 onMouseEnter={() => handleEnter(item)}
                 onFocus={() => handleEnter(item)}
+                onClick={onClose}
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-sm no-underline',
                   hoveredHref === item.href ? 'bg-paper-2' : 'hover:bg-paper-2',
@@ -314,6 +310,7 @@ function NavMegaMenu({
           <li className="mt-1 pt-2 border-t border-rule">
             <Link
               href={viewAllHref}
+              onClick={onClose}
               className="block px-3 py-2 text-[13px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
             >
               {viewAllLabel} →

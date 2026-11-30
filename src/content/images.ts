@@ -42,11 +42,10 @@ import { categories as equipmentCategories } from '@/content/equipment'
  */
 export const venuePhotos: Record<string, ImageRef> = {
   'exhibition-centre': {
-    src: '/images/venues/exhibition-centre.png',
-    alt: 'Exhibition hall from the balcony during a trade show, with two rows of stands and visitors in the central aisle',
-    width: 590,
-    height: 440,
-    needsPhotography: true,
+    src: '/images/venues/exhibition-centre-hall.jpg',
+    alt: 'Exhibition hall from the balcony during a trade show, with rows of stands and visitors in the central aisle',
+    width: 1024,
+    height: 768,
   },
   auditorium: {
     src: '/images/venues/auditorium.png',
@@ -207,7 +206,7 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
  * Shop-floor and laboratory photographs rather than icons, cropped 13:8 by the
  * source. All 520×320 and all 2020-era, so all flagged.
  */
-export const serviceTiles: Record<EquipmentCategory, ImageRef> = {
+export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
   prototype: {
     src: '/images/home/service-prototype.png',
     alt: 'Two Hartford vertical machining centres on the shop floor with a tooling trolley between them',
@@ -243,6 +242,10 @@ export const serviceTiles: Record<EquipmentCategory, ImageRef> = {
     height: 320,
     needsPhotography: true,
   },
+  // No `battery` entry — no real EV/battery lab photograph exists yet, so its
+  // facility/service cards render text-only (same as Design Centre and Skill
+  // Development, the other facilities with no photo) rather than show a
+  // duplicate of the metrology tile.
 }
 
 /* ------------------------------------------------------------------------ */

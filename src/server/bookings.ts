@@ -1,62 +1,277 @@
-import { z } from 'zod'
-import { findAll, transaction } from './store'
-import type { EnquiryRecord } from './enquiries'
-import { can, type StaffUser } from './roles'
-import { amountSchema } from '@/lib/platform'
+import { randomUUID } from 'node:crypto'
+import type { HallBookingInput } from '@/lib/validation'
+import { findAll, findById, insert, transaction, update, type Stamped } from './store'
+import { generateUniqueReferenceCode } from './ids'
+import { logAudit } from './audit'
+import { razorpayClient, publicKeyId } from './razorpay'
+import { FULL_DAY_START, FULL_DAY_END, type Slot } from './slots'
+import type { Hall } from './halls'
 
-export const bookingQueueStates = ['all', 'requested', 'awaiting-payment', 'paid', 'declined'] as const
-export type BookingQueueState = typeof bookingQueueStates[number]
+/**
+ * Hall booking orders. A booking moves `pending-payment` -> `confirmed` (via
+ * /api/hall-booking/verify or the Razorpay webhook, whichever runs first —
+ * both call `confirmBooking`, which is idempotent) or -> `failed`/expires
+ * back to an open slot (the cron route). The matching `slots` row is the
+ * thing that actually blocks a double-booking; this collection is the
+ * human-facing record of who booked it and whether they paid.
+ */
 
-export async function listBookings(actor: StaffUser, filters: { query?: string; state?: BookingQueueState } = {}) {
-  if (!actor.active || (!can(actor, 'bookings:approve') && !can(actor, 'payments:record'))) throw new Error('You do not have permission to view bookings.')
-  const query = filters.query?.trim().slice(0, 120).toLowerCase()
-  return (await findAll<EnquiryRecord>('enquiries'))
-    .filter((r) => r.kind === 'venue' && r.department === 'venue' && r.booking)
-    .filter((r) => !filters.state || filters.state === 'all'
-      || (filters.state === 'awaiting-payment' ? r.booking!.status === 'approved' && !r.booking!.paidReference
-        : filters.state === 'paid' ? r.booking!.status === 'approved' && !!r.booking!.paidReference
-          : r.booking!.status === filters.state))
-    .filter((r) => !query || [r.referenceCode, r.name, r.company, r.email, r.phone, String(r.fields.venueSlug)].some((value) => value.toLowerCase().includes(query)))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+const COLLECTION = 'bookings'
+const SLOTS_COLLECTION = 'slots'
+const HOLD_MINUTES = 15
+
+export type BookingStatus = 'pending-payment' | 'confirmed' | 'cancelled' | 'failed'
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
+
+export interface Booking extends Stamped {
+  referenceCode: string
+  hallId: string
+  hallSlug: string
+  date: string
+  /** Set only for hourly-priced halls (auditorium, training hall, meeting rooms). */
+  startTime: string | null
+  endTime: string | null
+  tierLabel: string | null
+  company: { name: string; gstin: string; address: string; state: string; pincode: string }
+  contact: { name: string; email: string; phone: string }
+  expoType: string
+  amount: number
+  status: BookingStatus
+  paymentStatus: PaymentStatus
+  razorpayOrderId: string | null
+  razorpayPaymentId: string | null
+  holdExpiresAt: string
 }
 
-export function validCheckoutUrl(value: string) {
-  try {
-    const url = new URL(value)
-    const hosts = (process.env.PAYMENT_LINK_HOSTS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean)
-    return url.protocol === 'https:' && !url.username && !url.password && !url.port && hosts.includes(url.hostname.toLowerCase())
-  } catch { return false }
+export class SlotUnavailableError extends Error {
+  constructor() {
+    super('That date is no longer available.')
+  }
 }
 
-export async function changeBooking(id: string, operation: string, data: FormData, actor: StaffUser) {
-  const approval = operation === 'approve' || operation === 'decline'
-  if (!actor.active || !can(actor, approval ? 'bookings:approve' : 'payments:record')) throw new Error('You do not have permission to perform this action.')
-  return transaction<EnquiryRecord, string>('enquiries', (records) => {
-    const record = records.find((r) => r.id === id && r.kind === 'venue')
-    if (!record?.booking) throw new Error('Booking not found.')
-    const booking = { ...record.booking }
-    if (approval) {
-      if (booking.status !== 'requested') throw new Error('This request has already been reviewed.')
-      if (operation === 'approve') {
-        if (new Date(`${record.fields.startsAt}:00+05:30`).getTime() <= Date.now()) throw new Error('The requested start time has passed. Ask the customer for new dates.')
-        const collision = records.some((r) => r.id !== id && r.booking?.status === 'approved' && r.fields.venueSlug === record.fields.venueSlug && String(r.fields.startsAt) < String(record.fields.endsAt) && String(r.fields.endsAt) > String(record.fields.startsAt))
-        if (collision) throw new Error('Another approved booking overlaps this venue and time. Review the dates before approval.')
-        booking.amountPaise = amountSchema.parse(data.get('amount'))
-        booking.status = 'approved'
-      } else booking.status = 'declined'
-    } else {
-      if (booking.status !== 'approved') throw new Error('The venue team must approve the booking first.')
-      if (booking.paidReference) throw new Error('Payment has already been recorded.')
-      if (operation === 'payment-link') {
-        const url = String(data.get('checkoutUrl') ?? '').trim()
-        if (!validCheckoutUrl(url)) throw new Error('Use an HTTPS payment link from a host configured in PAYMENT_LINK_HOSTS.')
-        booking.checkoutUrl = url
-      } else if (operation === 'record-payment') {
-        if (data.get('verified') !== 'on') throw new Error('Confirm the amount and receipt in the payment provider before recording payment.')
-        booking.paidReference = z.string().trim().min(4).max(160).parse(data.get('receipt'))
-        if (records.some((r) => r.id !== id && r.booking?.paidReference === booking.paidReference)) throw new Error('This receipt has already been recorded for another booking.')
-      } else throw new Error('Unknown booking action.')
+export class HallNotBookableError extends Error {
+  constructor() {
+    super('This hall does not have a price set yet — it cannot be booked online.')
+  }
+}
+
+export class InvalidTierError extends Error {
+  constructor() {
+    super('Choose a valid duration and start time within business hours (08:00–20:00).')
+  }
+}
+
+const BUSINESS_HOURS_START_MIN = 8 * 60
+const BUSINESS_HOURS_END_MIN = 20 * 60
+
+function minutesOf(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
+function minutesToHHMM(mins: number): string {
+  const h = Math.floor(mins / 60)
+    .toString()
+    .padStart(2, '0')
+  const m = (mins % 60).toString().padStart(2, '0')
+  return `${h}:${m}`
+}
+
+/** Resolves an hourly booking's price, tier label and time range — null if the request doesn't match a real tier or falls outside business hours. */
+function resolveHourlyBooking(
+  hall: Hall,
+  tierHours: number | undefined,
+  startTime: string | undefined,
+): { price: number; tierLabel: string; startTime: string; endTime: string } | null {
+  if (!tierHours || !startTime) return null
+  const tier = hall.hourlyTiers.find((t) => t.hours === tierHours)
+  if (!tier) return null
+
+  const startMin = minutesOf(startTime)
+  const endMin = startMin + tier.hours * 60
+  if (startMin < BUSINESS_HOURS_START_MIN || endMin > BUSINESS_HOURS_END_MIN) return null
+
+  return { price: tier.price, tierLabel: tier.label, startTime, endTime: minutesToHHMM(endMin) }
+}
+
+/**
+ * Atomically holds the date (prevents a second request from booking it
+ * while this one is mid-checkout) and creates the Razorpay order. Both the
+ * slot hold and the booking row are written before this returns, so a
+ * request that fails after this point has something for the cron route to
+ * find and release.
+ */
+export async function createBookingOrder(
+  input: HallBookingInput,
+  hall: Hall,
+): Promise<{ booking: Booking; razorpayOrderId: string; amount: number; keyId: string }> {
+  let dayPrice: number | null = null
+  let hourly: { price: number; tierLabel: string; startTime: string; endTime: string } | null = null
+
+  if (hall.pricingMode === 'hourly') {
+    hourly = resolveHourlyBooking(hall, input.tierHours, input.startTime)
+    if (!hourly) throw new InvalidTierError()
+  } else {
+    if (hall.basePricePerDay === null) throw new HallNotBookableError()
+    dayPrice = hall.basePricePerDay
+  }
+
+  const slotStart = hourly?.startTime ?? FULL_DAY_START
+  const slotEnd = hourly?.endTime ?? FULL_DAY_END
+
+  const price = await transaction<Slot, number | null>(SLOTS_COLLECTION, (records) => {
+    const index = records.findIndex((s) => s.hallId === hall.id && s.date === input.date)
+    const now = new Date().toISOString()
+    const holdExpiresAt = new Date(Date.now() + HOLD_MINUTES * 60 * 1000).toISOString()
+
+    if (index === -1) {
+      const row: Slot = {
+        id: randomUUID(),
+        hallId: hall.id,
+        date: input.date,
+        startTime: slotStart,
+        endTime: slotEnd,
+        status: 'held',
+        priceOverride: null,
+        note: holdExpiresAt,
+        createdAt: now,
+        updatedAt: now,
+      }
+      return { records: [...records, row], result: hourly ? hourly.price : dayPrice }
     }
-    return { records: records.map((r) => r.id === id ? { ...r, booking, updatedAt: new Date().toISOString() } : r), result: record.referenceCode }
+
+    const existing = records[index]
+    if (existing.status !== 'available') return { records, result: null }
+
+    const next = records.slice()
+    next[index] = { ...existing, startTime: slotStart, endTime: slotEnd, status: 'held', note: holdExpiresAt, updatedAt: now }
+    return { records: next, result: hourly ? hourly.price : (existing.priceOverride ?? dayPrice) }
   })
+
+  if (price === null) throw new SlotUnavailableError()
+
+  const referenceCode = await generateUniqueReferenceCode<Booking>('HB', COLLECTION, 'referenceCode')
+
+  const booking = await insert<Booking>(COLLECTION, {
+    referenceCode,
+    hallId: hall.id,
+    hallSlug: hall.slug,
+    date: input.date,
+    startTime: hourly?.startTime ?? null,
+    endTime: hourly?.endTime ?? null,
+    tierLabel: hourly?.tierLabel ?? null,
+    company: {
+      name: input.company.name,
+      gstin: input.company.gstin || '',
+      address: input.company.address || '',
+      state: input.company.state || '',
+      pincode: input.company.pincode || '',
+    },
+    contact: input.contact,
+    expoType: input.expoType || '',
+    amount: price,
+    status: 'pending-payment',
+    paymentStatus: 'pending',
+    razorpayOrderId: null,
+    razorpayPaymentId: null,
+    holdExpiresAt: new Date(Date.now() + HOLD_MINUTES * 60 * 1000).toISOString(),
+  })
+
+  const order = await razorpayClient().orders.create({
+    amount: price * 100, // paise
+    currency: 'INR',
+    receipt: booking.referenceCode,
+    notes: { bookingId: booking.id, hallSlug: hall.slug, date: input.date },
+  })
+
+  const updated = await update<Booking>(COLLECTION, booking.id, { razorpayOrderId: order.id })
+
+  await logAudit({
+    action: 'booking.status-changed',
+    actorId: null,
+    actorEmail: null,
+    actorRole: null,
+    targetCollection: COLLECTION,
+    targetId: booking.id,
+    summary: `Booking ${booking.referenceCode} opened for ${hall.name} on ${input.date}, held pending payment.`,
+  })
+
+  return {
+    booking: updated ?? booking,
+    razorpayOrderId: order.id,
+    amount: price,
+    keyId: publicKeyId(),
+  }
+}
+
+/**
+ * Confirms a booking and books the slot. Idempotent: called from both the
+ * client-side verify call and the webhook, whichever lands first — the
+ * second call is a no-op against an already-`confirmed` booking.
+ */
+export async function confirmBooking(bookingId: string, razorpayPaymentId: string): Promise<Booking | undefined> {
+  const booking = await findById<Booking>(COLLECTION, bookingId)
+  if (!booking) return undefined
+  if (booking.status === 'confirmed') return booking
+
+  const updated = await update<Booking>(COLLECTION, bookingId, {
+    status: 'confirmed',
+    paymentStatus: 'paid',
+    razorpayPaymentId,
+  })
+
+  await transaction<Slot, void>(SLOTS_COLLECTION, (records) => {
+    const index = records.findIndex((s) => s.hallId === booking.hallId && s.date === booking.date)
+    if (index === -1) return { records, result: undefined }
+    const next = records.slice()
+    next[index] = { ...next[index], status: 'booked', note: '', updatedAt: new Date().toISOString() }
+    return { records: next, result: undefined }
+  })
+
+  await logAudit({
+    action: 'payment.recorded',
+    actorId: null,
+    actorEmail: null,
+    actorRole: null,
+    targetCollection: COLLECTION,
+    targetId: bookingId,
+    summary: `Payment confirmed for booking ${booking.referenceCode} (${razorpayPaymentId}).`,
+  })
+
+  return updated
+}
+
+export async function failBooking(bookingId: string): Promise<void> {
+  const booking = await findById<Booking>(COLLECTION, bookingId)
+  if (!booking || booking.status !== 'pending-payment') return
+
+  await update<Booking>(COLLECTION, bookingId, { status: 'failed', paymentStatus: 'failed' })
+
+  await transaction<Slot, void>(SLOTS_COLLECTION, (records) => {
+    const index = records.findIndex((s) => s.hallId === booking.hallId && s.date === booking.date)
+    if (index === -1 || records[index].status !== 'held') return { records, result: undefined }
+    const next = records.slice()
+    next[index] = { ...next[index], status: 'available', note: '', updatedAt: new Date().toISOString() }
+    return { records: next, result: undefined }
+  })
+}
+
+export async function getBooking(id: string): Promise<Booking | undefined> {
+  return findById<Booking>(COLLECTION, id)
+}
+
+export async function listBookings(): Promise<Booking[]> {
+  const all = await findAll<Booking>(COLLECTION)
+  return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+/** The cron route's worklist: holds past their expiry, with no payment confirmed. */
+export async function releaseExpiredHolds(): Promise<number> {
+  const all = await findAll<Booking>(COLLECTION)
+  const now = Date.now()
+  const expired = all.filter(
+    (b) => b.status === 'pending-payment' && new Date(b.holdExpiresAt).getTime() <= now,
+  )
+  await Promise.all(expired.map((b) => failBooking(b.id)))
+  return expired.length
 }

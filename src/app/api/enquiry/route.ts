@@ -77,7 +77,7 @@ export async function POST(request: Request) {
   // Timing trap. Same silent-accept reasoning as the honeypot above — a
   // rejection would teach a bot exactly what tripped it.
   if (Date.now() - enquiry.formRenderedAt < MIN_FILL_TIME_MS) {
-    return NextResponse.json({ message: 'Please wait a moment before sending the form.' }, { status: 429 })
+    return NextResponse.json({ ok: true }, { status: 202 })
   }
 
   let record
@@ -101,7 +101,5 @@ export async function POST(request: Request) {
     console.error('[enquiry] delivery failed', error)
   }
 
-  return NextResponse.json({ ok: true, referenceCode: record.referenceCode,
-    ...(record.booking && { bookingUrl: `/bookings/${record.booking.accessToken}` }),
-  })
+  return NextResponse.json({ ok: true, referenceCode: record.referenceCode })
 }

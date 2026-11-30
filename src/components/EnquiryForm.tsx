@@ -1,14 +1,21 @@
 'use client'
 
-import { useRef, useState, Children, isValidElement, cloneElement } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { enquirySchema, fieldErrors, applicantTypes, applicantTypeLabels } from '@/lib/validation'
+import {
+  enquirySchema,
+  fieldErrors,
+  applicantTypes,
+  applicantTypeLabels,
+  companyTypes,
+  companyTypeLabels,
+  cadFileFormats,
+} from '@/lib/validation'
 import { services, getService, CATEGORY_TO_SERVICE } from '@/content/services'
 import { categories as equipmentCategories } from '@/content/equipment'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
-import { venues, expoTypes } from '@/content/venues'
 
 /** service.id -> its category's isometric illustration, for the five services
  * that are also an equipment category. The other five (venue hire, training,
@@ -19,6 +26,19 @@ const SERVICE_ICON = Object.fromEntries(
     equipmentCategories.find((c) => c.id === categoryId)?.image,
   ]),
 )
+
+/** From ACDRI's own 3D Printing and Prototype Production service request forms — which checkboxes show for each manufacturing service. */
+const PROCESS_OPTIONS: Record<string, string[]> = {
+  'rapid-prototyping': ['SLA', 'SLS', 'DLP', 'Vacuum Casting', 'Plastic block machining', 'Scanning / modelling'],
+  'prototype-production': [
+    '3-Axis VMC machining',
+    '4-Axis VMC machining',
+    '5-Axis VMC machining',
+    'Precision machining',
+    'Fixture',
+    'Prototype development',
+  ],
+}
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type UploadState =
@@ -35,7 +55,7 @@ type UploadState =
  * hands off to its own booking page rather than collecting fields here a
  * second time.
  *
- * `lockedServiceId` is for pages that already know the service — /venues/book
+ * `lockedServiceId` is for pages that already know the service — /hall-booking/book
  * embeds this with the picker hidden, exactly as it did before this form grew
  * one.
  *
@@ -50,29 +70,51 @@ export function EnquiryForm({
   defaultSubject = '',
   lockedServiceId,
   categoryPicker = false,
-  defaultVenue = '',
-  defaultExpo = '',
 }: {
   defaultServiceId?: string
   defaultSubject?: string
   lockedServiceId?: string
   categoryPicker?: boolean
-  defaultVenue?: string
-  defaultExpo?: string
 }) {
   const [serviceId, setServiceId] = useState(lockedServiceId ?? defaultServiceId)
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [referenceCode, setReferenceCode] = useState<string | null>(null)
-  const [bookingUrl, setBookingUrl] = useState<string | null>(null)
   const [upload, setUpload] = useState<UploadState>({ status: 'idle' })
+  const [gstin, setGstin] = useState('')
+  const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
+  const [processChecks, setProcessChecks] = useState<Record<string, boolean>>({})
+  const companyInputRef = useRef<HTMLInputElement>(null)
   // Captured once, on first render, for the server's timing check.
   const formRenderedAt = useRef(Date.now())
 
+  useEffect(() => {
+    setProcessChecks({})
+  }, [serviceId])
+
+  async function lookupGstin() {
+    if (!gstin) return
+    setGstLookupState('loading')
+    try {
+      const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
+      if (!res.ok) {
+        setGstLookupState('not-found')
+        return
+      }
+      const data = await res.json()
+      if (companyInputRef.current && !companyInputRef.current.value) {
+        companyInputRef.current.value = data.legalName || data.tradeName || ''
+      }
+      setGstLookupState('found')
+    } catch {
+      setGstLookupState('not-found')
+    }
+  }
+
   const service = getService(serviceId) ?? services[0]
   const formKind =
-    service.kind === 'manufacturing' || service.kind === 'testing' || service.kind === 'careers' || service.kind === 'venue' || service.kind === 'startup'
+    service.kind === 'manufacturing' || service.kind === 'testing' || service.kind === 'careers'
       ? service.kind
       : 'general'
 
@@ -109,9 +151,17 @@ export function EnquiryForm({
       consent: data.consent === 'on',
       formRenderedAt: formRenderedAt.current,
     }
-    if (formKind === 'testing') payload.nablScope = data.nablScope === 'on'
-    if (formKind === 'venue') {
-      for (const key of ['floorPlanRequested', 'wifiRequired', 'parkingRequired']) payload[key] = data[key] === 'on'
+    if (formKind === 'testing') {
+      payload.nablScope = data.nablScope === 'on'
+      payload.sampleReturnable = data.sampleReturnable === 'on'
+      payload.witnessRequired = data.witnessRequired === 'on'
+      payload.conformityRequired = data.conformityRequired === 'on'
+    }
+    if (formKind === 'manufacturing') {
+      payload.processRequested = Object.entries(processChecks)
+        .filter(([, checked]) => checked)
+        .map(([option]) => option)
+        .join(', ')
     }
     if ((formKind === 'manufacturing' || formKind === 'testing') && upload.status === 'done') {
       payload.cadFileToken = upload.token
@@ -157,7 +207,6 @@ export function EnquiryForm({
       }
 
       setReferenceCode(resBody.referenceCode ?? null)
-      setBookingUrl(resBody.bookingUrl ?? null)
       setStatus('success')
     } catch {
       setFormError(
@@ -171,7 +220,7 @@ export function EnquiryForm({
     return (
       <div role="status" className="border border-success rounded-md bg-white p-6 flex flex-col gap-3">
         <h3 className="text-solid text-success text-[20px] m-0">
-          {formKind === 'venue' ? 'Booking request received' : formKind === 'careers' || formKind === 'startup' ? 'Application received' : 'Enquiry received'}
+          {formKind === 'careers' ? 'Application sent' : 'Enquiry sent'}
         </h3>
         {referenceCode && (
           <p className="m-0">
@@ -181,14 +230,15 @@ export function EnquiryForm({
           </p>
         )}
         <p className="text-ink-700 m-0">
-          {formKind === 'venue' ? 'Your request is saved. The venue team will review availability, amenities and cost before confirming the booking.' : 'Your request is saved for our team to review.'}{' '}
+          {formKind === 'careers'
+            ? 'We have sent an acknowledgement to your email address. Our HR team reviews every application and will reach out if there is a fit.'
+            : 'We have sent an acknowledgement to your email address, and the right team will reply.'}{' '}
           If it is urgent, call{' '}
           <a href="tel:+912066333700" className="text-brand-800">
             +91 20 6633 3700
           </a>
           .
         </p>
-        {bookingUrl && <p><ButtonLink href={bookingUrl}>View booking status</ButtonLink><span className="block mt-3 text-sm">Save this private link to return to your booking and payment details.</span></p>}
       </div>
     )
   }
@@ -209,10 +259,10 @@ export function EnquiryForm({
           <h3 className="text-[18px] m-0">Venue hire has its own booking flow</h3>
           <p className="text-ink-700 m-0">
             Tell us the venue, your dates and the type of event on the booking page — it checks
-            your requirements and starts the request directly.
+            availability and starts the request directly.
           </p>
           <div>
-            <ButtonLink href="/venues/book">Go to venue booking</ButtonLink>
+            <ButtonLink href="/hall-booking/book">Go to hall booking</ButtonLink>
           </div>
         </div>
       ) : (
@@ -241,7 +291,14 @@ export function EnquiryForm({
               error={errors.company}
               hint="Optional"
             >
-              <input id="company" name="company" type="text" autoComplete="organization" className={inputCls(errors.company)} />
+              <input
+                ref={companyInputRef}
+                id="company"
+                name="company"
+                type="text"
+                autoComplete="organization"
+                className={inputCls(errors.company)}
+              />
             </Field>
 
             <Field id="email" label="Email" error={errors.email} required>
@@ -251,6 +308,40 @@ export function EnquiryForm({
             <Field id="phone" label="Phone" error={errors.phone} required>
               <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputCls(errors.phone)} />
             </Field>
+
+            {formKind !== 'careers' && (
+              <>
+                <Field id="gstin" label="GSTIN" error={errors.gstin} hint="Optional — fetches company details">
+                  <div className="flex gap-2">
+                    <input
+                      id="gstin"
+                      name="gstin"
+                      type="text"
+                      value={gstin}
+                      onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                      placeholder="22AAAAA0000A1Z5"
+                      className={cn(inputCls(errors.gstin), 'font-mono flex-1')}
+                    />
+                    <Button type="button" variant="secondary" size="sm" onClick={lookupGstin} loading={gstLookupState === 'loading'}>
+                      Fetch
+                    </Button>
+                  </div>
+                  {gstLookupState === 'not-found' && (
+                    <span className="text-[12.5px] text-warning">Could not find that GSTIN.</span>
+                  )}
+                </Field>
+                <Field id="companyType" label="Type of company" error={errors.companyType} hint="Optional">
+                  <select id="companyType" name="companyType" defaultValue="" className={inputCls(errors.companyType)}>
+                    <option value="">Not specified</option>
+                    {companyTypes.map((t) => (
+                      <option key={t} value={t}>
+                        {companyTypeLabels[t]}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </>
+            )}
           </div>
 
           {formKind !== 'careers' && (
@@ -278,37 +369,28 @@ export function EnquiryForm({
             </Field>
           )}
 
-          {formKind === 'venue' && (
-            <fieldset className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-6">
-              <legend className="font-semibold pr-3">Venue and dates</legend>
-              <Field id="venueSlug" label="Venue" error={errors.venueSlug} required>
-                <select id="venueSlug" name="venueSlug" defaultValue={defaultVenue} className={inputCls(errors.venueSlug)}><option value="">Choose a venue</option>{venues.map((v) => <option key={v.slug} value={v.slug}>{v.name}</option>)}</select>
-              </Field>
-              <Field id="roomUse" label="Room use" error={errors.roomUse} required>
-                <select id="roomUse" name="roomUse" className={inputCls(errors.roomUse)}><option value="conference">Conference</option><option value="video-conference">Video conference</option><option value="training">Training</option><option value="exhibition">Exhibition</option><option value="other">Other</option></select>
-              </Field>
-              <Field id="startsAt" label="Start date and time" hint="India Standard Time" error={errors.startsAt} required><input id="startsAt" name="startsAt" type="datetime-local" className={inputCls(errors.startsAt)} /></Field>
-              <Field id="endsAt" label="End date and time" hint="India Standard Time" error={errors.endsAt} required><input id="endsAt" name="endsAt" type="datetime-local" className={inputCls(errors.endsAt)} /></Field>
-              <Field id="attendees" label="Expected attendees" error={errors.attendees} required><input id="attendees" name="attendees" type="number" min="1" max="99999" className={inputCls(errors.attendees)} /></Field>
-              <Field id="eventType" label="Event type" error={errors.eventType} required><input id="eventType" name="eventType" list="expo-types" defaultValue={defaultExpo} className={inputCls(errors.eventType)} /><datalist id="expo-types">{expoTypes.map((t) => <option key={t} value={t} />)}</datalist></Field>
-              <div className="sm:col-span-2 flex flex-col gap-3 text-sm">
-                <label><input type="checkbox" name="floorPlanRequested" className="mr-2" />Send me the floor plan and room guidelines privately</label>
-                <label><input type="checkbox" name="wifiRequired" className="mr-2" />Wi-Fi required — please confirm availability</label>
-                <label><input type="checkbox" name="parkingRequired" className="mr-2" />Parking required — please confirm arrangements</label>
-                <p className="text-ink-500">The team will confirm room suitability, setup access, rules and charges with your quotation. Submitting this form does not reserve the venue.</p>
-              </div>
-            </fieldset>
-          )}
-          {formKind === 'startup' && (
-            <fieldset className="flex flex-col gap-5 border-t border-rule pt-6">
-              <legend className="font-semibold pr-3">Your venture</legend>
-              <Field id="startupName" label="Startup or project name" error={errors.startupName} required><input id="startupName" name="startupName" className={inputCls(errors.startupName)} /></Field>
-              <Field id="stage" label="Current stage" error={errors.stage} required><select id="stage" name="stage" className={inputCls(errors.stage)}><option value="idea">Idea</option><option value="prototype">Prototype</option><option value="early-revenue">Early revenue</option><option value="growth">Growth</option></select></Field>
-              <Field id="supportNeeded" label="Support you need" error={errors.supportNeeded} required><textarea id="supportNeeded" name="supportNeeded" rows={3} className={inputCls(errors.supportNeeded)} /></Field>
-            </fieldset>
-          )}
           {formKind === 'manufacturing' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
+              {PROCESS_OPTIONS[serviceId] && (
+                <div className="sm:col-span-2">
+                  <span className="text-[14px] font-semibold text-ink-900 block mb-2">
+                    Technology / service required
+                  </span>
+                  <div className="flex flex-wrap gap-x-5 gap-y-2">
+                    {PROCESS_OPTIONS[serviceId].map((option) => (
+                      <label key={option} className="flex items-center gap-2 text-[14px] text-ink-700">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(processChecks[option])}
+                          onChange={(e) => setProcessChecks((prev) => ({ ...prev, [option]: e.target.checked }))}
+                          className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                        />
+                        {option}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
               <Field id="partName" label="Part name" error={errors.partName} required>
                 <input id="partName" name="partName" type="text" className={inputCls(errors.partName)} />
               </Field>
@@ -324,7 +406,17 @@ export function EnquiryForm({
               <Field id="deliveryDate" label="Delivery date needed" error={errors.deliveryDate} required>
                 <input id="deliveryDate" name="deliveryDate" type="date" className={inputCls(errors.deliveryDate)} />
               </Field>
-              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} />
+              <Field id="cadFileFormat" label="CAD file format" error={errors.cadFileFormat} hint="Optional">
+                <select id="cadFileFormat" name="cadFileFormat" defaultValue="" className={inputCls(errors.cadFileFormat)}>
+                  <option value="">Not specified</option>
+                  {cadFileFormats.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
@@ -343,6 +435,21 @@ export function EnquiryForm({
                 <input id="nablScope" name="nablScope" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>This test must be within our NABL ISO/IEC 17025:2017 scope.</span>
               </label>
+              <label htmlFor="sampleReturnable" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="sampleReturnable" name="sampleReturnable" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>Please return the sample after testing.</span>
+              </label>
+              <label htmlFor="conformityRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="conformityRequired" name="conformityRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>We need a statement of conformity with this report.</span>
+              </label>
+              <label htmlFor="witnessRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="witnessRequired" name="witnessRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>A third party needs to witness this test.</span>
+              </label>
+              <Field id="witnessBody" label="Witnessing body" error={errors.witnessBody} hint="If a witness is required">
+                <input id="witnessBody" name="witnessBody" type="text" className={inputCls(errors.witnessBody)} />
+              </Field>
               <FileField label="Drawing / spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
@@ -419,7 +526,7 @@ export function EnquiryForm({
 
           <div className="flex flex-col gap-2">
             <label htmlFor="consent" className="flex items-start gap-3 text-[14.5px] text-ink-700">
-              <input id="consent" name="consent" type="checkbox" aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? 'consent-error' : undefined} className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+              <input id="consent" name="consent" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
               <span>
                 {formKind === 'careers'
                   ? 'I agree that Auto Cluster may contact me about this application and retain my details for future openings.'
@@ -440,7 +547,7 @@ export function EnquiryForm({
                 ? 'Sending…'
                 : formKind === 'careers'
                   ? 'Submit application'
-                  : formKind === 'venue' ? 'Submit booking request' : formKind === 'startup' ? 'Submit application' : 'Send enquiry'}
+                  : 'Send enquiry'}
             </Button>
           </div>
         </form>
@@ -501,7 +608,7 @@ export function EnquiryForm({
   )
 }
 
-export function inputCls(error?: string) {
+function inputCls(error?: string) {
   return cn(
     'w-full min-h-11 px-3.5 py-2.5 bg-white rounded-md border text-[15px] text-ink-900',
     'transition-colors duration-150',
@@ -509,7 +616,7 @@ export function inputCls(error?: string) {
   )
 }
 
-export function Field({
+function Field({
   id,
   label,
   hint,
@@ -542,9 +649,7 @@ export function Field({
       >
         {hint || '\u00A0'}
       </p>
-      {Children.map(children, (child) => isValidElement(child) && typeof child.type === 'string' && ['input', 'select', 'textarea'].includes(child.type)
-        ? cloneElement(child as React.ReactElement<Record<string, unknown>>, { 'aria-invalid': error ? true : undefined, 'aria-describedby': [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined })
-        : child)}
+      {children}
       {error && (
         <p className="text-[13px] text-error m-0 max-w-none" id={`${id}-error`} role="alert">
           {error}

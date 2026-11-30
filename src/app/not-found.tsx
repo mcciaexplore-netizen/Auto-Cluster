@@ -7,9 +7,8 @@ import { site } from '@/content/site'
  */
 export default function NotFound() {
   const suggestions = [
-    { href: '/facilities', label: 'Facilities', note: 'Testing, machining, prototyping' },
-    { href: '/equipment', label: 'Equipment', note: '30 machines with full specifications' },
-    { href: '/venues', label: 'Venues', note: 'Exhibition halls, auditorium, training rooms' },
+    { href: '/services', label: 'Services', note: 'Facilities, labs and 30 machines with full specifications' },
+    { href: '/hall-booking', label: 'Hall Booking', note: 'Exhibition halls, auditorium, training rooms' },
     { href: '/contact', label: 'Contact', note: 'Send an enquiry or call us' },
   ]
 

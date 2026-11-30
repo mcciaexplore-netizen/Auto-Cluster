@@ -4,12 +4,10 @@ import { cn } from '@/lib/cn'
 /**
  * The specification table — the atomic unit of the whole site.
  *
- * Values are shown as corrected where the source material carried a real
- * technical error (`1100 M` of crosshead travel, `6000C` for 600 °C, a
- * chamber listed as 6 mm deep) — see src/content/equipment.ts. The
- * corrected-value provenance (chip + "published as" note) that used to
- * surface that trail in the UI has been removed by request; the data itself
- * still carries it for reference.
+ * Shows its working. The source material carries real technical errors
+ * (`1100 M` of crosshead travel, `6000C` for 600 °C, a chamber listed as 6 mm
+ * deep). We correct them and cite the published value beneath, rather than
+ * amending silently. See DESIGN_DIRECTION.md §4.
  */
 
 export function SpecTable({

@@ -3,10 +3,6 @@
 Rebuild of [autoclusterpune.org](https://autoclusterpune.org) for the Auto Cluster
 Development and Research Institute, Chinchwad, Pune.
 
-**Latest service-platform update:** see [MCCIA implementation and launch inputs](docs/MCCIA-IMPLEMENTATION.md). This supersedes the older booking/rate/event notes below. The local site now includes structured venue and startup requests, private venue documents, fixed-rate publishing, event registration and passes, a media library, and role-based staff controls. Hosted-payment links require a configured provider; gateway automation, domains and AWS deployment remain pending.
-
-Run `npm test` for the isolated booking, event, payment-permission and document-access tests. Start the site with `npm run dev` and the staff console at `/staff/login`.
-
 - **Design direction:** [DESIGN_DIRECTION.md](./DESIGN_DIRECTION.md)
 - **Open questions for the client:** [CONTENT_QUESTIONS.md](./CONTENT_QUESTIONS.md)
 - **Site audit (14 files):** [docs/audit/](./docs/audit/)
@@ -18,7 +14,7 @@ Run `npm test` for the isolated booking, event, payment-permission and document-
 
 ```bash
 npm install
-cp .env.example .env.local     # nothing is required for the site to run locally
+cp .env.example .env.local     # nothing is required for the site to run
 npm run dev                    # http://localhost:3000
 ```
 
@@ -28,15 +24,8 @@ npm start          # serve the build
 npm run typecheck  # tsc --noEmit
 ```
 
-No database or mail provider is needed for local development. The operational store
-(staff accounts, enquiries, bookings, events, rates, uploads, audit log; see
-`src/server/store.ts`) falls back to local JSON files under `.data/db/` when
-`DATABASE_URI` is unset. **Set `DATABASE_URI` before deploying anywhere with a read-only
-filesystem (Vercel and most serverless hosts)** — without it, every page that touches the
-store crashes there, since there's no writable disk to fall back to. The schema is
-created automatically on first connect; see `.env.example` for details. Email delivery is
-skipped when `RESEND_API_KEY` is unset; private request contents and booking links are
-not logged.
+No database or mail provider is needed for local development. The enquiry API logs
+messages to the console when `RESEND_API_KEY` is unset.
 
 ---
 

@@ -13,7 +13,7 @@ import { transaction, update, type Stamped } from './store'
  */
 
 const COLLECTION = 'routing-map'
-const FALLBACK_EMAIL = process.env.EMAIL_FALLBACK || 'marketing@autoclusterpune.org'
+const FALLBACK_EMAIL = process.env.EMAIL_FALLBACK || 'customersupport@autoclusterpune.org'
 
 export interface RoutingMapEntry extends Stamped {
   serviceId: string
@@ -26,6 +26,7 @@ function defaultEmailFor(service: Service): string {
   const byDepartment: Record<string, string | undefined> = {
     testing: process.env.EMAIL_TO_TESTING,
     prototyping: process.env.EMAIL_TO_PROTOTYPING,
+    ev: process.env.EMAIL_TO_EV,
     venue: process.env.EMAIL_TO_VENUE,
     training: process.env.EMAIL_TO_TRAINING,
     careers: process.env.EMAIL_TO_CAREERS,
@@ -38,8 +39,9 @@ function defaultEmailFor(service: Service): string {
 /** Seeds one row per known service on first use. Runs inside the collection's lock, so two concurrent first-calls can't both seed. */
 async function ensureSeeded(): Promise<RoutingMapEntry[]> {
   return transaction<RoutingMapEntry, RoutingMapEntry[]>(COLLECTION, (records) => {
+    if (records.length > 0) return { records, result: records }
     const now = new Date().toISOString()
-    const seeded = services.filter((service) => !records.some((r) => r.serviceId === service.id)).map(
+    const seeded = services.map(
       (service): RoutingMapEntry => ({
         id: randomUUID(),
         createdAt: now,
@@ -49,7 +51,7 @@ async function ensureSeeded(): Promise<RoutingMapEntry[]> {
         updatedBy: null,
       }),
     )
-    return { records: [...records, ...seeded], result: [...records, ...seeded] }
+    return { records: seeded, result: seeded }
   })
 }
 

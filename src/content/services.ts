@@ -13,12 +13,12 @@ import type { EnquiryDepartment } from '@/lib/types'
  *
  * `venue` and `training` are not filled in here — selecting either hands the
  * visitor off to that module's own flow rather than showing inline fields
- * (see EnquiryForm). Venue's hand-off is a real page, `/venues/book`.
+ * (see EnquiryForm). Venue's hand-off is a real page, `/hall-booking/book`.
  * Training's isn't built yet, so it hands off to a contact card instead of a
  * form that would pretend to be one.
  */
 
-export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'general' | 'startup'
+export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'general'
 
 export interface Service {
   id: string
@@ -29,13 +29,6 @@ export interface Service {
 }
 
 export const services: Service[] = [
-  {
-    id: 'startup-incubation',
-    label: 'Startups & incubation',
-    kind: 'startup',
-    department: 'general',
-    description: 'Tell us about your venture and the facilities or support you need.',
-  },
   {
     id: 'prototype-production',
     label: 'Prototype production',
@@ -70,6 +63,13 @@ export const services: Service[] = [
     kind: 'testing',
     department: 'testing',
     description: 'Dimensional inspection and coordinate measurement against drawing tolerances.',
+  },
+  {
+    id: 'ev-battery-testing',
+    label: 'EV & battery testing',
+    kind: 'testing',
+    department: 'ev',
+    description: 'Cell and battery pack cycling, drop/immersion testing, and EV data acquisition.',
   },
   {
     id: 'venue-hire',
@@ -119,6 +119,7 @@ export const CATEGORY_TO_SERVICE: Record<string, string> = {
   environmental: 'environmental-testing',
   'rubber-polymer': 'rubber-polymer-testing',
   metrology: 'metrology-cmm',
+  battery: 'ev-battery-testing',
 }
 
 export function serviceIdForCategory(category: string | undefined): string | undefined {

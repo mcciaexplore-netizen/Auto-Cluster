@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { showBuildNotes } from '@/lib/flags'
 import type { ImageRef } from '@/lib/types'
 
 /**
@@ -11,12 +10,6 @@ import type { ImageRef } from '@/lib/types'
  * small radius, no shadow at rest. The image is the content, so nothing is
  * drawn on top of it and nothing crops it to a fashionable ratio: `aspect`
  * is opt-in, and without it the frame takes the picture's own proportions.
- *
- * `needsPhotography` assets keep their `[NEEDS PHOTOGRAPHY]` tag from
- * DESIGN_DIRECTION.md §4 — a 500×333 asset from 2020 is shown at its own size
- * with the flag, never upscaled into looking like current photography. The tag
- * is project commentary rather than visitor copy, so it follows BuildNote and
- * is off in production.
  */
 export function Figure({
   image,
@@ -43,8 +36,6 @@ export function Figure({
   priority?: boolean
   className?: string
 }) {
-  const flagged = image.needsPhotography && showBuildNotes
-
   return (
     <figure className={cn('m-0 flex flex-col gap-2.5', fill && 'h-full', className)}>
       <div
@@ -64,11 +55,6 @@ export function Figure({
           className={cn(fill ? 'object-cover' : 'block w-full h-auto', aspect && 'object-cover')}
           style={aspect && !fill ? { aspectRatio: aspect } : undefined}
         />
-        {flagged && (
-          <span className="absolute left-2 top-2 font-mono text-[9.5px] tracking-[0.1em] uppercase bg-flag-warn-bg text-flag-warn-fg border border-flag-warn-edge rounded-sm px-1.5 py-0.5">
-            Needs photography
-          </span>
-        )}
       </div>
       {caption && (
         <figcaption className="text-[13px] leading-snug text-ink-500">{caption}</figcaption>
