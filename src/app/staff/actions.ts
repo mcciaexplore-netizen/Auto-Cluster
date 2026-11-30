@@ -1,6 +1,6 @@
 'use server'
 
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { findOne } from '@/server/store'
@@ -8,6 +8,7 @@ import type { StaffUser } from '@/server/roles'
 import { can } from '@/server/roles'
 import { verifyPassword, sessionCookie, clearedSessionCookie, getStaffSession } from '@/server/auth'
 import { logAudit } from '@/server/audit'
+import { checkLoginRateLimit, recordFailedLogin, clearLoginAttempts } from '@/server/login-rate-limit'
 import { ENQUIRY_STATUSES, getEnquiry, updateEnquiryStatus, type EnquiryStatus } from '@/server/enquiries'
 import { updateRouting } from '@/server/routing'
 
@@ -19,10 +20,20 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
   const password = String(formData.get('password') ?? '')
 
+  const hdrs = await headers()
+  const ip = hdrs.get('x-forwarded-for')?.split(',')[0]?.trim() ?? hdrs.get('x-real-ip') ?? 'unknown'
+
+  const waitMs = checkLoginRateLimit(email, ip)
+  if (waitMs !== null) {
+    const minutes = Math.max(1, Math.ceil(waitMs / 60000))
+    return { error: `Too many attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` }
+  }
+
   const user = await findOne<StaffUser>('staff-users', (u) => u.email.toLowerCase() === email)
   const valid = user?.active && (await verifyPassword(password, user.passwordHash, user.passwordSalt))
 
   if (!valid || !user) {
+    recordFailedLogin(email, ip)
     await logAudit({
       action: 'staff.login-failed',
       actorId: null,
@@ -34,6 +45,8 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
     })
     return { error: 'Incorrect email or password.' }
   }
+
+  clearLoginAttempts(email, ip)
 
   const jar = await cookies()
   const cookie = sessionCookie(user.id)

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { enquiriesDueForFollowUp, markFollowUpSent } from '@/server/enquiries'
 import { sendFollowUpNudge } from '@/lib/email'
+import { requireCronSecret } from '@/server/cron-auth'
 
 /**
  * GET /api/cron/enquiry-nudges — meant to be hit by an external scheduler
@@ -13,13 +14,8 @@ import { sendFollowUpNudge } from '@/lib/email'
  * it's ever hit directly.
  */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET
-  if (secret) {
-    const header = request.headers.get('authorization')
-    if (header !== `Bearer ${secret}`) {
-      return NextResponse.json({ message: 'Unauthorized.' }, { status: 401 })
-    }
-  }
+  const denied = requireCronSecret(request)
+  if (denied) return denied
 
   const due = await enquiriesDueForFollowUp()
 

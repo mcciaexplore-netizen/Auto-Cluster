@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { releaseExpiredHolds } from '@/server/bookings'
+import { requireCronSecret } from '@/server/cron-auth'
 
 /**
  * GET /api/cron/hall-booking-holds — same external-scheduler shape as
@@ -8,13 +9,8 @@ import { releaseExpiredHolds } from '@/server/bookings'
  * instead of staying stuck.
  */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET
-  if (secret) {
-    const header = request.headers.get('authorization')
-    if (header !== `Bearer ${secret}`) {
-      return NextResponse.json({ message: 'Unauthorized.' }, { status: 401 })
-    }
-  }
+  const denied = requireCronSecret(request)
+  if (denied) return denied
 
   const released = await releaseExpiredHolds()
   return NextResponse.json({ released })
