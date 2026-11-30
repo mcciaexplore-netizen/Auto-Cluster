@@ -30,8 +30,10 @@ export const categories: {
   id: EquipmentCategory
   label: string
   facility: string
-  /** The isometric illustration on the category's map card. */
-  image: ImageRef
+  /** The isometric illustration on the category's map card. Omitted rather
+   * than reusing another category's icon under a false caption — 'battery'
+   * has none of its own yet. */
+  image?: ImageRef
 }[] = [
   {
     id: 'prototype',
@@ -82,10 +84,9 @@ export const categories: {
     id: 'battery',
     label: 'EV & battery testing',
     facility: 'battery-cell-testing-lab',
-    image: {
-      src: '/images/equipment/categories/metrology-cmm.png',
-      alt: 'Isometric illustration of a battery pack cycler',
-    },
+    // No `image` — this category previously reused metrology's CMM icon
+    // under an incorrect "battery pack cycler" caption. The facility's own
+    // facilityPhotos entry (a real chamber photo) covers the card instead.
   },
 ]
 

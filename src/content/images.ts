@@ -263,10 +263,9 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
     height: 320,
     needsPhotography: true,
   },
-  // No `battery` entry — no real EV/battery lab photograph exists yet, so its
-  // facility/service cards render text-only (same as Design Centre and Skill
-  // Development, the other facilities with no photo) rather than show a
-  // duplicate of the metrology tile.
+  // No `battery` entry — its card now falls back to facilityPhotos'
+  // battery-cell-testing-lab entry instead (see services/page.tsx and
+  // page.tsx), same mechanism Design Centre and Skill Development use.
 }
 
 /* ------------------------------------------------------------------------ */
