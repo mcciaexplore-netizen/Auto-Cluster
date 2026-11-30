@@ -4,7 +4,7 @@ import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
-import { ctaBadges, serviceTiles, venuePhotos } from '@/content/images'
+import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
@@ -213,7 +213,7 @@ export default function HomePage() {
                     title={f.name}
                     description={f.summary}
                     eyebrow={categories.find((c) => c.id === f.category)?.label}
-                    image={f.category ? serviceTiles[f.category] : undefined}
+                    image={(f.category ? serviceTiles[f.category] : undefined) ?? facilityPhotos[f.slug]?.[0]}
                     badge={f.isAccredited ? 'NABL 17025' : undefined}
                     data={[
                       { label: 'Machines', value: String(machines.length) },

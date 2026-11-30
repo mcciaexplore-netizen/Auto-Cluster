@@ -4,7 +4,7 @@ import { primaryCatalog } from '@/content/service-catalog'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { facilities as allFacilities } from '@/content/facilities'
 import { serviceIdForCategory } from '@/content/services'
-import { serviceTiles } from '@/content/images'
+import { facilityPhotos, serviceTiles } from '@/content/images'
 import { Container, PageHero, Section } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { StandardList } from '@/components/ui/SpecTable'
@@ -74,13 +74,13 @@ export default async function ServicesPage({
         />
         {/* Breathing room before the grid below. */}
         <div className="h-5" aria-hidden="true" />
-        {/* `items-start`, against `card-grid`'s own default stretch: three of
-            these eight have no isometric figure (Design Centre, Skill
-            Development, Incubation Centre) — real content-pending pages,
-            not photography this project owns yet. Stretched to match a
-            row-mate that does have one, their card was mostly blank interior
-            below the "View facility" link. Left to their own height instead,
-            each card is only as tall as what it actually has to show.
+        {/* `items-start`, against `card-grid`'s own default stretch: not
+            every card below has a photo (a few still have neither an
+            isometric equipment figure nor a facilityPhotos entry of their
+            own). Stretched to match a row-mate that does have one, a
+            photo-less card was mostly blank interior below the "View
+            facility" link. Left to their own height instead, each card is
+            only as tall as what it actually has to show.
 
             `gridAutoRows: 'auto'` overrides `card-grid`'s own `1fr` rows —
             that rule makes every row match the tallest row (by design,
@@ -106,7 +106,7 @@ export default async function ServicesPage({
                   title={f.name}
                   description={f.summary}
                   eyebrow={categories.find((c) => c.id === f.category)?.label}
-                  image={f.category ? serviceTiles[f.category] : undefined}
+                  image={(f.category ? serviceTiles[f.category] : undefined) ?? facilityPhotos[f.slug]?.[0]}
                   badge={f.isAccredited ? 'NABL 17025' : undefined}
                   data={data}
                 />
