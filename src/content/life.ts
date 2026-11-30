@@ -1,16 +1,9 @@
 /**
- * Legal pages. Two privacy policies exist on the current site and the footer
- * links to the second — which text is authoritative is CQ-65.
+ * Legal pages still pending. Privacy Policy is no longer one of these — it
+ * has its own real page at src/app/(site)/legal/privacy-policy/page.tsx,
+ * which a static route takes precedence over this dynamic [slug] route for.
  */
 export const legalPages = [
-  {
-    slug: 'privacy-policy',
-    title: 'Privacy Policy',
-    summary: 'How we collect, use and protect the information you give us.',
-    reason:
-      'Two privacy policies exist on the current site — /privacy-policy/ and /privacy-policy-2/ — and the footer links to the second. Which text is authoritative has been requested from ACDRI.',
-    question: 'CQ-65',
-  },
   {
     slug: 'terms',
     title: 'Terms of Use',
