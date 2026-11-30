@@ -74,7 +74,7 @@ export function Footer() {
         {/* Promoters */}
         <div className="mt-10 pt-8 border-t border-rule">
           {/* Label above, logos full-width below */}
-          <h2 className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-6">
+          <h2 className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-6 max-w-none text-center whitespace-nowrap">
             Promoted &amp; supported by
           </h2>
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-6 list-none m-0 p-0">
@@ -91,6 +91,7 @@ export function Footer() {
                     alt={p.alt}
                     width={p.width}
                     height={p.height}
+                    style={{ aspectRatio: `${p.width} / ${p.height}` }}
                     className="h-14 w-auto max-w-[110px] object-contain transition-transform duration-300 hover:scale-105"
                   />
                   <span className="text-[11px] font-medium leading-snug text-ink-500">{p.caption}</span>

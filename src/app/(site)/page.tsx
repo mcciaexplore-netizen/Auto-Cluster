@@ -169,6 +169,7 @@ export default function HomePage() {
                     alt={p.alt}
                     width={p.width}
                     height={p.height}
+                    style={{ aspectRatio: `${p.width} / ${p.height}` }}
                     className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <hr className="w-full border-rule" />
