@@ -24,9 +24,9 @@ export const facilities: Facility[] = [
     category: 'prototype',
     isAccredited: false,
     summary:
-      'Vertical machining, fixturing, tooling and laser cutting for automotive, heavy engineering and e-vehicle work.',
+      'Vertical machining, fixturing and tooling for automotive, heavy engineering and e-vehicle work.',
     intro: [
-      'Auto Cluster is a prototype production and vertical machining centre facility based in Pune. We are experts in prototyping, fixturing, tooling and laser cutting.',
+      'Auto Cluster is a prototype production and vertical machining centre facility based in Pune. We are experts in prototyping, fixturing and tooling.',
       'The automotive industry innovates constantly, and every new product needs prototypes and testing. To serve that we operate a large VMC machining centre in Pune. We are associated with various institutes and support them in skill development.',
       'We work with MSMEs and provide cost-effective machining and prototyping solutions.',
     ],
@@ -44,7 +44,6 @@ export const facilities: Facility[] = [
       'Intricate machining of automotive engine heads',
       'Machining of critical, high-finish metal dies',
       'Fixturing to MSME requirements',
-      'Complex laser cutting of sheet metal form parts',
     ],
     // "Pramod dhade" (lowercase) and "Shambhji" (not "Shambhaji") are exactly
     // how the current live page spells both names — resolves CQ-10's
@@ -73,9 +72,9 @@ export const facilities: Facility[] = [
     category: 'rapid-prototyping',
     isAccredited: false,
     summary:
-      'SLA, SLS, FDM and vacuum casting for automotive, medical, architectural and defence work.',
+      'SLA, SLS, DLP and vacuum casting for automotive, medical, architectural and defence work.',
     intro: [
-      'Auto Cluster operates an established rapid prototyping centre in Pune. ACDRI holds the latest 3D printing technology, with SLA, SLS, FDM and vacuum casting all available.',
+      'Auto Cluster operates an established rapid prototyping centre in Pune. ACDRI holds the latest 3D printing technology, with SLA, SLS, DLP and vacuum casting all available.',
       'We serve MSMEs looking for a cost-effective route to prototype parts rather than buying costly machines outright.',
     ],
     industries: [
@@ -297,9 +296,9 @@ export const facilities: Facility[] = [
       {
         name: 'Mechanical Testing',
         body: [
-          'The full mechanical property set for rubber and polymer materials, combining tensile, flexural, hardness and impact methods on one sample set.',
+          'The full mechanical property set for rubber and polymer materials, combining tensile, flexural and impact methods on one sample set.',
         ],
-        standards: ['ASTM D412', 'ISO 178', 'ASTM D2240'],
+        standards: ['ASTM D412', 'ISO 178'],
       },
       {
         name: 'Fatigue Testing',
@@ -344,19 +343,19 @@ export const facilities: Facility[] = [
       {
         name: 'Thermal Testing',
         body: [
-          'Validation of physical property change under thermal load, using ovens, hardness testers and tensile and density measurement.',
+          'Validation of physical property change under thermal load, using ovens and tensile and density measurement.',
         ],
       },
       {
         name: 'Heat Ageing Testing',
         body: [
-          'Determines change in physical properties after prolonged exposure to heat, using ovens followed by hardness, tensile and density measurement.',
+          'Determines change in physical properties after prolonged exposure to heat, using ovens followed by tensile and density measurement.',
         ],
       },
       {
         name: 'Oil Ageing Testing',
         body: [
-          'Determines change in physical properties after immersion in oil or fuel at temperature — swelling, hardness change and loss of tensile strength.',
+          'Determines change in physical properties after immersion in oil or fuel at temperature — swelling and loss of tensile strength.',
         ],
       },
     ],

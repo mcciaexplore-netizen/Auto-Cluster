@@ -18,25 +18,24 @@ an answer.
 
 ### CQ-04 · Is there one CMM or two? `BLOCKER`
 The homepage claims *"we have 02 big Co-ordinate Measuring Machines (CMM)"*. The equipment
-library catalogues one (Accurate / Cordimesur). Fetched the live Large Bed CMM page directly —
-it has the exact same contradiction on its own: its capabilities line says **"2 Big Machines for
-Inspection"**, but its own machine-spec section lists only the one (Accurate, Cordimesur). This
-confirms the "02 CMMs" claim isn't a rebuild error — it's inherited from the live site, which
-has never actually published a second machine's specs either. If a second exists, we need its
-full record; if not, both the homepage and the live site's own claim need correcting.
+library catalogues one (Accurate / Cordimesur). The live Large Bed CMM page has the exact same
+contradiction on its own: its capabilities line says **"2 Big Machines for Inspection"**, but
+its own machine-spec section lists only the one. **Deliberately not purged along with the rest
+of the catalogue (CQ-06)** — `Equipment INPUT DATA01.pdf` has no Metrology/CMM section at all,
+so under a strict "only what the deck lists" rule this would be the one machine removed from
+the whole site, which would contradict this very question (it would stop being "one CMM or
+two" and become "zero"). If a second exists, we need its full record; if not, both the homepage
+and the live site's own claim need correcting.
 
-### CQ-06 · Equipment count reconciliation `SCOPE`
-- Whether ACDRI has a **4-axis VMC** — the equipment deck lists none, and the PPF page's own
-  machine list has none either; but the PPF page's *prose* claims "3 Axis, 4 axis, and 3+2 Axis"
-  machines, which its own machine list doesn't back up. The live site contradicts itself here
-  too, not just the equipment deck — doesn't confirm a real 4-axis machine exists.
-- The **HDT & VICAT Softening Temperature Tester** exists in the modal library but appears on
-  no page at all — a real machine that is currently invisible. It should be published.
-- Two PPF machines (**3+1 Axis VMC**, **5 Axis VMC**) appear on the page with images but have
-  no specification record anywhere.
-- The deck's "second high-low chamber" (`Ultra High Low & Humidity Chamber`, UTS08/UTS44, to
-  +180 °C) alongside the one published (Zetatek ZHF-10C, to +200 °C) — same pattern as the
-  second UTM turned out to be a real, separate machine. ACDRI should confirm whether both exist.
+### CQ-06 · Equipment count reconciliation — now 35 `SCOPE · largely resolved`
+Reconciled the full catalogue against `Equipment INPUT DATA01.pdf` as the sole source: removed
+every machine that document doesn't list — 5+1 Axis Laser, Turn Mill Centre, Deep Hole Drilling,
+Die Sinking EDM, Wire EDM (PPF), FDM (RPT), Melt Flow Indexer, HDT & VICAT Tester, Multi Head
+Micro Hardness Tester (RPL) — from equipment pages, the rate card and facility copy alike (42 ->
+35 machines). Corrected the 3+1-axis VMC's make (TAI -> Mazak, the only 3+1-axis machine in that
+document) and published two previously-unspecified machines it does confirm: a true 5-axis Mazak
+VMC, and the second "Ultra High-Low" environmental chamber. The sole exception is the Metrology
+category (CMM) — see CQ-04 for why.
 
 ---
 
@@ -82,7 +81,6 @@ overrule any of them.
 | # | Issue | Interim | `VERIFY` |
 |---|---|---|---|
 | CQ-41 | UTM standard published as `ASTM D 683` — not a current standard | **ASTM D638** (tensile properties of plastics) | Yes |
-| CQ-42 | Hardness tester cites `ISO 43-1987` — withdrawn | **ISO 48** | Yes |
 | CQ-43 | UTM capacity `100 N to 23 Tons` | `0.1 – 225 kN`, assuming metric tonnes | Yes |
 | CQ-45 | Vacuum casting "Materials" list contains Aerospace, Research and Medical — those are industries, not materials | Split into materials vs applications | Yes |
 
@@ -94,7 +92,7 @@ overrule any of them.
 Whether these are material grades on an existing SLA machine or separate machines — checked the
 live Rapid Prototyping page directly; neither term appears anywhere on it. Still not addressed
 by any document or page supplied so far.
-
+![alt text](image.png)
 ### CQ-55 · Exhibition photo gallery `ASSET`
 Checked the live Exhibition Centre page directly — **confirmed it has no photo gallery either**,
 despite its own copy claiming "more than 100 industrial exhibitions" hosted. Its images are all
