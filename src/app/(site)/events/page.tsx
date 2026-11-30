@@ -37,7 +37,7 @@ export default function EventsPage() {
             return (
               <li key={t}>
                 <a
-                  href={`/venues/book?venue=exhibition-centre&expo=${encodeURIComponent(t)}`}
+                  href={`/hall-booking/book?venue=exhibition-centre&expo=${encodeURIComponent(t)}`}
                   className="group flex flex-col h-full bg-white border border-rule rounded-md overflow-hidden no-underline transition-colors duration-150 hover:border-brand-600"
                 >
                   {tile && (

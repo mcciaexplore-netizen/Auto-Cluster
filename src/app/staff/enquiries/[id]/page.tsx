@@ -15,10 +15,16 @@ const FIELD_LABELS: Record<string, string> = {
   quantity: 'Quantity',
   tolerance: 'Tolerance',
   deliveryDate: 'Delivery date needed',
+  processRequested: 'Technology / service requested',
+  cadFileFormat: 'CAD file format',
   sampleDescription: 'Sample description',
   standardOrTest: 'Standard / test required',
   sampleCount: 'Sample count',
   nablScope: 'NABL scope required',
+  sampleReturnable: 'Sample returnable',
+  witnessRequired: 'Witness required',
+  witnessBody: 'Witnessing body',
+  conformityRequired: 'Statement of conformity required',
   applicantType: 'Applicant type',
   position: 'Applying for',
   education: 'Education / qualification',
@@ -58,6 +64,8 @@ export default async function StaffEnquiryDetailPage({
       <section className="border border-rule rounded-md bg-white p-5 flex flex-col gap-2 text-[14px]">
         <Row label="Name" value={enquiry.name} />
         <Row label="Company" value={enquiry.company || '—'} />
+        {enquiry.companyType && <Row label="Type of company" value={enquiry.companyType} />}
+        {enquiry.gstin && <Row label="GSTIN" value={enquiry.gstin} />}
         <Row label="Email" value={enquiry.email} />
         <Row label="Phone" value={enquiry.phone} />
         <Row label="Subject" value={enquiry.subject || '—'} />

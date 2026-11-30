@@ -18,6 +18,7 @@ import { z } from 'zod'
 export const departments = [
   'testing',
   'prototyping',
+  'ev',
   'venue',
   'training',
   'careers',
@@ -28,6 +29,7 @@ export const departments = [
 export const departmentLabels: Record<(typeof departments)[number], string> = {
   testing: 'Testing — environmental, rubber & polymer, metrology',
   prototyping: 'Prototyping — machining, 3D printing',
+  ev: 'EV & battery testing',
   venue: 'Venue hire — exhibition, auditorium, training hall',
   training: 'Training programs',
   careers: 'Careers',
@@ -35,10 +37,28 @@ export const departmentLabels: Record<(typeof departments)[number], string> = {
   general: 'General enquiry',
 }
 
+export const companyTypes = ['MSME', 'MCCIA', 'OEM'] as const
+export type CompanyType = (typeof companyTypes)[number]
+export const companyTypeLabels: Record<CompanyType, string> = {
+  MSME: 'MSME',
+  MCCIA: 'MCCIA member',
+  OEM: 'OEM / Tier 1-2',
+}
+
 const base = {
   name: z.string().trim().min(2, 'Enter your name.').max(120),
 
   company: z.string().trim().max(160).optional().or(z.literal('')),
+
+  /** From ACDRI's own service/sample-submission request forms — optional, not every enquirer is GST-registered. */
+  gstin: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/, 'Enter a valid 15-character GSTIN.')
+    .optional()
+    .or(z.literal('')),
+  companyType: z.enum(companyTypes).optional(),
 
   email: z.string().trim().email('Enter an email address we can reply to.').max(200),
 
@@ -87,6 +107,8 @@ const base = {
   formRenderedAt: z.number(),
 }
 
+export const cadFileFormats = ['STL', 'STEP', 'IGES', 'Other'] as const
+
 const manufacturingSchema = z.object({
   ...base,
   kind: z.literal('manufacturing'),
@@ -95,6 +117,9 @@ const manufacturingSchema = z.object({
   quantity: z.string().trim().min(1, 'Enter a quantity.').max(50),
   tolerance: z.string().trim().max(100).optional().or(z.literal('')),
   deliveryDate: z.string().trim().min(1, 'Enter the delivery date you need.'),
+  /** From the 3D Printing and Prototype Production service request forms — which technology/process checkboxes were ticked, joined as text. */
+  processRequested: z.string().trim().max(300).optional().or(z.literal('')),
+  cadFileFormat: z.enum(cadFileFormats).optional(),
   /** Token from a prior POST /api/upload, if a drawing was attached. */
   cadFileToken: z.string().optional().or(z.literal('')),
 })
@@ -106,6 +131,11 @@ const testingSchema = z.object({
   standardOrTest: z.string().trim().min(1, 'Enter the standard or test required.').max(300),
   sampleCount: z.string().trim().min(1, 'Enter how many samples.').max(50),
   nablScope: z.boolean().default(false),
+  /** From the RPL/EV/ENV lab sample submission form (ACDRI/SRF/F-13). */
+  sampleReturnable: z.boolean().default(false),
+  witnessRequired: z.boolean().default(false),
+  witnessBody: z.string().trim().max(200).optional().or(z.literal('')),
+  conformityRequired: z.boolean().default(false),
   cadFileToken: z.string().optional().or(z.literal('')),
 })
 
@@ -143,6 +173,57 @@ export const enquirySchema = z.discriminatedUnion('kind', [
 ])
 
 export type EnquiryInput = z.infer<typeof enquirySchema>
+
+/**
+ * Hall booking order request — one hall, one whole-day date, the company and
+ * contact details the confirmation/invoice needs. A GSTIN is optional (not
+ * every hirer is GST-registered) but validated to the standard 15-character
+ * format when given, since it is also the lookup key for company autofill.
+ */
+export const gstinSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(
+    /^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/,
+    'Enter a valid 15-character GSTIN.',
+  )
+
+export const hallBookingSchema = z.object({
+  hallSlug: z.string().min(1, 'Choose a hall.'),
+  date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a date.'),
+  /** Required for hourly-priced halls (auditorium, training hall, meeting rooms) — ignored for day-priced halls. */
+  tierHours: z.number().int().positive().optional(),
+  startTime: z
+    .string()
+    .trim()
+    .regex(/^\d{2}:\d{2}$/, 'Choose a start time.')
+    .optional(),
+  company: z.object({
+    name: z.string().trim().min(2, 'Enter the company or organiser name.').max(200),
+    gstin: gstinSchema.optional().or(z.literal('')),
+    address: z.string().trim().max(300).optional().or(z.literal('')),
+    state: z.string().trim().max(100).optional().or(z.literal('')),
+    pincode: z.string().trim().max(10).optional().or(z.literal('')),
+  }),
+  contact: z.object({
+    name: z.string().trim().min(2, 'Enter your name.').max(120),
+    email: z.string().trim().email('Enter an email address we can reply to.').max(200),
+    phone: z
+      .string()
+      .trim()
+      .regex(
+        /^(\+?91[\s-]?)?[0-9][0-9\s-]{7,14}$/,
+        'Enter a phone number we can reach you on.',
+      ),
+  }),
+  expoType: z.string().trim().max(100).optional().or(z.literal('')),
+})
+
+export type HallBookingInput = z.infer<typeof hallBookingSchema>
 
 /** Field-keyed errors, shaped for inline rendering next to each input. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {

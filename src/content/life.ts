@@ -1,22 +1,4 @@
 /**
- * Life at Auto Cluster categories.
- *
- * The menu label on the current site reads "Employment Engagement" while the
- * slug and the page itself read "Employee Engagement". We use Employee.
- */
-export const lifeCategories = [
-  { slug: 'achievements', title: 'Our Achievements' },
-  { slug: 'training', title: 'Training' },
-  { slug: 'employee-engagement', title: 'Employee Engagement' },
-  { slug: 'internal-training', title: 'Internal Training' },
-  { slug: 'annual-days-outings', title: 'Annual Days and Outings' },
-] as const
-
-export function getLifeCategory(slug: string) {
-  return lifeCategories.find((c) => c.slug === slug)
-}
-
-/**
  * Legal pages. Two privacy policies exist on the current site and the footer
  * links to the second — which text is authoritative is CQ-65.
  */

@@ -19,46 +19,60 @@ export const legacyMap = {
   // --- Main pages ---------------------------------------------------------
   '/about-us': '/about',
   '/contact-us': '/contact',
-  '/life-at-autocluster': '/life-at-auto-cluster',
+  '/life-at-autocluster': '/about', // Life at Auto Cluster section retired
 
-  // --- Facilities ---------------------------------------------------------
-  '/prototype-production-facility': '/facilities/prototype-production-facility',
-  '/rapid-prototyping': '/facilities/rapid-prototyping',
-  '/environmental-testing': '/facilities/environmental-testing',
-  '/environment-lab-env': '/facilities/environmental-testing', // dedupe
-  '/rubber-polymer-mechanical-testing': '/facilities/rubber-polymer-testing',
-  '/rubber-polymer-rpl': '/facilities/rubber-polymer-testing', // dedupe
-  '/large-bed-cmm-services': '/facilities/large-bed-cmm-services',
-  '/design-centre': '/facilities/design-centre', // orphaned in nav today
-  '/skill-development': '/facilities/skill-development',
-  '/incubation-centre': '/facilities/incubation-centre',
+  // --- Facilities (now under /services) -----------------------------------
+  '/prototype-production-facility': '/services/prototype-production-facility',
+  '/rapid-prototyping': '/services/rapid-prototyping',
+  '/environmental-testing': '/services/environmental-testing',
+  '/environment-lab-env': '/services/environmental-testing', // dedupe
+  '/rubber-polymer-mechanical-testing': '/services/rubber-polymer-testing',
+  '/rubber-polymer-rpl': '/services/rubber-polymer-testing', // dedupe
+  '/large-bed-cmm-services': '/services/large-bed-cmm-services',
+  '/design-centre': '/services/design-centre', // orphaned in nav today
+  '/skill-development': '/services/skill-development',
+  '/incubation-centre': '/services/incubation-centre',
 
-  // --- Venues -------------------------------------------------------------
-  '/exhibition-centre-in-pune': '/venues/exhibition-centre',
-  '/exhibition-center': '/venues/exhibition-centre', // 404 today, linked from home
-  '/auditorium-hall-in-pune': '/venues/auditorium',
-  '/auditorium-hall': '/venues/auditorium',
-  '/training-seminar-hall-in-pune': '/venues/training-seminar-hall',
-  '/training-seminar-hall': '/venues/training-seminar-hall',
+  // --- Facilities + Equipment merge (this site's own prior URLs) ----------
+  // /facilities and /equipment were themselves the site's URLs until the
+  // Services merge; redirected directly to /services rather than chaining
+  // through the prefix rules below, so a visitor's own bookmark or an
+  // external backlink to either resolves in one hop, not two.
+  '/facilities': '/services',
+  '/equipment': '/services',
 
-  // --- Equipment ----------------------------------------------------------
+  // --- Venues (now under /hall-booking) ------------------------------------
+  '/exhibition-centre-in-pune': '/hall-booking/exhibition-centre',
+  '/exhibition-center': '/hall-booking/exhibition-centre', // 404 today, linked from home
+  '/auditorium-hall-in-pune': '/hall-booking/auditorium',
+  '/auditorium-hall': '/hall-booking/auditorium',
+  '/training-seminar-hall-in-pune': '/hall-booking/training-seminar-hall',
+  '/training-seminar-hall': '/hall-booking/training-seminar-hall',
+
+  // --- Venues merge (this site's own prior URLs) ---------------------------
+  // /venues was itself the site's URL until this rename; redirected directly
+  // to /hall-booking rather than chaining through the prefix rule below.
+  '/venues': '/hall-booking',
+
+  // --- Equipment (now under /services) ------------------------------------
   // Six pages orphaned from navigation; 30 machine records trapped in a modal
   // library. These become one filterable catalogue.
-  '/our-machines': '/equipment',
-  '/prototype-production-facility-machines': '/equipment?category=prototype',
-  '/rapid-prototyping-machines': '/equipment?category=rapid-prototyping',
-  '/environment-testing-machines': '/equipment?category=environmental',
-  '/rpl-testing-machines': '/equipment?category=rubber-polymer',
-  '/metrology-cmm-machines': '/equipment?category=metrology',
+  '/our-machines': '/services',
+  '/prototype-production-facility-machines': '/services?category=prototype',
+  '/rapid-prototyping-machines': '/services?category=rapid-prototyping',
+  '/environment-testing-machines': '/services?category=environmental',
+  '/rpl-testing-machines': '/services?category=rubber-polymer',
+  '/metrology-cmm-machines': '/services?category=metrology',
 
-  // --- Life at Auto Cluster ----------------------------------------------
-  // The menu label reads "Employment Engagement"; the slug and the page read
-  // "Employee Engagement". We use Employee.
-  '/announcement/our-achievements': '/life-at-auto-cluster/achievements',
-  '/announcement/training': '/life-at-auto-cluster/training',
-  '/announcement/employee-engagement': '/life-at-auto-cluster/employee-engagement',
-  '/announcement/internal-training': '/life-at-auto-cluster/internal-training',
-  '/announcement/annual-days-and-outings': '/life-at-auto-cluster/annual-days-outings',
+  // --- Life at Auto Cluster (section retired; Achievements moved to About) -
+  // Training/Employee Engagement/Internal Training/Annual Days & Outings had
+  // no real content (all five were still "awaiting capture" placeholders) and
+  // have no replacement page, so they fall back to home rather than a 404.
+  '/announcement/our-achievements': '/about#achievements',
+  '/announcement/training': '/',
+  '/announcement/employee-engagement': '/',
+  '/announcement/internal-training': '/',
+  '/announcement/annual-days-and-outings': '/',
 
   // --- Legal --------------------------------------------------------------
   // Two privacy policies exist; the footer links to the second. Which text is
@@ -72,7 +86,17 @@ export const legacyMap = {
  * Catches any announcement slug not enumerated above.
  */
 export const legacyPrefixes = [
-  { from: '/announcement/', to: '/life-at-auto-cluster/' },
+  // The old catch-all `{ from: '/announcement/', to: '/life-at-auto-cluster/' }`
+  // prefix rule is gone along with that section — the 5 known announcement
+  // slugs above are exact-mapped individually instead, since a prefix rule
+  // can't sensibly redirect an unknown slug to a single fixed page like `/`.
+  //
+  // No slug collides between the two source content arrays (checked), so a
+  // bare prefix swap is safe here — every /facilities/x or /equipment/x
+  // visited becomes the matching /services/x.
+  { from: '/facilities/', to: '/services/' },
+  { from: '/equipment/', to: '/services/' },
+  { from: '/venues/', to: '/hall-booking/' },
 ]
 
 /**

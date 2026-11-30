@@ -58,6 +58,7 @@ export type Action =
   | 'payments:record'
   | 'certificates:issue'
   | 'training:manage'
+  | 'halls:manage-availability'
 
 const GRANTS: Record<Role, Action[]> = {
   'super-admin': [
@@ -71,13 +72,14 @@ const GRANTS: Record<Role, Action[]> = {
     'bookings:approve',
     'certificates:issue',
     'training:manage',
+    'halls:manage-availability',
     // Deliberately NOT 'payments:record' — see assertApprovalPaymentSeparation
     // below. Even the super-admin does not hold both sides of that split;
     // it exists to make the rule true structurally, not by convention.
   ],
   marketing: ['enquiries:view', 'enquiries:view-all-departments', 'enquiries:update-status', 'routing-map:view'],
   hod: ['enquiries:view', 'enquiries:update-status'],
-  'venue-manager': ['enquiries:view', 'bookings:approve'],
+  'venue-manager': ['enquiries:view', 'bookings:approve', 'halls:manage-availability'],
   'training-coordinator': ['enquiries:view', 'training:manage', 'certificates:issue'],
   accounts: ['payments:record', 'audit-log:view'],
   editor: [],

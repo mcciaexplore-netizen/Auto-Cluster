@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
@@ -78,7 +79,7 @@ export default function HomePage() {
 
               <div className="mt-6 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
-                <ButtonLink href="/equipment" variant="secondary">
+                <ButtonLink href="/services#equipment" variant="secondary">
                   Browse {equipment.length} machines
                 </ButtonLink>
               </div>
@@ -156,28 +157,32 @@ export default function HomePage() {
             className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
           >
             {promoters.map((p) => (
-              <li
-                key={p.caption}
-                className="group flex flex-col items-center gap-3 rounded-lg border border-rule p-4 lg:px-2 text-center transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
-              >
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  width={p.width}
-                  height={p.height}
-                  className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-                <hr className="w-full border-rule" />
-                {/* `lg:whitespace-nowrap` + a touch smaller at `lg`: at 4
-                    columns the longest caption ("Mahratta Chamber of
-                    Commerce, Industries and Agriculture") was wrapping to
-                    two lines even though the card had the width for it at
-                    13px — this keeps every caption on one line at `lg`
-                    without changing the wrap-as-needed behaviour below it,
-                    where the cards are much narrower (2-up). */}
-                <span className="text-[13px] lg:text-[12px] font-bold leading-snug text-ink-700 lg:whitespace-nowrap">
-                  {p.caption}
-                </span>
+              <li key={p.caption}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center gap-3 rounded-lg border border-rule p-4 lg:px-2 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                >
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <hr className="w-full border-rule" />
+                  {/* `lg:whitespace-nowrap` + a touch smaller at `lg`: at 4
+                      columns the longest caption ("Mahratta Chamber of
+                      Commerce, Industries and Agriculture") was wrapping to
+                      two lines even though the card had the width for it at
+                      13px — this keeps every caption on one line at `lg`
+                      without changing the wrap-as-needed behaviour below it,
+                      where the cards are much narrower (2-up). */}
+                  <span className="text-[13px] lg:text-[12px] font-bold leading-snug text-ink-700 lg:whitespace-nowrap">
+                    {p.caption}
+                  </span>
+                </a>
               </li>
             ))}
           </Reveal>
@@ -188,16 +193,27 @@ export default function HomePage() {
       {/* Facilities                                                        */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="glow" border={false} compact>
-        <h2>Auto Cluster facilities</h2>
-        <p className="mt-4 text-ink-700">
-          Auto Cluster provides its expertise to MSMEs looking for cost-effective
-          infrastructure support and help with innovation. We ensure that products are
-          tested, are of the highest quality, and meet the requirements of our clients.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2>Auto Cluster facilities</h2>
+            <p className="mt-4 text-ink-700 max-w-[66ch]">
+              Auto Cluster provides its expertise to MSMEs looking for cost-effective
+              infrastructure support and help with innovation. We ensure that products are
+              tested, are of the highest quality, and meet the requirements of our clients.
+            </p>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+          >
+            View all facilities →
+          </Link>
+        </div>
 
         {/* Exactly 5 facilities, always — a fixed lg:grid-cols-5 rather than
-            card-grid's auto-fit, which wrapped the 5th card onto its own
-            row once four filled the first. */}
+            card-grid's auto-fit, which wrapped onto a new row once more than
+            5 facilities carried a `category` (the "View all" link above
+            covers the rest instead of growing this grid). */}
         <Reveal
           as="ul"
           stagger
@@ -205,12 +221,13 @@ export default function HomePage() {
         >
           {primaryFacilities
             .filter((f) => f.category)
+            .slice(0, 5)
             .map((f) => {
               const machines = f.category ? getEquipmentByCategory(f.category) : []
               return (
                 <li key={f.slug}>
                   <ServiceCard
-                    href={`/facilities/${f.slug}`}
+                    href={`/services/${f.slug}`}
                     title={f.name}
                     description={f.summary}
                     eyebrow={categories.find((c) => c.id === f.category)?.label}
@@ -224,40 +241,6 @@ export default function HomePage() {
                 </li>
               )
             })}
-        </Reveal>
-      </Section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Venues                                                            */}
-      {/* ---------------------------------------------------------------- */}
-      <Section tone="white" compact>
-        <h2>Auto Cluster venues</h2>
-        <p className="mt-4 text-ink-700">
-          Creating infrastructural support to promote innovation and collective learning.
-          Our venues are designed to meet international standards, and have hosted more
-          than 100 industrial exhibitions over the last ten years.
-        </p>
-
-        <Reveal
-          as="ul"
-          stagger
-          className="mt-8 card-grid gap-5 list-none m-0 p-0"
-        >
-          {venues.map((v) => (
-            <li key={v.slug}>
-              <ServiceCard
-                href={`/venues/${v.slug}`}
-                title={v.name}
-                description={v.summary}
-                image={venuePhotos[v.slug]}
-                data={v.highlights
-                  .filter((h) => h.value)
-                  .slice(0, 2)
-                  .map((h) => ({ label: h.label, value: h.value as string }))}
-                cta="View venue"
-              />
-            </li>
-          ))}
         </Reveal>
       </Section>
 
@@ -279,6 +262,40 @@ export default function HomePage() {
           </Reveal>
         </Container>
       </div>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Hall Booking                                                      */}
+      {/* ---------------------------------------------------------------- */}
+      <Section tone="white" compact>
+        <h2>Auto Cluster hall booking</h2>
+        <p className="mt-4 text-ink-700">
+          Creating infrastructural support to promote innovation and collective learning.
+          Our halls are designed to meet international standards, and have hosted more
+          than 100 industrial exhibitions over the last ten years.
+        </p>
+
+        <Reveal
+          as="ul"
+          stagger
+          className="mt-8 card-grid gap-5 list-none m-0 p-0"
+        >
+          {venues.map((v) => (
+            <li key={v.slug}>
+              <ServiceCard
+                href={`/hall-booking/${v.slug}`}
+                title={v.name}
+                description={v.summary}
+                image={venuePhotos[v.slug]}
+                data={v.highlights
+                  .filter((h) => h.value)
+                  .slice(0, 2)
+                  .map((h) => ({ label: h.label, value: h.value as string }))}
+                cta="View hall"
+              />
+            </li>
+          ))}
+        </Reveal>
+      </Section>
 
       {/* ---------------------------------------------------------------- */}
       {/* CTA                                                               */}

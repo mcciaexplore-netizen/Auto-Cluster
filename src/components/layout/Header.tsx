@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { logo, mainNav, site } from '@/content/site'
-import { categories as equipmentCategories } from '@/content/equipment'
 import { aboutPhotos, facilityHeroImages, venuePhotos } from '@/content/images'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
@@ -25,26 +24,20 @@ function buildMegaItems(
   return children.map((c) => ({ label: c.label, href: c.href, image: imageFor(c) }))
 }
 
-const facilitiesNav = mainNav.find((i) => i.href === '/facilities')
-const venuesNav = mainNav.find((i) => i.href === '/venues')
+const servicesNav = mainNav.find((i) => i.href === '/services')
+const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
-const lifeNav = mainNav.find((i) => i.href === '/life-at-auto-cluster')
 
-const equipmentMegaItems: MegaItem[] = equipmentCategories.map((c) => ({
-  label: c.label,
-  href: `/equipment?category=${c.id}`,
-  image: c.image,
-}))
-
-/* Only the five facilities that are also an equipment category — the same
-   five isometric illustrations as the Equipment menu above, under their
-   facility names rather than a second set of figures. Design Centre, Skill
-   Development, Incubation Centre and NABL Scope have no equipment category
-   and so no illustration; keeping them out of this list rather than
-   showing them with no image (or the previous item's) is what keeps the
-   panel the same compact height as every other mega menu. All nine still
-   show on /facilities itself, via "View all facilities" below. */
-const facilitiesMegaItems: MegaItem[] = buildMegaItems(facilitiesNav?.children ?? [], (c) =>
+/* Only the five facility children that are also an equipment category —
+   the same five isometric illustrations the old separate Equipment menu
+   used, under their facility names. Design Centre, Skill Development,
+   Incubation Centre, NABL Scope and the trailing "Equipment catalogue"
+   link have no illustration of their own and so no mega-menu image;
+   keeping them out of this list rather than showing them with no image
+   (or the previous item's) is what keeps the panel the same compact
+   height as every other mega menu. All eleven children still show on
+   /services itself, via "View all services" below. */
+const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
   facilityHeroImages[slugFromHref(c.href)],
 ).filter((item) => item.image)
 
@@ -62,17 +55,10 @@ const aboutMegaItems: MegaItem[] = buildMegaItems(aboutNav?.children ?? [], (c) 
   return undefined
 })
 
-/* No photography exists for this section at all — the staff photo used on
-   /about is the closest thing the library has to "life at Auto Cluster",
-   so every child shares it rather than the panel going blank. */
-const lifeMegaItems: MegaItem[] = buildMegaItems(lifeNav?.children ?? [], () => aboutPhotos.team)
-
 const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
-  '/facilities': { items: facilitiesMegaItems, viewAllLabel: 'View all facilities' },
-  '/equipment': { items: equipmentMegaItems, viewAllLabel: 'View all machines' },
-  '/venues': { items: venuesMegaItems, viewAllLabel: 'View all venues' },
+  '/services': { items: servicesMegaItems, viewAllLabel: 'View all services' },
+  '/hall-booking': { items: venuesMegaItems, viewAllLabel: 'View all halls' },
   '/about': { items: aboutMegaItems, viewAllLabel: 'View full page' },
-  '/life-at-auto-cluster': { items: lifeMegaItems, viewAllLabel: 'View full page' },
 }
 
 /**

@@ -1,8 +1,16 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { enquirySchema, fieldErrors, applicantTypes, applicantTypeLabels } from '@/lib/validation'
+import {
+  enquirySchema,
+  fieldErrors,
+  applicantTypes,
+  applicantTypeLabels,
+  companyTypes,
+  companyTypeLabels,
+  cadFileFormats,
+} from '@/lib/validation'
 import { services, getService, CATEGORY_TO_SERVICE } from '@/content/services'
 import { categories as equipmentCategories } from '@/content/equipment'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -19,6 +27,19 @@ const SERVICE_ICON = Object.fromEntries(
   ]),
 )
 
+/** From ACDRI's own 3D Printing and Prototype Production service request forms — which checkboxes show for each manufacturing service. */
+const PROCESS_OPTIONS: Record<string, string[]> = {
+  'rapid-prototyping': ['SLA', 'SLS', 'DLP', 'Vacuum Casting', 'Plastic block machining', 'Scanning / modelling'],
+  'prototype-production': [
+    '3-Axis VMC machining',
+    '4-Axis VMC machining',
+    '5-Axis VMC machining',
+    'Precision machining',
+    'Fixture',
+    'Prototype development',
+  ],
+}
+
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type UploadState =
   | { status: 'idle' }
@@ -34,7 +55,7 @@ type UploadState =
  * hands off to its own booking page rather than collecting fields here a
  * second time.
  *
- * `lockedServiceId` is for pages that already know the service — /venues/book
+ * `lockedServiceId` is for pages that already know the service — /hall-booking/book
  * embeds this with the picker hidden, exactly as it did before this form grew
  * one.
  *
@@ -61,8 +82,35 @@ export function EnquiryForm({
   const [formError, setFormError] = useState<string | null>(null)
   const [referenceCode, setReferenceCode] = useState<string | null>(null)
   const [upload, setUpload] = useState<UploadState>({ status: 'idle' })
+  const [gstin, setGstin] = useState('')
+  const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
+  const [processChecks, setProcessChecks] = useState<Record<string, boolean>>({})
+  const companyInputRef = useRef<HTMLInputElement>(null)
   // Captured once, on first render, for the server's timing check.
   const formRenderedAt = useRef(Date.now())
+
+  useEffect(() => {
+    setProcessChecks({})
+  }, [serviceId])
+
+  async function lookupGstin() {
+    if (!gstin) return
+    setGstLookupState('loading')
+    try {
+      const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
+      if (!res.ok) {
+        setGstLookupState('not-found')
+        return
+      }
+      const data = await res.json()
+      if (companyInputRef.current && !companyInputRef.current.value) {
+        companyInputRef.current.value = data.legalName || data.tradeName || ''
+      }
+      setGstLookupState('found')
+    } catch {
+      setGstLookupState('not-found')
+    }
+  }
 
   const service = getService(serviceId) ?? services[0]
   const formKind =
@@ -103,7 +151,18 @@ export function EnquiryForm({
       consent: data.consent === 'on',
       formRenderedAt: formRenderedAt.current,
     }
-    if (formKind === 'testing') payload.nablScope = data.nablScope === 'on'
+    if (formKind === 'testing') {
+      payload.nablScope = data.nablScope === 'on'
+      payload.sampleReturnable = data.sampleReturnable === 'on'
+      payload.witnessRequired = data.witnessRequired === 'on'
+      payload.conformityRequired = data.conformityRequired === 'on'
+    }
+    if (formKind === 'manufacturing') {
+      payload.processRequested = Object.entries(processChecks)
+        .filter(([, checked]) => checked)
+        .map(([option]) => option)
+        .join(', ')
+    }
     if ((formKind === 'manufacturing' || formKind === 'testing') && upload.status === 'done') {
       payload.cadFileToken = upload.token
     }
@@ -203,7 +262,7 @@ export function EnquiryForm({
             availability and starts the request directly.
           </p>
           <div>
-            <ButtonLink href="/venues/book">Go to venue booking</ButtonLink>
+            <ButtonLink href="/hall-booking/book">Go to hall booking</ButtonLink>
           </div>
         </div>
       ) : (
@@ -232,7 +291,14 @@ export function EnquiryForm({
               error={errors.company}
               hint="Optional"
             >
-              <input id="company" name="company" type="text" autoComplete="organization" className={inputCls(errors.company)} />
+              <input
+                ref={companyInputRef}
+                id="company"
+                name="company"
+                type="text"
+                autoComplete="organization"
+                className={inputCls(errors.company)}
+              />
             </Field>
 
             <Field id="email" label="Email" error={errors.email} required>
@@ -242,6 +308,40 @@ export function EnquiryForm({
             <Field id="phone" label="Phone" error={errors.phone} required>
               <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputCls(errors.phone)} />
             </Field>
+
+            {formKind !== 'careers' && (
+              <>
+                <Field id="gstin" label="GSTIN" error={errors.gstin} hint="Optional — fetches company details">
+                  <div className="flex gap-2">
+                    <input
+                      id="gstin"
+                      name="gstin"
+                      type="text"
+                      value={gstin}
+                      onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                      placeholder="22AAAAA0000A1Z5"
+                      className={cn(inputCls(errors.gstin), 'font-mono flex-1')}
+                    />
+                    <Button type="button" variant="secondary" size="sm" onClick={lookupGstin} loading={gstLookupState === 'loading'}>
+                      Fetch
+                    </Button>
+                  </div>
+                  {gstLookupState === 'not-found' && (
+                    <span className="text-[12.5px] text-warning">Could not find that GSTIN.</span>
+                  )}
+                </Field>
+                <Field id="companyType" label="Type of company" error={errors.companyType} hint="Optional">
+                  <select id="companyType" name="companyType" defaultValue="" className={inputCls(errors.companyType)}>
+                    <option value="">Not specified</option>
+                    {companyTypes.map((t) => (
+                      <option key={t} value={t}>
+                        {companyTypeLabels[t]}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </>
+            )}
           </div>
 
           {formKind !== 'careers' && (
@@ -271,6 +371,26 @@ export function EnquiryForm({
 
           {formKind === 'manufacturing' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
+              {PROCESS_OPTIONS[serviceId] && (
+                <div className="sm:col-span-2">
+                  <span className="text-[14px] font-semibold text-ink-900 block mb-2">
+                    Technology / service required
+                  </span>
+                  <div className="flex flex-wrap gap-x-5 gap-y-2">
+                    {PROCESS_OPTIONS[serviceId].map((option) => (
+                      <label key={option} className="flex items-center gap-2 text-[14px] text-ink-700">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(processChecks[option])}
+                          onChange={(e) => setProcessChecks((prev) => ({ ...prev, [option]: e.target.checked }))}
+                          className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                        />
+                        {option}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
               <Field id="partName" label="Part name" error={errors.partName} required>
                 <input id="partName" name="partName" type="text" className={inputCls(errors.partName)} />
               </Field>
@@ -286,7 +406,17 @@ export function EnquiryForm({
               <Field id="deliveryDate" label="Delivery date needed" error={errors.deliveryDate} required>
                 <input id="deliveryDate" name="deliveryDate" type="date" className={inputCls(errors.deliveryDate)} />
               </Field>
-              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} />
+              <Field id="cadFileFormat" label="CAD file format" error={errors.cadFileFormat} hint="Optional">
+                <select id="cadFileFormat" name="cadFileFormat" defaultValue="" className={inputCls(errors.cadFileFormat)}>
+                  <option value="">Not specified</option>
+                  {cadFileFormats.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
@@ -305,6 +435,21 @@ export function EnquiryForm({
                 <input id="nablScope" name="nablScope" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>This test must be within our NABL ISO/IEC 17025:2017 scope.</span>
               </label>
+              <label htmlFor="sampleReturnable" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="sampleReturnable" name="sampleReturnable" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>Please return the sample after testing.</span>
+              </label>
+              <label htmlFor="conformityRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="conformityRequired" name="conformityRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>We need a statement of conformity with this report.</span>
+              </label>
+              <label htmlFor="witnessRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input id="witnessRequired" name="witnessRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
+                <span>A third party needs to witness this test.</span>
+              </label>
+              <Field id="witnessBody" label="Witnessing body" error={errors.witnessBody} hint="If a witness is required">
+                <input id="witnessBody" name="witnessBody" type="text" className={inputCls(errors.witnessBody)} />
+              </Field>
               <FileField label="Drawing / spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}

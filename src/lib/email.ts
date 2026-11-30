@@ -1,6 +1,7 @@
 import { departmentLabels, applicantTypeLabels, type ApplicantType } from './validation'
 import { getService } from '@/content/services'
 import type { EnquiryRecord } from '@/server/enquiries'
+import type { Booking } from '@/server/bookings'
 
 /**
  * Delivery only. Routing lives in src/server/routing.ts now — the
@@ -61,10 +62,16 @@ function fieldLines(enquiry: EnquiryRecord): string[] {
     quantity: 'Quantity',
     tolerance: 'Tolerance',
     deliveryDate: 'Delivery date needed',
+    processRequested: 'Technology / service',
+    cadFileFormat: 'CAD file format',
     sampleDescription: 'Sample description',
-    standardOrTest: 'Standard / test required',
+    standardOrTest: 'Standard / test',
     sampleCount: 'Sample count',
     nablScope: 'NABL scope required',
+    sampleReturnable: 'Sample returnable',
+    witnessRequired: 'Witness required',
+    witnessBody: 'Witnessing body',
+    conformityRequired: 'Conformity statement',
     applicantType: 'Applicant type',
     position: 'Applying for',
     education: 'Education / qualification',
@@ -90,7 +97,8 @@ export async function sendDepartmentNotification(enquiry: EnquiryRecord): Promis
       `Reference:  ${enquiry.referenceCode}`,
       `Service:    ${service?.label ?? enquiry.department}`,
       `Name:       ${enquiry.name}`,
-      `Company:    ${enquiry.company || '—'}`,
+      `Company:    ${enquiry.company || '—'}${enquiry.companyType ? ` (${enquiry.companyType})` : ''}`,
+      enquiry.gstin ? `GSTIN:      ${enquiry.gstin}` : '',
       `Email:      ${enquiry.email}`,
       `Phone:      ${enquiry.phone}`,
       `Subject:    ${enquiry.subject || '—'}`,
@@ -133,6 +141,51 @@ export async function sendAcknowledgement(enquiry: EnquiryRecord): Promise<void>
       'Pune 411 019, Maharashtra, India',
     ].join('\n'),
   })
+}
+
+export async function sendBookingConfirmation(booking: Booking): Promise<void> {
+  const envVenue = process.env.EMAIL_TO_VENUE || process.env.EMAIL_FALLBACK || ''
+
+  await Promise.all([
+    deliver({
+      to: booking.contact.email,
+      subject: `Booking confirmed — ${booking.referenceCode}`,
+      text: [
+        `Dear ${booking.contact.name},`,
+        '',
+        `Your hall booking is confirmed. Reference: ${booking.referenceCode}.`,
+        '',
+        `Hall:    ${booking.hallSlug}`,
+        `Date:    ${booking.date}`,
+        `Amount:  ₹${booking.amount.toLocaleString('en-IN')}`,
+        `Company: ${booking.company.name}`,
+        '',
+        'Keep this reference for any follow-up. For changes, call +91 20 6633 3700.',
+        '',
+        'Auto Cluster Development and Research Institute',
+      ].join('\n'),
+    }),
+    ...(envVenue
+      ? [
+          deliver({
+            to: envVenue,
+            replyTo: booking.contact.email,
+            subject: `Hall booking paid — ${booking.referenceCode}`,
+            text: [
+              `Reference: ${booking.referenceCode}`,
+              `Hall:      ${booking.hallSlug}`,
+              `Date:      ${booking.date}`,
+              `Amount:    ₹${booking.amount.toLocaleString('en-IN')}`,
+              `Company:   ${booking.company.name}${booking.company.gstin ? ` (GSTIN ${booking.company.gstin})` : ''}`,
+              `Contact:   ${booking.contact.name} · ${booking.contact.email} · ${booking.contact.phone}`,
+              booking.expoType ? `Expo type: ${booking.expoType}` : '',
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          }),
+        ]
+      : []),
+  ])
 }
 
 /** "Automatic follow-up nudge if an enquiry sits untouched for 48 hours" — sent to the team that owns it, not the enquirer. */

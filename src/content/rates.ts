@@ -3,16 +3,15 @@ import type { RateLine } from '@/lib/types'
 /**
  * Core operation rates.
  *
- * Transcribed from `Core-Operation-Rates-1.jpg` — the only pricing published
- * anywhere on the current site, and trapped inside a JPEG where it is
- * unreadable by search engines and screen readers, unselectable, and
- * unusable on mobile. Full transcription and provenance notes are in
- * docs/extracted/rate-card.md.
- *
- * Effective 1 Nov 2025. Currency of the figures is CONTENT_QUESTIONS.md CQ-58.
+ * Replaced with the signed "Core Operation Rate On Web" sheet (ACDRI_Rate_2026.pdf,
+ * prepared by HOD Testing / HOD Proto, approved by the Managing Director,
+ * effective 16 Oct 2026) — supersedes the prior transcription from
+ * `Core-Operation-Rates-1.jpg`. Two figures changed from that prior source:
+ * SLA — local resin (₹25 → ₹30 minimum) and Figure 4 Standalone Pro, black
+ * (₹70–100 → ₹100–120).
  */
 
-export const rateCardEffectiveFrom = '2025-11-01'
+export const rateCardEffectiveFrom = '2026-10-16'
 
 export const rates: RateLine[] = [
   // Environmental testing
@@ -34,8 +33,8 @@ export const rates: RateLine[] = [
 
   // Rapid prototyping
   { department: 'rapid-prototyping', process: 'SLA — imported resin', uom: 'Per cc', min: 40, max: 80 },
-  { department: 'rapid-prototyping', process: 'SLA — local resin', uom: 'Per cc', min: 25, max: 40 },
-  { department: 'rapid-prototyping', process: 'Figure 4 Standalone Pro, black', uom: 'Per cc', min: 70, max: 100 },
+  { department: 'rapid-prototyping', process: 'SLA — local resin', uom: 'Per cc', min: 30, max: 40 },
+  { department: 'rapid-prototyping', process: 'Figure 4 Standalone Pro, black', uom: 'Per cc', min: 100, max: 120 },
   { department: 'rapid-prototyping', process: 'SLS', uom: 'Per cc', min: 30, max: 40 },
   { department: 'rapid-prototyping', process: 'Origin 1 SLA', uom: 'Per cc', min: 55, max: 75 },
 
@@ -49,8 +48,10 @@ export const rateConditions = [
   'Minimum rates are for MSMEs.',
   'Maximum rates are for OEM, Tier 1 and Tier 2 customers.',
   'These are standard charges for a standard test; any extra operation is charged extra.',
-  'MSME MCCIA members receive an additional 10% discount.',
+  'A valid MSME / MCCIA certificate is required to avail the discounted rate.',
+  'MSME / OEM, MCCIA members receive an additional 10% discount on the above rates.',
   'Rates may change as per market conditions.',
+  'Taxes are at actual.',
 ]
 
 export const rateDepartmentLabels: Record<RateLine['department'], string> = {
@@ -68,3 +69,53 @@ export function ratesByDepartment(department: RateLine['department']): RateLine[
 export function formatRupees(value: number): string {
   return `₹${value.toLocaleString('en-IN')}`
 }
+
+/**
+ * Hall / auditorium / training hall / meeting room rates — from the signed
+ * "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf),
+ * applicable 1 Dec 2026 – 31 Mar 2027. A separate document from the core
+ * operation rate card above, with its own validity window and a different
+ * shape (set-up/event day rates for halls, hourly tiers for the rest) —
+ * kept as its own export rather than forced into `RateLine`'s MSME/OEM
+ * column shape, which these rates don't have.
+ */
+export const hallRatesPeriod = { from: '2026-12-01', to: '2027-03-31' }
+
+export interface HallRateLine {
+  facility: string
+  area?: string
+  capacity?: string
+  features?: string
+  tiers: { label: string; rate: number }[]
+}
+
+export const hallRates: HallRateLine[] = [
+  { facility: 'Hall A', area: '2,000 sq ft', tiers: [{ label: 'Set-up day', rate: 170000 }, { label: 'Event day', rate: 400000 }] },
+  { facility: 'Hall B', area: '1,000 sq ft', tiers: [{ label: 'Set-up day', rate: 80000 }, { label: 'Event day', rate: 200000 }] },
+  { facility: 'Hall A + B', area: '3,000 sq ft', tiers: [{ label: 'Set-up day', rate: 220000 }, { label: 'Event day', rate: 500000 }] },
+  { facility: 'Open space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
+  {
+    facility: 'Auditorium',
+    capacity: '174, theatre style',
+    features: 'AC system, podium',
+    tiers: [{ label: '4 hours', rate: 10000 }, { label: '8 hours', rate: 18000 }],
+  },
+  {
+    facility: 'Training hall',
+    capacity: '50',
+    features: 'AC system, podium, mic, projector',
+    tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 4700 }, { label: '8 hours', rate: 8600 }],
+  },
+  {
+    facility: 'Meeting room 1',
+    capacity: '10',
+    features: 'AC system, screen, whiteboard',
+    tiers: [{ label: '2 hours', rate: 2800 }, { label: '4 hours', rate: 3500 }, { label: '8 hours', rate: 5400 }],
+  },
+  {
+    facility: 'Meeting room 2',
+    capacity: '10',
+    features: 'AC system, whiteboard',
+    tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 3300 }, { label: '8 hours', rate: 5200 }],
+  },
+]

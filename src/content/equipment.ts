@@ -1,7 +1,7 @@
 import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
 
 /**
- * THE EQUIPMENT CATALOGUE — 30 machines.
+ * THE EQUIPMENT CATALOGUE — 42 machines.
  *
  * Source: docs/audit/12-equipment-catalogue.md, itself extracted from the
  * global modal library that renders in the DOM of every page on the current
@@ -10,12 +10,13 @@ import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
  *
  * COUNT RECONCILIATION (CONTENT_QUESTIONS.md CQ-06)
  *   Prototype production      8
- *   Rapid prototyping         4
+ *   Rapid prototyping         8   (4 added from Equipment INPUT DATA01.pdf)
  *   Environmental             6   (Xenon published here, cross-listed to RPL)
- *   Rubber & polymer         11   (excludes the duplicate second UTM, CQ-03)
+ *   Rubber & polymer         14   (3 added from Equipment INPUT DATA01.pdf; excludes the duplicate second UTM, CQ-03)
  *   Metrology                 1
+ *   EV & battery testing      5   (added from Equipment INPUT DATA01.pdf)
  *                            ──
- *                            30
+ *                            42
  *
  * CORRECTIONS. Every technical error in the source is corrected here and the
  * published value is retained on the record so the page can show its working.
@@ -74,6 +75,15 @@ export const categories: {
       alt: 'Isometric illustration of a coordinate measuring machine',
     },
   },
+  {
+    id: 'battery',
+    label: 'EV & battery testing',
+    facility: 'battery-cell-testing-lab',
+    image: {
+      src: '/images/equipment/categories/metrology-cmm.png',
+      alt: 'Isometric illustration of a battery pack cycler',
+    },
+  },
 ]
 
 
@@ -94,14 +104,25 @@ export const equipment: Equipment[] = [
   // =========================================================================
   {
     slug: 'five-axis-vmc-rambaudi',
-    name: '5-Axis VMC (Non-Continuous)',
+    name: 'VMC, 3+2 Axis (Non-Continuous)',
     category: 'prototype',
     make: 'Rambaudi',
+    model: 'MG260',
     machineType: 'Vertical machining centre',
     summary:
-      'Large-envelope five-axis vertical machining for 2D and 3D profile work, boring, drilling, reaming and side-face operations.',
+      'Large-envelope 3+2-axis vertical machining for casting, dies and moulds, 2D and 3D profile work, boring, drilling and reaming.',
     specs: [
       { label: 'Make', value: 'Rambaudi' },
+      { label: 'Model', value: 'MG260' },
+      {
+        label: 'Axis',
+        value: '3 + 2 (non-continuous)',
+        flag: {
+          kind: 'corrected',
+          published: 'Listed on the live site as "5-Axis"',
+          note: 'ACDRI\'s own 2026 equipment data sheet names this machine (Rambaudi MG260) as 3+2 axis, non-continuous — not simultaneous 5-axis. A separate, genuinely 5-axis simultaneous machine (Mazak, ⌀700mm × 500mm platform) is also listed there; it does not currently have its own catalogue record.',
+        },
+      },
       {
         label: 'Max. job size',
         value: '3000 × 2000 × 800 mm',
@@ -111,6 +132,7 @@ export const equipment: Equipment[] = [
           note: 'Unit convention normalised to millimetres across the catalogue.',
         },
       },
+      { label: 'Max. workpiece weight', value: '10,000 kg' },
     ],
     applications: [
       '2D and 3D profile machining',
@@ -136,8 +158,12 @@ export const equipment: Equipment[] = [
       { label: 'Make', value: 'Hartford' },
       {
         label: 'Max. job size',
-        value: '3000 × 1400 × 750 mm',
-        flag: { kind: 'corrected', published: '3 M * 1.4 M * 0.75 M' },
+        value: '3000 × 1500 × 650 mm',
+        flag: {
+          kind: 'corrected',
+          published: '3 M * 1.4 M * 0.75 M (old site); 3000mm × 1500mm × 650mm (ACDRI\'s 2026 equipment data sheet)',
+          note: 'Updated to match ACDRI\'s own 2026 equipment data sheet.',
+        },
       },
       {
         label: 'Tool changer',
@@ -183,7 +209,14 @@ export const equipment: Equipment[] = [
     summary:
       'Three-plus-one axis vertical machining with a rotary attachment and a 20-tool automatic tool changer.',
     specs: [
-      { label: 'Make', value: 'TAI' },
+      {
+        label: 'Make',
+        value: 'TAI',
+        flag: {
+          kind: 'verify',
+          note: 'ACDRI\'s 2026 equipment data sheet describes a different 3+1-axis VMC (Mazak VC-Ez410iP, 950 × 410 mm platform, 24-tool ATC) with no mention of a TAI machine. Unclear whether this is the same machine under a different make, or ACDRI has two separate 3+1-axis machines — confirm before changing the make here.',
+        },
+      },
       {
         label: 'Max. job size',
         value: '1000 × 500 × 650 mm',
@@ -317,7 +350,7 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // B. RAPID PROTOTYPING — 4
+  // B. RAPID PROTOTYPING — 8
   // =========================================================================
   {
     slug: 'sla-3d-systems-7000-hd',
@@ -408,8 +441,16 @@ export const equipment: Equipment[] = [
     machineType: 'Vacuum casting',
     summary: 'Silicone-tool vacuum casting for short-run flexible and rigid parts.',
     specs: [
-      { label: 'Make', value: 'KLM' },
-      { label: 'Chamber dimensions', value: '360 × 400 × 460 mm' },
+      { label: 'Make', value: 'KLM', unit: 'GmbH', flag: { kind: 'verify', note: 'ACDRI\'s 2026 equipment data sheet gives "KLM, GmbH" — confirms the make but adds no new detail.' } },
+      {
+        label: 'Chamber dimensions',
+        value: '360 × 400 × 460 mm',
+        flag: {
+          kind: 'verify',
+          published: '2 M × 1 M × 1 M, per ACDRI\'s 2026 equipment data sheet',
+          note: 'That sheet\'s platform size for this machine is far larger than this record\'s, and its material list (ABS-M30, ABS-M30i, ASA) matches FDM/SLA thermoplastics rather than a vacuum-casting resin — it looks like the sheet\'s vacuum-casting row was mixed up with another machine\'s data. Not applied here pending confirmation.',
+        },
+      },
       {
         label: 'Materials',
         flag: {
@@ -426,6 +467,91 @@ export const equipment: Equipment[] = [
     applications: ['Aerospace', 'Research', 'Medical'],
     standards: [],
     image: { src: '/images/equipment/vacuum-casting-klm.jpg', alt: 'KLM vacuum casting machine', width: 500, height: 333, needsPhotography: true },
+    isAccredited: false,
+  },
+  {
+    slug: 'sls-eos-p396',
+    name: 'SLS — EOS P396',
+    category: 'rapid-prototyping',
+    make: 'EOS',
+    model: 'P396',
+    machineType: 'Selective laser sintering',
+    summary:
+      'A second selective laser sintering unit alongside the EOS P385, in polyamide, for functional engineering parts and medical and architectural models.',
+    specs: [
+      { label: 'Make', value: 'EOS' },
+      { label: 'Model', value: 'P396' },
+      { label: 'Platform size', value: '320 × 320 × 620 mm' },
+      { label: 'Material', value: 'PA 2200 (polyamide)' },
+      { label: 'Max. job size', value: 'No size limitation, with split parts' },
+    ],
+    applications: [
+      'Engineering functional parts',
+      'Automotive parts',
+      'Medical — skull and knee-cap models',
+      'Architectural models',
+      'Styling models',
+    ],
+    standards: [],
+    isAccredited: false,
+  },
+  {
+    slug: 'dlp-3d-systems-fig4',
+    name: 'DLP — 3D Systems Figure 4 Standalone',
+    category: 'rapid-prototyping',
+    make: '3D Systems',
+    model: 'Figure 4 Standalone',
+    machineType: 'Digital light processing',
+    summary: 'Digital light processing in engineering-grade resins, for small, high-detail parts.',
+    specs: [
+      { label: 'Make', value: '3D Systems' },
+      { label: 'Model', value: 'Figure 4 Standalone' },
+      { label: 'Platform size', value: '124 × 70 × 196 mm' },
+      { label: 'Materials', value: 'Pro Black 10, Rubber 65, Rubber 90' },
+      { label: 'Max. job size', value: 'No size limitation, with split parts' },
+    ],
+    applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
+    standards: [],
+    isAccredited: false,
+    rate: { department: 'rapid-prototyping', process: 'Figure 4 - Standalone Pro black', uom: 'Per cc', min: 100, max: 120 },
+  },
+  {
+    slug: 'dlp-stratasys-origin-one',
+    name: 'DLP — Stratasys Origin One',
+    category: 'rapid-prototyping',
+    make: 'Stratasys',
+    model: 'Origin One',
+    machineType: 'Digital light processing',
+    summary: 'Digital light processing in Stratasys-validated engineering resins.',
+    specs: [
+      { label: 'Make', value: 'Stratasys' },
+      { label: 'Model', value: 'Origin One' },
+      { label: 'Platform size', value: '162 × 108 × 370 mm' },
+      { label: 'Materials', value: 'Dura 56, ST 45B' },
+      { label: 'Max. job size', value: 'No size limitation, with split parts' },
+    ],
+    applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
+    standards: [],
+    isAccredited: false,
+    rate: { department: 'rapid-prototyping', process: 'Origin 1 SLA', uom: 'Per cc', min: 55, max: 75 },
+  },
+  {
+    slug: 'sla-uniontech-lite-600',
+    name: 'SLA — UnionTech Lite 600',
+    category: 'rapid-prototyping',
+    make: 'UnionTech',
+    model: 'Lite 600',
+    machineType: 'Stereolithography',
+    summary: 'Large-platform stereolithography for bigger parts and multi-part build plates.',
+    specs: [
+      { label: 'Make', value: 'UnionTech' },
+      { label: 'Model', value: 'Lite 600' },
+      { label: 'Platform size', value: '600 × 600 × 450 mm' },
+      { label: 'Material', value: 'UTR 9000' },
+      { label: 'Max. job size', value: 'No size limitation, with split parts' },
+    ],
+    applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
+    standards: [],
     isAccredited: false,
   },
 
@@ -539,26 +665,35 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // D. RUBBER & POLYMER TESTING — 11
+  // D. RUBBER & POLYMER TESTING — 14
   // =========================================================================
   {
     slug: 'universal-testing-machine-tinius-olsen',
     name: 'Universal Testing Machine (UTM)',
     category: 'rubber-polymer',
     make: 'Tinius Olsen',
-    machineType: 'Universal testing machine',
+    model: 'H25KS',
+    machineType: 'Universal testing machine with environment chamber and extensometer',
     summary:
-      'Tensile, flexural and mechanical property testing of rubber, polymer and metal specimens.',
+      'Tensile, flexural and mechanical property testing of rubber, polymer and metal specimens, with an attached environment chamber.',
     specs: [
       { label: 'Make', value: 'Tinius Olsen', unit: 'United Kingdom' },
-      { label: 'Model', flag: { kind: 'missing', note: 'Requested from ACDRI — absent from all source material.' } },
       {
-        label: 'Capacity',
-        value: '0.1 – 225 kN',
+        label: 'Model',
+        value: 'H25KS',
         flag: {
-          kind: 'verify',
-          published: '100 N to 23 Tons',
-          note: 'Converted assuming metric tonnes, and normalised to kN. ACDRI to confirm (CQ-43).',
+          kind: 'corrected',
+          published: 'Missing — "absent from all source material"',
+          note: 'Filled in from ACDRI\'s 2026 equipment data sheet, which also matches this record\'s crosshead travel (1100 mm) and horizontal clearance (405 mm) exactly — high confidence this is the same machine.',
+        },
+      },
+      {
+        label: 'Load cell capacity',
+        value: '25 kN, 0.5 kN, 0.01 kN',
+        flag: {
+          kind: 'corrected',
+          published: '0.1 – 225 kN (converted from "100 N to 23 Tons", CQ-43)',
+          note: 'ACDRI\'s 2026 equipment data sheet gives three interchangeable load cells for this exact machine (model H25KS) — 25 kN, 0.5 kN and 0.01 kN — rather than one 225 kN cell.',
         },
       },
       {
@@ -572,10 +707,22 @@ export const equipment: Equipment[] = [
       },
       { label: 'Horizontal clearance', value: '405 mm' },
       { label: 'Speed range', value: '0.001 – 1000 mm/min' },
-      { label: 'Speed at max capacity', value: '1000 mm/min' },
+      {
+        label: 'Speed at max capacity',
+        value: '500 mm/min',
+        flag: { kind: 'corrected', published: '1000 mm/min', note: 'Per ACDRI\'s 2026 equipment data sheet.' },
+      },
+      {
+        label: 'Calibration range',
+        value: '2 – 250 mm',
+      },
+      {
+        label: 'Environment chamber temperature range',
+        value: '−70 to 200 °C',
+      },
     ],
-    applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing'],
-    standards: ['ASTM D638', 'ASTM D412', 'ISO 178'],
+    applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
+    standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
     image: { src: '/images/equipment/universal-testing-machine-tinius-olsen.jpg', alt: 'Tinius Olsen universal testing machine', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'rubber-polymer', process: 'UTM', uom: 'Per sample', min: 1800, max: 2100 },
@@ -612,7 +759,10 @@ export const equipment: Equipment[] = [
       { label: 'Atmosphere', value: 'Air, oxygen and nitrogen' },
       {
         label: 'Temperature range',
-        flag: { kind: 'missing', note: 'The primary TGA specification, and it is not published anywhere.' },
+        flag: {
+          kind: 'missing',
+          note: 'The primary TGA specification, and it is still not confirmed for this machine. ACDRI\'s 2026 equipment data sheet lists a TGA/DTG with temperature range "room temperature to 1000 °C" and model "STA 6000" — but names its make as Perkin Elmer, not Shimadzu. Until it\'s confirmed these are the same instrument (ACDRI may have two separate TGA units), that figure is not applied here.',
+        },
       },
     ],
     applications: ['Polymer content', 'Filler content', 'Ash content', 'Material identification'],
@@ -651,14 +801,18 @@ export const equipment: Equipment[] = [
           note: 'Country of origin contradicts the manufacturer name (CQ-48).',
         },
       },
-      { label: 'Model', value: 'In 2000 – L2 (low concentration)' },
+      {
+        label: 'Model',
+        value: 'in-2000-L2-LC',
+        flag: { kind: 'corrected', published: 'In 2000 – L2 (low concentration)', note: 'ACDRI\'s 2026 equipment data sheet gives the model as "in-2000-L2-LC" — matches closely enough to confirm it\'s the same machine, correcting the punctuation/casing.' },
+      },
       {
         label: 'Temperature range',
-        value: 'Room temperature to 100 °C',
+        value: 'Ambient to 1000 °C',
         flag: {
           kind: 'corrected',
-          published: 'Room Temp to 1000C',
-          note: 'Degree symbol stripped by the source encoding.',
+          published: 'Room Temp to 1000C (old site); "Room temperature to 100 °C" shown here previously, on the assumption the degree symbol had been stripped',
+          note: 'Reverted: ACDRI\'s 2026 equipment data sheet independently states "Ambient to 1000°C" for this exact machine (same model, same chamber size, same measuring range and gas phase) — the prior assumption that "1000C" meant a stripped-degree-symbol "100°C" was wrong.',
         },
       },
       { label: 'Chamber size', value: '500 × 500 × 600 mm' },
@@ -699,7 +853,15 @@ export const equipment: Equipment[] = [
         unit: 'Italy',
         flag: { kind: 'corrected', published: 'Ceast, Spa, Itly' },
       },
-      { label: 'Model', value: 'Resil Impactor' },
+      {
+        label: 'Model',
+        value: 'Resil Impactor',
+        flag: {
+          kind: 'verify',
+          published: '0967:000, per ACDRI\'s 2026 equipment data sheet',
+          note: 'That figure reads like an internal asset/serial tag rather than a product model name, so "Resil Impactor" (the actual CEAST product line) is kept — flagging the discrepancy rather than overwriting.',
+        },
+      },
       {
         label: 'Test types',
         value: 'Izod, Charpy and tensile impact; resilience (notched and un-notched)',
@@ -707,13 +869,17 @@ export const equipment: Equipment[] = [
       },
       {
         label: 'Hammer range',
-        value: '1 – 25 J for Izod; 4 – 25 J',
-        flag: { kind: 'corrected', published: '1to 25 Joules' },
+        value: '4 J, 7.5 J, 25 J',
+        flag: {
+          kind: 'corrected',
+          published: '1to 25 Joules (old site); "1 – 25 J for Izod; 4 – 25 J" shown here previously',
+          note: 'ACDRI\'s 2026 equipment data sheet gives three fixed interchangeable hammer weights (4 J, 7.5 J, 25 J) rather than a continuous range.',
+        },
       },
       { label: 'Control', value: 'Microprocessor controlled' },
     ],
     applications: ['Impact strength', 'Resilience'],
-    standards: ['ISO 180', 'ISO 179'],
+    standards: ['ISO 180', 'ISO 179', 'ASTM D256', 'ASTM D6110'],
     image: {
       src: '/images/equipment/impact-tester-ceast.jpg',
       alt: 'CEAST Resil Impactor pendulum impact tester', width: 500, height: 333,
@@ -803,8 +969,12 @@ export const equipment: Equipment[] = [
       { label: 'Model', value: 'DSC 60' },
       {
         label: 'Temperature range',
-        value: 'Room temperature to 600 °C',
-        flag: { kind: 'corrected', published: 'Room Temp to 6000C' },
+        value: '−100 to 600 °C',
+        flag: {
+          kind: 'corrected',
+          published: 'Room Temp to 6000C (old site); "Room temperature to 600 °C" shown here previously',
+          note: 'ACDRI\'s 2026 equipment data sheet gives a wider range for this exact machine (same make and model, DSC 60) — the room-temperature lower bound was incomplete, not wrong.',
+        },
       },
       { label: 'Measuring range', value: '± 40 mW' },
       { label: 'Resolution', value: '1 mW' },
@@ -901,7 +1071,11 @@ export const equipment: Equipment[] = [
         label: 'Make',
         value: 'Thermo Electron',
         unit: 'USA — now Thermo Fisher Scientific',
-        flag: { kind: 'corrected', published: 'ThermoElectron' },
+        flag: {
+          kind: 'verify',
+          published: 'ThermoElectron (old site); Perkin Elmer, USA, per ACDRI\'s 2026 equipment data sheet',
+          note: 'That sheet names a different manufacturer for its FTIR entry, with a generic calibration range (4000–400 cm⁻¹) and no mention of this record\'s four named reference libraries — unclear whether it\'s describing this machine inaccurately or ACDRI has a second, separate FTIR unit. Not applied here pending confirmation.',
+        },
       },
       { label: 'Model', value: 'Nicolet 380' },
       { label: 'Polymer & plasticiser library', value: '1' },
@@ -922,6 +1096,54 @@ export const equipment: Equipment[] = [
     image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Thermo Electron Nicolet 380 FTIR spectrometer', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'rubber-polymer', process: 'FTIR', uom: 'Per sample', min: 2500, max: 3000 },
+  },
+  {
+    slug: 'muffle-furnace-sensoheat',
+    name: 'Muffle Furnace',
+    category: 'rubber-polymer',
+    make: 'Sensoheat Engineering Equipments',
+    model: 'i-therm AI-7981',
+    machineType: 'Muffle furnace',
+    summary: 'High-temperature ashing for filler and ash content determination in rubber and polymer.',
+    specs: [
+      { label: 'Make', value: 'Sensoheat Engineering Equipments' },
+      { label: 'Model', value: 'i-therm AI-7981' },
+      { label: 'Calibration range', value: 'Ambient to 1000 °C' },
+      { label: 'Heat load', value: '3500 W, 230 VAC, 1-phase, 50 Hz' },
+    ],
+    applications: ['Filler content (%)', 'Ash content (%)', 'Material identification'],
+    standards: ['ASTM D297', 'IS 3400', 'ASTM D5630', 'ISO 3451', 'ISO 1172'],
+    isAccredited: false,
+  },
+  {
+    slug: 'spectro-guide-byk-gardner',
+    name: 'Spectro Guide',
+    category: 'rubber-polymer',
+    make: 'BYK-Gardner',
+    machineType: 'Spectrophotometer',
+    summary: 'Colour measurement for painted, coated and polymer parts.',
+    specs: [
+      { label: 'Make', value: 'BYK-Gardner', unit: 'Germany' },
+      { label: 'Calibration range', value: '0 to 100' },
+    ],
+    applications: ['Delta E value', 'Lab colour value'],
+    standards: [],
+    isAccredited: false,
+  },
+  {
+    slug: 'micro-tri-gloss-meter-byk-gardner',
+    name: 'Micro Tri Gloss Meter',
+    category: 'rubber-polymer',
+    make: 'BYK-Gardner',
+    machineType: 'Gloss meter',
+    summary: 'Gloss measurement of rubber and polymer surfaces at three geometries.',
+    specs: [
+      { label: 'Make', value: 'BYK-Gardner', unit: 'Germany' },
+      { label: 'Calibration range', value: '20°, 60°, 85°' },
+    ],
+    applications: ['Gloss measurement'],
+    standards: [],
+    isAccredited: false,
   },
 
   // =========================================================================
@@ -958,6 +1180,152 @@ export const equipment: Equipment[] = [
     applications: ['Die measurement', 'Automobile parts', 'Mechanical parts', 'Prototypes'],
     standards: [],
     image: { src: '/images/equipment/coordinate-measuring-machine-accurate.jpg', alt: 'Accurate Cordimesur co-ordinate measuring machine', width: 500, height: 333, needsPhotography: true },
+    isAccredited: false,
+  },
+
+  // =========================================================================
+  // F. EV & BATTERY TESTING — 5
+  // =========================================================================
+  // Source: "Equipment INPUT DATA01.pdf" (ACDRI, 2026) — the EV Testing Lab
+  // had facility-page narrative content with zero catalogued machines until
+  // this PDF supplied full specs for all five instruments.
+  {
+    slug: 'data-acquisition-system-2d',
+    name: 'Data Acquisition System',
+    category: 'battery',
+    make: '2D Debus & Diebold',
+    machineType: 'Data acquisition system',
+    summary:
+      'A 12-channel, 8-sensor data logger for EV two-wheeler road testing — speed, braking, suspension and GPS, stored on the device.',
+    specs: [
+      { label: 'Make', value: '2D Debus & Diebold' },
+      { label: 'Channels', value: '12' },
+      { label: 'Sensors', value: '8' },
+      {
+        label: 'Sensor types',
+        value:
+          'Pressure, angle potentiometer, level force, linear potentiometer, IMU, static accelerometer, GPS, isolated voltage/current',
+      },
+    ],
+    applications: [
+      'Vehicle speed',
+      'Brake lever pressure',
+      'Brake shoe lever moment',
+      'Suspension linear moment',
+      'Angular moment of handle',
+      'GPS real-time location',
+    ],
+    standards: [],
+    isAccredited: false,
+  },
+  {
+    slug: 'cell-tester-neware',
+    name: 'Cell Tester',
+    category: 'battery',
+    make: 'Semco Infratech (Neware)',
+    machineType: 'Cell cycler',
+    summary:
+      'An 8-channel cell cycler with a thermal environment chamber, for charge/discharge, pulse, ramp and endurance testing of individual cells.',
+    specs: [
+      { label: 'Make', value: 'Semco Infratech (Neware)' },
+      { label: 'Voltage', value: '5 V' },
+      { label: 'Current', value: '30 A' },
+      { label: 'Channels', value: '8 (up to 120 A)' },
+      { label: 'Thermal chamber range', value: '−70 to 200 °C' },
+      { label: 'Cell sizing', value: '18650–33140' },
+      { label: 'Cell type', value: 'Cylindrical, pouch, prismatic' },
+      { label: 'Cell chemistry', value: 'NMC, LFP, sodium-ion' },
+    ],
+    applications: [
+      'Charge and discharge',
+      'Pause and pulse',
+      'Ramp (increasing/decreasing current)',
+      'CV, CC, CVCC',
+      'DCIR',
+      'Endurance test',
+      'Drive cycle',
+    ],
+    standards: ['AIS 156', 'AIS 0038', 'IEC 62133-2', 'IS 16046', 'IS 17882', 'IEC 62620', 'UN 38.3'],
+    isAccredited: false,
+  },
+  {
+    slug: 'battery-tester-ador-digatron',
+    name: 'Battery Tester',
+    category: 'battery',
+    make: 'Ador Digatron',
+    machineType: 'Battery pack cycler',
+    summary:
+      'A 4-channel battery pack cycler with CAN communication and a thermal environment chamber, for Li-ion and lead-acid pack testing.',
+    specs: [
+      { label: 'Make', value: 'Ador Digatron' },
+      { label: 'Voltage', value: '120 V' },
+      { label: 'Current', value: '100 A' },
+      { label: 'Channels', value: '4 (up to 400 A)' },
+      { label: 'Thermal chamber range', value: '−70 to 200 °C' },
+      { label: 'Suitable for', value: 'Li-ion battery pack, lead-acid battery' },
+    ],
+    applications: [
+      'Charge and discharge',
+      'Pause and cycles',
+      'Ramp (increasing/decreasing current)',
+      'CV, CC',
+      'DCIR',
+      'Endurance test',
+      'Drive cycle',
+    ],
+    standards: ['AIS 156', 'AIS 038', 'IEC 62133-2', 'IEC 60068', 'IEC 62620', 'UN 38.3', 'IS 17882'],
+    isAccredited: false,
+  },
+  {
+    slug: 'battery-drop-immersion-test',
+    name: 'Battery Drop & Immersion Test',
+    category: 'battery',
+    make: 'In-house',
+    machineType: 'Drop and immersion test rig',
+    summary: 'A 1 m drop rig and immersion tank for IPX7 and drop testing of batteries and logistics boxes.',
+    specs: [
+      { label: 'Make', value: 'In-house' },
+      { label: 'Drop height', value: '1 m' },
+      { label: 'Immersion tank', value: '1.3 × 1.3 × 1.2 m' },
+      { label: 'Max. weight', value: '250 kg' },
+    ],
+    applications: ['IPX7 ingress test', 'Drop test'],
+    standards: ['IEC 62133', 'IS 16046', 'UN 38.3', 'AIS 156', 'AIS 038', 'IEC 60068-2'],
+    isAccredited: false,
+  },
+  {
+    slug: 'high-low-humidity-chamber-indeecon',
+    name: 'High-Low Humidity Chamber (EV Lab)',
+    category: 'battery',
+    make: 'Indeecon Equipments & Instruments',
+    model: 'INDEE-CETC',
+    machineType: 'High-low & thermal shock chamber',
+    summary:
+      'A dedicated high-low and thermal shock chamber for the EV lab — thermal cycling, damp heat and cold testing of automotive and battery components.',
+    specs: [
+      { label: 'Make', value: 'Indeecon Equipments & Instruments' },
+      { label: 'Model', value: 'INDEE-CETC' },
+      { label: 'Platform size', value: '1 × 1 × 1 m' },
+      { label: 'Temperature range', value: '−70 to +200 °C' },
+      { label: 'Humidity range', value: '10% to 95% RH' },
+      { label: 'Accuracy', value: '±0.5 °C / ±3% RH' },
+    ],
+    applications: ['Thermal cycle', 'Thermal shock', 'Damp heat', 'Cold test'],
+    standards: [
+      'AIS 156',
+      'AIS 038',
+      'UN 38.3',
+      'JSS 55555',
+      'MIL 202',
+      'IS 9000',
+      'IEC 60068-2-1',
+      'IEC 60068-2-2',
+      'IEC 60068-2-30',
+      'IEC 60068-2-38',
+      'IEC 60068-2-78',
+      'IEC 60068-3-1',
+      'IEC 60068-3-5',
+    ],
     isAccredited: false,
   },
 ]

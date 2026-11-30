@@ -26,6 +26,7 @@ function defaultEmailFor(service: Service): string {
   const byDepartment: Record<string, string | undefined> = {
     testing: process.env.EMAIL_TO_TESTING,
     prototyping: process.env.EMAIL_TO_PROTOTYPING,
+    ev: process.env.EMAIL_TO_EV,
     venue: process.env.EMAIL_TO_VENUE,
     training: process.env.EMAIL_TO_TRAINING,
     careers: process.env.EMAIL_TO_CAREERS,

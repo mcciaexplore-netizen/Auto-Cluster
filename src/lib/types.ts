@@ -51,6 +51,7 @@ export type EquipmentCategory =
   | 'environmental'
   | 'rubber-polymer'
   | 'metrology'
+  | 'battery'
 
 export interface Equipment {
   slug: string
@@ -130,6 +131,17 @@ export interface TestMethod {
   standards?: string[]
 }
 
+/**
+ * The merged Facilities + Equipment catalogue (`/services`).
+ *
+ * Kept as a union of the two existing record shapes, tagged with `kind`,
+ * rather than a new flattened type — `facilities.ts`/`equipment.ts` stay the
+ * single source of truth for their own fields, so this costs nothing to keep
+ * in sync and nothing is lost from either (team/tests/projects on the
+ * facility side, specs/standards/rate on the equipment side).
+ */
+export type CatalogItem = (Facility & { kind: 'facility' }) | (Equipment & { kind: 'equipment' })
+
 export interface Venue {
   slug: string
   name: string
@@ -147,6 +159,7 @@ export interface Venue {
 export type EnquiryDepartment =
   | 'testing'
   | 'prototyping'
+  | 'ev'
   | 'venue'
   | 'training'
   | 'careers'

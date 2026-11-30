@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { footerNav, promoters, site } from '@/content/site'
+import { footerNav, legalNav, promoters, site } from '@/content/site'
 import { Container } from '@/components/ui/Section'
 
 /**
@@ -79,19 +79,42 @@ export function Footer() {
           </h2>
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-6 list-none m-0 p-0">
             {promoters.map((p) => (
-              <li key={p.caption} className="flex flex-col items-center gap-3 text-center">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  width={p.width}
-                  height={p.height}
-                  className="h-14 w-auto max-w-[110px] object-contain transition-transform duration-300 hover:scale-105"
-                />
-                <span className="text-[11px] font-medium leading-snug text-ink-500">{p.caption}</span>
+              <li key={p.caption}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center gap-3 text-center no-underline border border-rule rounded-md p-4 h-full hover:border-brand-600"
+                >
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    className="h-14 w-auto max-w-[110px] object-contain transition-transform duration-300 hover:scale-105"
+                  />
+                  <span className="text-[11px] font-medium leading-snug text-ink-500">{p.caption}</span>
+                </a>
               </li>
             ))}
           </ul>
         </div>
+
+        {/* Legal row */}
+        <nav aria-label="Legal" className="mt-8 pt-6 border-t border-rule">
+          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-6 gap-y-2">
+            {legalNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-[13px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
     </footer>
   )

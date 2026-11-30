@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { departments, departmentLabels } from '@/lib/validation'
 import { serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
-import { equipment } from '@/content/equipment'
-import { facilities } from '@/content/facilities'
+import { getServiceItem } from '@/content/service-catalog'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { EmptyState } from '@/components/ui/Card'
@@ -24,13 +23,18 @@ export default async function ContactPage({
   const params = await searchParams
   const { address } = site
 
-  const machine = params.machine ? equipment.find((e) => e.slug === params.machine) : undefined
-  const facility = params.facility ? facilities.find((f) => f.slug === params.facility) : undefined
+  // `?machine=` and `?facility=` both resolve against the one merged
+  // catalogue now — the slugs never collide, so either param name reaches
+  // the right record regardless of which kind it actually is.
+  const resolved = params.machine
+    ? getServiceItem(params.machine)
+    : params.facility
+      ? getServiceItem(params.facility)
+      : undefined
 
   const serviceId =
     params.service ??
-    serviceIdForCategory(machine?.category) ??
-    serviceIdForCategory(facility?.category) ??
+    serviceIdForCategory(resolved?.category) ??
     (params.department ? serviceIdForDepartment(params.department) : undefined) ??
     'general'
 
