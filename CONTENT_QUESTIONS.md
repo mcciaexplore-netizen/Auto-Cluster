@@ -92,7 +92,7 @@ overrule any of them.
 Whether these are material grades on an existing SLA machine or separate machines — checked the
 live Rapid Prototyping page directly; neither term appears anywhere on it. Still not addressed
 by any document or page supplied so far.
-![alt text](image.png)
+
 ### CQ-55 · Exhibition photo gallery `ASSET`
 Checked the live Exhibition Centre page directly — **confirmed it has no photo gallery either**,
 despite its own copy claiming "more than 100 industrial exhibitions" hosted. Its images are all
