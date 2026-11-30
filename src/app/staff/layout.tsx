@@ -38,6 +38,11 @@ export default async function StaffLayout({ children }: { children: React.ReactN
                   Routing
                 </Link>
               )}
+              {can(user, 'openings:manage') && (
+                <Link href="/staff/openings" className="text-ink-700 no-underline hover:text-brand-600">
+                  Openings
+                </Link>
+              )}
               {can(user, 'audit-log:view') && (
                 <Link href="/staff/audit-log" className="text-ink-700 no-underline hover:text-brand-600">
                   Audit log

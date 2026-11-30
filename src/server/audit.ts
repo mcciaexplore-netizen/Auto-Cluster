@@ -22,6 +22,8 @@ export type AuditAction =
   | 'payment.recorded'
   | 'certificate.issued'
   | 'certificate.revoked'
+  | 'job-opening.created'
+  | 'job-opening.updated'
 
 export interface AuditEntry extends Stamped {
   action: AuditAction
