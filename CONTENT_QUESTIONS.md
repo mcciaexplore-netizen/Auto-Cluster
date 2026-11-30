@@ -88,49 +88,11 @@ overrule any of them.
 
 ## C. Missing data and assets
 
-### CQ-52 · "SLA Imported" / "SLA Local" on the rate card `ASSET`
-Whether these are material grades on an existing SLA machine or separate machines — checked the
-live Rapid Prototyping page directly; neither term appears anywhere on it. Still not addressed
-by any document or page supplied so far.
-
-### CQ-55 · Exhibition photo gallery `ASSET`
-Checked the live Exhibition Centre page directly — **confirmed it has no photo gallery either**,
-despite its own copy claiming "more than 100 industrial exhibitions" hosted. Its images are all
-venue/expo-category graphics, not event photography. This is a genuine missing asset, not an
-uncaptured one. (Guidelines PDF is now published and linked as a download on every venue page
-and from the booking form's agreement checkbox; booking form, venue rate card and hall photos
-were already in hand.)
-
-### CQ-56 · Correct photographs `ASSET`
-| Machine | Problem |
-|---|---|
-| Dust Spray Chamber | Illustrated with `Vibration-Shaker-with-chamber.jpg` |
-| Impact Tester | Modal reuses `Ozone-Chamber.jpg` |
-| Second UTM | `Picture2.jpg` — default Office filename |
-| 3+1 Axis VMC | File named `3-AXIS.jpg` — is the label or the image wrong? |
-| 5 Axis VMC | An animated GIF; needs a still or a proper video |
-| Rapid Prototyping | No sample-part photography at all — the primary selling tool for 3D printing |
-
-Most remaining photography dates from 2020. Anything not replaced ships with a visible
-`[NEEDS PHOTOGRAPHY]` placeholder rather than being upscaled.
-
-**Board of directors:** needs a confirmed photo per director — the About page has a slot ready
-for each (`/public/images/about/board/<slug>.jpg`, registered in `boardPhotos`,
-`src/content/images.ts`), showing an initials placeholder until filled. 7 old photo files exist
-but under names since corrected or dropped, so which director each face actually belongs to is
-unconfirmed — not reused.
-
 ### CQ-59 · Business details for procurement `ASSET`
 GST number, registration/CIN details, and reception/office hours including sample drop-off
 times. Checked the live Contact Us and About Us pages directly — **confirmed none of these
 appear anywhere on the current site either.** Procurement teams ask for these routinely; this
 is a genuine gap, not an uncaptured one.
-
-### CQ-73 · Internal image library is a Drive link, not a file `ASSET`
-`INTERNAL Images ACDRI.txt` only points to a Google Drive folder
-(`drive.google.com/drive/folders/1XG2zLxlN2DQgIVXXx9fwVJZSJsc94A4j`) — an authenticated link
-this build process can't fetch. ACDRI needs to export/share the actual files for any of
-CQ-56's missing photography to be sourced from it.
 
 ---
 
