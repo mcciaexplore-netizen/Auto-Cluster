@@ -8,7 +8,11 @@ in the page content so it is visible to anyone reviewing the site before launch.
 `[VERIFY]` on the page · `ASSET` a file or photograph is needed · `SCOPE` a decision about
 what we build.
 
-Maintained throughout the build. Last updated at end of Phase 1 (design direction).
+Maintained throughout the build. Last updated 30 November 2026: items fully resolved by the
+`DATA FOR WEBSITE DEVELOPMENT/` drop (ACDRI's equipment deck, NABL scope, current rate cards,
+responsible-persons list, customer testimonials, incubation-centre copy) have been removed from
+this list. New contradictions that drop surfaced are folded into the remaining open items and the
+priority list at the end.
 
 ---
 
@@ -17,28 +21,10 @@ Maintained throughout the build. Last updated at end of Phase 1 (design directio
 ### CQ-01 · Auditorium seating configurations `INTERIM`
 **Capacity resolved:** ACDRI's own "Website Data" document states 174 twice, consistently,
 settling the old site's 170/172 split. Published as **174**.
-**Still needed:** seating configurations (theatre / classroom / conference), since the venue
-page has a capacity table.
-
-### CQ-02 · Prototype Production: which axis configurations are real? `BLOCKER`
-The page's capabilities sentence and its own machine list disagree:
-
-| Source | States |
-|---|---|
-| Capabilities copy | 3 Axis, 4 axis, 3+2 Axis |
-| Machine cards on the same page | 5-Axis, 3-Axis, 3+1 Axis, 5 Axis, W-EDM |
-| Equipment modals | 5-Axis (Rambaudi), 3-Axis (Hartford), 3+1 Axis (TAI), 5+1 Axis laser (TRUMPF) |
-| **Core operation rate card** | **5 Axis Machining · 3 + 1 Axis** |
-
-**Assessment:** the rate card independently corroborates the machine list, so the
-*capabilities sentence* is very probably the error — there appears to be no 4-axis or 3+2-axis
-machine. Confirm before we rewrite that paragraph, because it is a capability claim.
-
-### CQ-03 · Is there one Universal Testing Machine or two? `BLOCKER`
-The RPL page shows two cards both named "Universal Testing Machine": one with full
-specifications (Tinius Olsen), one with none and an image named `Picture2.jpg` — a default
-filename from an Office paste. Either a second UTM that needs a distinct name and its own
-specs, or a duplicate card to delete. This changes the equipment count.
+**New data complicates this:** the new hall rate card also says 174 (consistent), but the new
+Equipment INPUT DATA deck says **175** — see CQ-58 for the same conflict from a third source.
+**Still needed:** seating configurations (theatre / classroom / conference) — the new data only
+confirms "Theatre" style, since the venue page has a capacity table for more than one layout.
 
 ### CQ-04 · Is there one CMM or two? `BLOCKER`
 The homepage claims *"we have 02 big Co-ordinate Measuring Machines (CMM)"*. The equipment
@@ -73,23 +59,19 @@ Also: is it **Shrikrishna** (caption) or **Shreekrishna** (filename) Gadgil?
 The current page lists six people. An earlier cached version listed a different roster
 including Pritam Patil and Abhilash Dhamanskar. Using the current six `[VERIFY]`.
 
-### CQ-10 · Name spellings across pages `INTERIM`
-Same person, two spellings, on different pages. Interim choice in bold:
-
-| Page A | Page B | Using |
-|---|---|---|
-| Kiran **Gojare** (PPF) | Kiran **Gojre** (Rapid Prototyping) | **Gojare** `[VERIFY]` |
-| Prathamesh **Phansekar** (Env.) | Prathamesh **phansekar** (RPL) | **Phansekar** |
-| Geetali **Dehspande** (RPL) | — | **Deshpande** `[VERIFY]` — likely typo |
-| Pramod **dhade** (PPF) | — | **Dhade** |
+### CQ-10 · Name spellings across pages `INTERIM for 1 of original 4`
+Resolved: Kiran **Gojare**, Prathamesh **Phansekar**, Geetali **Deshpande** — all confirmed against
+the signed Nov 2026 rate card and `RESPONSIBLE PERSONS DATA.pdf`.
+**Still open:** Pramod **dhade** (PPF) vs **Dhade** — not covered by the new data, still `[VERIFY]`.
 
 Two blank bullets also render in the PPF team list — either two missing names or two stray
 list items.
 
-### CQ-11 · Team designations `BLOCKER for the team grids`
-No team member anywhere on the site has a job title. "Amit Desai" appears on the PPF,
-Environmental **and** RPL rosters — presumably a shared manager, but nothing says so. Designations
-are needed for all ~30 named staff, or the team grids become name lists with no informational value.
+### CQ-11 · Team designations `PARTIALLY RESOLVED · still BLOCKER for the full team grids`
+`RESPONSIBLE PERSONS DATA.pdf` gives department-level contacts and HODs for 10 departments (RPT,
+PPF, Design, ENV, RPL, EV, Admin, Incubation, Skill, Customer Support), with emails and phone numbers
+— enough for a "who to contact" directory. It does not cover the full ~30-person team rosters shown
+on each service page, so those grids still need designations.
 
 ---
 
@@ -148,26 +130,16 @@ overrule any of them.
 
 ## C. Missing data and assets
 
-### CQ-50 · Specifications for 8 machines `BLOCKER`
-These have a name and a photograph and nothing else:
+### CQ-50 · Specifications for the Instron Actuator `BLOCKER`
+Make, model, chamber/platform size, calibration range and standards are still missing for the
+Instron Actuator specifically — the rest of this item's original 8 machines are resolved. (The
+"Impact Tester" sometimes confused with it is a separate, already-specified CEAST machine.)
 
-**All six environmental chambers** — Xenon, Salt Spray, Dust Spray, Water Spray, Thermal
-Shock, High-Low — plus the **Instron Actuator** and the **second UTM** (CQ-03).
-
-For each chamber we need: make, model, internal chamber dimensions, temperature range,
-humidity range, ramp rates, plus salt concentration (salt spray), spray pressure and angle
-(water), dust concentration (dust), frequency and amplitude range (vibration), and the
-applicable standards.
-
-This is the most damaging gap in the catalogue. ACDRI markets environmental testing to
-"Aeronautical, Space applications, and in Automotive" — these are precisely the numbers an
-engineer needs to decide whether their part fits in the chamber.
-
-### CQ-51 · Chambers named in copy but absent from the catalogue `BLOCKER`
-The Environmental Testing page copy refers to a **Rain Test Chamber**, a **Mini Salt Spray**, a
-**Big Salt Spray** and a **temperature-coupled vibration chamber**. None appears as a
-catalogue record. The rate card independently lists a **Mini Salt Spray Chamber** and a **Hot
-Air Oven** — so at least two of these are real, billable machines that the site never shows.
+### CQ-51 · A "Big Salt Spray" chamber and a vibration chamber `BLOCKER`
+The Environmental Testing page copy refers to a **Big Salt Spray** chamber and a
+**temperature-coupled vibration chamber**, distinct from the (now-specified) Mini Salt Spray and
+Rain Test chambers. Neither appears in any data supplied so far — need confirmation these are
+real, billable machines, and if so their full specs.
 
 ### CQ-52 · Two 3D printers that appear only on the rate card `BLOCKER`
 The rate card prices **"Figure 4 – Standalone Pro black"** and **"Origin 1 SLA"** per cc. Neither
@@ -175,26 +147,17 @@ appears on the Rapid Prototyping page, which lists only four machines. Are these
 machines needing full records? Likewise, are **"SLA Imported"** and **"SLA Local"** material
 grades on the existing SLA machine, or separate machines?
 
-### CQ-53 · Test standards for 20 of 30 machines `BLOCKER for the standards index`
-Ten records cite standards; twenty do not. The standards index is planned as a high-value SEO
-page and cannot be built from a third of the data.
+### CQ-53 · Standards reconciled against the full equipment count `SCOPE`
+Standards are now in hand for every machine category (RPT, PPF, RPL, Environmental, EV) from the
+equipment deck and NABL scope — but they still need reconciling line-by-line against the 30/32
+equipment records (CQ-06) to confirm every individual catalogue machine maps to a standard before
+the standards index page is built.
 
-Environmental testing in particular cites **no standards anywhere** — no ASTM B117 for salt
-spray, no IEC 60529 / IP ratings for water and dust ingress. For a NABL-accredited lab this is
-the single most conspicuous omission on the site.
-
-### CQ-54 · NABL scope of accreditation document `ASSET · BLOCKER for /facilities/nabl-scope`
-The most-requested document for any testing lab, and it is nowhere on the current site. We need
-the current scope PDF (and its certificate number and validity dates) to build the page.
-
-### CQ-55 · Venue documents `ASSET`
-Both the Exhibition Centre and Auditorium pages show a "Guidelines / Agreement Document" card
-with **no download link on either**. We need:
-- The guidelines and rules PDF (the booking form asks users to confirm they have read it)
-- Venue rate cards
-- Floor plans — Hall A, Hall B, open display area
-- Seating plan and AV equipment inventory for the auditorium
-- Photo galleries: past exhibitions, auditorium interior and stage
+### CQ-55 · Remaining venue documents `ASSET`
+Still missing: a seating plan and AV equipment inventory for the auditorium, and a photo gallery
+of past exhibitions. (Guidelines PDF is now published and linked as a download on every venue page
+and from the booking form's agreement checkbox; booking form, venue rate card and hall photos were
+already in hand.)
 
 ### CQ-56 · Correct photographs `ASSET`
 | Machine | Problem |
@@ -209,13 +172,6 @@ with **no download link on either**. We need:
 Most remaining photography dates from 2020. Anything not replaced ships with a visible
 `[NEEDS PHOTOGRAPHY]` placeholder rather than being upscaled.
 
-### CQ-58 · Are the rates still current? `BLOCKER for /venues/rate-card`
-The rate card is marked *"Effective from 1st Nov 2025"* — now nine months old. Confirm it is
-current, or supply the revision. Full transcription is in `docs/extracted/rate-card.md`.
-
-Also: the rate card covers Environmental, RPL, Rapid Prototype and PPF. There is **no published
-rate for venue hire** anywhere — Exhibition Centre, Auditorium or Training Hall.
-
 ### CQ-59 · Business details for procurement `ASSET`
 GST number, registration/CIN details, and reception/office hours including sample drop-off
 times. Procurement teams ask for these routinely and none appears on the site.
@@ -229,7 +185,7 @@ Default plan is Vercel. ACDRI is promoted by the Ministry of Commerce and Indust
 supported by PCMC and the Government of Maharashtra. **If India data residency is a hard
 requirement, we need to know now** — it changes hosting to self-hosted Docker on an Indian VPS
 and affects the database and media-storage choices. Related: the DPDP Act position on enquiry
-data, which currently lands in a Google Sheet (CQ-63).
+data and its storage location (CQ-63).
 
 ### CQ-61 · Marathi / Hindi edition — in scope? `SCOPE`
 Affects the build from Phase 1 onward (routing, CMS field structure, `next-intl`). The type
@@ -248,11 +204,15 @@ Needed from the procurement team:
 - Existing vendor registrations, for migration with a password-reset flow
 - Historical tenders, to republish as a public archive
 
-### CQ-63 · Export the Google Form responses before decommissioning `BLOCKER · time-sensitive`
-The Contact page's only enquiry mechanism is an external Google Form
-(`forms.gle/xYZnEyN2NqiF3ySD6`), used as a workaround since the Contact Form 7 plugin broke.
-**That response sheet is currently ACDRI's only digital enquiry record.** It must be exported
-before the form is switched off, and imported into the new `enquiries` table as historical data.
+### CQ-63 · Export historical Google Form responses before decommissioning `EXPORT PENDING · time-sensitive`
+The rebuilt Contact page now uses an in-site enquiry form that submits to `/api/enquiry`,
+records new enquiries in the site's enquiry system, and routes them to the appropriate team.
+Do not direct new enquiries to the external Google Form (`forms.gle/xYZnEyN2NqiF3ySD6`).
+
+**The Google Form's existing response sheet is still the historical enquiry record.** Export it
+as CSV or Excel and import those responses into the site's enquiry history before the old form
+is decommissioned. The export and import are still outstanding; the new in-site form does not
+migrate existing responses.
 
 ### CQ-64 · Dead nav items — build or remove? `SCOPE`
 | Menu label | Today | Proposed |
@@ -260,26 +220,23 @@ before the form is switched off, and imported into the new `enquiries` table as 
 | Facilities | `#` | Real hub page `/facilities` |
 | Services | `#` | Becomes `/venues` |
 | Design Centre | `#` | Link the existing page — it already exists, just unlinked |
-| Knowledge Centre | `#` | Link the existing page |
 | Careers | `#` | Link the existing page |
 | **Infrastructure Support** | `#` | **Does a page exist? Build or remove — need a decision** |
 | **Timeline** | `#` | **Build as an About section, or remove?** Needs founding date and milestones if built |
+
+Knowledge Centre has been removed from the nav and deleted entirely (page, nav entries, sitemap)
+rather than linked — it was a pending stub with no real content behind it.
 
 ### CQ-65 · Which privacy policy is authoritative? `BLOCKER for /legal/privacy-policy`
 Two exist — `/privacy-policy/` and `/privacy-policy-2/` — and the footer links to the second.
 Both redirect to one URL on the new site; we need to know which text is current. A terms-of-use
 page does not exist at all and needs to be supplied or drafted.
 
-### CQ-66 · Testimonials `SCOPE`
-The three on the homepage are 2018 consumer-style venue reviews ("Visited here for expodent
-2018… Good air conditioned halls"). None relates to testing, prototyping or metrology, and
-none carries a company or designation. They are retained verbatim for migration, but B2B
-testimonials from lab and machining customers would replace them to far better effect.
-
 ### CQ-67 · Pages not yet captured `SCOPE · affects Phase 3–7 sequencing`
 **Resolved for three of the original nine** — Design Centre, Skill Development and Incubation
-Centre now carry real content transcribed from ACDRI's own "Website Data" document (still
-pending ACDRI's copy sign-off, but no longer blank stubs).
+Centre now carry real, signed-off content.
+**One contradiction to flag:** the Incubation Centre copy states **95 graduated startups**; a
+separate ACDRI source states **85 alumni startups**. Needs ACDRI's current figure.
 
 Still outstanding: Large Bed CMM services, Training & Seminar Hall (hall capacity and floor
 area — see CQ-01), Life at Auto Cluster plus its five announcement sub-pages, Knowledge Centre,
@@ -358,10 +315,15 @@ Recorded here so they can be overruled, not because they need an answer.
 
 If ACDRI can only action a few things, these unlock the most:
 
-1. **CQ-50 / CQ-53** — specifications and standards for the environmental chambers. Without
-   these, the largest facility page and 6 of 30 equipment pages stay thin.
-2. **CQ-54** — the NABL scope document.
-3. **CQ-08** — board photograph pairings, so the About page can ship.
-4. **CQ-63** — export the Google Form responses. This one is time-sensitive and independent of
-   everything else.
-5. **CQ-60** — the hosting/data-residency answer, because it is cheapest to act on now.
+1. **CQ-08** — board photograph pairings, so the About page can ship.
+2. **CQ-63** — export and import the historical Google Form responses before decommissioning
+   the old form. This remains time-sensitive and independent of everything else.
+3. **CQ-60** — the hosting/data-residency answer, because it is cheapest to act on now.
+4. **Three small contradictions, all needing one-line confirmations:** auditorium capacity
+   (174 vs 175, now from three sources — see CQ-01), incubation alumni count (85 vs 95 — see
+   CQ-67), and whether ACDRI has a 4-axis VMC (the equipment deck says no, but the PPF intake
+   form lists it as a selectable option).
+5. **CQ-04 / CQ-05 / CQ-06** — CMM count, the Deep Hole Drilling/die-sinking identity, and the
+   30-vs-32 equipment reconciliation. Still needs ACDRI's full catalogue, not just the equipment
+   highlights deck.
+6. **CQ-59** — GST/CIN and business registration details, still not supplied anywhere.

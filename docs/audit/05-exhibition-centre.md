@@ -106,7 +106,7 @@ All under `/uploads/2020/11/`. **None have alt text.** Each pair is a default + 
 | Expo icons | `01-2`, `02-2`, `03-3`, `04-3`, `09`, `10`, `11-1`, `12`, `05-6`, `06`, `07`, `08` `.png` | ❌ none |
 | CTA | `Request01.png`, `Rules-and-Regulation01.png` | ✅ |
 
-**Absent and required:** photo gallery of past exhibitions, floor plans for Hall A / Hall B / open area, stall layout diagrams, rate card, guidelines PDF. **No video.**
+**Absent and required:** photo gallery of past exhibitions, stall layout diagrams, rate card, guidelines PDF. **No video.**
 
 ---
 
@@ -121,7 +121,7 @@ All under `/uploads/2020/11/`. **None have alt text.** Each pair is a default + 
 | 🟠 | No alt text on 22 images |
 | 🟠 | "Request for book" grammar |
 | 🟠 | Specs locked in images, not text |
-| 🟡 | No floor plan, gallery, rate card or capacity table |
+| 🟡 | No gallery, rate card or capacity table |
 
 ---
 

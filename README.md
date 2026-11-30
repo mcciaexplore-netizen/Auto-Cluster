@@ -162,9 +162,7 @@ Two schema-level guarantees worth keeping:
 
 Phases 5–8 of the brief. Named honestly rather than stubbed silently:
 
-- Availability calendar for venue bookings (the enquiry path works; live availability does not)
 - Tender list, detail and vendor portal — blocked on access to the existing PHP application
 - Nine pages awaiting a verbatim capture (`CQ-67`)
-- NABL scope, floor plans, guidelines PDFs — blocked on documents from ACDRI
 - Structured data beyond `Organization`, `LocalBusiness`, `Service`, `Product`, `EventVenue`
 - GTM container, image migration off WordPress, full WCAG audit
