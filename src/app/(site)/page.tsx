@@ -4,7 +4,7 @@ import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
-import { ctaBadges, heroCollage, serviceTiles, venuePhotos } from '@/content/images'
+import { ctaBadges, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
@@ -52,7 +52,7 @@ export default function HomePage() {
               of empty track between the copy and the image. `auto` sizes
               the column to its (capped) content instead, so the image
               column starts right after the text at any viewport width. */}
-          <div className="grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-16 lg:h-full">
+          <div className="grid lg:h-full">
             <Reveal
               stagger
               className="flex flex-col items-start text-left lg:h-full lg:justify-center"
@@ -84,62 +84,6 @@ export default function HomePage() {
                 </ButtonLink>
               </div>
             </Reveal>
-
-            {/* The collage's own background is flat white (see
-                content/images.ts), so it sits directly on the band without
-                a frame or a visible box around it. `priority`: it is above
-                the fold on every viewport this wide enough to show it.
-
-                Stays inside the container's own right gutter — same right
-                margin as the nav, the footer, every other section — rather
-                than bleeding to the true window edge.
-
-                `fill` + `object-contain` instead of the intrinsic
-                width/height: the wrapper's own `aspect-[1350/1165]` box
-                always matches the image's intrinsic ratio exactly, at
-                every breakpoint, so the box is sized from the column's
-                *width* rather than from the row's height.
-
-                That width is now a real, definite value — the text column
-                is `auto` (sized to its own capped content) and this one is
-                `1fr` (the rest of the row) — so letting the image grow
-                from that width is what actually makes it as large as the
-                layout can afford, instead of being capped to whatever
-                height the copy block happens to need.
-
-                A fixed pixel/`svh` clamp was tried here next, so the image
-                could be sized independently of the text. The two tracks'
-                heights then only matched by coincidence — on a narrower
-                window the text wraps to more lines and grows taller than
-                the clamped image, and the row (sized to the taller track)
-                left a visible gap of dead space below the image before
-                the promoted-by strip.
-
-                `lg:h-full` was the next attempt — a percentage height
-                doesn't contribute to the row's own auto-height
-                calculation, so in principle the row sizes itself to the
-                text column alone and this box just stretches down to
-                match. In practice, grid items default to
-                `justify-self: stretch` on any axis left `auto`, and
-                `lg:w-auto` is exactly that — so the box's *width* stretched
-                to the full `1fr` track first, `aspect-ratio` turned that
-                into a height from the stretched width (overriding the
-                percentage height instead of the other way around), and
-                the row ballooned to fit that huge box, pushing the
-                promoted-by strip off-screen. `lg:justify-self-start` kills
-                that default width-stretch, so `w-auto` is actually free to
-                size from the (percentage, row-matching) height via the
-                aspect ratio, the way the comment above always assumed. */}
-            <Reveal className="relative w-full aspect-[1350/1165] lg:w-auto lg:h-full lg:justify-self-start">
-              <Image
-                src={heroCollage.src}
-                alt={heroCollage.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-contain lg:object-left"
-              />
-            </Reveal>
           </div>
         </Container>
 
@@ -169,6 +113,7 @@ export default function HomePage() {
                     alt={p.alt}
                     width={p.width}
                     height={p.height}
+                    style={{ aspectRatio: `${p.width} / ${p.height}` }}
                     className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <hr className="w-full border-rule" />

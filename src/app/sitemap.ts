@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/hall-booking/book',
     '/hall-booking/rate-card',
     '/events',
-    '/knowledge-centre',
     '/tenders',
     '/careers',
     '/contact',

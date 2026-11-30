@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Script from 'next/script'
 import { Button } from '@/components/ui/Button'
+import { gstinSchema } from '@/lib/validation'
+import { guidelinesDocument } from '@/content/venues'
 
 /**
  * The real hall-booking flow: pick a hall and an open date from live
@@ -100,6 +102,12 @@ export function HallBookingForm({
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
 
+  // Fields from ACDRI's own paper Exhibition Space Inquiry Form that the
+  // live-booking flow didn't ask for yet.
+  const [eventName, setEventName] = useState('')
+  const [programmeDescription, setProgrammeDescription] = useState('')
+  const [guidelinesAgreed, setGuidelinesAgreed] = useState(false)
+
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [confirmedReference, setConfirmedReference] = useState('')
@@ -124,34 +132,54 @@ export function HallBookingForm({
   const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
   const amount = pricingMode === 'hourly' ? selectedTier?.price : selectedDay?.price
 
-  const canSubmit = Boolean(date) && (pricingMode === 'day' || Boolean(tierHours && startTime))
+  const canSubmit =
+    Boolean(date) && (pricingMode === 'day' || Boolean(tierHours && startTime)) && guidelinesAgreed
 
-  async function lookupGstin() {
-    if (!gstin) return
+  const lastLookedUpGstin = useRef('')
+
+  useEffect(() => {
+    if (!gstinSchema.safeParse(gstin).success) return
+    if (lastLookedUpGstin.current === gstin) return
+    lastLookedUpGstin.current = gstin
+
+    let cancelled = false
     setGstLookupState('loading')
-    try {
-      const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
-      if (!res.ok) {
-        setGstLookupState('not-found')
-        return
+    ;(async () => {
+      try {
+        const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
+        if (cancelled) return
+        if (!res.ok) {
+          setGstLookupState('not-found')
+          return
+        }
+        const data = await res.json()
+        setCompanyName((prev) => prev || data.legalName || data.tradeName || '')
+        setAddress(data.address || '')
+        setState(data.state || '')
+        setPincode(data.pincode || '')
+        setGstLookupState('found')
+      } catch {
+        if (!cancelled) setGstLookupState('not-found')
       }
-      const data = await res.json()
-      setCompanyName((prev) => prev || data.legalName || data.tradeName || '')
-      setAddress(data.address || '')
-      setState(data.state || '')
-      setPincode(data.pincode || '')
-      setGstLookupState('found')
-    } catch {
-      setGstLookupState('not-found')
+    })()
+
+    return () => {
+      cancelled = true
     }
-  }
+  }, [gstin])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
 
     if (!canSubmit) {
-      setError(pricingMode === 'hourly' ? 'Choose a duration and start time.' : 'Choose an available date first.')
+      setError(
+        !guidelinesAgreed
+          ? 'Confirm you have read and agree to the Auto Cluster Guidelines.'
+          : pricingMode === 'hourly'
+            ? 'Choose a duration and start time.'
+            : 'Choose an available date first.',
+      )
       return
     }
 
@@ -166,6 +194,7 @@ export function HallBookingForm({
           ...(pricingMode === 'hourly' ? { tierHours, startTime } : {}),
           company: { name: companyName, gstin, address, state, pincode },
           contact: { name: contactName, email, phone },
+          event: { name: eventName, description: programmeDescription },
           expoType: initialExpoType || '',
         }),
       })
@@ -348,18 +377,17 @@ export function HallBookingForm({
         <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
           <legend className="text-[13px] font-semibold px-1">Company details</legend>
           <label className="flex flex-col gap-1 text-[13px]">
-            GSTIN (optional — fetches company details automatically)
-            <div className="flex gap-2">
-              <input
-                value={gstin}
-                onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                placeholder="22AAAAA0000A1Z5"
-                className="border border-rule rounded px-3 py-2 flex-1 font-mono"
-              />
-              <Button type="button" variant="secondary" size="sm" onClick={lookupGstin} loading={gstLookupState === 'loading'}>
-                Fetch details
-              </Button>
-            </div>
+            GSTIN (optional — company details fill in automatically once it's valid)
+            <input
+              value={gstin}
+              onChange={(e) => setGstin(e.target.value.toUpperCase())}
+              placeholder="22AAAAA0000A1Z5"
+              className="border border-rule rounded px-3 py-2 font-mono"
+            />
+            {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
+            {gstLookupState === 'found' && (
+              <span className="text-success text-[12.5px]">Found — company details filled in.</span>
+            )}
             {gstLookupState === 'not-found' && (
               <span className="text-warning text-[12.5px]">Could not find that GSTIN — fill details in manually.</span>
             )}
@@ -406,6 +434,48 @@ export function HallBookingForm({
             </label>
           </div>
         </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
+          <legend className="text-[13px] font-semibold px-1">Event details</legend>
+          <label className="flex flex-col gap-1 text-[13px]">
+            Event name / nature of exhibition
+            <input
+              value={eventName}
+              onChange={(e) => setEventName(e.target.value)}
+              required
+              className="border border-rule rounded px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px]">
+            Short description of proposed programme (optional)
+            <textarea
+              value={programmeDescription}
+              onChange={(e) => setProgrammeDescription(e.target.value)}
+              rows={3}
+              className="border border-rule rounded px-3 py-2"
+            />
+          </label>
+        </fieldset>
+
+        <label className="flex items-start gap-2 text-[13px]">
+          <input
+            type="checkbox"
+            checked={guidelinesAgreed}
+            onChange={(e) => setGuidelinesAgreed(e.target.checked)}
+            required
+            className="mt-0.5 size-4 shrink-0"
+          />
+          I/we have read and agree to the{' '}
+          <a
+            href={guidelinesDocument.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-800 underline underline-offset-2"
+          >
+            Auto Cluster Guidelines
+          </a>
+          .
+        </label>
 
         {error && <p className="text-error text-[13.5px]">{error}</p>}
 

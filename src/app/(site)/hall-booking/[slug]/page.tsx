@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getVenue, venues } from '@/content/venues'
+import { getVenue, guidelinesDocument, venues } from '@/content/venues'
 import { site } from '@/content/site'
 import { venuePhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
@@ -52,6 +52,9 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
           <ButtonLink href={`/hall-booking/book?venue=${venue.slug}`}>Book</ButtonLink>
           <ButtonLink href="/hall-booking/rate-card" variant="secondary">
             Rate card
+          </ButtonLink>
+          <ButtonLink href={guidelinesDocument.url} variant="secondary" download>
+            Guidelines (PDF)
           </ButtonLink>
         </div>
       </PageHero>

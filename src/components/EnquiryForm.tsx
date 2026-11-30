@@ -10,6 +10,7 @@ import {
   companyTypes,
   companyTypeLabels,
   cadFileFormats,
+  gstinSchema,
 } from '@/lib/validation'
 import { services, getService, CATEGORY_TO_SERVICE } from '@/content/services'
 import { categories as equipmentCategories } from '@/content/equipment'
@@ -86,6 +87,7 @@ export function EnquiryForm({
   const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
   const [processChecks, setProcessChecks] = useState<Record<string, boolean>>({})
   const companyInputRef = useRef<HTMLInputElement>(null)
+  const companyAddressRef = useRef<HTMLInputElement>(null)
   // Captured once, on first render, for the server's timing check.
   const formRenderedAt = useRef(Date.now())
 
@@ -93,24 +95,40 @@ export function EnquiryForm({
     setProcessChecks({})
   }, [serviceId])
 
-  async function lookupGstin() {
-    if (!gstin) return
+  const lastLookedUpGstin = useRef('')
+
+  useEffect(() => {
+    if (!gstinSchema.safeParse(gstin).success) return
+    if (lastLookedUpGstin.current === gstin) return
+    lastLookedUpGstin.current = gstin
+
+    let cancelled = false
     setGstLookupState('loading')
-    try {
-      const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
-      if (!res.ok) {
-        setGstLookupState('not-found')
-        return
+    ;(async () => {
+      try {
+        const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
+        if (cancelled) return
+        if (!res.ok) {
+          setGstLookupState('not-found')
+          return
+        }
+        const data = await res.json()
+        if (companyInputRef.current && !companyInputRef.current.value) {
+          companyInputRef.current.value = data.legalName || data.tradeName || ''
+        }
+        if (companyAddressRef.current && !companyAddressRef.current.value) {
+          companyAddressRef.current.value = data.address || ''
+        }
+        setGstLookupState('found')
+      } catch {
+        if (!cancelled) setGstLookupState('not-found')
       }
-      const data = await res.json()
-      if (companyInputRef.current && !companyInputRef.current.value) {
-        companyInputRef.current.value = data.legalName || data.tradeName || ''
-      }
-      setGstLookupState('found')
-    } catch {
-      setGstLookupState('not-found')
+    })()
+
+    return () => {
+      cancelled = true
     }
-  }
+  }, [gstin])
 
   const service = getService(serviceId) ?? services[0]
   const formKind =
@@ -154,6 +172,7 @@ export function EnquiryForm({
     if (formKind === 'testing') {
       payload.nablScope = data.nablScope === 'on'
       payload.sampleReturnable = data.sampleReturnable === 'on'
+      payload.preConditioningRequired = data.preConditioningRequired === 'on'
       payload.witnessRequired = data.witnessRequired === 'on'
       payload.conformityRequired = data.conformityRequired === 'on'
     }
@@ -162,6 +181,7 @@ export function EnquiryForm({
         .filter(([, checked]) => checked)
         .map(([option]) => option)
         .join(', ')
+      payload.cmmReportRequired = data.cmmReportRequired === 'on'
     }
     if ((formKind === 'manufacturing' || formKind === 'testing') && upload.status === 'done') {
       payload.cadFileToken = upload.token
@@ -301,6 +321,19 @@ export function EnquiryForm({
               />
             </Field>
 
+            {(formKind === 'manufacturing' || formKind === 'testing') && (
+              <Field id="companyAddress" label="Address" error={errors.companyAddress} hint="Optional">
+                <input
+                  ref={companyAddressRef}
+                  id="companyAddress"
+                  name="companyAddress"
+                  type="text"
+                  autoComplete="street-address"
+                  className={inputCls(errors.companyAddress)}
+                />
+              </Field>
+            )}
+
             <Field id="email" label="Email" error={errors.email} required>
               <input id="email" name="email" type="email" autoComplete="email" className={inputCls(errors.email)} />
             </Field>
@@ -311,21 +344,27 @@ export function EnquiryForm({
 
             {formKind !== 'careers' && (
               <>
-                <Field id="gstin" label="GSTIN" error={errors.gstin} hint="Optional — fetches company details">
-                  <div className="flex gap-2">
-                    <input
-                      id="gstin"
-                      name="gstin"
-                      type="text"
-                      value={gstin}
-                      onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                      placeholder="22AAAAA0000A1Z5"
-                      className={cn(inputCls(errors.gstin), 'font-mono flex-1')}
-                    />
-                    <Button type="button" variant="secondary" size="sm" onClick={lookupGstin} loading={gstLookupState === 'loading'}>
-                      Fetch
-                    </Button>
-                  </div>
+                <Field
+                  id="gstin"
+                  label="GSTIN"
+                  error={errors.gstin}
+                  hint="Optional — company details fill in automatically once it's valid"
+                >
+                  <input
+                    id="gstin"
+                    name="gstin"
+                    type="text"
+                    value={gstin}
+                    onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                    placeholder="22AAAAA0000A1Z5"
+                    className={cn(inputCls(errors.gstin), 'font-mono')}
+                  />
+                  {gstLookupState === 'loading' && (
+                    <span className="text-[12.5px] text-ink-500">Checking…</span>
+                  )}
+                  {gstLookupState === 'found' && (
+                    <span className="text-[12.5px] text-success">Found — company details filled in.</span>
+                  )}
                   {gstLookupState === 'not-found' && (
                     <span className="text-[12.5px] text-warning">Could not find that GSTIN.</span>
                   )}
@@ -403,9 +442,31 @@ export function EnquiryForm({
               <Field id="tolerance" label="Tolerance" error={errors.tolerance} hint="Optional">
                 <input id="tolerance" name="tolerance" type="text" className={inputCls(errors.tolerance)} />
               </Field>
+              <Field id="approxSize" label="Approximate size (mm)" error={errors.approxSize} hint="Optional">
+                <input id="approxSize" name="approxSize" type="text" className={inputCls(errors.approxSize)} />
+              </Field>
               <Field id="deliveryDate" label="Delivery date needed" error={errors.deliveryDate} required>
                 <input id="deliveryDate" name="deliveryDate" type="date" className={inputCls(errors.deliveryDate)} />
               </Field>
+              <Field
+                id="specialRequirement"
+                label="Colour / finish / special requirement"
+                error={errors.specialRequirement}
+                hint="Optional"
+              >
+                <input id="specialRequirement" name="specialRequirement" type="text" className={inputCls(errors.specialRequirement)} />
+              </Field>
+              {(serviceId === 'prototype-production' || serviceId === 'rapid-prototyping') && (
+                <label htmlFor="cmmReportRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700 sm:col-span-2">
+                  <input
+                    id="cmmReportRequired"
+                    name="cmmReportRequired"
+                    type="checkbox"
+                    className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]"
+                  />
+                  <span>We need a CMM inspection report with this part.</span>
+                </label>
+              )}
               <Field id="cadFileFormat" label="CAD file format" error={errors.cadFileFormat} hint="Optional">
                 <select id="cadFileFormat" name="cadFileFormat" defaultValue="" className={inputCls(errors.cadFileFormat)}>
                   <option value="">Not specified</option>
@@ -431,6 +492,9 @@ export function EnquiryForm({
               <Field id="sampleCount" label="Number of samples" error={errors.sampleCount} required>
                 <input id="sampleCount" name="sampleCount" type="text" className={inputCls(errors.sampleCount)} />
               </Field>
+              <Field id="batchId" label="Batch / identification no." error={errors.batchId} hint="Optional">
+                <input id="batchId" name="batchId" type="text" className={inputCls(errors.batchId)} />
+              </Field>
               <label htmlFor="nablScope" className="flex items-start gap-3 text-[14.5px] text-ink-700 sm:col-span-2">
                 <input id="nablScope" name="nablScope" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>This test must be within our NABL ISO/IEC 17025:2017 scope.</span>
@@ -443,6 +507,28 @@ export function EnquiryForm({
                 <input id="conformityRequired" name="conformityRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>We need a statement of conformity with this report.</span>
               </label>
+              <label htmlFor="preConditioningRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+                <input
+                  id="preConditioningRequired"
+                  name="preConditioningRequired"
+                  type="checkbox"
+                  className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]"
+                />
+                <span>The sample needs pre-conditioning per the test standard.</span>
+              </label>
+              <Field
+                id="conditioningParameters"
+                label="Conditioning parameters"
+                error={errors.conditioningParameters}
+                hint="If pre-conditioning is needed"
+              >
+                <input
+                  id="conditioningParameters"
+                  name="conditioningParameters"
+                  type="text"
+                  className={inputCls(errors.conditioningParameters)}
+                />
+              </Field>
               <label htmlFor="witnessRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
                 <input id="witnessRequired" name="witnessRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>A third party needs to witness this test.</span>

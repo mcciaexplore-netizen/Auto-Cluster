@@ -1,6 +1,16 @@
 import type { Venue } from '@/lib/types'
 
 /**
+ * The guidelines/rules PDF every organiser agrees to when booking any hall —
+ * one shared document, not per-venue (CQ-55). Self-hosted from /public since
+ * it's a static asset, same as the logos.
+ */
+export const guidelinesDocument = {
+  url: '/documents/exhibition-centre-guidelines.pdf',
+  label: 'Auto Cluster Guidelines (PDF)',
+}
+
+/**
  * All twelve expo categories.
  *
  * The current booking form offers four of these. Plasto, Renewable Energy,

@@ -64,6 +64,7 @@ export default async function StaffEnquiryDetailPage({
       <section className="border border-rule rounded-md bg-white p-5 flex flex-col gap-2 text-[14px]">
         <Row label="Name" value={enquiry.name} />
         <Row label="Company" value={enquiry.company || '—'} />
+        {enquiry.companyAddress && <Row label="Address" value={enquiry.companyAddress} />}
         {enquiry.companyType && <Row label="Type of company" value={enquiry.companyType} />}
         {enquiry.gstin && <Row label="GSTIN" value={enquiry.gstin} />}
         <Row label="Email" value={enquiry.email} />
