@@ -4,12 +4,22 @@ import { transaction, update, type Stamped } from './store'
 
 /**
  * "Service-to-department-to-email mapping table, editable by staff, not
- * hardcoded." One row per service (services.ts already pins each service to
- * a department, so a service is the finer and sufficient key). Seeded once
- * from the same env vars the old hardcoded `ROUTES` table in lib/email.ts
- * used, so existing deployment config keeps working the first time this
- * runs — after that, the seed values are just this table's starting data,
- * editable from /staff/settings/routing without a deploy.
+ * hardcoded." One row per service. Seeded once from env vars, so existing
+ * deployment config keeps working the first time this runs — after that,
+ * the seed values are just this table's starting data, editable from
+ * /staff/settings/routing without a deploy.
+ *
+ * Keyed by service id, not by `service.department` — CONTENT_QUESTIONS.md's
+ * CQ-07 originally resolved every core department to a shared
+ * customersupport@ inbox, but ACDRI's own `RESPONSIBLE PERSONS DATA` sheet
+ * gives a direct address per real department (RPT, PPF, ENV, RPL, Skill),
+ * and those don't line up with the coarser `department` grouping: both
+ * `prototype-production` (PPF) and `rapid-prototyping` (RPT) share
+ * `department: 'prototyping'` but have different real inboxes, same for
+ * `environmental-testing` (ENV) and `rubber-polymer-testing` (RPL) under
+ * `department: 'testing'`. Routing by service id lets each get its own
+ * address while `department` still does its original job of scoping staff
+ * permissions (see server/roles.ts) unchanged.
  */
 
 const COLLECTION = 'routing-map'
@@ -23,17 +33,20 @@ export interface RoutingMapEntry extends Stamped {
 }
 
 function defaultEmailFor(service: Service): string {
-  const byDepartment: Record<string, string | undefined> = {
-    testing: process.env.EMAIL_TO_TESTING,
-    prototyping: process.env.EMAIL_TO_PROTOTYPING,
-    ev: process.env.EMAIL_TO_EV,
-    venue: process.env.EMAIL_TO_VENUE,
+  const byService: Record<string, string | undefined> = {
+    'prototype-production': process.env.EMAIL_TO_PPF,
+    'rapid-prototyping': process.env.EMAIL_TO_RPT,
+    'environmental-testing': process.env.EMAIL_TO_ENV,
+    'rubber-polymer-testing': process.env.EMAIL_TO_RPL,
+    // No direct address for Metrology/CMM in ACDRI's data — falls through.
+    'ev-battery-testing': process.env.EMAIL_TO_EV,
+    'venue-hire': process.env.EMAIL_TO_VENUE,
     training: process.env.EMAIL_TO_TRAINING,
     careers: process.env.EMAIL_TO_CAREERS,
     tenders: process.env.EMAIL_TO_TENDERS,
     general: process.env.EMAIL_TO_GENERAL,
   }
-  return byDepartment[service.department] ?? FALLBACK_EMAIL
+  return byService[service.id] ?? FALLBACK_EMAIL
 }
 
 /** Seeds one row per known service on first use. Runs inside the collection's lock, so two concurrent first-calls can't both seed. */
