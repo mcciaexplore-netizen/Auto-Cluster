@@ -18,23 +18,16 @@ priority list at the end.
 
 ## A. Contradictions in the current content
 
-### CQ-01 · Auditorium seating configurations `INTERIM`
+### CQ-01 · Auditorium seating capacity `INTERIM`
 **Capacity resolved:** ACDRI's own "Website Data" document states 174 twice, consistently,
 settling the old site's 170/172 split. Published as **174**.
 **New data complicates this:** the new hall rate card also says 174 (consistent), but the new
 Equipment INPUT DATA deck says **175** — see CQ-58 for the same conflict from a third source.
-**Still needed:** seating configurations (theatre / classroom / conference) — the new data only
-confirms "Theatre" style, since the venue page has a capacity table for more than one layout.
 
 ### CQ-04 · Is there one CMM or two? `BLOCKER`
 The homepage claims *"we have 02 big Co-ordinate Measuring Machines (CMM)"*. The equipment
 library catalogues one (Accurate / Cordimesur). If a second exists, we need its full record;
 if not, the homepage claim must be corrected.
-
-### CQ-05 · The machine labelled "Deep Hole Drilling" that does die sinking `BLOCKER`
-Two machines share the title "Deep Hole Drilling". The second (`Service_01.7-1.png`) lists
-`Machine Type: Z NC` and `Machine Application: Die Sinking` — almost certainly a **die-sinking
-EDM**, not a drill. It needs its correct name, make and model before it can have a URL.
 
 ### CQ-06 · Equipment count reconciliation — 30, 31 or 32? `SCOPE`
 The catalogue file totals "30 machines" in its section headers but lists 32 individual
@@ -66,12 +59,6 @@ the signed Nov 2026 rate card and `RESPONSIBLE PERSONS DATA.pdf`.
 
 Two blank bullets also render in the PPF team list — either two missing names or two stray
 list items.
-
-### CQ-11 · Team designations `PARTIALLY RESOLVED · still BLOCKER for the full team grids`
-`RESPONSIBLE PERSONS DATA.pdf` gives department-level contacts and HODs for 10 departments (RPT,
-PPF, Design, ENV, RPL, EV, Admin, Incubation, Skill, Customer Support), with emails and phone numbers
-— enough for a "who to contact" directory. It does not cover the full ~30-person team rosters shown
-on each service page, so those grids still need designations.
 
 ---
 
@@ -119,7 +106,6 @@ overrule any of them.
 | CQ-41 | UTM standard published as `ASTM D 683` — not a current standard | **ASTM D638** (tensile properties of plastics) | Yes |
 | CQ-42 | Hardness tester cites `ISO 43-1987` — withdrawn | **ISO 48** | Yes |
 | CQ-43 | UTM capacity `100 N to 23 Tons` | `0.1 – 225 kN`, assuming metric tonnes | Yes |
-| CQ-44 | Vacuum casting material listed as **"Renishaw (Flexible Rubber)"** — Renishaw is a metrology company, not a casting-resin supplier | Likely **Renshape** or similar urethane/tooling board. **Not published until confirmed** — a wrong supplier name is a credibility problem | Yes |
 | CQ-45 | Vacuum casting "Materials" list contains Aerospace, Research and Medical — those are industries, not materials | Split into materials vs applications | Yes |
 | CQ-46 | Accelerated weathering tester "Chamber Size: 75 × 150 × 6 mm" — that is a specimen size; a 24-sample QUV cannot be 6 mm deep | Relabelled **specimen size**; actual chamber size requested | Yes |
 | CQ-47 | TGA resolution and measuring range given in "µ" — µg or µm? TGA measures mass, so probably µg | `µg` | Yes |
@@ -154,10 +140,9 @@ equipment records (CQ-06) to confirm every individual catalogue machine maps to 
 the standards index page is built.
 
 ### CQ-55 · Remaining venue documents `ASSET`
-Still missing: a seating plan and AV equipment inventory for the auditorium, and a photo gallery
-of past exhibitions. (Guidelines PDF is now published and linked as a download on every venue page
-and from the booking form's agreement checkbox; booking form, venue rate card and hall photos were
-already in hand.)
+Still missing: a photo gallery of past exhibitions. (Guidelines PDF is now published and linked as
+a download on every venue page and from the booking form's agreement checkbox; booking form, venue
+rate card and hall photos were already in hand.)
 
 ### CQ-56 · Correct photographs `ASSET`
 | Machine | Problem |
@@ -323,7 +308,7 @@ If ACDRI can only action a few things, these unlock the most:
    (174 vs 175, now from three sources — see CQ-01), incubation alumni count (85 vs 95 — see
    CQ-67), and whether ACDRI has a 4-axis VMC (the equipment deck says no, but the PPF intake
    form lists it as a selectable option).
-5. **CQ-04 / CQ-05 / CQ-06** — CMM count, the Deep Hole Drilling/die-sinking identity, and the
-   30-vs-32 equipment reconciliation. Still needs ACDRI's full catalogue, not just the equipment
+5. **CQ-04 / CQ-06** — the CMM count (a live factual claim on the homepage) and the 30-vs-32
+   equipment reconciliation. Still needs ACDRI's full catalogue, not just the equipment
    highlights deck.
 6. **CQ-59** — GST/CIN and business registration details, still not supplied anywhere.

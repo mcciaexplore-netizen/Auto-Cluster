@@ -212,10 +212,6 @@ export const equipment: Equipment[] = [
       {
         label: 'Make',
         value: 'TAI',
-        flag: {
-          kind: 'verify',
-          note: 'ACDRI\'s 2026 equipment data sheet describes a different 3+1-axis VMC (Mazak VC-Ez410iP, 950 × 410 mm platform, 24-tool ATC) with no mention of a TAI machine. Unclear whether this is the same machine under a different make, or ACDRI has two separate 3+1-axis machines — confirm before changing the make here.',
-        },
       },
       {
         label: 'Max. job size',
