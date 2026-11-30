@@ -12,7 +12,10 @@ import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
  *   Prototype production      8
  *   Rapid prototyping         8   (4 added from Equipment INPUT DATA01.pdf)
  *   Environmental             6   (Xenon published here, cross-listed to RPL)
- *   Rubber & polymer         14   (3 added from Equipment INPUT DATA01.pdf; excludes the duplicate second UTM, CQ-03)
+ *   Rubber & polymer         14   (3 added from Equipment INPUT DATA01.pdf; the second UTM, CQ-03, is now
+ *                                  published as its own record — the data sheet lists it as a distinct
+ *                                  machine, not a duplicate. The Instron Actuator, CQ-50, is removed —
+ *                                  absent from that same data sheet's 12-machine RPL list.)
  *   Metrology                 1
  *   EV & battery testing      5   (added from Equipment INPUT DATA01.pdf)
  *                            ──
@@ -582,36 +585,49 @@ export const equipment: Equipment[] = [
     rate: { department: 'rubber-polymer', process: 'Xenon Test Chamber', uom: 'Per hour / per 3 samples', min: 80, max: 120 },
   },
   {
+    // Page copy used to refer to both a "Mini Salt Spray" and a "Big Salt
+    // Spray"; the rate card only ever priced a Mini Salt Spray Chamber, and
+    // ACDRI's own equipment data sheet lists only this one unit, with full
+    // specs — resolves CQ-51.
     slug: 'salt-spray-test-chamber',
-    name: 'Salt Spray Test Chamber',
+    name: 'Mini Salt Spray Chamber',
     category: 'environmental',
+    model: 'Kasco 03/04/2k18',
     summary:
       'Accelerated corrosion testing of metals and coated metals in a controlled salt fog atmosphere.',
     specs: [
-      ...NO_SPECS('chamber size, salt concentration or temperature range'),
-      {
-        label: 'Units',
-        flag: {
-          kind: 'verify',
-          note: 'Page copy refers to both a "Mini Salt Spray" and a "Big Salt Spray"; the rate card prices only a Mini Salt Spray Chamber. Confirm how many units exist and whether they need separate records (CQ-51).',
-        },
-      },
+      { label: 'Model', value: 'Kasco 03/04/2k18' },
+      { label: 'Work space', value: '600 × 450 × 450 mm' },
+      { label: 'Internal volume', value: '120 litres' },
+      { label: 'Temperature range', value: '+5 °C above ambient to +50 °C, ±1 °C' },
+      { label: 'Humidity', value: 'Saturated condition' },
+      { label: 'Control system', value: 'PPI Humitherm-C' },
+      { label: 'Rate of fog collection', value: '0.5 – 2 ml/hour' },
     ],
     applications: ['Automotive components', 'Coated metals', 'Fasteners'],
-    standards: [],
-    image: { src: '/images/equipment/salt-spray-test-chamber.jpg', alt: 'Salt spray corrosion test chamber', width: 500, height: 333, needsPhotography: true },
+    standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'ASTM B117', 'ISO 9227'],
+    image: { src: '/images/equipment/salt-spray-test-chamber.jpg', alt: 'Mini salt spray corrosion test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'environmental', process: 'Mini Salt Spray Chamber', uom: 'Per hour', min: 40, max: 50 },
   },
   {
+    // Specs and standards from Equipment INPUT DATA01.pdf — resolves CQ-53
+    // for this machine.
     slug: 'dust-spray-test-chamber',
     name: 'Dust Spray Test Chamber',
     category: 'environmental',
+    model: 'Kasco 76/12/2K5',
     summary:
       'Dust ingress testing, determining the stability of automotive, electronic and electrical items under dust-laden conditions.',
-    specs: NO_SPECS('chamber size, dust concentration or air velocity'),
+    specs: [
+      { label: 'Model', value: 'Kasco 76/12/2K5' },
+      { label: 'Work space', value: '1000 × 1000 × 1000 mm' },
+      { label: 'Internal volume', value: '1000 litres' },
+      { label: 'Temperature range', value: '+5 °C above ambient to +80 °C, ±1 °C' },
+      { label: 'Control system', value: 'PPI Humitherm-C and Eurotherm 3216' },
+    ],
     applications: ['Automotive components', 'Electronic assemblies', 'Electrical items'],
-    standards: [],
+    standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0207'],
     image: {
       src: '/images/equipment/dust-spray-test-chamber.jpg',
       alt: 'Dust ingress test chamber', width: 500, height: 333,
@@ -621,15 +637,24 @@ export const equipment: Equipment[] = [
     rate: { department: 'environmental', process: 'Dust Spray Chamber', uom: 'Per hour', min: 450, max: 550 },
   },
   {
+    // The old site's "Water Spray" and "Rain" tests were near-duplicates
+    // (see CQ §E) describing the same chamber. Equipment INPUT DATA01.pdf
+    // calls it the Rain Test Chamber — specs and standards from there.
     slug: 'water-spray-test-chamber',
-    name: 'Water Spray Test Chamber',
+    name: 'Rain Test Chamber',
     category: 'environmental',
+    model: 'Kasco 77/12/2k5',
     summary:
       'Water ingress and rain testing, determining stability under rain and shower spray conditions.',
-    specs: NO_SPECS('chamber size, spray pressure or nozzle configuration'),
+    specs: [
+      { label: 'Model', value: 'Kasco 77/12/2k5' },
+      { label: 'Work space', value: '1000 × 1000 × 1000 mm' },
+      { label: 'Water flow rate', value: '24.5 litres/min at 1 kg/cm²' },
+      { label: 'Water storage tank', value: '500 × 500 × 450 mm' },
+    ],
     applications: ['Automotive components', 'Electronic assemblies', 'Electrical items'],
-    standards: [],
-    image: { src: '/images/equipment/water-spray-test-chamber.jpg', alt: 'Water spray ingress test chamber', width: 500, height: 333, needsPhotography: true },
+    standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0203'],
+    image: { src: '/images/equipment/water-spray-test-chamber.jpg', alt: 'Rain and water spray ingress test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'environmental', process: 'Water Spray Chamber', uom: 'Per hour', min: 400, max: 500 },
   },
@@ -637,24 +662,59 @@ export const equipment: Equipment[] = [
     slug: 'thermal-shock-test-chamber',
     name: 'Thermal Shock Test Chamber',
     category: 'environmental',
+    model: 'Kasco 71/12/2k5',
     summary:
       'Rapid transition between two temperature extremes, to reveal failures caused by sudden temperature change.',
-    specs: NO_SPECS('chamber size, temperature range or transfer time'),
+    specs: [
+      { label: 'Model', value: 'Kasco 71/12/2k5' },
+      { label: 'Work space', value: '750 × 750 × 750 mm' },
+      { label: 'Internal volume', value: '750 litres' },
+      { label: 'Temperature range', value: '−65 °C to +150 °C, ±1.5 °C' },
+      { label: 'Heat-up / pull-down rate', value: '2 °C/minute average' },
+      { label: 'Control system', value: '2604 Eurotherm' },
+    ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
-    standards: [],
+    standards: ['JSS 55555', 'IS 9000', 'IEC 60068-2-14'],
     image: { src: '/images/equipment/thermal-shock-test-chamber.jpg', alt: 'Thermal shock test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'environmental', process: 'Thermal shock chamber', uom: 'Per hour', min: 190, max: 220 },
   },
   {
+    // Equipment INPUT DATA01.pdf actually lists two near-identical chambers
+    // here (Zetatek ZHF-10C to +200 °C, and a second "Ultra High Low"
+    // UTS08/UTS44 unit to +180 °C) — see CQ-53. Using the Zetatek as the
+    // one published record rather than splitting into two without being
+    // asked to, the same caution CQ-03's duplicate UTM got before its
+    // second record was confirmed.
     slug: 'high-low-temperature-chamber',
-    name: 'High-Low Temperature Chamber',
+    name: 'High-Low Temperature & Humidity Chamber',
     category: 'environmental',
+    make: 'Zetatek',
+    model: 'ZHF-10C',
     summary:
       'Cyclic high and low temperature with controlled relative humidity, for climatic and ageing tests.',
-    specs: NO_SPECS('chamber size, temperature range, humidity range or ramp rate'),
+    specs: [
+      { label: 'Make', value: 'Zetatek' },
+      { label: 'Model', value: 'ZHF-10C' },
+      { label: 'Work space', value: '1000 × 1000 × 1000 mm' },
+      { label: 'Internal volume', value: '1000 litres' },
+      { label: 'Temperature range', value: '−70 °C to +200 °C, ±0.5 °C' },
+      { label: 'Humidity range', value: 'Up to 97% RH, ±3% RH' },
+      { label: 'Heat-up / pull-down rate', value: '5 °C/minute average' },
+      { label: 'Control system', value: 'Touch screen LCD' },
+    ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
-    standards: [],
+    standards: [
+      'JSS 55555',
+      'MIL 202',
+      'IS 9000',
+      'IEC 60068-2-1',
+      'IEC 60068-2-2',
+      'IEC 60068-2-30',
+      'IEC 60068-2-38',
+      'IEC 60068-2-78',
+      'IEC 60068-3-1',
+    ],
     image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'environmental', process: 'High-Low Chamber', uom: 'Per hour', min: 275, max: 320 },
@@ -724,59 +784,65 @@ export const equipment: Equipment[] = [
     rate: { department: 'rubber-polymer', process: 'UTM', uom: 'Per sample', min: 1800, max: 2100 },
   },
   {
-    slug: 'thermogravimetric-analyser-shimadzu',
-    name: 'Thermogravimetric Analyser (TGA)',
+    // Previously excluded as a suspected duplicate of the Tinius Olsen UTM
+    // above (CQ-03). ACDRI's own equipment data sheet lists it immediately
+    // after that machine, under a different make and a different load-cell
+    // capacity — a second, real machine, not a duplicate entry.
+    slug: 'universal-testing-machine-unitech',
+    name: 'Universal Testing Machine (UTM) — UNITECH',
     category: 'rubber-polymer',
-    make: 'Shimadzu',
+    make: 'UNITECH',
+    machineType: 'Universal testing machine',
+    summary: 'Tensile, flexural and mechanical property testing of rubber, polymer and metal specimens.',
+    specs: [
+      { label: 'Make', value: 'UNITECH' },
+      { label: 'Load cell capacity', value: '50 kN, 0.5 kN, 0.01 kN' },
+      { label: 'Calibration range', value: '2 – 250 mm' },
+    ],
+    applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
+    standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
+    image: { src: '/images/equipment/universal-testing-machine-unitech.jpg', alt: 'UNITECH universal testing machine', width: 500, height: 333, needsPhotography: true },
+    isAccredited: true,
+  },
+  {
+    slug: 'thermogravimetric-analyser-shimadzu',
+    name: 'Thermogravimetric Analyser (TGA/DTG)',
+    category: 'rubber-polymer',
+    make: 'Perkin Elmer',
+    model: 'STA 6000',
     machineType: 'Thermal analyser',
     summary:
       'Composition analysis by mass change with temperature — polymer content, filler content and ash content.',
     specs: [
       {
         label: 'Make',
-        value: 'Shimadzu',
-        unit: 'Japan',
-        flag: { kind: 'corrected', published: 'Shimatzu' },
+        value: 'Perkin Elmer',
+        unit: 'USA',
+        flag: {
+          kind: 'corrected',
+          published: 'Shimadzu / Shimatzu',
+          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, model STA 6000 — resolves CQ-47; the Shimadzu attribution was the old site\'s error. (Shimadzu does make the separate DSC 60 — see that record.)',
+        },
+      },
+      { label: 'Model', value: 'STA 6000' },
+      {
+        label: 'Temperature range',
+        value: 'Room temperature to 1000 °C',
       },
       {
         label: 'Resolution',
-        value: '1 µg',
+        value: '± 0.5 °C',
         flag: {
-          kind: 'verify',
-          published: '1 µ',
-          note: 'Unit incomplete in source. TGA measures mass, so µg is assumed (CQ-47).',
+          kind: 'corrected',
+          published: '1 µ (resolution), ± 200 µ (measuring range)',
+          note: 'Those figures came from the old site\'s Shimadzu-attributed record. ACDRI\'s own data sheet gives this machine a temperature resolution, not a mass resolution.',
         },
-      },
-      {
-        label: 'Measuring range',
-        value: '± 200 µg',
-        flag: { kind: 'verify', published: '± 200 µ', note: 'As above.' },
       },
       { label: 'Atmosphere', value: 'Air, oxygen and nitrogen' },
-      {
-        label: 'Temperature range',
-        flag: {
-          kind: 'missing',
-          note: 'The primary TGA specification, and it is still not confirmed for this machine. ACDRI\'s 2026 equipment data sheet lists a TGA/DTG with temperature range "room temperature to 1000 °C" and model "STA 6000" — but names its make as Perkin Elmer, not Shimadzu. Until it\'s confirmed these are the same instrument (ACDRI may have two separate TGA units), that figure is not applied here.',
-        },
-      },
     ],
     applications: ['Polymer content', 'Filler content', 'Ash content', 'Material identification'],
     standards: [],
-    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Shimadzu thermogravimetric analyser', width: 500, height: 333, needsPhotography: true },
-    isAccredited: true,
-  },
-  {
-    slug: 'instron-actuator',
-    name: 'Instron Actuator',
-    category: 'rubber-polymer',
-    make: 'Instron',
-    machineType: 'Servo-hydraulic actuator',
-    summary: 'Fatigue and endurance testing of rubber, polymer and metal components.',
-    specs: NO_SPECS('load capacity, stroke or frequency range'),
-    applications: ['Fatigue testing', 'Endurance testing'],
-    standards: [],
-    image: { src: '/images/equipment/instron-actuator.jpg', alt: 'Instron servo-hydraulic actuator', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
   },
   {
@@ -790,11 +856,12 @@ export const equipment: Equipment[] = [
     specs: [
       {
         label: 'Make',
-        value: 'In USA Inc.',
+        value: 'Future Foundation',
+        unit: 'Delhi — Ozone Analyzer, USA design',
         flag: {
-          kind: 'verify',
+          kind: 'corrected',
           published: 'In USA Inc, India',
-          note: 'Country of origin contradicts the manufacturer name (CQ-48).',
+          note: 'ACDRI\'s own equipment data sheet names the maker "Future Foundation, Delhi Ozone Analyzer, USA" — resolves CQ-48.',
         },
       },
       {
@@ -817,14 +884,9 @@ export const equipment: Equipment[] = [
         value: '0 – 200 pphm, multiple ranges',
         flag: {
           kind: 'corrected',
-          published: 'Listed twice with near-identical values',
-          note: 'Duplicate field in the source record; consolidated.',
+          published: 'Listed twice with near-identical values; a separate "Gas phase: 0 to 9999" field dropped',
+          note: 'Duplicate field in the source record, consolidated. The "Gas phase" figure carried no unit in either the old site or ACDRI\'s own equipment data sheet (CQ-49) — dropped rather than published unexplained.',
         },
-      },
-      {
-        label: 'Gas phase',
-        value: '0 – 9999',
-        flag: { kind: 'verify', note: 'Published with no unit (CQ-49).' },
       },
     ],
     applications: ['Ozone cracking resistance', 'Rubber ageing'],
@@ -895,30 +957,39 @@ export const equipment: Equipment[] = [
     specs: [
       { label: 'Make', value: 'Q-Lab', unit: 'USA', flag: { kind: 'corrected', published: 'Q Lab' } },
       { label: 'Model', value: 'QUV/Spray' },
-      { label: 'Lamp', value: 'UVB 313 EL' },
-      { label: 'Irradiance control', value: 'Solar Eye' },
-      { label: 'Max. sample capacity', value: '24 specimens' },
       {
-        label: 'Specimen size',
-        value: '75 × 150 × 6 mm',
+        label: 'Chamber size',
+        value: '700 × 400 mm',
         flag: {
           kind: 'corrected',
           published: 'Chamber Size : 75 mm * 150 mm * 6 mm',
-          note: 'Published as the chamber size. A chamber holding 24 specimens cannot be 6 mm deep — this is the specimen size, and the field was mislabelled. Actual chamber size requested (CQ-46).',
+          note: 'That figure is the specimen size, not the chamber size — confirmed by ACDRI\'s own equipment data sheet (CQ-46), which gives the chamber/platform as 700 × 400 mm.',
         },
       },
+      { label: 'Specimen size', value: '75 × 150 × 6 mm' },
+      { label: 'Irradiance range', value: '0 – 1.60 W/m² at 340 nm' },
+      { label: 'Lamp', value: 'UVB 313 EL' },
+      { label: 'Irradiance control', value: 'Solar Eye' },
+      { label: 'Max. sample capacity', value: '24 specimens' },
       { label: 'Fault recognition', value: 'Alarms' },
-      {
-        label: 'Test standards',
-        flag: {
-          kind: 'verify',
-          published: 'ASTM & SAE Std.',
-          note: 'No standard numbers were published. ASTM G154 and SAE J2020 assumed pending confirmation.',
-        },
-      },
     ],
     applications: ['UV weathering', 'Colour and gloss retention'],
-    standards: [],
+    standards: [
+      'ASTM G154',
+      'SAE J2020',
+      'EN 927-6',
+      'ASTM D4587',
+      'ASTM D5894',
+      'GB/T 16585',
+      'ISO 11507',
+      'ISO 16474-1',
+      'ISO 20340',
+      'ASTM D4674',
+      'GB/T 16422.3',
+      'ISO 4892-3',
+      'JIS K 7350-3',
+      'JIS D 0205',
+    ],
     image: { src: '/images/equipment/accelerated-weathering-tester-quv.jpg', alt: 'Q-Lab QUV accelerated weathering tester', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'rubber-polymer', process: 'QUV Weather-Ometer', uom: 'Per hour / per 3 samples', min: 80, max: 100 },
@@ -1057,23 +1128,22 @@ export const equipment: Equipment[] = [
     slug: 'ftir-spectrometer-nicolet-380',
     name: 'FTIR Spectrometer',
     category: 'rubber-polymer',
-    make: 'Thermo Electron',
-    model: 'Nicolet 380',
+    make: 'Perkin Elmer',
     machineType: 'FTIR spectrometer',
     summary:
       'Polymer and material identification by infrared spectroscopy, against four reference libraries.',
     specs: [
       {
         label: 'Make',
-        value: 'Thermo Electron',
-        unit: 'USA — now Thermo Fisher Scientific',
+        value: 'Perkin Elmer',
+        unit: 'USA',
         flag: {
-          kind: 'verify',
-          published: 'ThermoElectron (old site); Perkin Elmer, USA, per ACDRI\'s 2026 equipment data sheet',
-          note: 'That sheet names a different manufacturer for its FTIR entry, with a generic calibration range (4000–400 cm⁻¹) and no mention of this record\'s four named reference libraries — unclear whether it\'s describing this machine inaccurately or ACDRI has a second, separate FTIR unit. Not applied here pending confirmation.',
+          kind: 'corrected',
+          published: 'ThermoElectron / Nicolet 380 (old site)',
+          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, with a calibration range of 4000–400 cm⁻¹ — it does not give a model number, so the old site\'s "Nicolet 380" (a Thermo product line, inconsistent with Perkin Elmer) is dropped rather than corrected to a guess.',
         },
       },
-      { label: 'Model', value: 'Nicolet 380' },
+      { label: 'Calibration range', value: '4000 – 400 cm⁻¹' },
       { label: 'Polymer & plasticiser library', value: '1' },
       { label: 'Hummel polymer library', value: '1' },
       { label: 'Lubrication oil library', value: '1' },
@@ -1089,7 +1159,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Polymer identification', 'Unknown material identification'],
     standards: ['ASTM E1252'],
-    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Thermo Electron Nicolet 380 FTIR spectrometer', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
     rate: { department: 'rubber-polymer', process: 'FTIR', uom: 'Per sample', min: 2500, max: 3000 },
   },

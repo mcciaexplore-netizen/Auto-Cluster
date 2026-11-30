@@ -96,7 +96,7 @@ export const hallRates: HallRateLine[] = [
   { facility: 'Open space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
   {
     facility: 'Auditorium',
-    capacity: '174, theatre style',
+    capacity: '175, theatre style',
     features: 'AC system, podium',
     tiers: [{ label: '4 hours', rate: 10000 }, { label: '8 hours', rate: 18000 }],
   },
