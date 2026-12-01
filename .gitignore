@@ -18,10 +18,6 @@ media/
 # connected; see README.md "Connecting Payload"
 .data/
 
-# media / large files
-*.mp4
-*.mov
-*.avi
 .DS_Store
 *.pem
 npm-debug.log*

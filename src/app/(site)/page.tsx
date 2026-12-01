@@ -4,11 +4,12 @@ import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
-import { ctaBadges, serviceTiles, venuePhotos } from '@/content/images'
+import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
+import { HeroVideoIntro } from '@/components/HeroVideoIntro'
 import styles from './home.module.css'
 
 /**
@@ -34,6 +35,7 @@ export default function HomePage() {
           dead band of extra height below it (worse the taller the
           viewport, since the floor is viewport-relative and the content
           isn't) before the next section began. */}
+      <HeroVideoIntro>
       <div className={`${styles.home} bg-white flex flex-col`}>
         <Container className="w-full py-8 lg:py-10 flex-1">
           {/* Two columns on request: copy on the left, the collage on the
@@ -52,7 +54,7 @@ export default function HomePage() {
               of empty track between the copy and the image. `auto` sizes
               the column to its (capped) content instead, so the image
               column starts right after the text at any viewport width. */}
-          <div className="grid lg:h-full">
+          <div className="grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-16 lg:h-full">
             <Reveal
               stagger
               className="flex flex-col items-start text-left lg:h-full lg:justify-center"
@@ -83,6 +85,40 @@ export default function HomePage() {
                   Browse {equipment.length} machines
                 </ButtonLink>
               </div>
+            </Reveal>
+
+            {/* Replaces the static hero-collage.png with the promotional
+                video, as a plain rectangular frame rather than clipped into
+                a gear silhouette. Muted + autoPlay + playsInline is required
+                for autoplay in every major mobile/desktop browser; loop
+                keeps it going without a pause/replay control, since there's
+                no audio track to miss.
+
+                `w-full h-full` (not `aspect-[1350/1165]` + `lg:w-auto`):
+                the old image was sized *from the text column's height* via
+                its own aspect ratio, which left it narrower than the `1fr`
+                track whenever the row was taller than that ratio demanded.
+                Filling the grid cell on both axes instead means the video
+                always reaches the column's actual width and row height.
+
+                Below `lg` the grid stacks to one column, so this block has
+                no row height to inherit — `h-full` collapsed to a flat
+                `min-h-[320px]` regardless of viewport width, cropping a
+                narrow phone's frame far more than a wide tablet's for the
+                same fixed height. `aspect-video` there scales the box with
+                the column's own width instead, so the crop stays consistent
+                across phone/tablet sizes; `lg:aspect-auto` drops it back to
+                filling the grid row once the two-column layout kicks in. */}
+            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px]">
+              <video
+                src="/videos/hero.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+              />
             </Reveal>
           </div>
         </Container>
@@ -133,6 +169,7 @@ export default function HomePage() {
           </Reveal>
         </Container>
       </div>
+      </HeroVideoIntro>
 
       {/* ---------------------------------------------------------------- */}
       {/* Facilities                                                        */}
@@ -176,7 +213,7 @@ export default function HomePage() {
                     title={f.name}
                     description={f.summary}
                     eyebrow={categories.find((c) => c.id === f.category)?.label}
-                    image={f.category ? serviceTiles[f.category] : undefined}
+                    image={(f.category ? serviceTiles[f.category] : undefined) ?? facilityPhotos[f.slug]?.[0]}
                     badge={f.isAccredited ? 'NABL 17025' : undefined}
                     data={[
                       { label: 'Machines', value: String(machines.length) },

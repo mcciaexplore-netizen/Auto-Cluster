@@ -83,9 +83,9 @@ export const venues: Venue[] = [
     h2: 'Seated, air-conditioned auditorium with stage and VIP room',
     bookable: true,
     summary:
-      'A 174-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
+      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
     intro: [
-      "Auto Cluster's auditorium has a built-in audio system and seats 174. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
+      "Auto Cluster's auditorium has a built-in audio system and seats 175. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
     ],
     specs: [
       {
@@ -94,7 +94,7 @@ export const venues: Venue[] = [
         flag: {
           kind: 'corrected',
           published: '170/172 (old site); 174 (ACDRI "Website Data" doc and the signed hall rate card); 173 (Exhibition Hall Agreement Guidelines)',
-          note: 'Per the user\'s explicit choice, using the figure from "Equipment INPUT DATA01.pdf" (175) — though note the Exhibition Hall Agreement Guidelines, a signed organiser agreement, separately states 173. Four different documents now disagree on this number; worth confirming with ACDRI directly before the next printed material goes out.',
+          note: 'Confirmed by the user as 175 — the figure from "Equipment INPUT DATA01.pdf" — resolving the conflict with the other three documents.',
         },
       },
       {
@@ -161,15 +161,19 @@ export const venues: Venue[] = [
       { label: 'Facilities', value: 'AC system, podium, mic, projector' },
       {
         label: 'CAD/CAM workstations',
+        value: '30',
         flag: {
-          kind: 'verify',
-          published: '30',
-          note: 'Does not appear in ACDRI’s own "Website Data" document — the only nearby figure there is an unrelated hall-seating count ("30 and 15"). Possible misattribution from the rebuild; withheld pending confirmation (CQ-68).',
+          kind: 'corrected',
+          published: 'Withheld (CQ-68) pending confirmation',
+          note: 'Confirmed by fetching the current live page (autoclusterpune.org/training-seminar-hall-in-pune/) directly — it states "CAD/CAM Training Centre with 30 workstations" in its own body copy, independent of the "Website Data" document\'s unrelated hall-seating figures. Resolves CQ-68.',
         },
       },
       {
         label: 'Floor area',
-        flag: { kind: 'missing', note: 'Page not yet captured verbatim (CQ-67).' },
+        flag: {
+          kind: 'missing',
+          note: 'Checked the live page directly — it gives no floor area figure at all, in the body copy or the "Highlights" list. Not a capture gap; the number simply isn\'t published anywhere (CQ-67).',
+        },
       },
     ],
     highlights: [

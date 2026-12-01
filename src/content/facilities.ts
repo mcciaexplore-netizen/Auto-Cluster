@@ -24,9 +24,9 @@ export const facilities: Facility[] = [
     category: 'prototype',
     isAccredited: false,
     summary:
-      'Vertical machining, fixturing, tooling and laser cutting for automotive, heavy engineering and e-vehicle work.',
+      'Vertical machining, fixturing and tooling for automotive, heavy engineering and e-vehicle work.',
     intro: [
-      'Auto Cluster is a prototype production and vertical machining centre facility based in Pune. We are experts in prototyping, fixturing, tooling and laser cutting.',
+      'Auto Cluster is a prototype production and vertical machining centre facility based in Pune. We are experts in prototyping, fixturing and tooling.',
       'The automotive industry innovates constantly, and every new product needs prototypes and testing. To serve that we operate a large VMC machining centre in Pune. We are associated with various institutes and support them in skill development.',
       'We work with MSMEs and provide cost-effective machining and prototyping solutions.',
     ],
@@ -44,18 +44,21 @@ export const facilities: Facility[] = [
       'Intricate machining of automotive engine heads',
       'Machining of critical, high-finish metal dies',
       'Fixturing to MSME requirements',
-      'Complex laser cutting of sheet metal form parts',
     ],
+    // "Pramod dhade" (lowercase) and "Shambhji" (not "Shambhaji") are exactly
+    // how the current live page spells both names — resolves CQ-10's
+    // "dhade" vs "Dhade" question with the primary source itself, even
+    // though the lowercase surname reads like a typo on ACDRI's own site.
     team: [
       'Amit Desai',
       'Kiran Gojare',
       'Sagar Shemane',
-      'Pramod Dhade',
+      'Pramod dhade',
       'Parag Patil',
       'Shivanand Kokulwar',
       'Suresh Dalavi',
       'Sandeep Mohite',
-      'Shambhaji Khetmali',
+      'Shambhji Khetmali',
       'Gajanan Wadkar',
     ],
   },
@@ -69,9 +72,9 @@ export const facilities: Facility[] = [
     category: 'rapid-prototyping',
     isAccredited: false,
     summary:
-      'SLA, SLS, FDM and vacuum casting for automotive, medical, architectural and defence work.',
+      'SLA, SLS, DLP and vacuum casting for automotive, medical, architectural and defence work.',
     intro: [
-      'Auto Cluster operates an established rapid prototyping centre in Pune. ACDRI holds the latest 3D printing technology, with SLA, SLS, FDM and vacuum casting all available.',
+      'Auto Cluster operates an established rapid prototyping centre in Pune. ACDRI holds the latest 3D printing technology, with SLA, SLS, DLP and vacuum casting all available.',
       'We serve MSMEs looking for a cost-effective route to prototype parts rather than buying costly machines outright.',
     ],
     industries: [
@@ -87,13 +90,22 @@ export const facilities: Facility[] = [
     projects: [
       'COVID-19 response, 2020: prototype development for medical instruments including oximeters and temperature guns, face shields, masks and hands-free door openers, supporting R&D operations for medical equipment manufacturers',
     ],
+    // Resolves CQ-09 — fetched the current live page directly rather than
+    // relying on a cached copy. The live roster today is this ten-person
+    // list (an eleventh name, "Mohit kakade", was a duplicate of "Mohit
+    // Kakade" with inconsistent capitalisation — not a separate person),
+    // not the six previously published here.
     team: [
-      'Avinash Wadkar',
-      'Raj Shenavi',
+      'Amit Desai',
       'Kiran Gojare',
+      'Raj Shenvi',
       'Yogesh Apune',
-      'Milind Chandashive',
-      'Pratik Sabale',
+      'Pritam Patil',
+      'Abhilash Dhamanskar',
+      'Mohit Kakade',
+      'Priyanka Pawar',
+      'Popat Kaitke',
+      'Prabhakar Bansod',
     ],
   },
 
@@ -135,14 +147,14 @@ export const facilities: Facility[] = [
         name: 'High Temperature Test',
         body: [
           'Sustained exposure at elevated temperature, with controlled relative humidity, to reveal defects in automotive, electrical and electronic components caused by heat and moisture ingress.',
-          'Conducted in our high-low chamber, thermal shock chamber or temperature-coupled vibration chamber.',
+          'Conducted in our high-low chamber or thermal shock chamber.',
         ],
       },
       {
         name: 'Low Temperature Test',
         body: [
           'Sustained exposure at low temperature to reveal embrittlement, contraction and seal failure in automotive and electrical components.',
-          'Conducted in our high-low chamber or temperature-coupled vibration chamber.',
+          'Conducted in our high-low chamber.',
         ],
       },
       {
@@ -156,7 +168,7 @@ export const facilities: Facility[] = [
         name: 'Climatic Test',
         body: [
           'Temperature cycling across a defined profile with controlled relative humidity, producing a breathing action of temperature and moisture through the specimen.',
-          'Conducted in our high-low chamber, thermal shock chamber or temperature-coupled vibration chamber.',
+          'Conducted in our high-low chamber or thermal shock chamber.',
         ],
       },
       {
@@ -284,14 +296,14 @@ export const facilities: Facility[] = [
       {
         name: 'Mechanical Testing',
         body: [
-          'The full mechanical property set for rubber and polymer materials, combining tensile, flexural, hardness and impact methods on one sample set.',
+          'The full mechanical property set for rubber and polymer materials, combining tensile, flexural and impact methods on one sample set.',
         ],
-        standards: ['ASTM D412', 'ISO 178', 'ASTM D2240'],
+        standards: ['ASTM D412', 'ISO 178'],
       },
       {
         name: 'Fatigue Testing',
         body: [
-          'Cyclic loading to assess the life of a component and the strength of the material under application conditions. Conducted on our Instron actuator.',
+          'Cyclic loading to assess the life of a component and the strength of the material under application conditions.',
         ],
       },
       {
@@ -299,7 +311,7 @@ export const facilities: Facility[] = [
         // was pasted from item 10 and never rewritten. Rewritten here. CQ §E.
         name: 'Endurance Testing',
         body: [
-          'Extended cyclic loading at service conditions to establish how long a component survives in use, and where it fails first. Distinct from fatigue testing in duration and in the acceptance criterion — endurance runs to a target life rather than to failure. Conducted on our Instron actuator.',
+          'Extended cyclic loading at service conditions to establish how long a component survives in use, and where it fails first. Distinct from fatigue testing in duration and in the acceptance criterion — endurance runs to a target life rather than to failure.',
         ],
       },
       {
@@ -331,19 +343,19 @@ export const facilities: Facility[] = [
       {
         name: 'Thermal Testing',
         body: [
-          'Validation of physical property change under thermal load, using ovens, hardness testers and tensile and density measurement.',
+          'Validation of physical property change under thermal load, using ovens and tensile and density measurement.',
         ],
       },
       {
         name: 'Heat Ageing Testing',
         body: [
-          'Determines change in physical properties after prolonged exposure to heat, using ovens followed by hardness, tensile and density measurement.',
+          'Determines change in physical properties after prolonged exposure to heat, using ovens followed by tensile and density measurement.',
         ],
       },
       {
         name: 'Oil Ageing Testing',
         body: [
-          'Determines change in physical properties after immersion in oil or fuel at temperature — swelling, hardness change and loss of tensile strength.',
+          'Determines change in physical properties after immersion in oil or fuel at temperature — swelling and loss of tensile strength.',
         ],
       },
     ],
@@ -372,9 +384,18 @@ export const facilities: Facility[] = [
       'Co-ordinate measuring for dies, automobile parts, mechanical parts and prototypes on a large bed.',
     intro: [
       'Our co-ordinate measuring machines provide dimensional measurement of dies, automobile parts, mechanical parts and prototypes on a large measuring bed.',
+      // Captured verbatim from the current live page (autoclusterpune.org/large-bed-cmm-services/) — resolves CQ-67.
+      'CMM measurement helps clients with quality inspection, insight into equipment adjustment needs, monitoring of process trends, and early warning of issues before they affect production.',
     ],
-    industries: ['Dies and mould makers', 'Automotive', 'Heavy engineering', 'Tooling'],
-    pendingCapture: true,
+    // Live page's actual industries list, replacing a guessed one — resolves CQ-67.
+    industries: [
+      'Automotive component manufacturers',
+      'Medical equipment manufacturers',
+      'Electrical',
+      'Defence',
+      'E-vehicle components',
+      'Educational start-ups',
+    ],
   },
 
   {
@@ -452,6 +473,8 @@ export const facilities: Facility[] = [
     intro: [
       'The Design Centre brings together reverse engineering (3D scanning and modelling), design engineering on Siemens NX CAD, and CAE simulation on Ansys — FEA, CFD, electromagnetic, multiphysics, manufacturing simulation and virtual commissioning — the complete journey from digital modelling to simulation, validation and optimisation.',
       'Specialist Ansys services include thermal simulation (Icepak/Fluent) for heat sinks, LEDs, PCBs and enclosures; signal and power integrity analysis (SIwave) for high-speed boards; structural and drop-test simulation for enclosures, connectors and assemblies; and electromagnetic (EMI/EMC) analysis for devices in noisy environments — backed by HPC servers, Siemens NX and Ansys licences, and an experienced engineering team, available on demand.',
+      'Product design service covers component and subsystem design and development, product modification and improvement, benchmarking and concept development, value engineering for cost reduction, reverse and re-engineering, simulation-driven design, and CAD modelling and detailing.',
+      'Structural FEA covers linear and non-linear static analysis (geometric, material and contact non-linearities), frequency and transient response, spectrum analysis, PSD and random-vibration earthquake simulation, drop and impact analysis, and coupled heat-transfer analysis. CFD covers incompressible and compressible flow, steady-state and transient analysis, wind-load extraction for structural FEA, conjugate heat transfer, porous media, multiple rotating flow, moving-mesh dynamic motion, multiphase flow and particle (DEM) simulation. Electromagnetics covers antenna design and placement, RF co-site interference, radar cross-section, signal and power integrity for PCBs, and motor design and power-electronics optimisation.',
     ],
     industries: [
       'Automotive',

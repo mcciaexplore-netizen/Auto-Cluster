@@ -11,6 +11,7 @@ import { logAudit } from '@/server/audit'
 import { checkLoginRateLimit, recordFailedLogin, clearLoginAttempts } from '@/server/login-rate-limit'
 import { ENQUIRY_STATUSES, getEnquiry, updateEnquiryStatus, type EnquiryStatus } from '@/server/enquiries'
 import { updateRouting } from '@/server/routing'
+import { createOpening, setOpeningActive, updateOpening } from '@/server/openings'
 
 export interface LoginState {
   error?: string
@@ -113,4 +114,87 @@ export async function updateRoutingAction(formData: FormData) {
   })
 
   revalidatePath('/staff/settings/routing')
+}
+
+function openingFields(formData: FormData) {
+  const vacanciesRaw = String(formData.get('vacancies') ?? '').trim()
+  return {
+    title: String(formData.get('title') ?? '').trim(),
+    qualification: String(formData.get('qualification') ?? '').trim(),
+    experience: String(formData.get('experience') ?? '').trim(),
+    summary: String(formData.get('summary') ?? '').trim(),
+    vacancies: vacanciesRaw ? Number(vacanciesRaw) : null,
+  }
+}
+
+export async function createOpeningAction(formData: FormData) {
+  const actor = await getStaffSession()
+  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
+
+  const fields = openingFields(formData)
+  if (!fields.title) return
+
+  const created = await createOpening(fields)
+
+  await logAudit({
+    action: 'job-opening.created',
+    actorId: actor.id,
+    actorEmail: actor.email,
+    actorRole: actor.role,
+    targetCollection: 'job-openings',
+    targetId: created.id,
+    summary: `Opening "${created.title}" created.`,
+  })
+
+  revalidatePath('/staff/openings')
+  revalidatePath('/careers')
+}
+
+export async function updateOpeningAction(formData: FormData) {
+  const actor = await getStaffSession()
+  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
+
+  const id = String(formData.get('id') ?? '')
+  if (!id) return
+  const fields = openingFields(formData)
+  if (!fields.title) return
+
+  await updateOpening(id, fields)
+
+  await logAudit({
+    action: 'job-opening.updated',
+    actorId: actor.id,
+    actorEmail: actor.email,
+    actorRole: actor.role,
+    targetCollection: 'job-openings',
+    targetId: id,
+    summary: `Opening "${fields.title}" updated.`,
+  })
+
+  revalidatePath('/staff/openings')
+  revalidatePath('/careers')
+}
+
+export async function toggleOpeningAction(formData: FormData) {
+  const actor = await getStaffSession()
+  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
+
+  const id = String(formData.get('id') ?? '')
+  const active = formData.get('active') === 'true'
+  if (!id) return
+
+  const updated = await setOpeningActive(id, active)
+
+  await logAudit({
+    action: 'job-opening.updated',
+    actorId: actor.id,
+    actorEmail: actor.email,
+    actorRole: actor.role,
+    targetCollection: 'job-openings',
+    targetId: id,
+    summary: `Opening "${updated?.title ?? id}" marked ${active ? 'active' : 'closed'}.`,
+  })
+
+  revalidatePath('/staff/openings')
+  revalidatePath('/careers')
 }

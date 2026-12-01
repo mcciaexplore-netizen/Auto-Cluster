@@ -198,6 +198,27 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
       height: 1280,
     },
   ],
+  // Supplied directly, low-resolution (a phone photo and a cropped slide
+  // screenshot respectively) — resolves CQ-69's "no photography at all" gap
+  // for Battery/EV, and gives Skill Development its first photo.
+  'battery-cell-testing-lab': [
+    {
+      src: '/images/facilities/battery-cell-testing-chamber.jpg',
+      alt: 'A high-low temperature and humidity test chamber in the EV/battery lab',
+      width: 321,
+      height: 388,
+      needsPhotography: true,
+    },
+  ],
+  'skill-development': [
+    {
+      src: '/images/facilities/skill-development-classroom.jpg',
+      alt: 'A classroom in the Skill Development Centre, with desks facing a wall-mounted screen',
+      width: 265,
+      height: 280,
+      needsPhotography: true,
+    },
+  ],
 }
 
 /**
@@ -242,10 +263,9 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
     height: 320,
     needsPhotography: true,
   },
-  // No `battery` entry — no real EV/battery lab photograph exists yet, so its
-  // facility/service cards render text-only (same as Design Centre and Skill
-  // Development, the other facilities with no photo) rather than show a
-  // duplicate of the metrology tile.
+  // No `battery` entry — its card now falls back to facilityPhotos'
+  // battery-cell-testing-lab entry instead (see services/page.tsx and
+  // page.tsx), same mechanism Design Centre and Skill Development use.
 }
 
 /* ------------------------------------------------------------------------ */
@@ -343,3 +363,17 @@ export const boardPortraits: Record<string, ImageRef> = {
   'Dr. Regi Mathai': { src: '/images/about/board/regi-mathai.jpg', alt: 'Dr. Regi Mathai', width: 1024, height: 682 },
   'Prof. Sunil Bhirud': { src: '/images/about/board/sunil-bhirud.jpg', alt: 'Prof. Sunil Bhirud', width: 209, height: 300 },
 }
+
+/**
+ * Board portraits, keyed by the BOD.pdf-confirmed slug `about/page.tsx` now
+ * uses (not by name, since `boardPortraits` above shows what went wrong
+ * keying by name the first time). Deliberately empty: the files above were
+ * captured under names BOD.pdf since corrected or dropped entirely (CQ-08),
+ * so which real director's face is in e.g. `sanjay-kirloskar.jpg` is itself
+ * unconfirmed — reusing them under the corrected names would just repeat
+ * the original mis-pairing risk with new labels. Add an entry here, keyed
+ * by the member's `slug` from the `board` array, once a confirmed photo
+ * exists at `/public/images/about/board/<slug>.jpg` — the page falls back
+ * to an initials placeholder for anyone not listed here.
+ */
+export const boardPhotos: Partial<Record<string, ImageRef>> = {}

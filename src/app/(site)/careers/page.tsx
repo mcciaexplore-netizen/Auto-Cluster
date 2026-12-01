@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
+import { listActiveOpenings } from '@/server/openings'
 
 export const metadata: Metadata = {
   title: 'Careers — Work at Auto Cluster',
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
     'Apply for a role at the Auto Cluster Development and Research Institute, Chinchwad, Pune — testing laboratories, the machining facility and venue operations.',
 }
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const openings = await listActiveOpenings()
+
   return (
     <>
       <PageHero
@@ -52,13 +55,43 @@ export default function CareersPage() {
         </ul>
       </Section>
 
+      {openings.length > 0 && (
+        <Section tone="white">
+          <h2>Current openings</h2>
+          <p className="mt-4 text-ink-700">
+            Enter the role title exactly as listed here in the application form below.
+          </p>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+            {openings.map((o) => (
+              <li key={o.id} className="border border-rule rounded-md bg-white p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-[16px] m-0">{o.title}</h3>
+                  {o.vacancies && (
+                    <span className="shrink-0 font-mono text-[11px] tracking-[0.1em] uppercase text-brand-600">
+                      {o.vacancies} {o.vacancies === 1 ? 'opening' : 'openings'}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 text-[13.5px] text-ink-500 m-0">
+                  {o.qualification} · {o.experience}
+                </p>
+                <p className="mt-3 text-[14.5px] text-ink-700 m-0">{o.summary}</p>
+                <a href="#apply" className="mt-3 inline-block text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
+                  Apply for this role →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       <Section id="apply">
         <h2>Apply at Auto Cluster</h2>
         <p className="mt-4 text-ink-700">
-          We don't run a public job board yet, so this is an open application rather than a
-          reply to a specific listing — tell us the role you're interested in and attach your
-          résumé, and it reaches our HR team directly. Students, fresh graduates and working
-          professionals are all welcome to apply.
+          Applying for one of the roles above? Enter its title in "Role you're applying for"
+          below. Don't see a fit? This also works as an open application — tell us the role
+          you're interested in and attach your résumé, and it reaches our HR team directly.
+          Students, fresh graduates and working professionals are all welcome to apply.
         </p>
         {/* Left-aligned, not `mx-auto` — see the same fix on /contact for why:
             the page runs edge to edge, so a centred wrapper here floats away

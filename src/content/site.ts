@@ -150,7 +150,7 @@ export const mainNav: NavItem[] = [
       {
         label: 'Auditorium',
         href: '/hall-booking/auditorium',
-        description: '174 seats, air conditioned, VIP room',
+        description: '175 seats, air conditioned, VIP room',
       },
       {
         label: 'Training & Seminar Hall',
@@ -160,6 +160,13 @@ export const mainNav: NavItem[] = [
       { label: 'Book a hall', href: '/hall-booking/book' },
     ],
   },
+  // The first six entries are the desktop bar (Header.tsx slices to 6);
+  // Events/Careers/Achievements sit ahead of About here so that's the order
+  // that shows, rather than their position implying more importance than
+  // Tenders/Contact, which still render in the mobile drawer and footer.
+  { label: 'Events', href: '/events' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Achievements', href: '/about#achievements' },
   {
     label: 'About',
     href: '/about',
@@ -173,8 +180,6 @@ export const mainNav: NavItem[] = [
       { label: 'Our Achievements', href: '/about#achievements' },
     ],
   },
-  { label: 'Careers', href: '/careers' },
-  { label: 'Events', href: '/events' },
   { label: 'Tenders', href: '/tenders' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -280,32 +285,36 @@ export const logo = {
 /**
  * Statistics with a verifiable source, and only those.
  *
- * Resolved CONTENT_QUESTIONS.md CQ-57 — these four figures were supplied by
- * ACDRI directly, replacing the earlier placeholder set.
+ * Resolved CONTENT_QUESTIONS.md CQ-57 / CQ-70 — these four figures were
+ * supplied by ACDRI directly (superseding an earlier, slightly different
+ * set from a draft marketing brief).
  */
 export const credentials = [
   {
-    key: 'Number of Clients',
-    value: '6000+',
-    note: 'OEMs, Tier I and MSMEs',
+    key: 'Industries & MSMEs Served',
+    value: '5000+',
+    note: 'Businesses supported through our facilities and services',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Number of Projects',
+    key: 'Projects Completed',
     value: '600+',
+    note: 'Engineering, testing and development projects',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Years of Experience',
-    value: '20+',
+    key: 'Training Participants',
+    value: '1476+',
+    note: 'Individuals trained and skilled',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'NABL Approved Tests',
-    value: '120+',
+    key: 'Years of Excellence',
+    value: '18+',
+    note: 'Supporting industrial development',
     source: 'Provided by ACDRI',
     countUp: true,
   },

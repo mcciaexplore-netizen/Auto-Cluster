@@ -27,7 +27,6 @@ export const rates: RateLine[] = [
   { department: 'rubber-polymer', process: 'Hot air oven', uom: 'Per hour', min: 60, max: 80 },
   { department: 'rubber-polymer', process: 'FTIR', uom: 'Per sample', min: 2500, max: 3000 },
   { department: 'rubber-polymer', process: 'Xenon test chamber', uom: 'Per hour / per 3 samples', min: 80, max: 120 },
-  { department: 'rubber-polymer', process: 'Melt flow index', uom: 'Per sample', min: 1500, max: 1800 },
   { department: 'rubber-polymer', process: 'QUV Weather-Ometer', uom: 'Per hour / per 3 samples', min: 80, max: 100 },
   { department: 'rubber-polymer', process: 'DSC', uom: 'Per sample', min: 2700, max: 3200 },
 
@@ -96,7 +95,7 @@ export const hallRates: HallRateLine[] = [
   { facility: 'Open space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
   {
     facility: 'Auditorium',
-    capacity: '174, theatre style',
+    capacity: '175, theatre style',
     features: 'AC system, podium',
     tiers: [{ label: '4 hours', rate: 10000 }, { label: '8 hours', rate: 18000 }],
   },
