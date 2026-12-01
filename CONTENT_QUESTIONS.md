@@ -105,25 +105,6 @@ requirement, we need to know now** — it changes hosting to self-hosted Docker 
 and affects the database and media-storage choices. Related: the DPDP Act position on enquiry
 data and its storage location (CQ-63).
 
-### CQ-61 · Marathi / Hindi edition — in scope? `SCOPE`
-Affects the build from Phase 1 onward (routing, CMS field structure, `next-intl`). The type
-system already carries Devanagari so no rework is needed there, but retrofitting i18n routing
-later is expensive.
-
-### CQ-62 · Tenders — can notices be public? `SCOPE · BLOCKER for Phase 6`
-Today `/tenders/` is a separate PHP application where **no tender is visible without
-registering an account**. For a government-promoted body this inverts the normal expectation:
-registration should be required to *submit* a bid, not to *read* a notice.
-
-Needed from the procurement team:
-- Confirmation that tender notices can be published publicly (our strong recommendation —
-  title, reference number, department, dates, the PDF itself, eligibility, EMD, pre-bid
-  details and award results are all normally public; only the bid submission stays behind login)
-- Source code and database access for the existing PHP application
-- Who maintains it — it may be a different vendor from the WordPress site
-- Existing vendor registrations, for migration with a password-reset flow
-- Historical tenders, to republish as a public archive
-
 ### CQ-63 · Export historical Google Form responses before decommissioning `EXPORT PENDING · time-sensitive`
 The rebuilt Contact page now uses an in-site enquiry form that submits to `/api/enquiry`,
 records new enquiries in the site's enquiry system, and routes them to the appropriate team.
@@ -134,11 +115,14 @@ as CSV or Excel and import those responses into the site's enquiry history befor
 is decommissioned. The export and import are still outstanding; the new in-site form does not
 migrate existing responses.
 
-### CQ-64 · Dead nav items — build or remove? `SCOPE`
-| Menu label | Today | Proposed |
-|---|---|---|
-| **Infrastructure Support** | `#` | Checked three likely live-site URLs directly — all 404. No real page exists anywhere, same situation Knowledge Centre was in before it was dropped entirely. **Recommend removing it the same way** unless ACDRI says otherwise. |
-| **Timeline** | `#` | **Build as an About section, or remove?** Needs ACDRI's founding date and milestones if built — the "18+ years" homepage figure implies roughly 2008, but that's an inference, not a date to publish as fact. |
+### CQ-64 · Timeline — build or remove? `SCOPE`
+
+"Infrastructure Support" confirmed removed — no real page existed anywhere (three likely
+live-site URLs all 404'd), same situation Knowledge Centre was in; it was never added to the
+rebuilt nav in the first place, so there was nothing to delete in code.
+**Still open: Timeline.** Build as an About section, or drop it? Needs ACDRI's founding date and
+milestones if built — the "18+ years" homepage figure implies roughly 2008, but that's an
+inference, not a date to publish as fact.
 
 ### CQ-65 · Privacy policy needs legal sign-off `BLOCKER for launch`
 `/legal/privacy-policy` is drafted against what this site actually does, not migrated from
