@@ -32,8 +32,8 @@ export default function VenuesPage() {
     <>
       <PageHero
         eyebrow="Hall Booking"
-        title="Exhibition halls, auditorium and training rooms"
-        subtitle="More than 100 industrial exhibitions hosted over ten years, on a permanent site designed to international guidelines."
+        title="Find the Perfect Space for Your Event"
+        subtitle="Explore our versatile event spaces designed for exhibitions, conferences, training programmes and corporate gatherings."
       />
 
       <Section>
