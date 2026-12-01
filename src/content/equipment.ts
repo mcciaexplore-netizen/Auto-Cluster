@@ -131,7 +131,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Listed on the live site as "5-Axis"',
-          note: 'ACDRI\'s own 2026 equipment data sheet names this machine (Rambaudi MG260) as 3+2 axis, non-continuous — not simultaneous 5-axis. A separate, genuinely 5-axis simultaneous machine (Mazak, ⌀700mm × 500mm platform) is also listed there; it does not currently have its own catalogue record.',
+          note: 'ACDRI\'s own 2026 equipment data sheet names this machine (Rambaudi MG260) as 3+2 axis, non-continuous — not simultaneous 5-axis. A separate, genuinely 5-axis simultaneous machine (Mazak, ⌀700mm × 500mm platform) is also listed there and is now published as its own record (see "five-axis-vmc-mazak" below).',
         },
       },
       {
@@ -337,7 +337,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'verify',
           published: 'Renishaw (Flexible Rubber)50 ~ 90 Shore hardness',
-          note: 'Renishaw is a metrology company, not a casting-resin supplier. Probably Renshape or a similar urethane. Not published until ACDRI confirms — a wrong supplier name is a credibility problem (CQ-44).',
+          note: 'Renishaw is a metrology company, not a casting-resin supplier. Probably Renshape or a similar urethane. Not published until ACDRI confirms — a wrong supplier name is a credibility problem.',
         },
       },
       {

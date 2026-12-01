@@ -42,32 +42,29 @@ category (CMM) — see CQ-04 for why.
 ## B. Technical corrections applied — confirm before launch
 
 These are being corrected because they are unambiguous errors. They are listed so ACDRI can
-overrule any of them.
+overrule any of them. Audited 1 December 2026 against the current codebase: CQ-18 (Instron
+Actuator), CQ-20/21/22 (phrases that no longer appear anywhere, superseded by a later rewrite),
+CQ-26 (Turn Mill Centre) and CQ-27/CQ-33 (Turn Mill Centre / Deep Hole Drilling) were removed —
+all described corrections on machines or text that no longer exist on the site at all, so
+there was nothing left for ACDRI to confirm or overrule.
 
 | # | Published | Publishing as | Note |
 |---|---|---|---|
 | CQ-12 | `1100 M` crosshead travel (UTM) | `1100 mm` | 1.1 km of travel is not possible |
 | CQ-13 | `6000C`, `4500C`, `3000C`, `1000C` | `600 °C`, `450 °C`, `300 °C`, `100 °C` | Degree symbol stripped on 4 records |
 | CQ-14 | `Shimatzu` | **Shimadzu** | DSC only — the old site also called the TGA "Shimatzu", but that machine's real maker is Perkin Elmer (see CQ-32); Shimadzu was never the correct name for it |
-| CQ-15 | `Itly` ×3 | **Italy** | Impact tester, HDT/VICAT, hardness tester |
+| CQ-15 | `Itly` | **Italy** | Impact tester (make CEAST). Originally ×3 across three machines — the other two (HDT/VICAT Tester, Multi Head Hardness Tester) no longer exist; both were removed this session, absent from `Equipment INPUT DATA01.pdf` (CQ-06) |
 | CQ-16 | `Insert Gas` | **Inert Gas** | DSC atmosphere |
 | CQ-17 | `Whethr-O-meter` | **Weather-Ometer** | Corroborated by the rate card's "QUV Weather-O-Meter" |
-| CQ-18 | `Intron Actuator` ×2 | **Instron** | Machine card spells it correctly |
-| CQ-19 | `birthing action` ×4 | **breathing action** | Standard term in temperature-humidity cycling |
-| CQ-20 | `electronica` ×3 | **electronic** | |
-| CQ-21 | `the atom shall examine` ×3 | **the item shall be examined** | "atom" is a corruption |
-| CQ-22 | `the zone effect` | **the ozone effect** | |
+| CQ-19 | `birthing action` | **breathing action** | Standard term in temperature-humidity cycling. Originally ×4 — some of the near-duplicate test descriptions this appeared in were since consolidated (Section E) |
 | CQ-23 | `Audi system` | **audio system** | |
 | CQ-24 | `strength o the material` | **strength of the material** | |
 | CQ-25 | `Non-Continous` | **Non-Continuous** | |
-| CQ-26 | `Turining` | **Turning** | |
-| CQ-27 | `¢20`, `@ 250` | `⌀20`, `⌀250` | Diameter symbol lost to encoding |
 | CQ-28 | `3 M * 2 M * 0.8 M` etc. | `3000 × 2000 × 800 mm` | Unit convention normalised to mm throughout |
 | CQ-29 | `FTIR Spectroscope` | **FTIR Spectrometer** | FTIR instruments are spectrometers |
 | CQ-30 | `Ceast, Spa` | **CEAST S.p.A.** | |
 | CQ-31 | `Q Lab` | **Q-Lab** | |
 | CQ-32 | `ThermoElectron` | **Perkin Elmer** (not a spelling fix) | The old site's maker attribution for the FTIR was itself wrong, not just mis-spelled — confirmed against `Equipment INPUT DATA01.pdf` |
-| CQ-33 | `/li>` printing as visible text | removed | Leaked HTML in the "Deep Hole Drilling" record |
 | CQ-34 | `Défense` / `Defense` / `Defence` | **Defence** | Three spellings sitewide |
 | CQ-35 | `Center` / `Centre` | **Centre** | British spelling throughout, incl. "Jewellery" |
 | CQ-36 | `MSEME's` | **MSMEs** | |
