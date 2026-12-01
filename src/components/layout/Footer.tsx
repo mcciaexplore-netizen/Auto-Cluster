@@ -167,7 +167,7 @@ export function Footer() {
         {/* Legal & copyright row */}
         <nav
           aria-label="Legal"
-          className="mt-8 pt-5 border-t border-rule flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
+          className="mt-6 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
         >
           <ul className="list-none m-0 p-0 flex flex-wrap gap-x-5 gap-y-2">
             {legalNav.map((item) => (

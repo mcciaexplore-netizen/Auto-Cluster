@@ -14,22 +14,22 @@ export const metadata: Metadata = {
 // over from the old WordPress site) misnamed two directors (Sanjay Kirloskar,
 // S. G. Rajput) and misspelled a third (Regi → Reji Mathai).
 //
-// `slug` doubles as the key into `boardPhotos` (content/images.ts) — eight of
-// the ten have a confirmed photo there; the other two (Goel, Rokade) render
-// an initials placeholder until ACDRI supplies one, since the live site's
-// only candidate photos for those two seats are of the *previous*
-// office-holders, not these directors — see the note in images.ts.
+// `slug` doubles as the key into `boardPhotos` (content/images.ts) — nine of
+// the ten have a confirmed photo there; Rokade still renders an initials
+// placeholder until ACDRI supplies one, since the live site's only candidate
+// photo for that seat is of the *previous* office-holder, not this director —
+// see the note in images.ts.
 const board = [
-  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: 'Chairman — Commissioner, PCMC' },
+  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: '(Chairman) Commissioner - PCMC' },
   { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
   { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
   { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
   { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner, PCMC' },
-  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Joint Director of Industries, Pune Region' },
-  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director, COEP' },
-  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director, Advisory, Tata AutoComp Systems' },
-  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President, MCCIA — Chairman, Tata AutoComp Systems' },
+  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner - PCMC' },
+  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Present Joint Director of Industries (Pune Region)' },
+  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director - COEP' },
+  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director' },
+  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President of MCCIA' },
 ]
 
 /** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder avatar. */
@@ -78,8 +78,8 @@ export default function BoardOfDirectorsPage() {
           })}
         </ul>
         <BuildNote question="CQ-08">
-          Photographs for Mr. Arvind Goel and Mr. Sandeep Rokade are pending from ACDRI — each
-          currently shows an initials placeholder rather than a guessed likeness. Add a file at
+          A photograph for Mr. Sandeep Rokade is still pending from ACDRI — he currently shows an
+          initials placeholder rather than a guessed likeness. Add a file at
           /public/images/about/board/&lt;slug&gt;.jpg and an entry in boardPhotos (images.ts) once
           confirmed.
         </BuildNote>

@@ -35,7 +35,7 @@ export default function HomePage() {
           viewport, since the floor is viewport-relative and the content
           isn't) before the next section began. */}
       <div className={`${styles.home} bg-white flex flex-col`}>
-        <Container className="w-full py-8 lg:py-10 flex-1">
+        <Container className="w-full py-6 lg:py-8 flex-1">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
               room for both side by side, so it stacks — copy first, image
@@ -77,7 +77,7 @@ export default function HomePage() {
                 infrastructure they cannot justify buying alone.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
                 <ButtonLink href="/services#equipment" variant="secondary">
                   Browse {equipment.length} machines
@@ -140,7 +140,7 @@ export default function HomePage() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-lg border border-rule p-4 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                  className="group flex h-full min-w-0 flex-col items-center gap-2 rounded-lg border border-rule p-3 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
                 >
                   <Image
                     src={p.src}
@@ -148,7 +148,7 @@ export default function HomePage() {
                     width={p.width}
                     height={p.height}
                     style={{ aspectRatio: `${p.width} / ${p.height}` }}
-                    className="h-16 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="h-12 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <hr className="w-full shrink-0 border-rule" />
                   <span className="my-auto text-[13px] font-bold leading-snug text-ink-700 text-balance">
@@ -167,7 +167,7 @@ export default function HomePage() {
       <Section tone="glow" border={false} compact>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2>Auto Cluster services</h2>
+            <h2>Auto Cluster Services</h2>
             <p className="mt-4 text-ink-700 max-w-[66ch]">
               Auto Cluster provides its expertise to MSMEs looking for cost-effective
               infrastructure support and help with innovation. We ensure that products are

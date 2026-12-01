@@ -227,6 +227,7 @@ function FilterChip({
   return (
     <Link
       href={href}
+      scroll={false}
       aria-current={active ? 'page' : undefined}
       className={
         'inline-flex items-center min-h-11 px-4 rounded-md border font-mono text-[12px] tracking-[0.06em] uppercase no-underline transition-colors duration-150 ' +
