@@ -26,7 +26,7 @@ export function Footer() {
 
   return (
     <footer className="bg-paper-2 border-t border-rule text-ink-700">
-      <Container className="py-10 lg:py-12">
+      <Container className="py-8 lg:py-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.2fr] sm:items-start">
           {/* Left: Brand & Accreditation */}
           <div className="flex flex-col items-start gap-3">
@@ -167,7 +167,7 @@ export function Footer() {
         {/* Legal & copyright row */}
         <nav
           aria-label="Legal"
-          className="mt-6 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
+          className="mt-4 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
         >
           <ul className="list-none m-0 p-0 flex flex-wrap gap-x-5 gap-y-2">
             {legalNav.map((item) => (

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { boardPhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
-import { BuildNote } from '@/components/blocks/BuildNote'
 
 export const metadata: Metadata = {
   title: 'Board of Directors — ACDRI',
@@ -21,18 +20,18 @@ export const metadata: Metadata = {
 // see the note in images.ts.
 const board = [
   { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: '(Chairman) Commissioner - PCMC' },
-  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
   { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
-  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
-  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner - PCMC' },
-  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Present Joint Director of Industries (Pune Region)' },
-  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director - COEP' },
-  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director' },
   { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President of MCCIA' },
+  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner - PCMC' },
+  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
+  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
+  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director' },
+  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Present Joint Director of Industries (Pune Region)' },
+  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
+  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director - COEP' },
 ]
 
-/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder avatar. */
+/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder photo. */
 function initials(name: string): string {
   return name
     .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
@@ -53,36 +52,39 @@ export default function BoardOfDirectorsPage() {
       />
 
       <Section tone="white">
-        <ul className="tile-grid gap-4 list-none m-0 p-0">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 list-none m-0 p-0">
           {board.map((member) => {
             const photo = boardPhotos[member.slug]
             return (
-              <li key={member.slug} className="border border-rule rounded-md bg-white p-5">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-paper-2">
+              <li key={member.slug} className="flex flex-col items-start text-left">
+                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-sm bg-paper-2">
                   {photo ? (
-                    <Image src={photo.src} alt="" fill sizes="64px" className="object-cover" />
+                    <Image
+                      src={photo.src}
+                      alt={`Portrait of ${member.name}`}
+                      fill
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                      className="object-cover"
+                    />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center font-display text-[18px] font-semibold text-ink-400">
+                    <span
+                      className="flex h-full w-full items-center justify-center font-display text-[28px] font-semibold text-ink-400"
+                      aria-label={`${member.name} (no photo on file)`}
+                    >
                       {initials(member.name)}
                     </span>
                   )}
                 </div>
-                <span className="block mt-3 font-display font-semibold text-[16px] text-ink-900">
+                <span className="mt-3 block font-display font-semibold text-[15px] leading-snug text-brand-600">
                   {member.name}
                 </span>
-                <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
+                <span className="mt-1 block text-[13px] leading-snug text-ink-500">
                   {member.role}
                 </span>
               </li>
             )
           })}
         </ul>
-        <BuildNote question="CQ-08">
-          A photograph for Mr. Sandeep Rokade is still pending from ACDRI — he currently shows an
-          initials placeholder rather than a guessed likeness. Add a file at
-          /public/images/about/board/&lt;slug&gt;.jpg and an entry in boardPhotos (images.ts) once
-          confirmed.
-        </BuildNote>
       </Section>
     </>
   )
