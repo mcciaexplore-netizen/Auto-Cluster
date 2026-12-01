@@ -158,6 +158,18 @@ export interface Venue {
   bookable: boolean
   roomType: RoomType
   expoTypes?: string[]
+  /** A real headcount figure only — left unset where nothing but a floor area is published (see specs' `missing` flags). */
+  capacity?: number
+  /** Single-line postal address shown on the booking page's location row. */
+  address?: string
+  /** 24-hour HH:mm. Defaults to 08:00–20:00 (src/server/bookings.ts's BUSINESS_HOURS_*) when unset. */
+  workingHours?: { start: string; end: string }
+  /** A true equirectangular photograph for the Pannellum 360° viewer — unset until ACDRI supplies one; the viewer falls back to a flat photo rather than stretching one that isn't equirectangular. */
+  panorama360?: ImageRef
+  /** Short tag + icon tiles for "Included facilities" (Podium, Projector, WiFi, ...). */
+  includedFacilityTags?: string[]
+  /** "Facilities on additional payment" — can be empty; no fabricated prices where none are published. */
+  paidFacilityTags?: { label: string; price?: number }[]
 }
 
 export type EnquiryDepartment =

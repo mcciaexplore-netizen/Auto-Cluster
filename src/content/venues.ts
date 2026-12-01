@@ -1,4 +1,11 @@
 import type { Venue } from '@/lib/types'
+import { site } from '@/content/site'
+
+/** "H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019" — single campus, same address for every hall. */
+const campusAddress = [...site.address.lines, `${site.address.city} ${site.address.postalCode}`].join(', ')
+
+/** 08:00–20:00 — matches BUSINESS_HOURS_START_MIN/END_MIN in src/server/bookings.ts. */
+const defaultWorkingHours = { start: '08:00', end: '20:00' }
 
 /**
  * The guidelines/rules PDF every organiser agrees to when booking any hall —
@@ -74,6 +81,13 @@ export const venues: Venue[] = [
       { label: 'Cafeteria on site' },
     ],
     expoTypes: [...expoTypes],
+    // No person-capacity figure is published for the Exhibition Centre —
+    // only floor area (see `specs` above) — so `capacity` stays unset
+    // rather than guessing one from square metres.
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Parking', 'Cafeteria'],
+    paidFacilityTags: [],
   },
 
   {
@@ -135,6 +149,11 @@ export const venues: Venue[] = [
       { label: 'Attached VIP room and toilet' },
       { label: 'Power backup' },
     ],
+    capacity: 175,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'VIP Room'],
+    paidFacilityTags: [],
   },
 
   {
@@ -184,6 +203,11 @@ export const venues: Venue[] = [
       { label: 'Air conditioned' },
       { label: 'Podium, mic and projector' },
     ],
+    capacity: 50,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Podium', 'Projector', 'Mic / PA System', 'Air Conditioning'],
+    paidFacilityTags: [],
   },
 ]
 
