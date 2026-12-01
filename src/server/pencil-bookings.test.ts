@@ -120,7 +120,7 @@ describe('pencil-bookings', () => {
   it('2. a second pencil on the same dates is blocked by the first', async () => {
     const { createPencilBooking } = await import('@/server/pencil-bookings')
     const { SlotUnavailableError } = await import('@/server/bookings')
-    const hall = standardDayHall()
+    const hall = exhibitionHall()
     const input = makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-02-10', eventEndDate: '2027-02-10' })
 
     await createPencilBooking(input, hall)
@@ -132,7 +132,7 @@ describe('pencil-bookings', () => {
 
   it('3. full payment takes over a pencil, releasing and refunding it', async () => {
     const { createPencilBooking, createFullPaymentBooking, confirmPencilPayment } = await import('@/server/pencil-bookings')
-    const hall = standardDayHall()
+    const hall = exhibitionHall()
 
     const { booking: pencil } = await createPencilBooking(
       makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-02-10', eventEndDate: '2027-02-10' }),
@@ -193,7 +193,7 @@ describe('pencil-bookings', () => {
 
   it('5. a balance payment confirms a pencil', async () => {
     const { createPencilBooking, confirmPencilPayment } = await import('@/server/pencil-bookings')
-    const hall = standardDayHall()
+    const hall = exhibitionHall()
 
     const { booking: order } = await createPencilBooking(
       makeInput({ hallSlug: hall.slug, paymentChoice: 'part', eventStartDate: '2027-02-10', eventEndDate: '2027-02-10' }),
@@ -217,7 +217,7 @@ describe('pencil-bookings', () => {
 
   it('6. a payment confirming after its pencil was released is refunded automatically', async () => {
     const { createPencilBooking, createFullPaymentBooking, confirmPencilPayment } = await import('@/server/pencil-bookings')
-    const hall = standardDayHall()
+    const hall = exhibitionHall()
 
     const { booking: pencilOrder } = await createPencilBooking(
       makeInput({ hallSlug: hall.slug, paymentChoice: 'part', eventStartDate: '2027-02-10', eventEndDate: '2027-02-10' }),
@@ -240,7 +240,7 @@ describe('pencil-bookings', () => {
   it('7. an expired pencil is released by the cron and refunded', async () => {
     const { createPencilBooking, confirmPencilPayment, releaseExpiredPencils } = await import('@/server/pencil-bookings')
     const { update, findAll } = await import('@/server/store')
-    const hall = standardDayHall()
+    const hall = exhibitionHall()
 
     const { booking } = await createPencilBooking(
       makeInput({ hallSlug: hall.slug, paymentChoice: 'part', eventStartDate: '2027-02-10', eventEndDate: '2027-02-10' }),
@@ -283,17 +283,52 @@ describe('pencil-bookings', () => {
   })
 
   it('9. a non-exhibition hall booking does NOT block extra days', async () => {
-    const { createPencilBooking } = await import('@/server/pencil-bookings')
+    // Pencil booking is exhibition-only (see the dedicated restriction tests
+    // below), so this now goes through the full-payment path — still the
+    // same `blockedRangeFor` the pencil flow uses, so the no-padding
+    // assertion is unchanged.
+    const { createFullPaymentBooking } = await import('@/server/pencil-bookings')
     const hall = standardDayHall()
 
-    const { booking } = await createPencilBooking(
-      makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-03-10', eventEndDate: '2027-03-12' }),
+    const { booking } = await createFullPaymentBooking(
+      makeInput({ hallSlug: hall.slug, paymentChoice: 'full', eventStartDate: '2027-03-10', eventEndDate: '2027-03-12' }),
       hall,
     )
 
     expect(booking.blockedStartDate).toBe(booking.eventStartDate)
     expect(booking.blockedEndDate).toBe(booking.eventEndDate)
     expect(booking.subtotal).toBe(5000 * 3)
+  })
+
+  it('11. pencil booking is rejected for a non-exhibition day-priced hall', async () => {
+    const { createPencilBooking, PencilNotAllowedForHallError } = await import('@/server/pencil-bookings')
+    const hall = standardDayHall()
+
+    await expect(
+      createPencilBooking(
+        makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-03-10', eventEndDate: '2027-03-12' }),
+        hall,
+      ),
+    ).rejects.toBeInstanceOf(PencilNotAllowedForHallError)
+  })
+
+  it('12. pencil booking is rejected for an hourly hall', async () => {
+    const { createPencilBooking, PencilNotAllowedForHallError } = await import('@/server/pencil-bookings')
+    const hall = hourlyHall()
+
+    await expect(
+      createPencilBooking(
+        makeInput({
+          hallSlug: hall.slug,
+          paymentChoice: 'part',
+          eventStartDate: '2027-02-15',
+          eventEndDate: '2027-02-15',
+          tierHours: 4,
+          startTime: '10:00',
+        }),
+        hall,
+      ),
+    ).rejects.toBeInstanceOf(PencilNotAllowedForHallError)
   })
 
   it("10. a booking overlapping only an exhibition hall's pre/post day is blocked", async () => {
@@ -325,13 +360,16 @@ describe('pencil-bookings', () => {
   })
 
   it('hourly halls keep their existing single-date tier pricing', async () => {
-    const { createPencilBooking } = await import('@/server/pencil-bookings')
+    // Hourly halls are never exhibition-type, so pencil booking is no longer
+    // available to them — this now exercises the full-payment path instead,
+    // which still shares the same tier-pricing resolution.
+    const { createFullPaymentBooking } = await import('@/server/pencil-bookings')
     const hall = hourlyHall()
 
-    const { booking } = await createPencilBooking(
+    const { booking } = await createFullPaymentBooking(
       makeInput({
         hallSlug: hall.slug,
-        paymentChoice: 'later',
+        paymentChoice: 'full',
         eventStartDate: '2027-02-15',
         eventEndDate: '2027-02-15',
         tierHours: 4,

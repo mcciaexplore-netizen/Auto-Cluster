@@ -295,6 +295,16 @@ export const pencilBookingSchema = z.object({
     name: z.string().trim().min(2, 'Enter the event name or nature of the exhibition.').max(200),
     description: z.string().trim().max(1000).optional().or(z.literal('')),
   }),
+  /** Descriptive only — the organiser's planned hours per day for a multi-day event. Never used for pricing or availability. */
+  dailySchedule: z
+    .array(
+      z.object({
+        date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
+        startTime: z.string().trim().regex(/^\d{2}:\d{2}$/),
+        endTime: z.string().trim().regex(/^\d{2}:\d{2}$/),
+      }),
+    )
+    .optional(),
 })
 
 export type PencilBookingInput = z.infer<typeof pencilBookingSchema>

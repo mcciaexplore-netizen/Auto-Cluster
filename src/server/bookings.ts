@@ -62,6 +62,8 @@ export interface Booking extends Stamped {
   company: { name: string; gstin: string; address: string; state: string; pincode: string }
   contact: { name: string; email: string; phone: string }
   event: { name: string; description: string }
+  /** Descriptive only — the organiser's planned hours per day for a multi-day event. Never read by pricing or availability logic. */
+  dailySchedule: { date: string; startTime: string; endTime: string }[] | null
   expoType: string
   /** The hall's rate card figure, before GST — see `amount` for what is actually charged. */
   subtotal: number
@@ -232,6 +234,7 @@ export async function createBookingOrder(
     },
     contact: input.contact,
     event: { name: input.event.name, description: input.event.description || '' },
+    dailySchedule: null,
     expoType: input.expoType || '',
     subtotal,
     gstAmount,

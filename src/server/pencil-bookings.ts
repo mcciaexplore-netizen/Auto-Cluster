@@ -59,6 +59,13 @@ export class PastDateError extends Error {
   }
 }
 
+/** Tentative holds are an Exhibition Centre-only feature — every other hall only offers full payment. */
+export class PencilNotAllowedForHallError extends Error {
+  constructor() {
+    super('Tentative (pencil) booking is only available for the Exhibition Centre.')
+  }
+}
+
 export type RangeAvailabilityStatus = 'available' | 'pencilled' | 'booked'
 
 /** Exhibition-type halls block one extra day before and after the event; every other hall type blocks exactly the event dates. */
@@ -161,6 +168,9 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
   if (input.paymentChoice === 'full') {
     throw new Error('createPencilBooking only handles "later"/"part" — use createFullPaymentBooking for full payment.')
   }
+  if (hall.hallType !== 'exhibition') {
+    throw new PencilNotAllowedForHallError()
+  }
   const keyId = input.paymentChoice === 'part' ? publicKeyId() : null
 
   assertValidRange(hall, input.eventStartDate, input.eventEndDate)
@@ -227,6 +237,9 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
     },
     contact: input.contact,
     event: { name: input.event.name, description: input.event.description || '' },
+    // Descriptive only — the organiser's own note of planned daily hours for a
+    // multi-day event. Never read by pricing or slot/availability logic.
+    dailySchedule: input.dailySchedule ?? null,
     expoType: input.expoType || '',
     subtotal,
     gstAmount,
@@ -389,6 +402,9 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
     },
     contact: input.contact,
     event: { name: input.event.name, description: input.event.description || '' },
+    // Descriptive only — the organiser's own note of planned daily hours for a
+    // multi-day event. Never read by pricing or slot/availability logic.
+    dailySchedule: input.dailySchedule ?? null,
     expoType: input.expoType || '',
     subtotal,
     gstAmount,

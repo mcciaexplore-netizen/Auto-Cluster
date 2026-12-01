@@ -7,6 +7,7 @@ import {
   createFullPaymentBooking,
   InvalidDateRangeError,
   PastDateError,
+  PencilNotAllowedForHallError,
 } from '@/server/pencil-bookings'
 import { RazorpayNotConfiguredError } from '@/server/razorpay'
 
@@ -84,6 +85,8 @@ export async function POST(request: Request) {
       keyId: result.keyId,
       blockedStartDate: result.booking.blockedStartDate,
       blockedEndDate: result.booking.blockedEndDate,
+      bookingType: result.booking.bookingType,
+      pencilExpiresAt: result.booking.pencilExpiresAt,
     })
   } catch (error) {
     if (error instanceof RazorpayNotConfiguredError) {
@@ -97,7 +100,8 @@ export async function POST(request: Request) {
       error instanceof HallNotBookableError ||
       error instanceof InvalidTierError ||
       error instanceof InvalidDateRangeError ||
-      error instanceof PastDateError
+      error instanceof PastDateError ||
+      error instanceof PencilNotAllowedForHallError
     ) {
       return NextResponse.json({ message: error.message }, { status: 409 })
     }
