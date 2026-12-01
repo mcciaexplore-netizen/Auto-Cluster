@@ -43,7 +43,6 @@ function defaultEmailFor(service: Service): string {
     'venue-hire': process.env.EMAIL_TO_VENUE,
     training: process.env.EMAIL_TO_TRAINING,
     careers: process.env.EMAIL_TO_CAREERS,
-    tenders: process.env.EMAIL_TO_TENDERS,
     general: process.env.EMAIL_TO_GENERAL,
   }
   return byService[service.id] ?? FALLBACK_EMAIL

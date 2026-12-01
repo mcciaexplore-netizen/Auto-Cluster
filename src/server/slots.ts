@@ -21,7 +21,14 @@ const COLLECTION = 'slots'
 export const FULL_DAY_START = '00:00'
 export const FULL_DAY_END = '23:59'
 
-export type SlotStatus = 'available' | 'blocked' | 'held' | 'booked'
+/**
+ * 'pencilled' is a long-lived tentative hold (pencil booking) — unlike
+ * 'held' (a brief, non-overridable mid-checkout reservation that always
+ * expires within minutes), a 'pencilled' date stays blocked for its pencil's
+ * full expiry window but can still be taken over by a full-payment booking —
+ * see src/server/pencil-bookings.ts.
+ */
+export type SlotStatus = 'available' | 'blocked' | 'held' | 'pencilled' | 'booked'
 
 export interface Slot extends Stamped {
   hallId: string
@@ -31,6 +38,8 @@ export interface Slot extends Stamped {
   status: SlotStatus
   priceOverride: number | null
   note: string
+  /** The booking currently occupying this slot — set for 'held'/'pencilled'/'booked', null otherwise. */
+  bookingId: string | null
 }
 
 export type DayAvailability = {
@@ -102,12 +111,13 @@ export async function setDayBlocked(
         status: 'blocked',
         priceOverride: null,
         note: '',
+        bookingId: null,
         createdAt: now,
         updatedAt: now,
       }
       return { records: [...records, row], result: undefined }
     }
-    if (records[index].status === 'held' || records[index].status === 'booked') {
+    if (records[index].status === 'held' || records[index].status === 'pencilled' || records[index].status === 'booked') {
       // Already booked — a block request on a booked date is a no-op, not an overwrite.
       return { records, result: undefined }
     }
@@ -148,6 +158,7 @@ export async function setDayPriceOverride(
         status: 'available',
         priceOverride: price,
         note: '',
+        bookingId: null,
         createdAt: now,
         updatedAt: now,
       }

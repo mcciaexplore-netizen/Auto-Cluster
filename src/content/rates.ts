@@ -70,6 +70,18 @@ export function formatRupees(value: number): string {
 }
 
 /**
+ * The rate card's own "GST additional on all rates below" note, made real at
+ * checkout — single source for both the server (src/server/bookings.ts,
+ * what Razorpay actually charges) and the client (HallBookingForm's
+ * pre-payment charges breakdown), so the two can't drift apart.
+ */
+export const GST_RATE = 0.18
+
+export function gstAmountFor(subtotal: number): number {
+  return Math.round(subtotal * GST_RATE)
+}
+
+/**
  * Hall / auditorium / training hall / meeting room rates — from the signed
  * "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf),
  * applicable 1 Dec 2026 – 31 Mar 2027. A separate document from the core
@@ -118,3 +130,51 @@ export const hallRates: HallRateLine[] = [
     tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 3300 }, { label: '8 hours', rate: 5200 }],
   },
 ]
+
+/**
+ * Single source of truth for how each Hall Booking venue relates to the rate
+ * card — consumed both by the public listing (`ratesForVenue`, the rows
+ * shown on each card) and by `src/server/halls.ts` (which `hourlyFacility`/
+ * `dayRateFacility` to seed a bookable hall's price from). Previously these
+ * lived as three separately hand-kept maps across two files, which let the
+ * public rate table and the booking backend silently disagree about which
+ * facility a venue prices against.
+ */
+export interface VenueRateConfig {
+  /** `hallRates` rows shown on this venue's listing card — Exhibition Centre spans three (Hall A / B / A+B). */
+  facilities: string[]
+  /** Set when the venue's bookable price is auto-seeded from one `hallRates` row's duration tiers (2/4/8 hours). */
+  hourlyFacility?: string
+  /** Set when the venue's bookable price is auto-seeded from one `hallRates` row's single flat day rate. */
+  dayRateFacility?: string
+  /**
+   * Set for an exhibition-type hall whose `hallRates` row has distinct
+   * "Set-up day"/"Event day" tiers rather than one flat day rate — used by
+   * pencil-booking's date-range pricing (src/server/pencil-bookings.ts).
+   * Exhibition Centre's single combined `Hall` record uses the "Hall A + B"
+   * row for this, rather than modelling Hall A/B as separately bookable
+   * (that split remains the known, separately-tracked gap it always was).
+   */
+  setupEventFacility?: string
+}
+
+export const venueRateConfig: Record<string, VenueRateConfig> = {
+  // Exhibition Centre's single `Hall` record doesn't model Hall A/B/A+B as
+  // separately bookable combinations (known, separately-tracked gap) — it
+  // prices the whole centre against the combined "Hall A + B" row's
+  // Set-up day / Event day tiers instead of a flat day rate.
+  'exhibition-centre': { facilities: ['Hall A', 'Hall B', 'Hall A + B'], setupEventFacility: 'Hall A + B' },
+  auditorium: { facilities: ['Auditorium'], hourlyFacility: 'Auditorium' },
+  'training-seminar-hall': { facilities: ['Training hall'], hourlyFacility: 'Training hall' },
+  'meeting-room-1': { facilities: ['Meeting room 1'], hourlyFacility: 'Meeting room 1' },
+  'meeting-room-2': { facilities: ['Meeting room 2'], hourlyFacility: 'Meeting room 2' },
+  'open-space': { facilities: ['Open space'], dayRateFacility: 'Open space' },
+}
+
+/** The rate-card rows for one venue, in the Hall Booking listing's own rate table. */
+export function ratesForVenue(slug: string): HallRateLine[] {
+  const facilities = venueRateConfig[slug]?.facilities ?? []
+  return facilities
+    .map((facility) => hallRates.find((h) => h.facility === facility))
+    .filter((line): line is HallRateLine => line !== undefined)
+}

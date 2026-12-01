@@ -157,16 +157,31 @@ export const mainNav: NavItem[] = [
         href: '/hall-booking/training-seminar-hall',
         description: 'Seminar halls and a CAD/CAM training centre',
       },
+      {
+        label: 'Meeting Room 1',
+        href: '/hall-booking/meeting-room-1',
+        description: '10-seat room with a screen and whiteboard',
+      },
+      {
+        label: 'Meeting Room 2',
+        href: '/hall-booking/meeting-room-2',
+        description: '10-seat room with a whiteboard',
+      },
+      {
+        label: 'Open Space',
+        href: '/hall-booking/open-space',
+        description: '1,000 sq ft open display area',
+      },
       { label: 'Book a hall', href: '/hall-booking/book' },
     ],
   },
   // The first six entries are the desktop bar (Header.tsx slices to 6);
   // Events/Careers/Achievements sit ahead of About here so that's the order
   // that shows, rather than their position implying more importance than
-  // Tenders/Contact, which still render in the mobile drawer and footer.
+  // Contact, which still renders in the mobile drawer and footer.
   { label: 'Events', href: '/events' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Achievements', href: '/about#achievements' },
+  { label: 'Achievements', href: '/about/achievements' },
   {
     label: 'About',
     href: '/about',
@@ -176,52 +191,11 @@ export const mainNav: NavItem[] = [
       { label: 'Vision & Mission', href: '/about#vision-mission' },
       { label: "MD's Message", href: '/about#md-message' },
       { label: 'Our Team', href: '/about#team' },
-      { label: 'Board of Directors', href: '/about#board' },
-      { label: 'Our Achievements', href: '/about#achievements' },
+      { label: 'Board of Directors', href: '/about/board-of-directors' },
+      { label: 'Our Achievements', href: '/about/achievements' },
     ],
   },
-  { label: 'Tenders', href: '/tenders' },
   { label: 'Contact', href: '/contact' },
-]
-
-/**
- * Footer: three curated columns.
- * Replaces the unstyled ~28-link WordPress "Pages" widget dump, which exposed
- * both privacy policies and all six orphaned equipment pages.
- */
-export const footerNav: { heading: string; items: NavItem[] }[] = [
-  {
-    heading: 'Services',
-    items: [
-      { label: 'Prototype Production', href: '/services/prototype-production-facility' },
-      { label: 'Rapid Prototyping', href: '/services/rapid-prototyping' },
-      { label: 'Environmental Testing', href: '/services/environmental-testing' },
-      { label: 'Rubber & Polymer Testing', href: '/services/rubber-polymer-testing' },
-      { label: 'Large Bed CMM & Metrology', href: '/services/large-bed-cmm-services' },
-      { label: 'Battery & Cell Testing Lab', href: '/services/battery-cell-testing-lab' },
-      { label: 'Equipment catalogue', href: '/services#equipment' },
-      { label: 'NABL scope', href: '/services/nabl-scope' },
-    ],
-  },
-  {
-    heading: 'Hall Booking',
-    items: [
-      { label: 'Exhibition Centre', href: '/hall-booking/exhibition-centre' },
-      { label: 'Auditorium', href: '/hall-booking/auditorium' },
-      { label: 'Training & Seminar Hall', href: '/hall-booking/training-seminar-hall' },
-      { label: 'Book a hall', href: '/hall-booking/book' },
-      { label: 'Events', href: '/events' },
-    ],
-  },
-  {
-    heading: 'Institute',
-    items: [
-      { label: 'About ACDRI', href: '/about' },
-      { label: 'Tenders', href: '/tenders' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
 ]
 
 export const legalNav: NavItem[] = [

@@ -1,14 +1,30 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { expoTypes, venues } from '@/content/venues'
+import { expoTypes, venues, hallTypeFor } from '@/content/venues'
+import { ratesForVenue } from '@/content/rates'
 import { PageHero, Section } from '@/components/ui/Section'
-import { HallBookingForm } from '@/components/HallBookingForm'
+import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
 import { listHalls } from '@/server/halls'
 
+const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
+  venues
+    .filter((v) => v.bookable)
+    .map((v) => [
+      v.slug,
+      {
+        roomType: v.roomType,
+        hallType: hallTypeFor(v.roomType),
+        summary: v.summary,
+        facilities: v.highlights.map((h) => (h.value ? `${h.label} — ${h.value}` : h.label)),
+        rates: ratesForVenue(v.slug),
+      } satisfies HallBookingInfo,
+    ]),
+)
+
 export const metadata: Metadata = {
-  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall',
+  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall and Meeting Rooms',
   description:
-    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium or Training and Seminar Hall in Chinchwad, Pune. All 12 expo categories bookable.',
+    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium, Training and Seminar Hall, either Meeting Room or the Open Space in Chinchwad, Pune. All 12 expo categories bookable.',
 }
 
 /**
@@ -82,9 +98,10 @@ export default async function BookVenuePage({
       <Section tone="white">
         <h2>Book and pay online</h2>
         <p className="mt-4 text-ink-700">
-          Pick an open date below, pay online, and your booking is confirmed immediately — no
-          waiting for a call back. Two days before and two days after your booked dates are
-          reserved for setup and teardown.
+          Pick open dates below and choose how to pay — in full to confirm immediately, or hold
+          the dates with a tentative "pencil" booking while you decide. For the Exhibition
+          Centre, one setup day before and one teardown day after your event are reserved and
+          shown automatically.
         </p>
         {/* Left-aligned, not `mx-auto` — see the same fix on /contact for why:
             the page runs edge to edge, so a centred wrapper here floats away
@@ -92,6 +109,7 @@ export default async function BookVenuePage({
         <div className="mt-8 max-w-[680px]">
           <HallBookingForm
             halls={halls.map((h) => ({ slug: h.slug, name: h.name }))}
+            hallInfo={hallInfo}
             initialHallSlug={venue}
             initialExpoType={expo}
           />

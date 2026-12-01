@@ -54,3 +54,21 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
   const b = Buffer.from(signature)
   return a.length === b.length && timingSafeEqual(a, b)
 }
+
+/**
+ * Refunds one payment — used when a pencil booking is released by someone
+ * else's full payment (src/server/pencil-bookings.ts). `amount` is rupees,
+ * not paise; omit it for a full refund of that payment.
+ */
+export async function refundPayment(
+  razorpayPaymentId: string,
+  amount: number | undefined,
+  reason: string,
+): Promise<{ id: string }> {
+  const refund = await razorpayClient().payments.refund(razorpayPaymentId, {
+    ...(amount !== undefined ? { amount: Math.round(amount * 100) } : {}),
+    speed: 'normal',
+    notes: { reason },
+  })
+  return { id: refund.id }
+}

@@ -367,13 +367,71 @@ export const boardPortraits: Record<string, ImageRef> = {
 /**
  * Board portraits, keyed by the BOD.pdf-confirmed slug `about/page.tsx` now
  * uses (not by name, since `boardPortraits` above shows what went wrong
- * keying by name the first time). Deliberately empty: the files above were
- * captured under names BOD.pdf since corrected or dropped entirely (CQ-08),
- * so which real director's face is in e.g. `sanjay-kirloskar.jpg` is itself
- * unconfirmed — reusing them under the corrected names would just repeat
- * the original mis-pairing risk with new labels. Add an entry here, keyed
- * by the member's `slug` from the `board` array, once a confirmed photo
- * exists at `/public/images/about/board/<slug>.jpg` — the page falls back
- * to an initials placeholder for anyone not listed here.
+ * keying by name the first time).
+ *
+ * Eight of the ten current directors are wired in here because the live
+ * site's photo can be matched to the same real person with confidence —
+ * either the filename names them directly (Girbane, Gadgil, Jindal, Bhirud)
+ * or the photo sits alone against that one heading with no other candidate
+ * (Suryawanshi, Lonkar, Karandikar), and Mathai's is a spelling fix
+ * ("Regi" → "Reji"), not a different person.
+ *
+ * `arvind-goel` and `sandeep-rokade` are deliberately NOT here. BOD.pdf
+ * corrected those two board seats from the live site's "Sanjay Kirloskar"
+ * and "S. G. Rajput" — a rotating government/chamber post whose holder
+ * changed, not a typo — so the live site's photos for those two names are
+ * real photos of the *previous* office-holders, not of Goel or Rokade. Using
+ * them would put the wrong real person's face under the current director's
+ * name. They fall back to the initials placeholder until ACDRI supplies a
+ * photo of the actual current holder.
  */
-export const boardPhotos: Partial<Record<string, ImageRef>> = {}
+export const boardPhotos: Partial<Record<string, ImageRef>> = {
+  'vijay-suryawanshi': {
+    src: '/images/about/board/vijay-suryawanshi.jpg',
+    alt: 'Dr. Vijay Suryawanshi (IAS)',
+    width: 800,
+    height: 1000,
+  },
+  'prashant-girbane': {
+    src: '/images/about/board/prashant-girbane.jpg',
+    alt: 'Mr. Prashant Girbane',
+    width: 335,
+    height: 380,
+  },
+  'deepak-karandikar': {
+    src: '/images/about/board/deepak-karandikar.jpg',
+    alt: 'Mr. Deepak Karandikar',
+    width: 200,
+    height: 200,
+  },
+  'reji-mathai': {
+    src: '/images/about/board/regi-mathai.jpg',
+    alt: 'Dr. Reji Mathai',
+    width: 1024,
+    height: 682,
+  },
+  'shrikrishna-gadgil': {
+    src: '/images/about/board/shrikrishna-gadgil.jpg',
+    alt: 'Mr. Shrikrishna Gadgil',
+    width: 207,
+    height: 264,
+  },
+  'manoj-lonkar': {
+    src: '/images/about/board/manoj-lonkar.jpeg',
+    alt: 'Mr. Manoj Lonkar',
+    width: 1128,
+    height: 1318,
+  },
+  'sunil-bhirud': {
+    src: '/images/about/board/sunil-bhirud.jpg',
+    alt: 'Prof. Sunil Bhirud',
+    width: 209,
+    height: 300,
+  },
+  'ak-jindal': {
+    src: '/images/about/board/ak-jindal.jpg',
+    alt: 'Dr. A. K. Jindal',
+    width: 335,
+    height: 380,
+  },
+}

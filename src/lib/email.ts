@@ -170,7 +170,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
         '',
         `Hall:    ${booking.hallSlug}`,
         `Date:    ${booking.date}`,
-        `Amount:  ₹${booking.amount.toLocaleString('en-IN')}`,
+        `Amount:  ₹${booking.amount.toLocaleString('en-IN')} (₹${booking.subtotal.toLocaleString('en-IN')} + GST ₹${booking.gstAmount.toLocaleString('en-IN')})`,
         `Company: ${booking.company.name}`,
         '',
         'Keep this reference for any follow-up. For changes, call +91 20 6633 3700.',
@@ -188,7 +188,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
               `Reference: ${booking.referenceCode}`,
               `Hall:      ${booking.hallSlug}`,
               `Date:      ${booking.date}`,
-              `Amount:    ₹${booking.amount.toLocaleString('en-IN')}`,
+              `Amount:    ₹${booking.amount.toLocaleString('en-IN')} (₹${booking.subtotal.toLocaleString('en-IN')} + GST ₹${booking.gstAmount.toLocaleString('en-IN')})`,
               `Company:   ${booking.company.name}${booking.company.gstin ? ` (GSTIN ${booking.company.gstin})` : ''}`,
               `Contact:   ${booking.contact.name} · ${booking.contact.email} · ${booking.contact.phone}`,
               `Event:     ${booking.event.name}`,
@@ -201,6 +201,94 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
         ]
       : []),
   ])
+}
+
+export async function sendPencilConfirmation(booking: Booking): Promise<void> {
+  await deliver({
+    to: booking.contact.email,
+    subject: `Tentative booking held — ${booking.referenceCode}`,
+    text: [
+      `Dear ${booking.contact.name},`,
+      '',
+      `Your hall booking is held as a tentative ("pencil") booking. Reference: ${booking.referenceCode}.`,
+      '',
+      `Hall:     ${booking.hallSlug}`,
+      `Dates:    ${booking.blockedStartDate} to ${booking.blockedEndDate}`,
+      `Paid:     ₹${booking.amountPaid.toLocaleString('en-IN')} of ₹${booking.totalAmount.toLocaleString('en-IN')}`,
+      booking.pencilExpiresAt
+        ? `Deadline: pay the balance by ${new Date(booking.pencilExpiresAt).toLocaleString('en-IN')}, or this hold is released.`
+        : '',
+      '',
+      'This is a tentative booking. If someone else pays in full before you complete payment, your booking will be released and any amount you paid refunded.',
+      '',
+      'Auto Cluster Development and Research Institute',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  })
+}
+
+export async function sendPencilReleased(booking: Booking): Promise<void> {
+  await deliver({
+    to: booking.contact.email,
+    subject: `Your tentative booking was released — ${booking.referenceCode}`,
+    text: [
+      `Dear ${booking.contact.name},`,
+      '',
+      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has been released — another customer paid in full for those dates first.`,
+      '',
+      booking.amountPaid > 0
+        ? `A refund of ₹${booking.amountPaid.toLocaleString('en-IN')} is being processed to your original payment method.`
+        : 'You had not made any payment on this hold, so there is nothing to refund.',
+      '',
+      'Call +91 20 6633 3700 if you would like to check other available dates.',
+      '',
+      'Auto Cluster Development and Research Institute',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  })
+}
+
+export async function sendPencilExpiring(booking: Booking): Promise<void> {
+  await deliver({
+    to: booking.contact.email,
+    subject: `Your tentative booking has expired — ${booking.referenceCode}`,
+    text: [
+      `Dear ${booking.contact.name},`,
+      '',
+      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has expired without full payment and the dates are now released.`,
+      '',
+      booking.amountPaid > 0
+        ? `A refund of ₹${booking.amountPaid.toLocaleString('en-IN')} is being processed to your original payment method.`
+        : 'No payment had been made on this hold, so there is nothing to refund.',
+      '',
+      'Call +91 20 6633 3700 if you would like to check other available dates.',
+      '',
+      'Auto Cluster Development and Research Institute',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  })
+}
+
+export async function sendBalanceReminder(booking: Booking): Promise<void> {
+  await deliver({
+    to: booking.contact.email,
+    subject: `Balance due on your tentative booking — ${booking.referenceCode}`,
+    text: [
+      `Dear ${booking.contact.name},`,
+      '',
+      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has a balance of ₹${(booking.totalAmount - booking.amountPaid).toLocaleString('en-IN')} due.`,
+      booking.pencilExpiresAt
+        ? `Pay by ${new Date(booking.pencilExpiresAt).toLocaleString('en-IN')} or this hold will be released.`
+        : '',
+      '',
+      'Auto Cluster Development and Research Institute',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  })
 }
 
 /** "Automatic follow-up nudge if an enquiry sits untouched for 48 hours" — sent to the team that owns it, not the enquirer. */

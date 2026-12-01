@@ -1,50 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { site } from '@/content/site'
-import { aboutPhotos, badges, boardPhotos } from '@/content/images'
+import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
-import { testimonials } from '@/content/testimonials'
 
 export const metadata: Metadata = {
   title: 'About ACDRI — Government-Promoted Automotive Cluster Institute in Pune',
   description:
     'Auto Cluster Development and Research Institute, established under the IIUS scheme of DIPP, Ministry of Commerce and Industry, with the initiative of MCCIA and support from PCMC and the Government of Maharashtra.',
-}
-
-// Roster and designations per ACDRI's own "BOD.pdf" — the prior list (carried
-// over from the old WordPress site) misnamed two directors (Sanjay Kirloskar,
-// S. G. Rajput) and misspelled a third (Regi → Reji Mathai).
-//
-// `slug` is where a real photo will go, once supplied: drop it in at
-// `/public/images/about/board/<slug>.jpg` and set `photo: boardPhotos[slug]`
-// below (see images.ts). Until then every member renders the same initials
-// placeholder rather than guessing a pairing — CQ-08's original problem was
-// exactly a photo matched to the wrong name.
-const board = [
-  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: 'Chairman — Commissioner, PCMC' },
-  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
-  { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
-  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
-  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner, PCMC' },
-  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Joint Director of Industries, Pune Region' },
-  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director, COEP' },
-  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director, Advisory, Tata AutoComp Systems' },
-  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President, MCCIA — Chairman, Tata AutoComp Systems' },
-]
-
-/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder avatar. */
-function initials(name: string): string {
-  return name
-    .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
-    .split(/\s+/)
-    .filter((w) => /^[A-Z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
 }
 
 export default function AboutPage() {
@@ -249,59 +215,40 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section id="board">
-        <h2>Board of directors</h2>
-        <ul className="mt-6 tile-grid gap-4 list-none m-0 p-0">
-          {board.map((member) => {
-            const photo = boardPhotos[member.slug]
-            return (
-              <li key={member.slug} className="border border-rule rounded-md bg-white p-5">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-paper-2">
-                  {photo ? (
-                    <Image src={photo.src} alt="" fill sizes="64px" className="object-cover" />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center font-display text-[18px] font-semibold text-ink-400">
-                      {initials(member.name)}
-                    </span>
-                  )}
-                </div>
-                <span className="block mt-3 font-display font-semibold text-[16px] text-ink-900">
-                  {member.name}
-                </span>
-                <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
-                  {member.role}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        <BuildNote question="CQ-08">
-          Photographs pending from ACDRI — each director currently shows an initials
-          placeholder rather than a guessed likeness. Add a file at
-          /public/images/about/board/&lt;slug&gt;.jpg and an entry in boardPhotos (images.ts)
-          once confirmed.
-        </BuildNote>
-      </Section>
-
-      {/* Moved here from the retired Life at Auto Cluster section — it was
-          one of five announcement sub-pages there, all still "awaiting
-          capture" placeholders, and this is the only one with a home now. */}
-      <Section id="achievements" tone="white">
-        <h2 className="text-[22px]">What our customers say</h2>
-        <p className="mt-4 text-ink-700 max-w-[66ch]">
-          Feedback from the companies, institutes and exhibitors who have used our facilities.
-        </p>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
-          {testimonials.map((t) => (
-            <li key={`${t.name}-${t.company}`} className="border border-rule rounded-md bg-paper-2 p-5 flex flex-col">
-              <p className="text-[14.5px] leading-relaxed text-ink-700 m-0 grow">“{t.quote}”</p>
-              <div className="mt-4 pt-3 border-t border-rule">
-                <span className="block text-[13.5px] font-semibold text-ink-900">{t.name}</span>
-                {t.role && <span className="block text-[12px] text-ink-500">{t.role}</span>}
-                <span className="block text-[12px] text-ink-500">{t.company}</span>
-              </div>
-            </li>
-          ))}
+      {/* Board of directors and Achievements each moved to their own page —
+          this card just signposts them from here instead of repeating
+          their content in-page. */}
+      <Section tone="white">
+        <h2>More about ACDRI</h2>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Board of directors
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              The governing board overseeing ACDRI, drawn from government, industry and
+              academia.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/board-of-directors" variant="secondary" size="sm">
+                View the board
+              </ButtonLink>
+            </div>
+          </li>
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Achievements
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              Feedback from the companies, institutes and exhibitors who have used our
+              facilities.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/achievements" variant="secondary" size="sm">
+                View achievements
+              </ButtonLink>
+            </div>
+          </li>
         </ul>
       </Section>
     </>

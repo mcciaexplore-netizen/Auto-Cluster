@@ -9,7 +9,6 @@ import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
-import { HeroVideoIntro } from '@/components/HeroVideoIntro'
 import styles from './home.module.css'
 
 /**
@@ -35,7 +34,6 @@ export default function HomePage() {
           dead band of extra height below it (worse the taller the
           viewport, since the floor is viewport-relative and the content
           isn't) before the next section began. */}
-      <HeroVideoIntro>
       <div className={`${styles.home} bg-white flex flex-col`}>
         <Container className="w-full py-8 lg:py-10 flex-1">
           {/* Two columns on request: copy on the left, the collage on the
@@ -169,7 +167,6 @@ export default function HomePage() {
           </Reveal>
         </Container>
       </div>
-      </HeroVideoIntro>
 
       {/* ---------------------------------------------------------------- */}
       {/* Facilities                                                        */}

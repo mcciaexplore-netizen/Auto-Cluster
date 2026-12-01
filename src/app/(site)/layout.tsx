@@ -1,6 +1,5 @@
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { ContactBar } from '@/components/layout/ContactBar'
 import { site } from '@/content/site'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -40,9 +39,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="content">{children}</main>
 
       <Footer />
-
-      {/* Last thing on the page, below the footer. */}
-      <ContactBar />
 
       <script
         type="application/ld+json"

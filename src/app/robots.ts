@@ -9,8 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // The vendor area is authenticated and has nothing to index.
-        disallow: ['/api/', '/tenders/portal'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: `${base}/sitemap.xml`,

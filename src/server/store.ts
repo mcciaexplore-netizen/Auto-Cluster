@@ -19,7 +19,10 @@ import path from 'node:path'
  * single-instance deploy; not a substitute for Postgres at scale.
  */
 
-const DATA_DIR = path.join(process.cwd(), '.data', 'db')
+// Overridable so tests (vitest.config.ts) can point each test file at its own
+// isolated temp directory instead of the real dev store or the running dev
+// server's — never set outside of tests.
+const DATA_DIR = process.env.TEST_DATA_DIR || path.join(process.cwd(), '.data', 'db')
 
 const locks = new Map<string, Promise<unknown>>()
 
@@ -93,6 +96,27 @@ export async function insert<T extends Stamped>(
     const records = await readAll<T>(collection)
     const now = new Date().toISOString()
     const record = { ...data, id: randomUUID(), createdAt: now, updatedAt: now } as T
+    records.push(record)
+    await writeAll(collection, records)
+    return record
+  })
+}
+
+/**
+ * Like `insert`, but with a caller-chosen id — for the rare case where
+ * another record (a `Slot` row's `bookingId`, say) must be written in the
+ * same atomic step as this one and needs to know the id up front, rather
+ * than in a second round-trip after `insert` hands back a random one.
+ */
+export async function insertWithId<T extends Stamped>(
+  collection: string,
+  id: string,
+  data: Omit<T, keyof Stamped>,
+): Promise<T> {
+  return withLock(collection, async () => {
+    const records = await readAll<T>(collection)
+    const now = new Date().toISOString()
+    const record = { ...data, id, createdAt: now, updatedAt: now } as T
     records.push(record)
     await writeAll(collection, records)
     return record

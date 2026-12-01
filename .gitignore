@@ -25,3 +25,6 @@ yarn-error.log*
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Raw source footage (hundreds of MB) — only the re-encoded public/videos/hero.mp4 is deployed.
+/DATA FOR WEBSITE DEVELOPMENT/*.mp4

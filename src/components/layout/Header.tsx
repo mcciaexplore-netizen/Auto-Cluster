@@ -41,8 +41,9 @@ const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? []
   facilityHeroImages[slugFromHref(c.href)],
 ).filter((item) => item.image)
 
-/* Only the three venues with their own photograph; Book a venue and Rate
-   card are actions, not spaces, and were never photographed as one. */
+/* Every bookable space, not filtered down to only the photographed ones —
+   unlike servicesMegaItems. Meeting Room 1/2 and Open Space have no
+   photograph yet and render without one, same as "Book a hall" always has. */
 const venuesMegaItems: MegaItem[] = buildMegaItems(venuesNav?.children ?? [], (c) =>
   venuePhotos[slugFromHref(c.href)],
 )
@@ -74,11 +75,7 @@ export function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   return (
-    /* The contact strip that used to sit above this now closes the page,
-       below the footer — see components/layout/ContactBar.tsx. */
-    <header
-      className="sticky top-0 z-50 bg-white text-ink-700 transition-[background-color,backdrop-filter] duration-300 [html.hero-intro_&]:bg-white/15 [html.hero-intro_&]:backdrop-blur-xl [html.hero-intro_&]:shadow-none"
-    >
+    <header className="sticky top-0 z-50 bg-white text-ink-700">
       <Container className="flex items-center gap-6 py-3.5">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           {/* The masthead sits in a sticky bar on every page, so it is the

@@ -65,6 +65,8 @@ export async function POST(request: Request) {
       bookingId: booking.id,
       referenceCode: booking.referenceCode,
       razorpayOrderId,
+      subtotal: booking.subtotal,
+      gstAmount: booking.gstAmount,
       amount,
       keyId,
     })

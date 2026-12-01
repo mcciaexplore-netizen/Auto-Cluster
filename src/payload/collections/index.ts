@@ -118,67 +118,6 @@ export const ExpoTypes: CollectionConfig = {
 }
 
 // ---------------------------------------------------------------------------
-// Tenders — public list. Login only to submit.
-// ---------------------------------------------------------------------------
-export const Tenders: CollectionConfig = {
-  slug: 'tenders',
-  admin: { useAsTitle: 'title', defaultColumns: ['refNo', 'title', 'closingDate', 'status'], group: 'Procurement' },
-  // Notices are always publicly viewable. For a body promoted by the Ministry
-  // of Commerce and Industry, a login wall on tender notices inverts the
-  // normal expectation.
-  access: { read: () => true },
-  fields: [
-    { name: 'refNo', type: 'text', required: true, unique: true, index: true },
-    { name: 'title', type: 'text', required: true },
-    { name: 'description', type: 'richText' },
-    {
-      name: 'category',
-      type: 'select',
-      options: [
-        { label: 'Works', value: 'works' },
-        { label: 'Goods', value: 'goods' },
-        { label: 'Services', value: 'services' },
-      ],
-    },
-    {
-      type: 'row',
-      fields: [
-        { name: 'publishedDate', type: 'date', required: true },
-        { name: 'closingDate', type: 'date', required: true },
-        { name: 'emdAmount', type: 'number' },
-      ],
-    },
-    {
-      name: 'documents',
-      type: 'upload',
-      relationTo: 'media',
-      hasMany: true,
-      admin: { description: 'Public. No account required to download.' },
-    },
-    {
-      name: 'status',
-      type: 'select',
-      required: true,
-      defaultValue: 'open',
-      options: [
-        { label: 'Open', value: 'open' },
-        { label: 'Closing soon', value: 'closing-soon' },
-        { label: 'Closed', value: 'closed' },
-      ],
-    },
-    {
-      name: 'contactPerson',
-      type: 'group',
-      fields: [
-        { name: 'name', type: 'text' },
-        { name: 'email', type: 'email' },
-        { name: 'phone', type: 'text' },
-      ],
-    },
-  ],
-}
-
-// ---------------------------------------------------------------------------
 // Enquiries & bookings — everything is stored, not just emailed. This gives
 // ACDRI an enquiry history they have never had.
 // ---------------------------------------------------------------------------
@@ -214,7 +153,6 @@ export const Enquiries: CollectionConfig = {
         { label: 'Prototyping', value: 'prototyping' },
         { label: 'Venue hire', value: 'venue' },
         { label: 'Careers', value: 'careers' },
-        { label: 'Tenders', value: 'tenders' },
         { label: 'General', value: 'general' },
       ],
     },
@@ -435,7 +373,6 @@ export const collections: CollectionConfig[] = [
   Venues,
   ExpoTypes,
   Events,
-  Tenders,
   Enquiries,
   Bookings,
   Team,

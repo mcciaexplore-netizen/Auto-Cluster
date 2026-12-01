@@ -43,6 +43,7 @@ export const venues: Venue[] = [
     h1: 'Exhibition Centre in Pune',
     h2: 'Exhibition halls for engineering, consumer and trade shows',
     bookable: true,
+    roomType: 'Exhibition Hall',
     summary:
       'Two permanent air-conditioned halls totalling 3,000 sq m, plus a 1,000 sq m open display area.',
     intro: [
@@ -82,6 +83,7 @@ export const venues: Venue[] = [
     h1: 'Auditorium for industrial events',
     h2: 'Seated, air-conditioned auditorium with stage and VIP room',
     bookable: true,
+    roomType: 'Auditorium',
     summary:
       'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
     intro: [
@@ -142,6 +144,7 @@ export const venues: Venue[] = [
     h1: 'Training and Seminar Halls in Pune',
     h2: 'Seminar rooms and a CAD/CAM training centre',
     bookable: true,
+    roomType: 'Training Hall',
     summary:
       'A 50-person training hall with AC, podium, mic and projector, for industry events, alongside a CAD/CAM training centre.',
     intro: [
@@ -182,8 +185,83 @@ export const venues: Venue[] = [
       { label: 'Podium, mic and projector' },
     ],
   },
+
+  {
+    slug: 'meeting-room-1',
+    name: 'Meeting Room 1',
+    navLabel: 'Meeting Room 1',
+    h1: 'Meeting Room 1 in Pune',
+    h2: 'Small air-conditioned meeting room with a screen and whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-seat air-conditioned meeting room with a screen and whiteboard.',
+    intro: [
+      'Meeting Room 1 is one of two smaller rooms at Auto Cluster for internal meetings, client discussions and small workshops, alongside the larger Training and Seminar Hall.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Air conditioning', value: 'Yes' },
+      { label: 'Facilities', value: 'Screen, whiteboard' },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Air conditioned' },
+      { label: 'Screen and whiteboard' },
+    ],
+  },
+
+  {
+    slug: 'meeting-room-2',
+    name: 'Meeting Room 2',
+    navLabel: 'Meeting Room 2',
+    h1: 'Meeting Room 2 in Pune',
+    h2: 'Small air-conditioned meeting room with a whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-seat air-conditioned meeting room with a whiteboard.',
+    intro: [
+      'Meeting Room 2 is the second of Auto Cluster\'s two smaller rooms, for internal meetings, client discussions and small workshops.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Air conditioning', value: 'Yes' },
+      { label: 'Facilities', value: 'Whiteboard' },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Air conditioned' },
+      { label: 'Whiteboard' },
+    ],
+  },
+
+  {
+    slug: 'open-space',
+    name: 'Open Space',
+    navLabel: 'Open Space',
+    h1: 'Open Space in Pune',
+    h2: 'Outdoor display and event area alongside the Exhibition Centre',
+    bookable: true,
+    roomType: 'Open Space',
+    summary: 'A 1,000 sq ft open display area, bookable on its own or alongside Hall A / Hall B.',
+    intro: [
+      'The Open Space is the same open display area attached to the Exhibition Centre, bookable as its own facility for smaller displays, stalls or outdoor event elements that don\'t need a full hall.',
+    ],
+    specs: [{ label: 'Area', value: '1,000 sq ft', unit: 'approx.' }],
+    highlights: [{ label: 'Area', value: '1,000 sq ft' }],
+  },
 ]
 
 export function getVenue(slug: string): Venue | undefined {
   return venues.find((v) => v.slug === slug)
+}
+
+/**
+ * Pencil-booking's pre/post (setup/teardown) day blocking applies only to
+ * exhibition-type halls — never to a hall type the customer picks. The only
+ * `roomType` that maps to 'exhibition' today is Exhibition Centre itself;
+ * every other room type (Auditorium, Training Hall, Meeting Room, Open
+ * Space) is 'standard' and never gets extra blocked days.
+ */
+export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standard' {
+  return roomType === 'Exhibition Hall' ? 'exhibition' : 'standard'
 }

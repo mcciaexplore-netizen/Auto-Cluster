@@ -22,6 +22,7 @@ const STATUS_LABEL: Record<DayAvailability['status'], string> = {
   available: 'Open',
   blocked: 'Blocked',
   held: 'Held (payment pending)',
+  pencilled: 'Pencilled (tentative)',
   booked: 'Booked',
 }
 

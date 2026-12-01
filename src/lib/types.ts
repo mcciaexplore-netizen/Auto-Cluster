@@ -142,6 +142,9 @@ export interface TestMethod {
  */
 export type CatalogItem = (Facility & { kind: 'facility' }) | (Equipment & { kind: 'equipment' })
 
+/** Groups the bookable spaces for the Hall Booking listing's room-type filter. */
+export type RoomType = 'Exhibition Hall' | 'Auditorium' | 'Training Hall' | 'Meeting Room' | 'Open Space'
+
 export interface Venue {
   slug: string
   name: string
@@ -153,6 +156,7 @@ export interface Venue {
   specs: Spec[]
   highlights: { label: string; value?: string }[]
   bookable: boolean
+  roomType: RoomType
   expoTypes?: string[]
 }
 
@@ -163,5 +167,4 @@ export type EnquiryDepartment =
   | 'venue'
   | 'training'
   | 'careers'
-  | 'tenders'
   | 'general'
