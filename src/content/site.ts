@@ -67,6 +67,7 @@ export const site = {
 
   accreditation: {
     nabl: 'NABL ISO/IEC 17025:2017',
+    nablCertificate: 'NABLT0926MH19496',
     iso: 'ISO 9001:2015',
   },
 
@@ -156,21 +157,6 @@ export const mainNav: NavItem[] = [
         label: 'Training & Seminar Hall',
         href: '/hall-booking/training-seminar-hall',
         description: 'Seminar halls and a CAD/CAM training centre',
-      },
-      {
-        label: 'Meeting Room 1',
-        href: '/hall-booking/meeting-room-1',
-        description: '10-seat room with a screen and whiteboard',
-      },
-      {
-        label: 'Meeting Room 2',
-        href: '/hall-booking/meeting-room-2',
-        description: '10-seat room with a whiteboard',
-      },
-      {
-        label: 'Open Space',
-        href: '/hall-booking/open-space',
-        description: '1,000 sq ft open display area',
       },
       { label: 'Book a hall', href: '/hall-booking/book' },
     ],
@@ -267,7 +253,7 @@ export const credentials = [
   {
     key: 'Industries & MSMEs Served',
     value: '5000+',
-    note: 'Businesses supported through our facilities and services',
+    note: 'Businesses supported through our services',
     source: 'Provided by ACDRI',
     countUp: true,
   },

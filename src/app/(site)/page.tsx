@@ -132,15 +132,15 @@ export default function HomePage() {
           <Reveal
             as="ul"
             stagger
-            className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
+            className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
           >
             {promoters.map((p) => (
-              <li key={p.caption}>
+              <li key={p.caption} className="min-w-0 h-full">
                 <a
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col items-center gap-3 rounded-lg border border-rule p-4 lg:px-2 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-lg border border-rule p-4 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
                 >
                   <Image
                     src={p.src}
@@ -148,17 +148,10 @@ export default function HomePage() {
                     width={p.width}
                     height={p.height}
                     style={{ aspectRatio: `${p.width} / ${p.height}` }}
-                    className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="h-16 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                  <hr className="w-full border-rule" />
-                  {/* `lg:whitespace-nowrap` + a touch smaller at `lg`: at 4
-                      columns the longest caption ("Mahratta Chamber of
-                      Commerce, Industries and Agriculture") was wrapping to
-                      two lines even though the card had the width for it at
-                      13px — this keeps every caption on one line at `lg`
-                      without changing the wrap-as-needed behaviour below it,
-                      where the cards are much narrower (2-up). */}
-                  <span className="text-[13px] lg:text-[12px] font-bold leading-snug text-ink-700 lg:whitespace-nowrap">
+                  <hr className="w-full shrink-0 border-rule" />
+                  <span className="my-auto text-[13px] font-bold leading-snug text-ink-700 text-balance">
                     {p.caption}
                   </span>
                 </a>
@@ -169,12 +162,12 @@ export default function HomePage() {
       </div>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Facilities                                                        */}
+      {/* Services                                                          */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="glow" border={false} compact>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2>Auto Cluster facilities</h2>
+            <h2>Auto Cluster services</h2>
             <p className="mt-4 text-ink-700 max-w-[66ch]">
               Auto Cluster provides its expertise to MSMEs looking for cost-effective
               infrastructure support and help with innovation. We ensure that products are
@@ -185,7 +178,7 @@ export default function HomePage() {
             href="/services"
             className="shrink-0 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
           >
-            View all facilities →
+            View all services →
           </Link>
         </div>
 
@@ -246,7 +239,7 @@ export default function HomePage() {
       {/* Hall Booking                                                      */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="white" compact>
-        <h2>Auto Cluster hall booking</h2>
+        <h2>Auto Cluster Hall Booking</h2>
         <p className="mt-4 text-ink-700">
           Creating infrastructural support to promote innovation and collective learning.
           Our halls are designed to meet international standards, and have hosted more

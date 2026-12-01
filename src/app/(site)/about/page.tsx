@@ -92,8 +92,8 @@ export default function AboutPage() {
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
                 Certified by TÜV SÜD South Asia for the provision and management of engineering
-                services and facilities — development, inspection and testing, training
-                facilities, auditorium and exhibition centres.
+                services — development, inspection and testing, training
+                services, auditorium and exhibition centres.
               </p>
             </div>
           </li>
@@ -155,7 +155,7 @@ export default function AboutPage() {
             <p className="text-ink-700">
               We commit to providing MSMEs and the automotive and engineering industries
               with prototype development, testing, skill development, training and
-              exhibition centre facilities that meet applicable requirements with consistent
+              exhibition centre services that meet applicable requirements with consistent
               quality, confidentiality and reliability — achieved by working as a team, using
               best practices, and continually improving for our customers' satisfaction.
             </p>
@@ -241,7 +241,7 @@ export default function AboutPage() {
             </span>
             <p className="mt-2 text-[14px] text-ink-500">
               Feedback from the companies, institutes and exhibitors who have used our
-              facilities.
+              services.
             </p>
             <div className="mt-4">
               <ButtonLink href="/about/achievements" variant="secondary" size="sm">

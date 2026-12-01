@@ -161,6 +161,7 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
   if (input.paymentChoice === 'full') {
     throw new Error('createPencilBooking only handles "later"/"part" — use createFullPaymentBooking for full payment.')
   }
+  const keyId = input.paymentChoice === 'part' ? publicKeyId() : null
 
   assertValidRange(hall, input.eventStartDate, input.eventEndDate)
   const subtotal = computeSubtotal(hall, input.eventStartDate, input.eventEndDate, input.tierHours)
@@ -298,7 +299,7 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
     booking: updated ?? booking,
     razorpayOrderId: order.id,
     amount: depositAmount,
-    keyId: publicKeyId(),
+    keyId,
   }
 }
 
@@ -317,6 +318,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
   if (input.paymentChoice !== 'full') {
     throw new Error('createFullPaymentBooking only handles "full" — use createPencilBooking for later/part.')
   }
+  const keyId = publicKeyId()
 
   assertValidRange(hall, input.eventStartDate, input.eventEndDate)
   const subtotal = computeSubtotal(hall, input.eventStartDate, input.eventEndDate, input.tierHours)
@@ -421,7 +423,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
     booking: updated ?? booking,
     razorpayOrderId: order.id,
     amount: total,
-    keyId: publicKeyId(),
+    keyId,
   }
 }
 
@@ -429,6 +431,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
 export async function createBalancePaymentOrder(
   bookingId: string,
 ): Promise<{ booking: Booking; razorpayOrderId: string; amount: number; keyId: string }> {
+  const keyId = publicKeyId()
   const booking = await findById<Booking>(BOOKINGS_COLLECTION, bookingId)
   if (!booking || booking.status !== 'pencil') {
     throw new SlotUnavailableError()
@@ -449,7 +452,7 @@ export async function createBalancePaymentOrder(
   })
   const final = await update<Booking>(BOOKINGS_COLLECTION, bookingId, { razorpayOrderId: order.id })
 
-  return { booking: final ?? updated ?? booking, razorpayOrderId: order.id, amount: balance, keyId: publicKeyId() }
+  return { booking: final ?? updated ?? booking, razorpayOrderId: order.id, amount: balance, keyId }
 }
 
 /**

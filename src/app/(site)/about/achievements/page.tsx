@@ -5,7 +5,7 @@ import { testimonials } from '@/content/testimonials'
 export const metadata: Metadata = {
   title: 'Achievements — ACDRI',
   description:
-    'Feedback from the companies, institutes and exhibitors who have used Auto Cluster’s facilities.',
+    'Feedback from the companies, institutes and exhibitors who have used Auto Cluster’s services.',
 }
 
 /**
@@ -21,7 +21,7 @@ export default function AchievementsPage() {
       <PageHero
         eyebrow="About the institute"
         title="Achievements"
-        subtitle="Feedback from the companies, institutes and exhibitors who have used our facilities."
+        subtitle="Feedback from the companies, institutes and exhibitors who have used our services."
       />
 
       <Section tone="white">

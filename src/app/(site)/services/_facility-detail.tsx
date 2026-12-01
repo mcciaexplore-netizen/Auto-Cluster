@@ -5,7 +5,7 @@ import { site } from '@/content/site'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
-import { StandardList } from '@/components/ui/SpecTable'
+import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
 import { cn } from '@/lib/cn'
@@ -36,7 +36,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
     <>
       <div className={enhanced ? styles.hero : undefined}>
         <PageHero
-          eyebrow={facility.isAccredited ? site.accreditation.nabl : 'Facility'}
+          eyebrow={facility.isAccredited ? site.accreditation.nabl : 'Service'}
           title={facility.h1}
           subtitle={facility.h2}
           image={facilityHeroImages[facility.slug]}
@@ -195,9 +195,27 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {standards.length > 0 && (
         <Section>
-          <h2>Standards we test to</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2>Standards we test to</h2>
+            <p className="text-[13.5px] text-ink-500 m-0 max-w-none">
+              {standards.length} {standards.length === 1 ? 'standard' : 'standards'} on record
+              {facility.isAccredited && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <span className="font-mono text-[12px] text-brand-700">
+                    {site.accreditation.nabl} ({site.accreditation.nablCertificate})
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
           <div className="mt-5">
-            <StandardList standards={standards} />
+            {standards.length > 6 ? (
+              <GroupedStandardList standards={standards} />
+            ) : (
+              <StandardList standards={standards} />
+            )}
           </div>
           <BuildNote question="CQ-53">
             Twenty of the thirty machine records carry no standards in the source material.

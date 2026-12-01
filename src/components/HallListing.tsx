@@ -145,36 +145,44 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
           </div>
 
           {facilities.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 list-none m-0 p-0">
               {facilities.map((f) => (
-                <span
+                <li
                   key={f.label}
-                  className="font-mono text-[11px] text-ink-700 border border-rule rounded-full px-3 py-1"
+                  className="flex items-baseline gap-2 text-[13px] text-ink-600"
                 >
+                  <span aria-hidden="true" className="text-brand-600">·</span>
                   {f.value ? `${f.label} — ${f.value}` : f.label}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
           {rates.length > 0 && (
             <div className="border-t border-rule pt-4">
-              <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400">
-                Rates (GST additional)
-              </span>
-              <div className={cn('mt-3 grid gap-4', rates.length > 1 && 'sm:grid-cols-2')}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h4 className="m-0 text-[14px] font-semibold text-ink-900">Rates</h4>
+                <span className="text-[12px] text-ink-500">GST additional</span>
+              </div>
+              <div
+                className={cn(
+                  'mt-3 grid gap-x-6 gap-y-4',
+                  rates.length > 1 && 'sm:grid-cols-2',
+                  rates.length > 2 && 'xl:grid-cols-3',
+                )}
+              >
                 {rates.map((line) => (
                   <div key={line.facility}>
                     {rates.length > 1 && (
-                      <span className="block text-[13px] font-semibold text-ink-900 mb-1.5">
+                      <span className="block text-[14px] font-semibold text-ink-900 mb-1.5">
                         {line.facility}
                       </span>
                     )}
                     <ul className="flex flex-col gap-1 list-none m-0 p-0">
                       {line.tiers.map((t) => (
-                        <li key={t.label} className="flex items-baseline justify-between text-[13.5px]">
-                          <span className="text-ink-700">{t.label}</span>
-                          <span className="font-semibold tabular-nums">{formatRupees(t.rate)}</span>
+                        <li key={t.label} className="flex items-baseline justify-between gap-4 text-[13.5px]">
+                          <span className="min-w-0 text-ink-600">{t.label}</span>
+                          <span className="shrink-0 font-semibold tabular-nums text-ink-900">{formatRupees(t.rate)}</span>
                         </li>
                       ))}
                     </ul>

@@ -8,6 +8,7 @@ import {
   InvalidDateRangeError,
   PastDateError,
 } from '@/server/pencil-bookings'
+import { RazorpayNotConfiguredError } from '@/server/razorpay'
 
 /**
  * POST /api/hall-booking/pencil-order
@@ -85,6 +86,12 @@ export async function POST(request: Request) {
       blockedEndDate: result.booking.blockedEndDate,
     })
   } catch (error) {
+    if (error instanceof RazorpayNotConfiguredError) {
+      return NextResponse.json(
+        { message: 'Online payment is not configured. Choose Pay Later or contact us to book.' },
+        { status: 503 },
+      )
+    }
     if (
       error instanceof SlotUnavailableError ||
       error instanceof HallNotBookableError ||

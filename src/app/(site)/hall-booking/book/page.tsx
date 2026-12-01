@@ -22,9 +22,9 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
 )
 
 export const metadata: Metadata = {
-  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall and Meeting Rooms',
+  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall',
   description:
-    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium, Training and Seminar Hall, either Meeting Room or the Open Space in Chinchwad, Pune. All 12 expo categories bookable.',
+    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium or Training and Seminar Hall in Chinchwad, Pune. All 12 expo categories bookable.',
 }
 
 /**

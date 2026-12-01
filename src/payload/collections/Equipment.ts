@@ -149,20 +149,5 @@ export const Equipment: CollectionConfig = {
       ],
     },
 
-    {
-      name: 'rate',
-      type: 'group',
-      admin: { description: 'Indicative rate from the core operation rate card.' },
-      fields: [
-        {
-          type: 'row',
-          fields: [
-            { name: 'uom', type: 'text' },
-            { name: 'min', type: 'number' },
-            { name: 'max', type: 'number' },
-          ],
-        },
-      ],
-    },
   ],
 }

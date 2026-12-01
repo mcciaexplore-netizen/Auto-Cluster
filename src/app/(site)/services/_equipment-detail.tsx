@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Equipment } from '@/lib/types'
 import { categories } from '@/content/equipment'
-import { formatRupees } from '@/content/rates'
 import { site } from '@/content/site'
 import { Container, Section } from '@/components/ui/Section'
 import { SpecTable, StandardList } from '@/components/ui/SpecTable'
@@ -93,22 +92,6 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
               </div>
             </div>
           </div>
-          {item.rate && (
-            <div className="mt-6 border border-rule rounded-md bg-white p-6 shadow-[var(--shadow-card)]">
-              <h3 className="text-[19px] m-0">Rate</h3>
-              <p className="mt-2 text-[28px] font-display font-semibold text-brand-800 tabular-nums">
-                {formatRupees(item.rate.min)} – {formatRupees(item.rate.max)}
-                <span className="ml-2 text-[14px] font-normal text-ink-500">{item.rate.uom}</span>
-              </p>
-              <p className="mt-2 text-[14px] text-ink-500 m-0">
-                MSME rate to OEM / Tier 1-2 rate — MCCIA members receive a further 10% discount.
-                See the <Link href="/hall-booking/rate-card" className="text-brand-800 underline underline-offset-2">rate card</Link> for conditions.
-              </p>
-              <div className="mt-4">
-                <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire</ButtonLink>
-              </div>
-            </div>
-          )}
         </Container>
       </div>
 

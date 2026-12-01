@@ -70,8 +70,6 @@ export interface Equipment {
   image?: ImageRef
   /** Within NABL ISO/IEC 17025:2017 scope. */
   isAccredited: boolean
-  /** Indicative rate, transcribed from Core-Operation-Rates-1.jpg. */
-  rate?: RateLine
 }
 
 export interface ImageRef {
@@ -118,6 +116,8 @@ export interface Facility {
   category?: EquipmentCategory
   isAccredited: boolean
   industries: string[]
+  /** Verified key figures shown on the service card when no machine/test counts apply. */
+  highlights?: { label: string; value: string }[]
   tests?: TestMethod[]
   projects?: string[]
   team?: string[]

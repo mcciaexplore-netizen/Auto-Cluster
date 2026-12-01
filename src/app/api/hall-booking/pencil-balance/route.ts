@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { pencilBalanceSchema } from '@/lib/validation'
 import { createBalancePaymentOrder } from '@/server/pencil-bookings'
 import { SlotUnavailableError } from '@/server/bookings'
+import { RazorpayNotConfiguredError } from '@/server/razorpay'
 
 /**
  * POST /api/hall-booking/pencil-balance — opens a Razorpay order for an
@@ -33,6 +34,12 @@ export async function POST(request: Request) {
       keyId,
     })
   } catch (error) {
+    if (error instanceof RazorpayNotConfiguredError) {
+      return NextResponse.json(
+        { message: 'Online payment is not configured. Contact us to pay your balance.' },
+        { status: 503 },
+      )
+    }
     if (error instanceof SlotUnavailableError) {
       return NextResponse.json({ message: 'This booking is not an active pencil hold.' }, { status: 409 })
     }

@@ -192,10 +192,10 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
   ],
   'incubation-centre': [
     {
-      src: '/images/facilities/incubation-centre-team.jpeg',
-      alt: 'The Incubation Centre team, three people, outside the Auto Cluster entrance',
-      width: 720,
-      height: 1280,
+      src: '/images/facilities/incubation-centre.jpg',
+      alt: 'The Incubation Centre workspace with collaborative benches, CAD workstations, and machined automotive prototype parts',
+      width: 1264,
+      height: 848,
     },
   ],
   // Supplied directly, low-resolution (a phone photo and a cropped slide

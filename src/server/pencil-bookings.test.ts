@@ -12,6 +12,9 @@ import type { Booking } from '@/server/bookings'
 const refundPaymentMock = vi.fn(async (_paymentId: string, _amount: number | undefined, _reason: string) => ({
   id: 'rfnd_mock',
 }))
+const { publicKeyIdMock } = vi.hoisted(() => ({
+  publicKeyIdMock: vi.fn(() => 'rzp_test_mock'),
+}))
 
 vi.mock('@/server/razorpay', () => ({
   razorpayClient: () => ({
@@ -22,7 +25,7 @@ vi.mock('@/server/razorpay', () => ({
       }),
     },
   }),
-  publicKeyId: () => 'rzp_test_mock',
+  publicKeyId: publicKeyIdMock,
   verifyCheckoutSignature: () => true,
   verifyWebhookSignature: () => true,
   refundPayment: refundPaymentMock,
@@ -90,6 +93,8 @@ describe('pencil-bookings', () => {
   beforeEach(() => {
     rmSync(TEST_DATA_DIR, { recursive: true, force: true })
     refundPaymentMock.mockClear()
+    publicKeyIdMock.mockReset()
+    publicKeyIdMock.mockReturnValue('rzp_test_mock')
     vi.resetModules()
   })
 
@@ -165,6 +170,25 @@ describe('pencil-bookings', () => {
         hall,
       ),
     ).rejects.toBeInstanceOf(SlotUnavailableError)
+  })
+
+  it('does not reserve dates when online payment is not configured', async () => {
+    const { createFullPaymentBooking } = await import('@/server/pencil-bookings')
+    const { findAll } = await import('@/server/store')
+    const hall = standardDayHall()
+    publicKeyIdMock.mockImplementationOnce(() => {
+      throw new Error('Online payments are not configured.')
+    })
+
+    await expect(
+      createFullPaymentBooking(
+        makeInput({ hallSlug: hall.slug, paymentChoice: 'full' }),
+        hall,
+      ),
+    ).rejects.toThrow('Online payments are not configured.')
+
+    expect(await findAll('bookings')).toHaveLength(0)
+    expect(await findAll('slots')).toHaveLength(0)
   })
 
   it('5. a balance payment confirms a pencil', async () => {

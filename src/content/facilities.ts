@@ -485,6 +485,10 @@ export const facilities: Facility[] = [
       'Startups',
       'Other Engineering Industries',
     ],
+    highlights: [
+      { label: 'Platforms', value: 'NX · Ansys' },
+      { label: 'Industries', value: '7' },
+    ],
   },
 
   {
@@ -501,6 +505,10 @@ export const facilities: Facility[] = [
       'Our Basic and Advance Welding Training Centres cover ARC, MIG and TIG welding on industry-standard Fronius and Fanuc equipment, from manual technique through to simulator-based and robotic welding.',
     ],
     industries: [],
+    highlights: [
+      { label: 'Participants trained', value: '1,476+' },
+      { label: 'Students visited', value: '1,000+' },
+    ],
   },
 
   {
@@ -517,6 +525,10 @@ export const facilities: Facility[] = [
       'The 18-month, sector-agnostic programme has graduated 95 start-ups to date, with 15 still active, 345 jobs created and ₹33.5 crore in combined start-up revenue, backed by 22 mentors.',
     ],
     industries: ['Manufacturing', 'Automobile', 'Product-based start-ups'],
+    highlights: [
+      { label: 'Start-ups graduated', value: '95' },
+      { label: 'Jobs created', value: '345' },
+    ],
   },
 
   {

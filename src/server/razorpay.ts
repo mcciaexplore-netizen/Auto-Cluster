@@ -9,11 +9,18 @@ import Razorpay from 'razorpay'
 
 let client: Razorpay | null = null
 
+export class RazorpayNotConfiguredError extends Error {
+  constructor() {
+    super('Online payments are not configured.')
+    this.name = 'RazorpayNotConfiguredError'
+  }
+}
+
 function keys(): { keyId: string; keySecret: string } {
   const keyId = process.env.RAZORPAY_KEY_ID
   const keySecret = process.env.RAZORPAY_KEY_SECRET
   if (!keyId || !keySecret) {
-    throw new Error('RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set.')
+    throw new RazorpayNotConfiguredError()
   }
   return { keyId, keySecret }
 }
