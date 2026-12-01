@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 import { findOne, insert, type Stamped } from './store'
 
@@ -14,7 +15,12 @@ import { findOne, insert, type Stamped } from './store'
  * leak the file.
  */
 
-const UPLOAD_DIR = path.join(process.cwd(), '.data', 'uploads')
+// See store.ts's DATA_DIR comment — same read-only-filesystem problem on
+// Vercel, same /tmp stopgap (uploaded files won't survive a cold start there;
+// needs real object storage, not just a database, before launch).
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'autocluster-uploads')
+  : path.join(process.cwd(), '.data', 'uploads')
 const MAX_SIZE = 25 * 1024 * 1024 // 25MB — a STEP assembly or a scanned drawing set
 
 const ALLOWED_EXTENSIONS = new Set([

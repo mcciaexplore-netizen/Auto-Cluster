@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 
 /**
@@ -22,7 +23,16 @@ import path from 'node:path'
 // Overridable so tests (vitest.config.ts) can point each test file at its own
 // isolated temp directory instead of the real dev store or the running dev
 // server's — never set outside of tests.
-const DATA_DIR = process.env.TEST_DATA_DIR || path.join(process.cwd(), '.data', 'db')
+//
+// On Vercel the deployment filesystem is read-only outside `/tmp` — writing
+// to `process.cwd()/.data/db` there throws EROFS on every booking/enquiry
+// write (500s the whole flow). `/tmp` is writable but not shared across
+// invocations or kept across a cold start, so this is a stopgap to keep
+// requests from crashing, not a fix for durability — see README.md
+// "Connecting Payload" for the real (Postgres) fix this is standing in for.
+const DATA_DIR =
+  process.env.TEST_DATA_DIR ||
+  (process.env.VERCEL ? path.join(os.tmpdir(), 'autocluster-db') : path.join(process.cwd(), '.data', 'db'))
 
 const locks = new Map<string, Promise<unknown>>()
 
