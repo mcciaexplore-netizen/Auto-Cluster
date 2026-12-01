@@ -57,7 +57,7 @@ export default function BoardOfDirectorsPage() {
             const photo = boardPhotos[member.slug]
             return (
               <li key={member.slug} className="flex flex-col items-start text-left">
-                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-sm bg-paper-2">
+                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-sm bg-paper-2 ring-1 ring-rule">
                   {photo ? (
                     <Image
                       src={photo.src}
