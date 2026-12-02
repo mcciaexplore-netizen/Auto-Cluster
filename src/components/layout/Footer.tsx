@@ -79,7 +79,7 @@ function CertBadge({ label }: { label: string }) {
 /** A nav column heading — small, uppercase, deep-teal label with restrained tracking. */
 function ColumnHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-solid font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3.5">
+    <h2 className="text-solid font-mono text-[12px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3">
       {children}
     </h2>
   )
@@ -107,8 +107,8 @@ function FooterLink({ href, children, arrow }: { href: string; children: ReactNo
 /** A small pill-style CTA for "Get directions" / "Send an enquiry" — lighter than a full Button, but still a clear call to action. */
 function FooterCta({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   const className =
-    'inline-flex items-center gap-1.5 rounded-full border border-rule-strong/50 bg-white px-3.5 py-1.5 ' +
-    'text-[12.5px] font-semibold text-brand-800 no-underline transition-colors duration-150 ' +
+    'inline-flex items-center gap-2.5 rounded-full border border-rule-strong/50 bg-white px-4 py-2.5 ' +
+    'text-[12px] font-semibold text-brand-800 no-underline transition-colors duration-150 ' +
     'hover:border-brand-600 hover:bg-brand-50 ' +
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600'
   const content = (
@@ -145,21 +145,21 @@ export function Footer() {
 
   return (
     <footer className="bg-paper-2 border-t border-rule text-ink-700">
-      <Container className="py-10 lg:py-12">
-        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">
+      <Container className="py-5.5 lg:py-6.5">
+        <div className="grid gap-x-5.5 gap-y-5.5 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">
           {/* Brand & Accreditation */}
-          <div className="flex flex-col items-start gap-3.5 sm:col-span-2 lg:col-span-1">
+          <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block" aria-label={`${site.name} — home`}>
               <Image
                 src={logo.src}
                 alt={site.name}
                 width={logo.width}
                 height={logo.height}
-                className="h-11 w-auto"
+                className="h-8.5 w-auto"
               />
             </Link>
-            <p className="text-[14px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
-            <div className="flex flex-wrap gap-2">
+            <p className="text-[12.5px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
+            <div className="flex flex-wrap gap-3">
               <CertBadge label={site.accreditation.nabl} />
               <CertBadge label={site.accreditation.iso} />
             </div>
@@ -168,7 +168,7 @@ export function Footer() {
           {/* Explore */}
           <div>
             <ColumnHeading>Explore</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[13.5px]">
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[12.5px]">
               {exploreNav.map((item) => (
                 <li key={item.href}>
                   <FooterLink href={item.href}>{item.label}</FooterLink>
@@ -180,7 +180,7 @@ export function Footer() {
           {/* Quick links */}
           <div>
             <ColumnHeading>Quick links</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[13.5px]">
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[12.5px]">
               {quickLinks.map((item) => (
                 <li key={item.href}>
                   <FooterLink href={item.href} arrow>
@@ -195,17 +195,17 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <ColumnHeading>Contact</ColumnHeading>
 
-            <div className="flex gap-2.5">
-              <LocationIcon className="size-4 shrink-0 mt-0.5 text-brand-600" />
+            <div className="flex gap-3">
+              <LocationIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
               <div className="min-w-0">
-                <address className="not-italic text-[13.5px] leading-snug text-ink-700">
+                <address className="not-italic text-[12.5px] leading-snug text-ink-700">
                   {address.organisation}
                   <br />
                   {address.lines.join(', ')}
                   <br />
                   {address.city} – {address.postalCode}, {address.region}, {address.country}
                 </address>
-                <div className="mt-2">
+                <div className="mt-2.5">
                   <FooterCta href={address.mapsShareUrl} external>
                     Get directions
                   </FooterCta>
@@ -213,17 +213,17 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col gap-2.5 text-[13.5px]">
-              <div className="flex items-center gap-2.5">
-                <PhoneIcon className="size-4 shrink-0 text-brand-600" />
+            <div className="mt-3 flex flex-col gap-2.5 text-[12.5px]">
+              <div className="flex items-center gap-3">
+                <PhoneIcon className="size-4.5 shrink-0 text-brand-600" />
                 <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline underline-offset-2">
                   {site.phone.display}
                 </a>
               </div>
-              <div className="flex items-start gap-2.5">
-                <MailIcon className="size-4 shrink-0 mt-0.5 text-brand-600" />
+              <div className="flex items-start gap-3">
+                <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-ink-500">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
                     General / Marketing
                   </span>
                   <a
@@ -234,10 +234,10 @@ export function Footer() {
                   </a>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <MailIcon className="size-4 shrink-0 mt-0.5 text-brand-600" />
+              <div className="flex items-start gap-3">
+                <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-ink-500">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
                     Support
                   </span>
                   <a
@@ -249,24 +249,20 @@ export function Footer() {
                 </div>
               </div>
             </div>
-
-            <div className="mt-4">
-              <FooterCta href="/contact">Send an enquiry</FooterCta>
-            </div>
           </div>
         </div>
 
         {/* Legal & copyright row */}
         <nav
           aria-label="Legal"
-          className="mt-8 pt-5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          className="mt-4.5 pt-4 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5"
         >
-          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-5 gap-y-1.5">
+          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-4.5 gap-y-2.5">
             {legalNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-[12.5px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
+                  className="text-[12px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
                 >
                   {item.label}
                 </Link>
@@ -274,7 +270,7 @@ export function Footer() {
             ))}
           </ul>
 
-          <p className="m-0 max-w-none text-[12.5px] text-ink-500">
+          <p className="m-0 max-w-none text-[12px] text-ink-500">
             © {year} {site.name}
           </p>
         </nav>

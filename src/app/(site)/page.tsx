@@ -275,8 +275,8 @@ export default function HomePage() {
       <Section tone="accent" compact>
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
-            <h2>Tell us what you need tested or made.</h2>
-            <p className="mt-4 text-ink-700">
+            <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Tell us what you need tested or made.</h2>
+            <p className="mt-4 text-[18.5px] text-ink-700">
               One enquiry form, routed to the team that can answer it. We acknowledge every
               enquiry we receive.
             </p>
