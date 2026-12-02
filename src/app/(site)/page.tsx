@@ -34,7 +34,7 @@ export default function HomePage() {
           dead band of extra height below it (worse the taller the
           viewport, since the floor is viewport-relative and the content
           isn't) before the next section began. */}
-      <div className={`${styles.home} bg-white flex flex-col`}>
+      <div className={`${styles.home} bg-white flex flex-col min-h-[calc(100svh-4.5rem)] justify-between`}>
         <Container className="w-full py-6 lg:py-8 flex-1">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
@@ -71,7 +71,7 @@ export default function HomePage() {
                 Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
-              <p className="mt-2 text-[clamp(14px,1vw,16px)] leading-relaxed text-ink-700 max-w-[46ch]">
+              <p className="mt-3 text-[clamp(16px,1.2vw,19px)] leading-relaxed text-ink-700 max-w-[48ch]">
                 Auto Cluster Development &amp; Research Institute (ACDRI) is a comprehensive
                 industrial support centre empowering industries, MSMEs, OEMs, Startups and
                 professionals through advanced engineering infrastructure and technology-driven
