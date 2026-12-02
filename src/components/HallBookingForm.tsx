@@ -168,6 +168,11 @@ export function HallBookingForm({
   const [pincode, setPincode] = useState('')
   const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
 
+  // Two steps on one form: pick dates/time first, then billing/contact/event
+  // details. `canSubmit` below still gates the final submit button; this only
+  // gates moving from step 1 to step 2.
+  const [step, setStep] = useState<'dates' | 'details'>('dates')
+
   const [contactName, setContactName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -200,6 +205,7 @@ export function HallBookingForm({
     setDailySchedule([])
     setBookingKind('confirmed')
     setPaymentChoice('full')
+    setStep('dates')
     fetch(`/api/hall-booking/availability?hall=${hallSlug}&month=${month}`)
       .then((res) => res.json())
       .then((data) => {
@@ -275,12 +281,12 @@ export function HallBookingForm({
       : rangeCheck?.status === 'available' &&
         (paymentChoice === 'later' || (depositAmount !== '' && minDeposit !== undefined && depositAmount >= minDeposit))
 
-  const canSubmit =
-    datesChosen &&
-    isBookable &&
-    (pricingMode === 'day' || Boolean(tierHours && startTime)) &&
-    guidelinesAgreed &&
-    choiceOk
+  // Step 1 is "done" once a bookable date (and, for hourly halls, a tier +
+  // start time) is chosen — the same date/time conditions `canSubmit` checks,
+  // minus the details-page-only ones (guidelines agreement, deposit choice).
+  const dateStepValid = datesChosen && isBookable && (pricingMode === 'day' || Boolean(tierHours && startTime))
+
+  const canSubmit = dateStepValid && guidelinesAgreed && choiceOk
 
   // Presentational-only derived values for the summary sidebar/progress —
   // read existing state, compute nothing pricing-related.
@@ -486,124 +492,159 @@ export function HallBookingForm({
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
-          {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
+          {step === 'dates' && (
+            <>
+              {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
 
-          <BookingCalendar
-            month={month}
-            monthLabel={monthLabel(month)}
-            days={days}
-            loadingDays={loadingDays}
-            pricingMode={pricingMode}
-            date={date}
-            rangeStart={rangeStart}
-            rangeEnd={rangeEnd}
-            hallType={info?.hallType}
-            rangeCheck={rangeCheck}
-            checkingRange={checkingRange}
-            datesChosen={datesChosen}
-            hourlyTiers={hourlyTiers}
-            tierHours={tierHours}
-            startTime={startTime}
-            startTimeOptions={startTimeOptions}
-            onPrevMonth={() => setMonth((m) => shiftMonth(m, -1))}
-            onNextMonth={() => setMonth((m) => shiftMonth(m, 1))}
-            onDayClick={handleDayClick}
-            onSelectTier={(hours) => {
-              setTierHours(hours)
-              setStartTime('')
-            }}
-            onSelectStartTime={setStartTime}
-            dailySchedule={dailySchedule}
-            onDailyScheduleChange={setDailySchedule}
-          />
+              <BookingCalendar
+                month={month}
+                monthLabel={monthLabel(month)}
+                days={days}
+                loadingDays={loadingDays}
+                pricingMode={pricingMode}
+                date={date}
+                rangeStart={rangeStart}
+                rangeEnd={rangeEnd}
+                hallType={info?.hallType}
+                rangeCheck={rangeCheck}
+                checkingRange={checkingRange}
+                datesChosen={datesChosen}
+                hourlyTiers={hourlyTiers}
+                tierHours={tierHours}
+                startTime={startTime}
+                startTimeOptions={startTimeOptions}
+                onPrevMonth={() => setMonth((m) => shiftMonth(m, -1))}
+                onNextMonth={() => setMonth((m) => shiftMonth(m, 1))}
+                onDayClick={handleDayClick}
+                onSelectTier={(hours) => {
+                  setTierHours(hours)
+                  setStartTime('')
+                }}
+                onSelectStartTime={setStartTime}
+                dailySchedule={dailySchedule}
+                onDailyScheduleChange={setDailySchedule}
+              />
 
-          {showTypeSelector && (
-            <BookingTypeSelector
-              value={bookingKind}
-              onChange={(kind) => {
-                setBookingKind(kind)
-                setPaymentChoice(kind === 'confirmed' ? 'full' : 'later')
-              }}
-            />
-          )}
+              {showTypeSelector && (
+                <BookingTypeSelector
+                  value={bookingKind}
+                  onChange={(kind) => {
+                    setBookingKind(kind)
+                    setPaymentChoice(kind === 'confirmed' ? 'full' : 'later')
+                  }}
+                />
+              )}
 
-          {showPaymentOptions && (
-            <PaymentOptionsFieldset
-              availableChoices={availableChoices}
-              paymentChoice={paymentChoice}
-              onChoose={setPaymentChoice}
-              isPencilledByOther={rangeCheck?.status === 'pencilled'}
-              totalAmount={totalAmount}
-              minDeposit={minDeposit}
-              depositAmount={depositAmount}
-              onDepositChange={setDepositAmount}
-            />
-          )}
+              {showPaymentOptions && (
+                <PaymentOptionsFieldset
+                  availableChoices={availableChoices}
+                  paymentChoice={paymentChoice}
+                  onChoose={setPaymentChoice}
+                  isPencilledByOther={rangeCheck?.status === 'pencilled'}
+                  totalAmount={totalAmount}
+                  minDeposit={minDeposit}
+                  depositAmount={depositAmount}
+                  onDepositChange={setDepositAmount}
+                />
+              )}
 
-          {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
+              {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
 
-          <CustomerDetailsFieldsets
-            gstin={gstin}
-            onGstinChange={setGstin}
-            gstLookupState={gstLookupState}
-            companyName={companyName}
-            onCompanyNameChange={setCompanyName}
-            address={address}
-            onAddressChange={setAddress}
-            state={state}
-            onStateChange={setState}
-            pincode={pincode}
-            onPincodeChange={setPincode}
-            contactName={contactName}
-            onContactNameChange={setContactName}
-            email={email}
-            onEmailChange={setEmail}
-            phone={phone}
-            onPhoneChange={setPhone}
-            eventName={eventName}
-            onEventNameChange={setEventName}
-            programmeDescription={programmeDescription}
-            onProgrammeDescriptionChange={setProgrammeDescription}
-            errors={fieldErrors}
-          />
+              {!dateStepValid && (datesChosen || pricingMode === 'hourly') && (
+                <p className="text-[13.5px] text-ink-500">
+                  {!isBookable
+                    ? 'These dates are fully booked.'
+                    : pricingMode === 'hourly'
+                      ? 'Choose a duration and start time to continue.'
+                      : 'Choose a start and end date to continue.'}
+                </p>
+              )}
 
-          <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[13px] shadow-[var(--shadow-card)]">
-            <input
-              type="checkbox"
-              checked={guidelinesAgreed}
-              onChange={(e) => setGuidelinesAgreed(e.target.checked)}
-              required
-              className="mt-0.5 size-4 shrink-0 accent-[var(--color-brand-600)]"
-            />
-            <span>
-              I/we have read and agree to the{' '}
-              <a
-                href={guidelinesDocument.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-800 underline underline-offset-2"
+              <Button
+                type="button"
+                disabled={!dateStepValid}
+                onClick={() => setStep('details')}
+                className="w-full sm:w-auto"
               >
-                Auto Cluster Guidelines
-              </a>
-              . Agreement is required before payment.
-            </span>
-          </label>
-
-          {error && (
-            <p role="alert" className="rounded-md border border-error/30 bg-error/10 px-3 py-2 text-error text-[13.5px]">
-              {error}
-            </p>
+                Continue to your details
+              </Button>
+            </>
           )}
 
-          <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
-            {paymentChoice === 'later'
-              ? 'Hold these dates'
-              : paymentChoice === 'part' && depositAmount !== ''
-                ? `Pay ${formatRupees(depositAmount)} deposit`
-                : totalAmount
-                  ? `Pay ${formatRupees(totalAmount)} and confirm`
-                  : 'Pay and confirm'}
-          </Button>
+          {step === 'details' && (
+            <>
+              <button
+                type="button"
+                onClick={() => setStep('dates')}
+                className="self-start text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+              >
+                ← Back to dates
+              </button>
+
+              <CustomerDetailsFieldsets
+                gstin={gstin}
+                onGstinChange={setGstin}
+                gstLookupState={gstLookupState}
+                companyName={companyName}
+                onCompanyNameChange={setCompanyName}
+                address={address}
+                onAddressChange={setAddress}
+                state={state}
+                onStateChange={setState}
+                pincode={pincode}
+                onPincodeChange={setPincode}
+                contactName={contactName}
+                onContactNameChange={setContactName}
+                email={email}
+                onEmailChange={setEmail}
+                phone={phone}
+                onPhoneChange={setPhone}
+                eventName={eventName}
+                onEventNameChange={setEventName}
+                programmeDescription={programmeDescription}
+                onProgrammeDescriptionChange={setProgrammeDescription}
+                errors={fieldErrors}
+              />
+
+              <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[13px] shadow-[var(--shadow-card)]">
+                <input
+                  type="checkbox"
+                  checked={guidelinesAgreed}
+                  onChange={(e) => setGuidelinesAgreed(e.target.checked)}
+                  required
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--color-brand-600)]"
+                />
+                <span>
+                  I/we have read and agree to the{' '}
+                  <a
+                    href={guidelinesDocument.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-800 underline underline-offset-2"
+                  >
+                    Auto Cluster Guidelines
+                  </a>
+                  . Agreement is required before payment.
+                </span>
+              </label>
+
+              {error && (
+                <p role="alert" className="rounded-md border border-error/30 bg-error/10 px-3 py-2 text-error text-[13.5px]">
+                  {error}
+                </p>
+              )}
+
+              <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
+                {paymentChoice === 'later'
+                  ? 'Hold these dates'
+                  : paymentChoice === 'part' && depositAmount !== ''
+                    ? `Pay ${formatRupees(depositAmount)} deposit`
+                    : totalAmount
+                      ? `Pay ${formatRupees(totalAmount)} and confirm`
+                      : 'Pay and confirm'}
+              </Button>
+            </>
+          )}
         </form>
 
         <div className="lg:sticky lg:top-24">
