@@ -20,8 +20,10 @@ export function BookingSummarySidebar({
   endTime,
   durationHours,
   dailySchedule,
+  isExhibition,
   setupDate,
   teardownDate,
+  actualExhibitionDays,
   totalReservedDays,
   subtotal,
   gstAmount,
@@ -40,8 +42,12 @@ export function BookingSummarySidebar({
   endTime?: string
   durationHours?: number
   dailySchedule?: DaySchedule[]
+  /** Exhibition Centre only — switches the schedule rows to the dedicated "Exhibition Reservation Schedule" labels. */
+  isExhibition?: boolean
   setupDate?: string
   teardownDate?: string
+  /** The event's own days only — distinct from `totalReservedDays`, which includes the setup/teardown padding. */
+  actualExhibitionDays?: number
   totalReservedDays?: number
   subtotal?: number
   gstAmount?: number
@@ -65,19 +71,38 @@ export function BookingSummarySidebar({
         {hallConfigLabel && <Row label="Configuration" value={hallConfigLabel} />}
         {bookingType && <Row label="Booking type" value={bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />}
         {hasDates ? (
-          <>
-            <Row label="Event start" value={eventStartDate} />
-            <Row label="Event end" value={eventEndDate} />
-            {startTime && endTime && <Row label="Start Time" value={startTime} />}
-            {startTime && endTime && <Row label="End Time" value={endTime} />}
-            {durationHours !== undefined && <Row label="Total duration" value={`${durationHours} Hours`} />}
-            {setupDate && <Row label="Setup day" value={setupDate} />}
-            {teardownDate && <Row label="Teardown day" value={teardownDate} />}
-            {totalReservedDays !== undefined && <Row label="Total reserved days" value={String(totalReservedDays)} />}
-            {pencilExpiresAt && (
-              <Row label="Hold expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
-            )}
-          </>
+          isExhibition ? (
+            <>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-400">
+                Exhibition Reservation Schedule
+              </span>
+              <Row label="Exhibition start" value={eventStartDate} />
+              <Row label="Exhibition end" value={eventEndDate} />
+              {setupDate && <Row label="Pre-preparation date" value={setupDate} />}
+              {teardownDate && <Row label="Post-preparation date" value={teardownDate} />}
+              {actualExhibitionDays !== undefined && (
+                <Row label="Actual exhibition duration" value={`${actualExhibitionDays} day${actualExhibitionDays === 1 ? '' : 's'}`} />
+              )}
+              {totalReservedDays !== undefined && (
+                <Row label="Total reserved duration" value={`${totalReservedDays} day${totalReservedDays === 1 ? '' : 's'}`} />
+              )}
+              {pencilExpiresAt && (
+                <Row label="Hold expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+              )}
+            </>
+          ) : (
+            <>
+              <Row label="Event start" value={eventStartDate} />
+              <Row label="Event end" value={eventEndDate} />
+              {startTime && endTime && <Row label="Start Time" value={startTime} />}
+              {startTime && endTime && <Row label="End Time" value={endTime} />}
+              {durationHours !== undefined && <Row label="Total duration" value={`${durationHours} Hours`} />}
+              {totalReservedDays !== undefined && <Row label="Total reserved days" value={String(totalReservedDays)} />}
+              {pencilExpiresAt && (
+                <Row label="Hold expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+              )}
+            </>
+          )
         ) : (
           <p className="text-ink-500">Select your dates to see them here.</p>
         )}

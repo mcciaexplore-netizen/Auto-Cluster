@@ -50,9 +50,6 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       <PageHero eyebrow="Hall Booking" title={venue.h1} subtitle={venue.h2}>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/hall-booking/book?venue=${venue.slug}`}>Book</ButtonLink>
-          <ButtonLink href="/hall-booking/rate-card" variant="secondary">
-            Rate card
-          </ButtonLink>
           <ButtonLink href={guidelinesDocument.url} variant="secondary" download>
             Guidelines (PDF)
           </ButtonLink>

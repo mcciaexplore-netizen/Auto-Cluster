@@ -313,11 +313,19 @@ export const pencilBalanceSchema = z.object({
   bookingId: z.string().min(1),
 })
 
-/** Field-keyed errors, shaped for inline rendering next to each input. */
+/**
+ * Field-keyed errors, shaped for inline rendering next to each input. The
+ * key is the issue's full dot-joined path (e.g. "company.gstin"), not just
+ * its first segment — for a flat schema (one path segment) this is
+ * identical to before; for a nested one (company/contact/event objects, as
+ * in `pencilBookingSchema`) it's what lets the UI highlight the actual
+ * failing sub-field instead of collapsing every nested error onto one
+ * generic top-level key.
+ */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {}
   for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? 'form')
+    const key = issue.path.length > 0 ? issue.path.join('.') : 'form'
     if (!out[key]) out[key] = issue.message
   }
   return out

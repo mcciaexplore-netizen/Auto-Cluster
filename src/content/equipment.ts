@@ -41,6 +41,17 @@ export const categories: {
    * than reusing another category's icon under a false caption — 'battery'
    * has none of its own yet. */
   image?: ImageRef
+  /**
+   * A signed rate-card PDF for this category, for the two categories
+   * `/hall-booking/rate-card` doesn't cover (metrology, battery — no
+   * published figures exist in `content/rates.ts` for either). Unset until
+   * ACDRI supplies one — place the file at
+   * /public/documents/rate-cards/<category-id>.pdf and set this to that
+   * path once it exists; do not fabricate a figure or a link in the
+   * meantime. The other four categories link to their own section of the
+   * in-site rate card instead — see `rateCardHrefFor` below.
+   */
+  rateCardUrl?: string
 }[] = [
   {
     id: 'prototype',
@@ -96,6 +107,20 @@ export const categories: {
     // facilityPhotos entry (a real chamber photo) covers the card instead.
   },
 ]
+
+/** The four categories `/hall-booking/rate-card` publishes real figures for — matches `RateLine['department']` in lib/types.ts. */
+const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubber-polymer', 'rapid-prototyping', 'prototype']
+
+/**
+ * Where to send a visitor who wants this category's pricing — the in-site
+ * rate card's own section for the four categories it covers, or this
+ * category's own signed PDF once one exists. `undefined` (never a
+ * fabricated link) for metrology/battery until ACDRI supplies a rate card.
+ */
+export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefined {
+  if (PUBLISHED_RATE_DEPARTMENTS.includes(categoryId)) return `/hall-booking/rate-card#${categoryId}`
+  return categories.find((c) => c.id === categoryId)?.rateCardUrl
+}
 
 
 /** Placeholder for the six chambers that have no specifications at all. */

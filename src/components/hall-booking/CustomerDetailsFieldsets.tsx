@@ -1,8 +1,24 @@
+import { cn } from '@/lib/cn'
+
 type GstLookupState = 'idle' | 'loading' | 'found' | 'not-found'
 
 const inputClass =
   'border border-rule rounded-md px-3 py-2.5 text-[14px] transition-colors focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
 const labelClass = 'flex flex-col gap-1.5 text-[13px] font-medium text-ink-700'
+
+/** Red border once a server-side field error exists for this key — cleared the moment the server-returned error map itself clears (on the next submit attempt). */
+function fieldInputClass(error?: string) {
+  return cn(inputClass, error && 'border-error focus:border-error focus:ring-error')
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null
+  return (
+    <span role="alert" className="text-error text-[12.5px]">
+      {message}
+    </span>
+  )
+}
 
 /**
  * Billing / Contact / Event — same three field groups the flat form always
@@ -31,6 +47,7 @@ export function CustomerDetailsFieldsets({
   onEventNameChange,
   programmeDescription,
   onProgrammeDescriptionChange,
+  errors = {},
 }: {
   gstin: string
   onGstinChange: (v: string) => void
@@ -53,6 +70,8 @@ export function CustomerDetailsFieldsets({
   onEventNameChange: (v: string) => void
   programmeDescription: string
   onProgrammeDescriptionChange: (v: string) => void
+  /** Keyed by the server's dot-joined Zod path, e.g. "company.gstin" — see `fieldErrors()` in lib/validation.ts. */
+  errors?: Record<string, string>
 }) {
   return (
     <div className="flex flex-col gap-5">
@@ -64,7 +83,7 @@ export function CustomerDetailsFieldsets({
             value={gstin}
             onChange={(e) => onGstinChange(e.target.value.toUpperCase())}
             placeholder="22AAAAA0000A1Z5"
-            className={`${inputClass} font-mono`}
+            className={cn(fieldInputClass(errors['company.gstin']), 'font-mono')}
           />
           {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
           {gstLookupState === 'found' && (
@@ -73,23 +92,45 @@ export function CustomerDetailsFieldsets({
           {gstLookupState === 'not-found' && (
             <span className="text-warning text-[12.5px]">Could not find that GSTIN — fill details in manually.</span>
           )}
+          <FieldError message={errors['company.gstin']} />
         </label>
         <label className={labelClass}>
           Company / organiser name <span className="text-error">*</span>
-          <input value={companyName} onChange={(e) => onCompanyNameChange(e.target.value)} required className={inputClass} />
+          <input
+            value={companyName}
+            onChange={(e) => onCompanyNameChange(e.target.value)}
+            required
+            className={fieldInputClass(errors['company.name'])}
+          />
+          <FieldError message={errors['company.name']} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={`${labelClass} sm:col-span-2`}>
             Address
-            <input value={address} onChange={(e) => onAddressChange(e.target.value)} className={inputClass} />
+            <input
+              value={address}
+              onChange={(e) => onAddressChange(e.target.value)}
+              className={fieldInputClass(errors['company.address'])}
+            />
+            <FieldError message={errors['company.address']} />
           </label>
           <label className={labelClass}>
             State
-            <input value={state} onChange={(e) => onStateChange(e.target.value)} className={inputClass} />
+            <input
+              value={state}
+              onChange={(e) => onStateChange(e.target.value)}
+              className={fieldInputClass(errors['company.state'])}
+            />
+            <FieldError message={errors['company.state']} />
           </label>
           <label className={labelClass}>
             Pincode
-            <input value={pincode} onChange={(e) => onPincodeChange(e.target.value)} className={inputClass} />
+            <input
+              value={pincode}
+              onChange={(e) => onPincodeChange(e.target.value)}
+              className={fieldInputClass(errors['company.pincode'])}
+            />
+            <FieldError message={errors['company.pincode']} />
           </label>
         </div>
       </fieldset>
@@ -98,16 +139,35 @@ export function CustomerDetailsFieldsets({
         <legend className="text-[14px] font-semibold px-1">Contact details</legend>
         <label className={labelClass}>
           Your name <span className="text-error">*</span>
-          <input value={contactName} onChange={(e) => onContactNameChange(e.target.value)} required className={inputClass} />
+          <input
+            value={contactName}
+            onChange={(e) => onContactNameChange(e.target.value)}
+            required
+            className={fieldInputClass(errors['contact.name'])}
+          />
+          <FieldError message={errors['contact.name']} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelClass}>
             Email <span className="text-error">*</span>
-            <input type="email" value={email} onChange={(e) => onEmailChange(e.target.value)} required className={inputClass} />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => onEmailChange(e.target.value)}
+              required
+              className={fieldInputClass(errors['contact.email'])}
+            />
+            <FieldError message={errors['contact.email']} />
           </label>
           <label className={labelClass}>
             Phone <span className="text-error">*</span>
-            <input value={phone} onChange={(e) => onPhoneChange(e.target.value)} required className={inputClass} />
+            <input
+              value={phone}
+              onChange={(e) => onPhoneChange(e.target.value)}
+              required
+              className={fieldInputClass(errors['contact.phone'])}
+            />
+            <FieldError message={errors['contact.phone']} />
           </label>
         </div>
       </fieldset>
@@ -120,8 +180,9 @@ export function CustomerDetailsFieldsets({
             value={eventName}
             onChange={(e) => onEventNameChange(e.target.value)}
             required
-            className={inputClass}
+            className={fieldInputClass(errors['event.name'])}
           />
+          <FieldError message={errors['event.name']} />
         </label>
         <label className={labelClass}>
           Short description of proposed programme <span className="font-normal text-ink-400">(optional)</span>

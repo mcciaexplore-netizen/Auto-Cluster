@@ -8,7 +8,6 @@ import { guidelinesDocument } from '@/content/venues'
 import { formatRupees, type HallRateLine } from '@/content/rates'
 import { PENCIL_MIN_DEPOSIT_PCT } from '@/content/booking-policy'
 import type { ImageRef } from '@/lib/types'
-import { BookingProgress } from '@/components/hall-booking/BookingProgress'
 import { VenueSummaryCard } from '@/components/hall-booking/VenueSummaryCard'
 import {
   BookingCalendar,
@@ -26,19 +25,20 @@ import { BookingConfirmation } from '@/components/hall-booking/BookingConfirmati
 import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 
 /**
- * The real hall-booking flow — now pencil-aware. A visitor picks a hall and
- * open date(s), sees whether those dates are free, tentatively held by
- * someone else, or booked, and (if not fully booked) chooses:
- *   'later' — hold with no payment, expires in 48 hours.
- *   'part'  — hold with a 50%+ deposit; the balance is due 7 days before
- *             the first blocked day, or the hold expires.
- *   'full'  — pay in full now; takes over anyone else's pencil on these
- *             dates automatically, refunding what they'd paid.
- * Both "later" and "part" produce a tentative ("pencil") booking — the
- * warning banner below is shown for either. Submits through
- * /api/hall-booking/pencil-order + /api/hall-booking/pencil-verify
- * (src/server/pencil-bookings.ts), not the older /api/hall-booking/order
- * single-date-only flow.
+ * The real hall-booking flow. A visitor picks a hall and open date(s), sees
+ * whether those dates are free, and — if bookable — pays in full to confirm
+ * immediately. Submits through /api/hall-booking/pencil-order +
+ * /api/hall-booking/pencil-verify (src/server/pencil-bookings.ts).
+ *
+ * The backend still supports tentative ("pencil") holds — "Pay Later"/"Pay
+ * Part Now", Exhibition-Centre-only — via `createPencilBooking` and
+ * `PencilNotAllowedForHallError`, but that choice is currently removed from
+ * this UI on request (`showTypeSelector`/`showPaymentOptions` below are
+ * hard-coded `false`): `paymentChoice` is always `'full'`, so only the
+ * confirmed/full-payment path ever runs. The components for it
+ * (`BookingTypeSelector`, `PaymentOptionsFieldset`, `PencilPolicyNotice`)
+ * are kept, not deleted, so re-enabling it later is a matter of flipping
+ * those two booleans back to real conditions rather than rebuilding them.
  *
  * Two pricing modes:
  *   'day'    — a date RANGE (Exhibition Centre, Open Space). Exhibition
@@ -46,13 +46,11 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
  *              and one teardown day after the event — shown to the visitor
  *              before payment, never chosen by them.
  *   'hourly' — a single date, a duration tier (2/4/8 hrs) and a start time
- *              within business hours (08:00–20:00), unchanged from before.
+ *              within business hours (08:00–20:00).
  *
  * The JSX below is a two-column layout (main column + a sticky booking
  * summary sidebar) built from presentational components in
- * components/hall-booking/ — every piece of state, every derived value and
- * the whole submit/Razorpay flow stay in this file exactly as before; the
- * split only moved markup, not logic.
+ * components/hall-booking/.
  */
 
 interface HallOption {
@@ -73,6 +71,7 @@ type RangeCheck = {
   blockedStartDate: string
   blockedEndDate: string
   status: 'available' | 'pencilled' | 'booked'
+  conflicts?: { date: string; role: 'preparation' | 'exhibition' | 'dismantling' }[]
   quote: { subtotal: number; gstAmount: number; totalAmount: number } | null
 }
 
@@ -179,6 +178,7 @@ export function HallBookingForm({
 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [confirmed, setConfirmed] = useState<{
     referenceCode: string
     status: string
@@ -294,13 +294,12 @@ export function HallBookingForm({
         : undefined
   const setupDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedStartDate : undefined
   const teardownDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedEndDate : undefined
+  // The event's own days, distinct from `totalReservedDays` (which includes
+  // the setup/teardown padding for an exhibition hall) — only meaningfully
+  // different from it when that padding applies.
+  const actualExhibitionDays =
+    pricingMode === 'day' && rangeStart && rangeEnd ? daysBetweenInclusive(rangeStart, rangeEnd) : undefined
   const hourlyEndTime = pricingMode === 'hourly' && startTime && tierHours !== '' ? addHours(startTime, Number(tierHours)) : undefined
-  const bookingStep: 1 | 2 | 3 =
-    confirmed || submitting
-      ? 3
-      : datesChosen && isBookable && (pricingMode === 'day' || Boolean(tierHours && startTime))
-        ? 2
-        : 1
 
   const lastLookedUpGstin = useRef('')
 
@@ -361,6 +360,7 @@ export function HallBookingForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    setFieldErrors({})
 
     if (!canSubmit) {
       setError(
@@ -401,6 +401,7 @@ export function HallBookingForm({
       const order = await orderRes.json()
       if (!orderRes.ok) {
         setError(order.message || 'Could not start this booking.')
+        setFieldErrors(order.errors || {})
         setSubmitting(false)
         return
       }
@@ -468,37 +469,23 @@ export function HallBookingForm({
     )
   }
 
-  // The type selector (Confirmed vs Pencil) only ever appears for the
-  // Exhibition Centre — every other hall goes straight from the calendar to
-  // the customer-details form, same as a plain confirmed booking today.
-  const showTypeSelector = isExhibition && datesChosen && rangeCheck !== null && rangeCheck.status !== 'booked'
-  const showPaymentOptions = showTypeSelector && bookingKind === 'pencil'
-  const availableChoices = showPaymentOptions
-    ? (['later', 'part'] as const).filter(() => rangeCheck!.status === 'available')
-    : []
+  // Confirmed-vs-Pencil choice, the payment-option pills and the pencil
+  // policy notice are removed from the UI on request — every hall (including
+  // the Exhibition Centre) goes straight from the calendar to the
+  // customer-details form as a plain, full-payment confirmed booking now.
+  // `bookingKind`/`paymentChoice` are still forced to 'confirmed'/'full' by
+  // the effect above (it already did this for non-exhibition halls; the
+  // backend pencil-booking logic stays in place, just unreachable via the
+  // UI, rather than being deleted, so it's easy to re-expose later).
+  const showTypeSelector = false
+  const showPaymentOptions = false
+  const availableChoices: ('later' | 'part')[] = []
 
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
-          <BookingProgress current={bookingStep} />
-
-          <label className="flex flex-col gap-1.5 text-[13px] font-medium text-ink-700">
-            Hall
-            <select
-              value={hallSlug}
-              onChange={(e) => setHallSlug(e.target.value)}
-              className="border border-rule rounded-md px-3 py-2.5 text-[14px] focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
-            >
-              {halls.map((h) => (
-                <option key={h.slug} value={h.slug}>
-                  {h.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
           {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
 
           <BookingCalendar
@@ -577,6 +564,7 @@ export function HallBookingForm({
             onEventNameChange={setEventName}
             programmeDescription={programmeDescription}
             onProgrammeDescriptionChange={setProgrammeDescription}
+            errors={fieldErrors}
           />
 
           <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[13px] shadow-[var(--shadow-card)]">
@@ -629,8 +617,10 @@ export function HallBookingForm({
             endTime={hourlyEndTime ? to12Hour(hourlyEndTime) : undefined}
             durationHours={pricingMode === 'hourly' && tierHours !== '' ? Number(tierHours) : undefined}
             dailySchedule={pricingMode === 'day' ? dailySchedule : undefined}
+            isExhibition={isExhibition}
             setupDate={setupDate}
             teardownDate={teardownDate}
+            actualExhibitionDays={actualExhibitionDays}
             totalReservedDays={totalReservedDays}
             subtotal={subtotal}
             gstAmount={gstAmount}

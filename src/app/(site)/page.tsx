@@ -68,10 +68,10 @@ export default function HomePage() {
               </h1>
 
               <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
-                Promoted by Govt. of India · PCMC · Govt. of Maharashtra · MCCIA initiative
+                Promoted by Govt. of India · Govt. of Maharashtra · PCMC · MCCIA initiative
               </p>
 
-              <p className="mt-2 text-[clamp(16px,1.2vw,20px)] leading-relaxed text-ink-700 max-w-[46ch]">
+              <p className="mt-2 text-[clamp(14px,1vw,16px)] leading-relaxed text-ink-700 max-w-[46ch]">
                 In the Chinchwad–Talegaon–Chakan automotive belt of Pune, ACDRI gives small and
                 medium enterprises access to the validation, machining and exhibition
                 infrastructure they cannot justify buying alone.

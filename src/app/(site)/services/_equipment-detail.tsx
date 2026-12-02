@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Equipment } from '@/lib/types'
-import { categories } from '@/content/equipment'
+import { categories, rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { Container, Section } from '@/components/ui/Section'
 import { SpecTable, StandardList } from '@/components/ui/SpecTable'
@@ -16,6 +16,7 @@ import { ButtonLink } from '@/components/ui/Button'
  */
 export function EquipmentDetail({ item }: { item: Equipment }) {
   const category = categories.find((c) => c.id === item.category)
+  const rateCardHref = rateCardHrefFor(item.category)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -128,9 +129,16 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
 
       <Section tone="accent" compact>
         <h2 className="text-[26px]">Enquire about the {item.name}</h2>
-        <p className="mt-3 text-[16px] text-ink-700">
-          Tell us about your sample or part and we will confirm suitability, turnaround and
-          cost.
+        <p className="mt-3 text-[16px] text-ink-700 sm:whitespace-nowrap">
+          Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
+          {rateCardHref ? (
+            <Link href={rateCardHref} className="text-brand-800 underline underline-offset-2">
+              cost
+            </Link>
+          ) : (
+            'cost'
+          )}
+          .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire about this machine</ButtonLink>

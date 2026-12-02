@@ -123,29 +123,45 @@ async function isPencilSlotStillActive(slot: Slot): Promise<boolean> {
   return true
 }
 
-/** Powers the frontend's 3-state availability check (Available / Tentatively held / Booked). */
+export type ConflictRole = 'preparation' | 'exhibition' | 'dismantling'
+
+/** Which of the three reservation bands `date` falls in, for an exhibition-type hall's padded range. Every date is `'exhibition'` for a non-padded (non-exhibition) hall, since there is no separate prep/dismantling band there. */
+function conflictRoleFor(date: string, eventStartDate: string, eventEndDate: string): ConflictRole {
+  if (date < eventStartDate) return 'preparation'
+  if (date > eventEndDate) return 'dismantling'
+  return 'exhibition'
+}
+
+/** Powers the frontend's 3-state availability check (Available / Tentatively held / Booked), plus which specific date(s) are the problem and whether each is the prep day, an exhibition day, or the dismantling day. */
 export async function checkRangeAvailability(
   hall: Hall,
   eventStartDate: string,
   eventEndDate: string,
-): Promise<{ blockedStartDate: string; blockedEndDate: string; status: RangeAvailabilityStatus }> {
+): Promise<{
+  blockedStartDate: string
+  blockedEndDate: string
+  status: RangeAvailabilityStatus
+  conflicts: { date: string; role: ConflictRole }[]
+}> {
   const { blockedStartDate, blockedEndDate } = blockedRangeFor(hall, eventStartDate, eventEndDate)
   const dates = datesInRange(blockedStartDate, blockedEndDate)
   const slots = await findAll<Slot>(SLOTS_COLLECTION)
   const relevant = slots.filter((s) => s.hallId === hall.id && dates.includes(s.date))
 
   let status: RangeAvailabilityStatus = 'available'
+  const conflicts: { date: string; role: ConflictRole }[] = []
   for (const slot of relevant) {
     if (slot.status === 'available') continue
     if (slot.status === 'blocked' || slot.status === 'held' || slot.status === 'booked') {
       status = 'booked'
-      break
+      conflicts.push({ date: slot.date, role: conflictRoleFor(slot.date, eventStartDate, eventEndDate) })
+      continue
     }
     if (slot.status === 'pencilled' && (await isPencilSlotStillActive(slot))) {
-      status = 'pencilled'
+      if (status !== 'booked') status = 'pencilled'
     }
   }
-  return { blockedStartDate, blockedEndDate, status }
+  return { blockedStartDate, blockedEndDate, status, conflicts }
 }
 
 function notify(email: Promise<void>, phone: string, smsBody: string): Promise<void> {

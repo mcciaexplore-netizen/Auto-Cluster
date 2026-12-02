@@ -359,6 +359,30 @@ describe('pencil-bookings', () => {
     ).rejects.toBeInstanceOf(SlotUnavailableError)
   })
 
+  it('13. checkRangeAvailability labels a pre-preparation-day conflict as such', async () => {
+    const { createFullPaymentBooking, checkRangeAvailability } = await import('@/server/pencil-bookings')
+    const hall = exhibitionHall()
+
+    // Blocks 2027-06-09 to 2027-06-13 (event 10–12, pre 9, post 13) with a
+    // genuinely booked (full-payment) reservation, not a pencil — a pencil
+    // hold is reported as 'pencilled', not 'booked', which this test isn't
+    // about.
+    await createFullPaymentBooking(
+      makeInput({ hallSlug: hall.slug, paymentChoice: 'full', eventStartDate: '2027-06-10', eventEndDate: '2027-06-12' }),
+      hall,
+    )
+
+    // A second range whose own preparation day (06-09) lands on the first
+    // booking's event day — the conflict is specifically the second
+    // booking's *preparation* day, even though what it collides with is an
+    // exhibition day on the other booking.
+    const result = await checkRangeAvailability(hall, '2027-06-10', '2027-06-11')
+    expect(result.status).toBe('booked')
+    expect(result.conflicts).toEqual(
+      expect.arrayContaining([expect.objectContaining({ date: '2027-06-09', role: 'preparation' })]),
+    )
+  })
+
   it('hourly halls keep their existing single-date tier pricing', async () => {
     // Hourly halls are never exhibition-type, so pencil booking is no longer
     // available to them — this now exercises the full-payment path instead,

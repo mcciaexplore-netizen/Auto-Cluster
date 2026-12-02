@@ -43,7 +43,7 @@ export default function RateCardPage() {
             const lines = ratesByDepartment(dept)
             if (lines.length === 0) return null
             return (
-              <section key={dept}>
+              <section key={dept} id={dept}>
                 <h3 className="text-[20px]">{rateDepartmentLabels[dept]}</h3>
                 <div className="mt-4 overflow-x-auto border border-rule rounded-md bg-white">
                   <table className="w-full text-[13.5px] border-collapse">

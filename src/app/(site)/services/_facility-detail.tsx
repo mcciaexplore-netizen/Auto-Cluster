@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
+import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
@@ -14,6 +15,7 @@ import styles from './service.module.css'
 /** The facility-kind half of `/services/[slug]` — formerly `facilities/[slug]/page.tsx`. */
 export function FacilityDetail({ facility }: { facility: Facility }) {
   const machines = facility.category ? getServiceEquipmentByCategory(facility.category) : []
+  const rateCardHref = facility.category ? rateCardHrefFor(facility.category) : undefined
   const enhanced = Boolean(facility.category)
   const photos = facilityPhotos[facility.slug] ?? []
   const standards = [
@@ -281,11 +283,23 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       <Section tone="accent">
         <h2 className="text-[24px]">Talk to the {facility.name} team</h2>
         <p className="mt-3 text-ink-700">
-          Tell us about your part or sample and we will confirm suitability, turnaround and
-          cost.
+          Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
+          {rateCardHref ? (
+            <Link href={rateCardHref} className="text-brand-800 underline underline-offset-2">
+              cost
+            </Link>
+          ) : (
+            'cost'
+          )}
+          .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+          {rateCardHref && (
+            <ButtonLink href={rateCardHref} variant="secondary">
+              View rate card
+            </ButtonLink>
+          )}
           <ButtonLink href={site.phone.href} variant="secondary">
             Call {site.phone.display}
           </ButtonLink>
