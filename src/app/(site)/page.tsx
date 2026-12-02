@@ -64,17 +64,18 @@ export default function HomePage() {
                   the CTA below the fold. Below `lg` the column is full width
                   again, so the base clamp is kept there. */}
               <h1 className="max-w-[22ch] lg:text-[clamp(34px,3.0vw,60px)]">
-                {site.tagline}
+                Engineering Innovation. Enabling Excellence.
               </h1>
 
               <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
-                Promoted by Govt. of India · Govt. of Maharashtra · PCMC · MCCIA initiative
+                Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
               <p className="mt-2 text-[clamp(14px,1vw,16px)] leading-relaxed text-ink-700 max-w-[46ch]">
-                In the Chinchwad–Talegaon–Chakan automotive belt of Pune, ACDRI gives small and
-                medium enterprises access to the validation, machining and exhibition
-                infrastructure they cannot justify buying alone.
+                Auto Cluster Development &amp; Research Institute (ACDRI) is a comprehensive
+                industrial support centre empowering industries, MSMEs, OEMs, Startups and
+                professionals through advanced engineering infrastructure and technology-driven
+                solutions.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-4">
@@ -270,15 +271,70 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------------- */}
+      {/* Impact & Product Development Journey                              */}
+      {/* ---------------------------------------------------------------- */}
+      <Section tone="white">
+        <div className="max-w-[66ch]">
+          <span className="label">Our Impact &amp; Achievements</span>
+          <h2 className="mt-2">Creating Measurable Impact. Strengthening Industry.</h2>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
+          {[
+            { value: '5,000+', label: 'Industries & MSMEs Served', desc: 'Businesses supported through our facilities and services' },
+            { value: '600+', label: 'Projects Completed', desc: 'Engineering, testing and development projects' },
+            { value: '1,476+', label: 'Training Participants', desc: 'Individuals trained and skilled' },
+            { value: '18+', label: 'Years of Excellence', desc: 'Supporting industrial development' },
+          ].map((stat) => (
+            <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
+              <span className="font-display font-semibold text-[32px] leading-none text-brand-600 tabular-nums block">
+                {stat.value}
+              </span>
+              <span className="block mt-2 font-display font-semibold text-[16px] text-ink-900">
+                {stat.label}
+              </span>
+              <p className="mt-1.5 text-[13.5px] text-ink-600 m-0">{stat.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section>
+        <div className="max-w-[66ch]">
+          <span className="label">A Complete Product Development Journey</span>
+          <h2 className="mt-2">From Concept to Creation. From Testing to Confidence.</h2>
+        </div>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            { title: 'Concept & Innovation', desc: 'Idea development, innovation and technical consultation.' },
+            { title: 'Design & Engineering', desc: 'CAD modelling, reverse engineering and simulation.' },
+            { title: 'Prototyping', desc: '3D printing, machining, tooling and prototype development.' },
+            { title: 'Testing & Validation', desc: 'Material testing, environmental testing, EV testing, and product validation.' },
+            { title: 'Quality & Improvement', desc: 'Engineering evaluation, inspection and performance improvement.' },
+            { title: 'Incubation & Skill Development', desc: 'Training, incubation, knowledge sharing and industry collaboration.' },
+          ].map((step, idx) => (
+            <li key={step.title} className="border border-rule rounded-md bg-white p-5">
+              <span className="font-mono text-[12px] text-brand-600 block">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+                {step.title}
+              </span>
+              <p className="mt-2 text-[14px] text-ink-600 m-0">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ---------------------------------------------------------------- */}
       {/* CTA                                                               */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="accent" compact>
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
-            <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Tell us what you need tested or made.</h2>
+            <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
             <p className="mt-4 text-[18.5px] text-ink-700">
-              One enquiry form, routed to the team that can answer it. We acknowledge every
-              enquiry we receive.
+              Your Challenges. Our Expertise. Shared Success. Connect with Auto Cluster today
+              to turn your engineering requirements into practical solutions.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href="/contact">Send an enquiry</ButtonLink>

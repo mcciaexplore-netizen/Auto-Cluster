@@ -9,6 +9,7 @@ import { CardImage, Figure } from '@/components/ui/Figure'
 import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
+import { NablScopeSearch } from '@/components/services/NablScopeSearch'
 import { cn } from '@/lib/cn'
 import styles from './service.module.css'
 
@@ -45,6 +46,11 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         >
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+            {facility.registerUrl && (
+              <ButtonLink href={facility.registerUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+                Register here
+              </ButtonLink>
+            )}
             {machines.length > 0 && (
               <ButtonLink href={`/services?category=${facility.category}`} variant="secondary">
                 {machines.length} machines
@@ -155,42 +161,41 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
+      {facility.sections && facility.sections.length > 0 && (
+        <Section>
+          <div className="grid gap-10 md:grid-cols-2">
+            {facility.sections.map((sec) => (
+              <div key={sec.title}>
+                <h2 className="text-[20px]">{sec.title}</h2>
+                {sec.subtitle && <p className="mt-2 text-[14.5px] text-ink-600">{sec.subtitle}</p>}
+                <ul className="mt-4 flex flex-col gap-2 list-none m-0 p-0">
+                  {sec.items.map((item) => (
+                    <li key={item} className="relative pl-6 text-ink-700 text-[15px]">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       {facility.tests && facility.tests.length > 0 && (
         <Section tone="white">
           <h2>Tests conducted at Auto Cluster</h2>
           <p className="mt-4 text-ink-700">
-            {facility.tests.length} test methods, each with the applicable standard where
-            it is on record.
+            {facility.tests.reduce((n, t) => n + t.body.length, 0)} tests across{' '}
+            {facility.tests.length} categories, each with the applicable standard where it is
+            on record.
           </p>
 
-          <div className="mt-8 border-t border-rule">
-            {facility.tests.map((test) => (
-              <details key={test.name} className="group border-b border-rule">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-4 min-h-11">
-                  <h3 className="text-solid text-[18px] m-0 text-ink-900 group-open:text-brand-600">
-                    {test.name}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 font-mono text-ink-400 group-open:rotate-45 transition-transform duration-150"
-                  >
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 flex flex-col gap-3">
-                  {test.body.map((p, i) => (
-                    <p key={i} className="text-[15px] text-ink-700 m-0">
-                      {p}
-                    </p>
-                  ))}
-                  {test.standards && test.standards.length > 0 && (
-                    <div className="pt-1">
-                      <StandardList standards={test.standards} />
-                    </div>
-                  )}
-                </div>
-              </details>
-            ))}
+          <div className="mt-8">
+            <NablScopeSearch tests={facility.tests} />
           </div>
         </Section>
       )}

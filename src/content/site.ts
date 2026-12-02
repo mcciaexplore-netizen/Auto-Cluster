@@ -167,7 +167,6 @@ export const mainNav: NavItem[] = [
   // Contact, which still renders in the mobile drawer and footer.
   { label: 'Events', href: '/events' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Achievements', href: '/about/achievements' },
   {
     label: 'About',
     href: '/about',
@@ -178,6 +177,7 @@ export const mainNav: NavItem[] = [
       { label: "MD's Message", href: '/about#md-message' },
       { label: 'Our Team', href: '/about#team' },
       { label: 'Board of Directors', href: '/about/board-of-directors' },
+      { label: "Who's Who", href: '/about/whos-who' },
       { label: 'Our Achievements', href: '/about/achievements' },
     ],
   },

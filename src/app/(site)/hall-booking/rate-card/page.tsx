@@ -10,6 +10,7 @@ import {
 } from '@/content/rates'
 import { PageHero, Section } from '@/components/ui/Section'
 import type { RateLine } from '@/lib/types'
+import { RateCardSearch } from '@/components/hall-booking/RateCardSearch'
 
 export const metadata: Metadata = {
   title: 'Rate Card — Testing, Machining and 3D Printing',
@@ -18,6 +19,10 @@ export const metadata: Metadata = {
 }
 
 const departments = Object.keys(rateDepartmentLabels) as RateLine['department'][]
+
+const rateGroups = departments
+  .map((dept) => ({ key: dept, title: rateDepartmentLabels[dept], items: ratesByDepartment(dept) }))
+  .filter((group) => group.items.length > 0)
 
 /**
  * /hall-booking/rate-card
@@ -37,40 +42,7 @@ export default function RateCardPage() {
 
       <Section>
         <h2 className="sr-only">Operations by department</h2>
-
-        <div className="flex flex-col gap-12">
-          {departments.map((dept) => {
-            const lines = ratesByDepartment(dept)
-            if (lines.length === 0) return null
-            return (
-              <section key={dept} id={dept}>
-                <h3 className="text-[20px]">{rateDepartmentLabels[dept]}</h3>
-                <div className="mt-4 overflow-x-auto border border-rule rounded-md bg-white">
-                  <table className="w-full text-[13.5px] border-collapse">
-                    <thead>
-                      <tr className="border-b border-rule text-left">
-                        <th className="px-4 py-2.5 font-semibold">Machine / process</th>
-                        <th className="px-4 py-2.5 font-semibold">Unit</th>
-                        <th className="px-4 py-2.5 font-semibold text-right">MSME</th>
-                        <th className="px-4 py-2.5 font-semibold text-right">OEM / Tier 1-2</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {lines.map((line) => (
-                        <tr key={line.process} className="border-b border-rule last:border-0">
-                          <td className="px-4 py-2.5">{line.process}</td>
-                          <td className="px-4 py-2.5 text-ink-500">{line.uom}</td>
-                          <td className="px-4 py-2.5 text-right tabular-nums">{formatRupees(line.min)}</td>
-                          <td className="px-4 py-2.5 text-right tabular-nums">{formatRupees(line.max)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            )
-          })}
-        </div>
+        <RateCardSearch groups={rateGroups} />
       </Section>
 
       <Section tone="white">

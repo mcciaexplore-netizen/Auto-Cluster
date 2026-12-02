@@ -83,7 +83,7 @@ export interface ImageRef {
 }
 
 export interface RateLine {
-  department: 'environmental' | 'rubber-polymer' | 'rapid-prototyping' | 'prototype'
+  department: 'environmental' | 'ev' | 'rubber-polymer' | 'rapid-prototyping' | 'prototype'
   process: string
   uom: string
   min: number
@@ -121,6 +121,14 @@ export interface Facility {
   tests?: TestMethod[]
   projects?: string[]
   team?: string[]
+  /** Structured sections for programme-style facilities (e.g. Incubation Centre). */
+  sections?: {
+    title: string
+    subtitle?: string
+    items: string[]
+  }[]
+  /** External registration or application link. */
+  registerUrl?: string
   /** Set when the page still needs a verbatim capture from the live site. */
   pendingCapture?: boolean
 }

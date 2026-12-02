@@ -344,6 +344,33 @@ export const exhibitionBanner: ImageRef = {
   height: 600,
 }
 
+export const exhibitionGallery: ImageRef[] = [
+  {
+    src: '/images/venues/exhibition-gallery-1.jpg',
+    alt: 'Auto Cluster Exhibition Centre main hall interior',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-2.jpg',
+    alt: 'Exhibition hall floor space and lighting setup',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-3.jpg',
+    alt: 'Exhibition hall stalls and visitor aisle',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-4.jpg',
+    alt: 'Exhibition Centre exterior and entrance',
+    width: 1600,
+    height: 1067,
+  },
+]
+
 /**
  * Board portraits, keyed by the board member's name as it appears in
  * `about/page.tsx`.

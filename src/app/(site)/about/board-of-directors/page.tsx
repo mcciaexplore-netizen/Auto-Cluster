@@ -9,9 +9,9 @@ export const metadata: Metadata = {
     'The governing board of the Auto Cluster Development and Research Institute, Chinchwad, Pune.',
 }
 
-// Roster and designations per ACDRI's own "BOD.pdf" — the prior list (carried
-// over from the old WordPress site) misnamed two directors (Sanjay Kirloskar,
-// S. G. Rajput) and misspelled a third (Regi → Reji Mathai).
+// Roster and designations per ACDRI's own "BOD.pdf" (latest round, 2026-12) —
+// each director's role is exactly as that sheet lists it, including the
+// multi-line designations (e.g. Goel's three roles, Mathai's two).
 //
 // `slug` doubles as the key into `boardPhotos` (content/images.ts) — nine of
 // the ten have a confirmed photo there; Rokade still renders an initials
@@ -19,16 +19,44 @@ export const metadata: Metadata = {
 // photo for that seat is of the *previous* office-holder, not this director —
 // see the note in images.ts.
 const board = [
-  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: '(Chairman) Commissioner - PCMC' },
-  { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
-  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President of MCCIA' },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner - PCMC' },
-  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
-  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director' },
-  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Present Joint Director of Industries (Pune Region)' },
-  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
-  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director - COEP' },
+  {
+    slug: 'vijay-suryawanshi',
+    name: 'Dr. Vijay Suryawanshi (IAS)',
+    role: ['Chairman - ACDRI', 'Commissioner – PCMC'],
+  },
+  {
+    slug: 'deepak-karandikar',
+    name: 'Mr. Deepak Karandikar',
+    role: ['Director', 'Representative of MCCIA'],
+  },
+  {
+    slug: 'prashant-girbane',
+    name: 'Mr. Prashant Girbane',
+    role: ['Director - ACDRI', 'Director General - MCCIA'],
+  },
+  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: ['Director - ACDRI', 'Director - ARAI'] },
+  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: ['Managing Director'] },
+  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: ['Joint Commissioner, PCMC'] },
+  {
+    slug: 'sandeep-rokade',
+    name: 'Mr. Sandeep Rokade',
+    role: ['Director - ACDRI', 'Joint Director of Industries, Pune Region'],
+  },
+  {
+    slug: 'sunil-bhirud',
+    name: 'Prof. Sunil Bhirud',
+    role: ['Director - ACDRI', 'Director - COEP, Pune'],
+  },
+  {
+    slug: 'ak-jindal',
+    name: 'Dr. A. K. Jindal',
+    role: ['Director - ACDRI', 'Advisory, Tata AutoComp Systems'],
+  },
+  {
+    slug: 'arvind-goel',
+    name: 'Mr. Arvind Goel',
+    role: ['Director - ACDRI', 'President - MCCIA', 'Chairman, Tata AutoComp Systems Ltd.'],
+  },
 ]
 
 /** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder photo. */
@@ -78,8 +106,10 @@ export default function BoardOfDirectorsPage() {
                 <span className="mt-3 block font-display font-semibold text-[15px] leading-snug text-brand-600">
                   {member.name}
                 </span>
-                <span className="mt-1 block text-[13px] leading-snug text-ink-500">
-                  {member.role}
+                <span className="mt-1 flex flex-col text-[13px] leading-snug text-ink-500">
+                  {member.role.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
                 </span>
               </li>
             )

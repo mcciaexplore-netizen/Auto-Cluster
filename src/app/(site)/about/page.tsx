@@ -201,11 +201,13 @@ export default function AboutPage() {
           className="mt-5"
           paragraphs={[
             'Our team is committed to providing services that meet national and international standards to client requirements. They are qualified, professional and skilled, and current with industry trends.',
+            'Department heads: Ms. Kiran Gojre (Design Centre, Rapid Prototyping, Prototype Production Facility), Mr. Prathamesh Phansekar (Environmental, Rubber & Polymer and EV Testing Labs), and Mr. Amol Joshi (Administration, Incubation Centre, Skill Development). The full department contact directory is on the Who’s Who page.',
           ]}
         />
-        {/* The whole staff in one frame. Nobody is named — designations do
-            not exist for any team member (CQ-11) and a group caption that
-            named some faces and not others would be worse than none. The
+        {/* The whole staff in one frame — individual faces aren't
+            captioned, but the three department heads above are now named
+            per RESPONSIBLE PERSONS DATA.pdf (CQ-11 is otherwise unchanged:
+            no other team member has a published designation). The
             individual facility teams appear on their own pages. */}
         <Figure
           className="mt-8"
@@ -213,6 +215,124 @@ export default function AboutPage() {
           sizes="100vw"
           caption="The Auto Cluster team at Chinchwad."
         />
+      </Section>
+
+      <Section id="facilities-services" tone="white">
+        <h2>Our integrated facilities &amp; services</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          From initial concept to final product validation, Auto Cluster offers a wide range of
+          facilities and services designed to support the complete product development and
+          industrial growth journey.
+        </p>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            'Design Centre',
+            'Rapid Prototype Service (RPT)',
+            'Prototype Production Facility – Machine Shop (PPF)',
+            'Rubber & Polymer Testing Lab Service (RPL Lab)',
+            'Environment Testing Lab Service (ENV Lab)',
+            'EV Testing Lab Service (Battery & Cell Testing)',
+            'Skill Development Program (for industry, especially MSMEs)',
+            'Incubation Centre',
+            'Exhibition Centre & Convention Facilities',
+          ].map((item, idx) => (
+            <li key={item} className="border border-rule rounded-md bg-paper-2 p-4 flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-brand-600 shrink-0">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="text-[15px] text-ink-900 font-medium">{item}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="industries">
+        <h2>Industries we serve</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          Our infrastructure and technical capabilities support a wide range of industrial sectors,
+          helping MSMEs address their product development, testing, quality and technology
+          requirements.
+        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            'Automotive',
+            'Electric Mobility',
+            'Industrial Machinery',
+            'Engineering & Manufacturing',
+            'Aerospace & Defense',
+            'Consumer Products',
+          ].map((sector) => (
+            <li key={sector} className="relative pl-6 text-ink-800 text-[15px] font-medium">
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
+              />
+              {sector}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-[14px] text-ink-500 max-w-[66ch]">
+          Additional sectors include electrical, electronics, rubber, plastics, medical and allied
+          industries, depending on the applicable facility and service scope.
+        </p>
+      </Section>
+
+      <Section id="why-choose" tone="white">
+        <h2>Why choose Auto Cluster?</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          We combine infrastructure, technical knowledge and industry-oriented support to help
+          customers achieve their business and engineering objectives.
+        </p>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            {
+              title: 'Integrated Infrastructure',
+              desc: 'Engineering, testing, prototyping and training facilities in one ecosystem.',
+            },
+            {
+              title: 'Technical Expertise',
+              desc: 'Access to experienced professionals and specialized technical resources.',
+            },
+            {
+              title: 'Competitive & Cost-Effective Solutions',
+              desc: 'Affordable access to advanced industrial infrastructure and technical services.',
+            },
+            {
+              title: 'Industry-Focused Approach',
+              desc: 'Solutions aligned with practical industry and customer requirements.',
+            },
+            {
+              title: 'Faster Service Delivery',
+              desc: 'Reduced waiting time and efficient project execution.',
+            },
+            {
+              title: 'Quality & Reliability',
+              desc: 'A commitment to quality systems, precision and dependable service.',
+            },
+            {
+              title: 'Innovation & Technology',
+              desc: 'Encouraging new product development, technology adoption and continuous improvement.',
+            },
+            {
+              title: 'Skill & Knowledge Development',
+              desc: 'Connecting industry requirements with practical learning and professional development.',
+            },
+            {
+              title: 'Incubation Support',
+              desc: 'Developing industry-ready talent and nurturing entrepreneurship.',
+            },
+          ].map((pillar, idx) => (
+            <li key={pillar.title} className="border border-rule rounded-md bg-white p-5">
+              <span className="font-mono text-[12px] text-brand-600 block">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+                {pillar.title}
+              </span>
+              <p className="mt-2 text-[14px] text-ink-600 m-0">{pillar.desc}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       {/* Board of directors and Achievements each moved to their own page —
@@ -232,6 +352,19 @@ export default function AboutPage() {
             <div className="mt-4">
               <ButtonLink href="/about/board-of-directors" variant="secondary" size="sm">
                 View the board
+              </ButtonLink>
+            </div>
+          </li>
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Who&rsquo;s who
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              The department-wise contact directory for our facilities and support teams.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/whos-who" variant="secondary" size="sm">
+                View the directory
               </ButtonLink>
             </div>
           </li>

@@ -529,6 +529,109 @@ export const facilities: Facility[] = [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },
     ],
+    registerUrl: 'https://forms.gle/wgJuWJWG39fM2f836',
+    sections: [
+      {
+        title: 'Steps to Incubate',
+        subtitle: 'Eligibility: Validated innovative idea to incubate with the Incubation Centre (18-month programme).',
+        items: [
+          '1. Submit your inquiry',
+          '2. Internal Screening',
+          '3. Jury Round Evaluation',
+          '4. Selected get incubation',
+        ],
+      },
+      {
+        title: 'Fee Structure (After Selection)',
+        items: [
+          'Registration fees: ₹5,000',
+          'Monthly rent: ₹3,000',
+          "Security Deposit: ₹6,000 (2 months' rent)",
+        ],
+      },
+      {
+        title: 'Four Pillar Support',
+        items: [
+          'Modern Co-Working Space',
+          'Business Mentoring & Guidance',
+          'Business Networking',
+          'Easy Access to in-house Designing, Prototyping and Testing facilities',
+        ],
+      },
+      {
+        title: 'Startup Hub Support Services',
+        items: [
+          'Legal Services & CS support',
+          'Financial Advisory & Accounts',
+          'Marketing and Branding Support',
+          'Design Thinking Facilitation',
+          'Business Planning & Funding Support',
+          'Funding Assistance',
+          'No equity dilution',
+        ],
+      },
+      {
+        title: 'Shared Office Resources',
+        items: [
+          'Office Workstations',
+          'Fully equipped Meeting Rooms',
+          'High-speed Internet & Communications',
+          'Presentation and Training Facilities',
+        ],
+      },
+      {
+        title: 'Proof of Concept to Product Market Fit',
+        subtitle: 'Focuses on refining the product, validating the market, and preparing for commercialization.',
+        items: [
+          'Ecosystem Access',
+          'Advanced Technical Mentoring',
+          'Product Development Assistance',
+          'Market Validation Studies',
+          'Customer Discovery Programs',
+          'Access to Prototyping & Testing Facilities',
+          'Branding & Marketing Support',
+          'Business Planning & Industry Connect',
+        ],
+      },
+      {
+        title: 'Startup Incubation Dashboard',
+        items: [
+          'Graduated Startups: 95',
+          'Live Startups: 15',
+          'Jobs Created: 345',
+          'Combined Revenue of Startups Generated: ₹33.5 Cr',
+          'Mentors: 22',
+        ],
+      },
+      {
+        title: 'Alumni Startup Success Stories',
+        items: [
+          'Cerebrospark Innovations LLP',
+          'Bamboo India',
+          'Ashya',
+          'Parking Pal',
+          'Gullakari',
+          'Pixaflip Technologies Pvt Ltd',
+        ],
+      },
+      {
+        title: 'Access to Programs for Startups',
+        items: [
+          'Access / Entry in ACDRI events (Technology Day, MSME Conclave)',
+          'Mentoring sessions',
+          'Shared desk sessions',
+          'eChai Startup Growth Social Meetup (Every Third Saturday)',
+        ],
+      },
+      {
+        title: 'Our Partners & MOUs',
+        items: [
+          'Ensin Forum — Entrepreneurship Startup and Innovation Forum',
+          "KIT's Innovation and Research Foundation (KIT's IRF)",
+          'Foundation for MakeItHappen Center for Invention, Innovation and Incubation (FMCIII)',
+        ],
+      },
+    ],
   },
 
   {
