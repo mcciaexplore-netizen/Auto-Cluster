@@ -132,7 +132,7 @@ export default function HomePage() {
           <Reveal
             as="ul"
             stagger
-            className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
+            className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
           >
             {promoters.map((p) => (
               <li key={p.caption} className="min-w-0 h-full">
@@ -140,7 +140,7 @@ export default function HomePage() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full min-w-0 flex-col items-center gap-2 rounded-lg border border-rule p-3 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-lg border border-rule p-4.5 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
                 >
                   <Image
                     src={p.src}
@@ -148,10 +148,10 @@ export default function HomePage() {
                     width={p.width}
                     height={p.height}
                     style={{ aspectRatio: `${p.width} / ${p.height}` }}
-                    className="h-12 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="h-16.5 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <hr className="w-full shrink-0 border-rule" />
-                  <span className="my-auto text-[13px] font-bold leading-snug text-ink-700 text-balance">
+                  <span className="my-auto text-[14.5px] font-bold leading-snug text-ink-700 text-balance">
                     {p.caption}
                   </span>
                 </a>

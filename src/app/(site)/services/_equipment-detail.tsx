@@ -32,29 +32,6 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
     <>
       <div className="bg-white border-b border-rule">
         <Container className="py-10 md:py-14">
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex flex-wrap list-none m-0 p-0 font-mono text-[11px] tracking-[0.08em] text-ink-400">
-              <li>
-                <Link href="/services" className="text-ink-400 no-underline hover:text-brand-800 hover:underline">
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href={`/services?category=${item.category}`}
-                  className="text-ink-400 no-underline hover:text-brand-800 hover:underline"
-                >
-                  {category?.label}
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-ink-700">
-                {item.name}
-              </li>
-            </ol>
-          </nav>
-
           {/* Large uncropped photograph, with all machine details alongside it. */}
           <div className={item.image ? 'grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start' : 'min-w-0'}>
             {item.image && (
