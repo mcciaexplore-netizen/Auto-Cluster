@@ -7,6 +7,7 @@ Development and Research Institute, Chinchwad, Pune.
 - **Open questions for the client:** [CONTENT_QUESTIONS.md](./CONTENT_QUESTIONS.md)
 - **Site audit (14 files):** [docs/audit/](./docs/audit/)
 - **Content recovered from images:** [docs/extracted/](./docs/extracted/)
+- **Deploying to production (Hostinger KVM 2):** [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)
 
 ---
 
