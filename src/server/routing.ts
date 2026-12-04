@@ -1,13 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { services, type Service } from '@/content/services'
-import { transaction, update, type Stamped } from './store'
+import { transaction, type Stamped } from './store'
 
 /**
- * "Service-to-department-to-email mapping table, editable by staff, not
- * hardcoded." One row per service. Seeded once from env vars, so existing
- * deployment config keeps working the first time this runs — after that,
- * the seed values are just this table's starting data, editable from
- * /staff/settings/routing without a deploy.
+ * "Service-to-department-to-email mapping table, not hardcoded." One row
+ * per service, seeded once from env vars so existing deployment config
+ * keeps working the first time this runs.
  *
  * Keyed by service id, not by `service.department` — CONTENT_QUESTIONS.md's
  * CQ-07 originally resolved every core department to a shared
@@ -77,17 +75,4 @@ export async function resolveRouting(serviceId: string): Promise<{ email: string
   const entry = map.find((e) => e.serviceId === serviceId)
   if (!entry) return { email: FALLBACK_EMAIL, needsReview: true }
   return { email: entry.email, needsReview: false }
-}
-
-export async function updateRouting(
-  serviceId: string,
-  email: string,
-  staffId: string,
-): Promise<RoutingMapEntry> {
-  const map = await ensureSeeded()
-  const entry = map.find((e) => e.serviceId === serviceId)
-  if (!entry) throw new Error(`Unknown service id: ${serviceId}`)
-  const updated = await update<RoutingMapEntry>(COLLECTION, entry.id, { email, updatedBy: staffId })
-  if (!updated) throw new Error('Routing entry disappeared mid-update.')
-  return updated
 }

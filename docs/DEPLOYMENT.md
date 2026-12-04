@@ -1,11 +1,12 @@
 # Deploying to Hostinger KVM 2
 
 This app is a self-hosted Next.js 15 server (not static export — it uses
-Route Handlers, server actions and a Payload/Postgres backend), so it runs
-as a long-lived Node process behind a reverse proxy, not from Hostinger's
-shared/static hosting. KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe) is sized for
-that: Next.js + Postgres + PM2 comfortably fit, with headroom for the admin
-panel and image optimization.
+Route Handlers and server actions), so it runs as a long-lived Node process
+behind a reverse proxy, not from Hostinger's shared/static hosting. KVM 2
+(2 vCPU, 8 GB RAM, 100 GB NVMe) is sized for that: Next.js + PM2 comfortably
+fit, with headroom for image optimization. There is no database to run —
+bookings and enquiries persist to one JSON file per collection on disk (see
+`src/server/store.ts`), gitignored under `.data/db/`.
 
 This doc assumes Hostinger's Ubuntu 24.04 VPS template and a domain already
 pointed at the VPS's IP (Hostinger's default nameservers, or an A record at
@@ -38,9 +39,8 @@ sudo ufw allow 443/tcp
 sudo ufw enable
 ```
 
-Postgres (5432) and the Next.js process (3000) stay **off** the public
-firewall — Postgres is loopback-only by default, and 3000 is only reached
-through Nginx.
+The Next.js process (3000) stays **off** the public firewall — it's only
+reached through Nginx.
 
 ## 3. Node.js (via nvm, matches `package.json`'s `engines.node >=20.9.0`)
 
@@ -52,22 +52,7 @@ nvm alias default 20
 node -v   # confirm >=20.9.0
 ```
 
-## 4. PostgreSQL
-
-```bash
-sudo apt install -y postgresql postgresql-contrib
-sudo -u postgres psql <<'SQL'
-CREATE USER autocluster WITH PASSWORD 'change-me-to-a-generated-secret';
-CREATE DATABASE autocluster OWNER autocluster;
-SQL
-```
-
-This gives `DATABASE_URI=postgres://autocluster:change-me-to-a-generated-secret@localhost:5432/autocluster`
-for `.env` below. Keep Postgres on loopback only (default `listen_addresses = 'localhost'`
-in `postgresql.conf`) — the app and the database run on the same VPS, so it
-never needs to listen on the public interface.
-
-## 5. Get the code onto the server
+## 4. Get the code onto the server
 
 ```bash
 sudo apt install -y git
@@ -77,7 +62,7 @@ cd autocluster
 npm ci
 ```
 
-## 6. Environment
+## 5. Environment
 
 ```bash
 cp .env.example .env
@@ -85,22 +70,19 @@ nano .env   # fill in every value — see .env.example's own comments for what e
 ```
 
 Required at minimum for the site to boot: `NEXT_PUBLIC_SITE_URL` (the real
-domain, `https://autoclusterpune.org`), `DATABASE_URI`, `PAYLOAD_SECRET`
-(`openssl rand -hex 32`), `STAFF_SESSION_SECRET` (`openssl rand -hex 32`),
-`CRON_SECRET` (`openssl rand -hex 32` — the cron routes refuse every request
-in production until this is set, see `src/server/cron-auth.ts`). Add
-`RESEND_API_KEY` and the Razorpay keys once those providers are live;
-until then the enquiry/booking flows degrade to console logging rather
-than failing.
+domain, `https://autoclusterpune.org`) and `CRON_SECRET` (`openssl rand -hex 32`
+— the cron routes refuse every request in production until this is set, see
+`src/server/cron-auth.ts`). Add `RESEND_API_KEY` and the Razorpay keys once
+those providers are live; until then the enquiry/booking flows degrade to
+console logging rather than failing.
 
-## 7. Build and seed
+## 6. Build
 
 ```bash
 npm run build
-ADMIN_EMAIL=you@autoclusterpune.org ADMIN_PASSWORD='change-me' npm run seed:admin
 ```
 
-## 8. Run under PM2
+## 7. Run under PM2
 
 PM2 keeps the Node process alive across crashes and reboots.
 
@@ -113,7 +95,7 @@ pm2 startup systemd   # run the one `sudo env PATH=... pm2 startup ...` command 
 
 Redeploying later is: `git pull && npm ci && npm run build && pm2 restart autocluster`.
 
-## 9. Nginx reverse proxy + TLS
+## 8. Nginx reverse proxy + TLS
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx
@@ -127,7 +109,7 @@ Certbot edits the site config in place to add the HTTPS server block and
 sets up its own renewal timer (`systemctl status certbot.timer`) — no
 further action needed for renewal.
 
-## 10. Cron routes
+## 9. Cron routes
 
 Vercel's `vercel.json` cron config does nothing off Vercel, so the three
 `/api/cron/*` routes need an external pinger here instead — root's
@@ -148,15 +130,21 @@ sudo crontab -e
 `vercel.json` already specified; `enquiry-nudges`'s own comment calls for
 hourly.)
 
-## 11. Backups
+## 10. Backups
+
+The entire data layer is `.data/db/` — one JSON file per collection.
 
 ```bash
-sudo -u postgres pg_dump autocluster | gzip > /home/deploy/backups/autocluster-$(date +%F).sql.gz
+tar -czf /home/deploy/backups/autocluster-data-$(date +%F).tar.gz -C /home/deploy/autocluster .data/db
 ```
 
 Add that as a daily cron line too, and keep a copy off the VPS (Hostinger's
 own VPS snapshot feature in hPanel, or synced to object storage) — a single
-droplet with only local backups doesn't survive disk failure.
+droplet with only local backups doesn't survive disk failure. This
+file-per-collection store has no cross-instance locking (see the comment at
+the top of `src/server/store.ts`) — it's fine for this single-instance KVM 2
+deploy, but do not scale this app to more than one app-server instance
+without replacing it with a real database first.
 
 ## Health check
 
