@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { boardPhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
+import { initials } from '@/lib/people'
 
 export const metadata: Metadata = {
   title: 'Board of Directors — ACDRI',
@@ -58,17 +59,6 @@ const board = [
     role: ['Director - ACDRI', 'President - MCCIA', 'Chairman, Tata AutoComp Systems Ltd.'],
   },
 ]
-
-/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder photo. */
-function initials(name: string): string {
-  return name
-    .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
-    .split(/\s+/)
-    .filter((w) => /^[A-Z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-}
 
 export default function BoardOfDirectorsPage() {
   return (

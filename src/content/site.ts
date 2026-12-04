@@ -248,19 +248,38 @@ export const logo = {
  * Resolved CONTENT_QUESTIONS.md CQ-57 / CQ-70 — these four figures were
  * supplied by ACDRI directly (superseding an earlier, slightly different
  * set from a draft marketing brief).
+ *
+ * The customer/project pair is sourced from ACDRI's "ORG Chart.xlsx" (Impact
+ * Number sheet) and kept per financial year rather than collapsed into a
+ * single lifetime total: FY 2025-26 is closed (a constant, final count),
+ * FY 2026-27 is the current year and still accumulating (shown with a "+").
  */
 export const credentials = [
   {
-    key: 'Industries & MSMEs Served',
-    value: '5000+',
-    note: 'Businesses supported through our services',
+    key: 'Customers Served — FY 2025-26',
+    value: '811',
+    note: 'Industries and MSMEs supported, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Projects Completed',
-    value: '600+',
-    note: 'Engineering, testing and development projects',
+    key: 'Projects Completed — FY 2025-26',
+    value: '2898',
+    note: 'Engineering, testing and development projects, final count for the closed year',
+    source: 'Provided by ACDRI',
+    countUp: true,
+  },
+  {
+    key: 'Customers Served — FY 2026-27',
+    value: '533+',
+    note: 'Industries and MSMEs supported so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+  },
+  {
+    key: 'Projects Completed — FY 2026-27',
+    value: '1974+',
+    note: 'Engineering, testing and development projects so far this year, still counting',
     source: 'Provided by ACDRI',
     countUp: true,
   },
