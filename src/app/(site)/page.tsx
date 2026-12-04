@@ -222,7 +222,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
-          <Reveal stagger className="grid gap-8 grid-cols-2 md:grid-cols-4">
+          <Reveal stagger className="grid gap-8 grid-cols-2 md:grid-cols-3">
             {credentials.map((c) => (
               <Stat
                 key={c.key}

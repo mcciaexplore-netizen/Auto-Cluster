@@ -76,7 +76,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white text-ink-700">
-      <Container className="flex items-center gap-6 py-3.5">
+      <Container className="flex items-center gap-6 py-7">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           {/* The masthead sits in a sticky bar on every page, so it is the
               first thing painted. Hot-linking it from the WordPress install
@@ -87,13 +87,13 @@ export function Header() {
             width={logo.width}
             height={logo.height}
             priority
-            className="w-28 h-auto"
+            className="w-32 h-auto"
           />
         </Link>
 
         {/* Desktop nav */}
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 list-none m-0 p-0">
+          <ul className="flex items-center gap-10 list-none m-0 p-0">
             {mainNav.slice(0, 6).map((item) => {
               const mega = megaMenus[item.href]
               return (
@@ -109,9 +109,14 @@ export function Header() {
                   <Link
                     href={item.href}
                     onFocus={() => mega && setOpenMenu(item.href)}
-                    className="block py-2 text-[14.5px] text-ink-700 no-underline hover:text-brand-800"
+                    className="flex items-center gap-1.5 py-2 text-[15.5px] font-bold uppercase tracking-wide text-ink-700 no-underline hover:text-brand-800"
                   >
                     {item.label}
+                    {mega && (
+                      <span aria-hidden="true" className="text-[11px]">
+                        ▾
+                      </span>
+                    )}
                   </Link>
 
                   {/* Only the active item's panel is ever mounted, so two
@@ -134,8 +139,14 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
+        <div className="ml-auto flex items-center gap-5">
+          <span
+            aria-hidden="true"
+            className="hidden lg:block text-rule-strong select-none"
+          >
+            |
+          </span>
+          <ButtonLink href="/contact" size="md" className="hidden sm:inline-flex">
             Enquire
           </ButtonLink>
 

@@ -1,8 +1,19 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import redirects from './redirects.mjs'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+
+  // A stray package-lock.json in the user's home directory (above this
+  // project) makes Next infer that as the workspace root instead of this
+  // folder, which sends its page-data collection workers to resolve
+  // modules from the wrong path — intermittent "Cannot find module for
+  // page" errors on `next build`, a different page each run.
+  outputFileTracingRoot: dirname,
 
   // WordPress served everything with a trailing slash. We do not.
   trailingSlash: false,
