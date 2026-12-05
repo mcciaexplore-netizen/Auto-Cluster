@@ -14,7 +14,7 @@ import type { EquipmentCategory } from '@/lib/types'
 export const metadata: Metadata = {
   title: 'Services and Equipment in Pune',
   description:
-    'Environmental testing, NABL-accredited rubber and polymer testing, VMC machining, rapid prototyping, metrology, design, skill development and incubation, plus the full 30-machine equipment catalogue, at Auto Cluster, Chinchwad.',
+    'Environmental testing, NABL-accredited rubber and polymer testing, VMC machining, rapid prototyping, design, skill development and incubation, plus the full 34-machine equipment catalogue, at Auto Cluster, Chinchwad.',
 }
 
 /**
@@ -45,7 +45,7 @@ export default async function ServicesPage({
       <PageHero
         eyebrow="Services"
         title="Infrastructure MSMEs cannot justify buying alone"
-        subtitle="Testing, machining, prototyping and metrology under one roof in Chinchwad, with NABL ISO/IEC 17025:2017 accreditation on the laboratories — plus the full equipment catalogue, machine by machine."
+        subtitle="Testing, machining and prototyping under one roof in Chinchwad, with NABL ISO/IEC 17025:2017 accreditation on the laboratories, plus the full equipment catalogue, machine by machine."
       />
 
       <Section tone="glow">

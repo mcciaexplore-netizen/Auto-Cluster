@@ -58,13 +58,6 @@ export const services: Service[] = [
     description: 'Mechanical and material testing of rubber, polymer and elastomer components.',
   },
   {
-    id: 'metrology-cmm',
-    label: 'Metrology & CMM',
-    kind: 'testing',
-    department: 'testing',
-    description: 'Dimensional inspection and coordinate measurement against drawing tolerances.',
-  },
-  {
     id: 'ev-battery-testing',
     label: 'EV & battery testing',
     kind: 'testing',
@@ -76,7 +69,7 @@ export const services: Service[] = [
     label: 'Venue hire',
     kind: 'venue',
     department: 'venue',
-    description: 'Exhibition Centre, Auditorium or Training & Seminar Hall — dates and availability.',
+    description: 'Exhibition Centre, Auditorium or Training & Seminar Hall: dates and availability.',
   },
   {
     id: 'training',
@@ -111,7 +104,6 @@ export const CATEGORY_TO_SERVICE: Record<string, string> = {
   'rapid-prototyping': 'rapid-prototyping',
   environmental: 'environmental-testing',
   'rubber-polymer': 'rubber-polymer-testing',
-  metrology: 'metrology-cmm',
   battery: 'ev-battery-testing',
 }
 

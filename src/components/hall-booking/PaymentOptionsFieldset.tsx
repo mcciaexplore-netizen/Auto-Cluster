@@ -11,8 +11,8 @@ const CHOICE_LABEL: Record<PaymentChoice, string> = {
 }
 
 const CHOICE_DESCRIPTION: Record<PaymentChoice, string> = {
-  later: 'Hold these dates with no payment now — the hold expires in 48 hours.',
-  part: `Hold with a deposit of at least ${Math.round(PENCIL_MIN_DEPOSIT_PCT * 100)}% — the balance is due 7 days before your first reserved day.`,
+  later: 'Hold these dates with no payment now: the hold expires in 48 hours.',
+  part: `Hold with a deposit of at least ${Math.round(PENCIL_MIN_DEPOSIT_PCT * 100)}%: the balance is due 7 days before your first reserved day.`,
   full: 'Pay the full amount now and confirm immediately.',
 }
 
@@ -69,7 +69,7 @@ export function PaymentOptionsFieldset({
 
       {isPencilledByOther && (
         <p className="text-[12.5px] text-ink-500">
-          These dates are tentatively held by another customer — only full payment is available; it takes over
+          These dates are tentatively held by another customer, only full payment is available; it takes over
           the hold.
         </p>
       )}

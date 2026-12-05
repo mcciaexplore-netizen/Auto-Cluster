@@ -13,7 +13,7 @@ import type { RateLine } from '@/lib/types'
 import { RateCardSearch } from '@/components/hall-booking/RateCardSearch'
 
 export const metadata: Metadata = {
-  title: 'Auto Cluster — Testing, Machining and 3D Printing',
+  title: 'Auto Cluster: Testing, Machining and 3D Printing',
   description: 'Environmental testing, rubber and polymer testing, rapid prototyping and VMC machining at Auto Cluster, Pune.',
   robots: { index: false, follow: false },
 }

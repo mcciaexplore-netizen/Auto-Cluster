@@ -36,7 +36,6 @@ function defaultEmailFor(service: Service): string {
     'rapid-prototyping': process.env.EMAIL_TO_RPT,
     'environmental-testing': process.env.EMAIL_TO_ENV,
     'rubber-polymer-testing': process.env.EMAIL_TO_RPL,
-    // No direct address for Metrology/CMM in ACDRI's data — falls through.
     'ev-battery-testing': process.env.EMAIL_TO_EV,
     'venue-hire': process.env.EMAIL_TO_VENUE,
     training: process.env.EMAIL_TO_TRAINING,

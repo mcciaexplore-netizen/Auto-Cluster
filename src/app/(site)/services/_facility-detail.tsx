@@ -4,6 +4,7 @@ import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
+import { facilityTeamTitles } from '@/content/orgChart'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
 import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
@@ -269,19 +270,24 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         <Section tone="white">
           <h2 className="text-[22px]">Meet the team</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0">
-            {facility.team.map((name) => (
-              <li key={name} className="border-b border-rule pb-3">
-                <span className="block text-[15px] font-semibold text-ink-900">{name}</span>
-                <span className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400 mt-1">
-                  Designation pending
-                </span>
-              </li>
-            ))}
+            {facility.team.map((name) => {
+              const title = facilityTeamTitles[name]
+              return (
+                <li key={name} className="border-b border-rule pb-3">
+                  <span className="block text-[15px] font-semibold text-ink-900">{name}</span>
+                  <span className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400 mt-1">
+                    {title ?? 'Designation pending'}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
-          <BuildNote question="CQ-11">
-            No team member on the current site carries a job title. Designations have been
-            requested from ACDRI.
-          </BuildNote>
+          {facility.team.some((name) => !facilityTeamTitles[name]) && (
+            <BuildNote question="CQ-11">
+              A few team members here carry no job title in the org chart ACDRI supplied.
+              Their designations have been requested.
+            </BuildNote>
+          )}
         </Section>
       )}
 
@@ -290,7 +296,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         <p className="mt-3 text-ink-700">
           Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (
-            <Link href={rateCardHref} className="text-brand-800 underline underline-offset-2">
+            <Link href={rateCardHref} className="text-brand-800">
               cost
             </Link>
           ) : (
@@ -300,11 +306,6 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
-          {rateCardHref && (
-            <ButtonLink href={rateCardHref} variant="secondary">
-              View rate card
-            </ButtonLink>
-          )}
           <ButtonLink href={site.phone.href} variant="secondary">
             Call {site.phone.display}
           </ButtonLink>

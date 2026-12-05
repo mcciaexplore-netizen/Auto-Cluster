@@ -259,7 +259,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
                   className="flex items-center gap-2.5 text-[13.5px] text-ink-600"
                 >
                   <FacilityIcon label={f.label} className="size-[18px] shrink-0 text-brand-600" />
-                  <span className="min-w-0">{f.value ? `${f.label} — ${f.value}` : f.label}</span>
+                  <span className="min-w-0">{f.value ? `${f.label}: ${f.value}` : f.label}</span>
                 </li>
               ))}
             </ul>

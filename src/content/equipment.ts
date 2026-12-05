@@ -1,7 +1,7 @@
 import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
 
 /**
- * THE EQUIPMENT CATALOGUE — 35 machines.
+ * THE EQUIPMENT CATALOGUE — 34 machines.
  *
  * Source: docs/audit/12-equipment-catalogue.md, itself extracted from the
  * global modal library that renders in the DOM of every page on the current
@@ -10,11 +10,9 @@ import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
  * choice, since the modal library includes machines no ACDRI document
  * confirms. Removed entirely: 5+1 Axis Laser, Turn Mill Centre, Deep Hole
  * Drilling, Die Sinking EDM, Wire EDM (PPF); FDM (RPT); Melt Flow Indexer,
- * HDT & VICAT Tester, Multi Head Micro Hardness Tester (RPL) — none appear
- * anywhere in that data sheet. The sole Metrology/CMM record is kept as-is
- * for now — that category isn't covered by this data sheet at all, and
- * removing ACDRI's only CMM would contradict CQ-04, which is still asking
- * whether a second one exists.
+ * HDT & VICAT Tester, Multi Head Micro Hardness Tester (RPL); the Metrology/CMM
+ * record and its "Large Bed CMM & Metrology" category — ACDRI confirmed it
+ * runs no such machine or service.
  *
  * COUNT RECONCILIATION (CONTENT_QUESTIONS.md CQ-06)
  *   Prototype production      4   (the 3+1-axis VMC's make corrected TAI -> Mazak; a true
@@ -23,10 +21,9 @@ import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
  *   Environmental             7   (Xenon published here, cross-listed to RPL; the data
  *                                  sheet's second "Ultra High-Low" chamber added)
  *   Rubber & polymer         11
- *   Metrology                 1   (not covered by the data sheet — see above)
  *   EV & battery testing      5
  *                            ──
- *                            35
+ *                            34
  *
  * CORRECTIONS. Every technical error in the source is corrected here and the
  * published value is retained on the record so the page can show its working.
@@ -42,14 +39,14 @@ export const categories: {
    * has none of its own yet. */
   image?: ImageRef
   /**
-   * A signed rate-card PDF for this category, for the two categories
-   * `/hall-booking/k4x92pzq` doesn't cover (metrology, battery — no
-   * published figures exist in `content/rates.ts` for either). Unset until
-   * ACDRI supplies one — place the file at
-   * /public/documents/rate-cards/<category-id>.pdf and set this to that
-   * path once it exists; do not fabricate a figure or a link in the
-   * meantime. The other four categories link to their own section of the
-   * in-site rate card instead — see `rateCardHrefFor` below.
+   * A signed rate-card PDF for this category, for the one category
+   * `/hall-booking/k4x92pzq` doesn't cover (battery — no published figures
+   * exist in `content/rates.ts` for it). Unset until ACDRI supplies one —
+   * place the file at /public/documents/rate-cards/<category-id>.pdf and
+   * set this to that path once it exists; do not fabricate a figure or a
+   * link in the meantime. The other four categories link to their own
+   * section of the in-site rate card instead — see `rateCardHrefFor`
+   * below.
    */
   rateCardUrl?: string
 }[] = [
@@ -90,21 +87,13 @@ export const categories: {
     },
   },
   {
-    id: 'metrology',
-    label: 'Metrology & CMM',
-    facility: 'large-bed-cmm-services',
-    image: {
-      src: '/images/equipment/categories/metrology-cmm.png',
-      alt: 'Isometric illustration of a coordinate measuring machine',
-    },
-  },
-  {
     id: 'battery',
     label: 'EV & battery testing',
     facility: 'battery-cell-testing-lab',
-    // No `image` — this category previously reused metrology's CMM icon
-    // under an incorrect "battery pack cycler" caption. The facility's own
-    // facilityPhotos entry (a real chamber photo) covers the card instead.
+    // No `image` — this category previously reused the now-removed
+    // Metrology/CMM category's icon under an incorrect "battery pack
+    // cycler" caption. The facility's own facilityPhotos entry (a real
+    // chamber photo) covers the card instead.
   },
 ]
 
@@ -115,7 +104,7 @@ const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubbe
  * Where to send a visitor who wants this category's pricing — the in-site
  * rate card's own section for the four categories it covers, or this
  * category's own signed PDF once one exists. `undefined` (never a
- * fabricated link) for metrology/battery until ACDRI supplies a rate card.
+ * fabricated link) for battery until ACDRI supplies a rate card.
  */
 export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefined {
   if (PUBLISHED_RATE_DEPARTMENTS.includes(categoryId)) return `/hall-booking/k4x92pzq#${categoryId}`
@@ -281,7 +270,7 @@ export const equipment: Equipment[] = [
   // =========================================================================
   {
     slug: 'sla-3d-systems-7000-hd',
-    name: 'SLA — 3D Systems 7000 HD',
+    name: 'SLA: 3D Systems 7000 HD',
     category: 'rapid-prototyping',
     make: '3D Systems',
     model: '7000 HD',
@@ -307,7 +296,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'sls-eos-p385',
-    name: 'SLS — EOS P385',
+    name: 'SLS: EOS P385',
     category: 'rapid-prototyping',
     make: 'EOS',
     model: 'P385',
@@ -327,7 +316,7 @@ export const equipment: Equipment[] = [
     applications: [
       'Engineering functional parts',
       'Automotive parts',
-      'Medical — skull and knee-cap models',
+      'Medical: skull and knee-cap models',
       'Architectural models',
       'Styling models',
     ],
@@ -337,7 +326,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'vacuum-casting-klm',
-    name: 'Vacuum Casting — KLM',
+    name: 'Vacuum Casting: KLM',
     category: 'rapid-prototyping',
     make: 'KLM',
     machineType: 'Vacuum casting',
@@ -373,7 +362,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'sls-eos-p396',
-    name: 'SLS — EOS P396',
+    name: 'SLS: EOS P396',
     category: 'rapid-prototyping',
     make: 'EOS',
     model: 'P396',
@@ -390,7 +379,7 @@ export const equipment: Equipment[] = [
     applications: [
       'Engineering functional parts',
       'Automotive parts',
-      'Medical — skull and knee-cap models',
+      'Medical: skull and knee-cap models',
       'Architectural models',
       'Styling models',
     ],
@@ -399,7 +388,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'dlp-3d-systems-fig4',
-    name: 'DLP — 3D Systems Figure 4 Standalone',
+    name: 'DLP: 3D Systems Figure 4 Standalone',
     category: 'rapid-prototyping',
     make: '3D Systems',
     model: 'Figure 4 Standalone',
@@ -418,7 +407,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'dlp-stratasys-origin-one',
-    name: 'DLP — Stratasys Origin One',
+    name: 'DLP: Stratasys Origin One',
     category: 'rapid-prototyping',
     make: 'Stratasys',
     model: 'Origin One',
@@ -437,7 +426,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'sla-uniontech-lite-600',
-    name: 'SLA — UnionTech Lite 600',
+    name: 'SLA: UnionTech Lite 600',
     category: 'rapid-prototyping',
     make: 'UnionTech',
     model: 'Lite 600',
@@ -711,7 +700,7 @@ export const equipment: Equipment[] = [
     // after that machine, under a different make and a different load-cell
     // capacity — a second, real machine, not a duplicate entry.
     slug: 'universal-testing-machine-unitech',
-    name: 'Universal Testing Machine (UTM) — UNITECH',
+    name: 'Universal Testing Machine (UTM): UNITECH',
     category: 'rubber-polymer',
     make: 'UNITECH',
     machineType: 'Universal testing machine',
@@ -734,7 +723,7 @@ export const equipment: Equipment[] = [
     model: 'STA 6000',
     machineType: 'Thermal analyser',
     summary:
-      'Composition analysis by mass change with temperature — polymer content, filler content and ash content.',
+      'Composition analysis by mass change with temperature: polymer content, filler content and ash content.',
     specs: [
       {
         label: 'Make',
@@ -779,7 +768,7 @@ export const equipment: Equipment[] = [
       {
         label: 'Make',
         value: 'Future Foundation',
-        unit: 'Delhi — Ozone Analyzer, USA design',
+        unit: 'Delhi, Ozone Analyzer, USA design',
         flag: {
           kind: 'corrected',
           published: 'In USA Inc, India',
@@ -1041,43 +1030,6 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // E. METROLOGY / CMM — 1
-  // The homepage claims "02 big Co-ordinate Measuring Machines". Only one is
-  // catalogued. CQ-04.
-  // =========================================================================
-  {
-    slug: 'coordinate-measuring-machine-accurate',
-    name: 'Co-ordinate Measuring Machine (CMM)',
-    category: 'metrology',
-    make: 'Accurate',
-    model: 'Cordimesur',
-    machineType: 'Large bed CMM',
-    summary:
-      'Large-bed co-ordinate measurement of dies, automobile parts, mechanical parts and prototypes.',
-    specs: [
-      { label: 'Make', value: 'Accurate' },
-      { label: 'Model', value: 'Cordimesur' },
-      { label: 'Accuracy', value: '±2.9 + (L/300) µm' },
-      {
-        label: 'Max. job size',
-        value: 'X 1000 × Y 1800 × Z 800 mm',
-        flag: { kind: 'corrected', published: 'X 1000mm * Y 1800mm * Z 800mm' },
-      },
-      {
-        label: 'Second CMM',
-        flag: {
-          kind: 'missing',
-          note: 'The homepage states ACDRI has two CMMs. Only this one is documented — the second machine\'s record is requested (CQ-04).',
-        },
-      },
-    ],
-    applications: ['Die measurement', 'Automobile parts', 'Mechanical parts', 'Prototypes'],
-    standards: [],
-    image: { src: '/images/equipment/coordinate-measuring-machine-accurate.jpg', alt: 'Accurate Cordimesur co-ordinate measuring machine', width: 500, height: 333, needsPhotography: true },
-    isAccredited: false,
-  },
-
-  // =========================================================================
   // F. EV & BATTERY TESTING — 5
   // =========================================================================
   // Source: "Equipment INPUT DATA01.pdf" (ACDRI, 2026) — the EV Testing Lab
@@ -1090,7 +1042,7 @@ export const equipment: Equipment[] = [
     make: '2D Debus & Diebold',
     machineType: 'Data acquisition system',
     summary:
-      'A 12-channel, 8-sensor data logger for EV two-wheeler road testing — speed, braking, suspension and GPS, stored on the device.',
+      'A 12-channel, 8-sensor data logger for EV two-wheeler road testing: speed, braking, suspension and GPS, stored on the device.',
     specs: [
       { label: 'Make', value: '2D Debus & Diebold' },
       { label: 'Channels', value: '12' },
@@ -1195,7 +1147,7 @@ export const equipment: Equipment[] = [
     model: 'INDEE-CETC',
     machineType: 'High-low & thermal shock chamber',
     summary:
-      'A dedicated high-low and thermal shock chamber for the EV lab — thermal cycling, damp heat and cold testing of automotive and battery components.',
+      'A dedicated high-low and thermal shock chamber for the EV lab: thermal cycling, damp heat and cold testing of automotive and battery components.',
     specs: [
       { label: 'Make', value: 'Indeecon Equipments & Instruments' },
       { label: 'Model', value: 'INDEE-CETC' },

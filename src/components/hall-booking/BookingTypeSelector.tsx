@@ -30,7 +30,7 @@ export function BookingTypeSelector({
           <span aria-hidden="true">✓</span> Confirmed Booking
         </span>
         <span className="text-[12.5px] leading-snug text-ink-500">
-          Pay in full now and your event dates are confirmed immediately — no tentative period.
+          Pay in full now and your event dates are confirmed immediately, no tentative period.
         </span>
       </button>
 
@@ -51,7 +51,7 @@ export function BookingTypeSelector({
         </span>
         <span className="text-[12.5px] leading-snug text-ink-500">
           Hold these dates while you finalise your plans. No immediate payment required. Not a confirmed
-          booking — the hold expires if not converted in time.
+          booking: the hold expires if not converted in time.
         </span>
       </button>
     </div>

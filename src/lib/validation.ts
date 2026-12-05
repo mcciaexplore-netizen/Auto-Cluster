@@ -26,10 +26,10 @@ export const departments = [
 ] as const
 
 export const departmentLabels: Record<(typeof departments)[number], string> = {
-  testing: 'Testing — environmental, rubber & polymer, metrology',
-  prototyping: 'Prototyping — machining, 3D printing',
+  testing: 'Testing: environmental, rubber & polymer',
+  prototyping: 'Prototyping: machining, 3D printing',
   ev: 'EV & battery testing',
-  venue: 'Venue hire — exhibition, auditorium, training hall',
+  venue: 'Venue hire: exhibition, auditorium, training hall',
   training: 'Training programs',
   careers: 'Careers',
   general: 'General enquiry',
@@ -73,7 +73,7 @@ const base = {
     .trim()
     .regex(
       /^(\+?91[\s-]?)?[0-9][0-9\s-]{7,14}$/,
-      'Enter a phone number we can reach you on — 10 digits, no country code needed.',
+      'Enter a phone number we can reach you on: 10 digits, no country code needed.',
     ),
 
   /** src/content/services.ts id. Resolves to a department server-side. */
@@ -84,7 +84,7 @@ const base = {
   message: z
     .string()
     .trim()
-    .min(10, 'Tell us a little about what you need — 10 characters or more.')
+    .min(10, 'Tell us a little about what you need: 10 characters or more.')
     .max(4000),
 
   consent: z.literal(true, {

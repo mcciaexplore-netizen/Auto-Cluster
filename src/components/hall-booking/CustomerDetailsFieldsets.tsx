@@ -79,7 +79,7 @@ export function CustomerDetailsFieldsets({
         <legend className="text-[14px] font-semibold px-1">Billing address</legend>
         <label className={labelClass}>
           <span>
-            GSTIN <span className="font-normal text-ink-400">(optional — fills in company details once valid)</span>
+            GSTIN <span className="font-normal text-ink-400">(optional: fills in company details once valid)</span>
           </span>
           <input
             value={gstin}
@@ -89,10 +89,10 @@ export function CustomerDetailsFieldsets({
           />
           {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
           {gstLookupState === 'found' && (
-            <span className="text-success text-[12.5px]">Found — company details filled in.</span>
+            <span className="text-success text-[12.5px]">Found: company details filled in.</span>
           )}
           {gstLookupState === 'not-found' && (
-            <span className="text-warning text-[12.5px]">Could not find that GSTIN — fill details in manually.</span>
+            <span className="text-warning text-[12.5px]">Could not find that GSTIN. Fill details in manually.</span>
           )}
           <FieldError message={errors['company.gstin']} />
         </label>

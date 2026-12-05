@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   const makeModel = [item.make, item.model].filter(Boolean).join(' ')
   return {
-    title: `${item.name}${makeModel ? ` — ${makeModel}` : ''} | Pune`,
+    title: `${item.name}${makeModel ? `: ${makeModel}` : ''} | Pune`,
     description: `${item.summary} Available at Auto Cluster, Chinchwad, Pune.${
       item.standards.length ? ` Tested to ${item.standards.join(', ')}.` : ''
     }`,

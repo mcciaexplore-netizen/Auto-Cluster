@@ -38,7 +38,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
         amount: order.amount * 100,
         currency: 'INR',
         name: 'Auto Cluster Development and Research Institute',
-        description: `Balance payment — ${order.referenceCode}`,
+        description: `Balance payment: ${order.referenceCode}`,
         order_id: order.razorpayOrderId,
         handler: async (response: {
           razorpay_order_id: string
@@ -54,7 +54,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
             setPaid(true)
           } else {
             const verify = await verifyRes.json()
-            setError(verify.message || 'Payment went through but we could not confirm it — call us with your payment reference.')
+            setError(verify.message || 'Payment went through but we could not confirm it. Call us with your payment reference.')
           }
           setSubmitting(false)
         },
@@ -68,7 +68,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
   }
 
   if (paid) {
-    return <p className="text-success text-[13.5px]">Balance paid — this booking is now confirmed.</p>
+    return <p className="text-success text-[13.5px]">Balance paid: this booking is now confirmed.</p>
   }
 
   return (

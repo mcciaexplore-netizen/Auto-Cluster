@@ -128,7 +128,7 @@ export function BookingSummarySidebar({
         <div className="mt-4 border-t border-rule pt-4 flex flex-col gap-1.5 text-[14px]">
           {estimated && (
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-400">
-              Estimated — not yet collected
+              Estimated, not yet collected
             </span>
           )}
           <div className="flex items-center justify-between">

@@ -40,10 +40,10 @@ export function RateCardSearch({ groups }: { groups: FilterGroup<RateLine>[] }) 
                       <td className="px-4 py-2.5">{line.process}</td>
                       <td className="px-4 py-2.5 text-ink-500">{line.uom}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums">
-                        {line.min === 0 && line.max === 0 ? '—' : formatRupees(line.min)}
+                        {line.min === 0 && line.max === 0 ? 'N/A' : formatRupees(line.min)}
                       </td>
                       <td className="px-4 py-2.5 text-right tabular-nums">
-                        {line.min === 0 && line.max === 0 ? '—' : formatRupees(line.max)}
+                        {line.min === 0 && line.max === 0 ? 'N/A' : formatRupees(line.max)}
                       </td>
                     </tr>
                   ))}

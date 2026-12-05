@@ -136,12 +136,12 @@ export async function sendDepartmentNotification(enquiry: EnquiryRecord): Promis
 export async function sendAcknowledgement(enquiry: EnquiryRecord): Promise<void> {
   await deliver({
     to: enquiry.email,
-    subject: `We have received your enquiry — ${enquiry.referenceCode}`,
+    subject: `We have received your enquiry: ${enquiry.referenceCode}`,
     text: [
       `Dear ${enquiry.name},`,
       '',
       'Thank you for contacting the Auto Cluster Development and Research Institute.',
-      `Your reference number is ${enquiry.referenceCode} — quote it in any follow-up.`,
+      `Your reference number is ${enquiry.referenceCode}. Quote it in any follow-up.`,
       'Your enquiry has reached the right team and we will reply shortly.',
       '',
       'What you sent us:',
@@ -162,7 +162,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
   await Promise.all([
     deliver({
       to: booking.contact.email,
-      subject: `Booking confirmed — ${booking.referenceCode}`,
+      subject: `Booking confirmed: ${booking.referenceCode}`,
       text: [
         `Dear ${booking.contact.name},`,
         '',
@@ -206,7 +206,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
 export async function sendPencilConfirmation(booking: Booking): Promise<void> {
   await deliver({
     to: booking.contact.email,
-    subject: `Tentative booking held — ${booking.referenceCode}`,
+    subject: `Tentative booking held: ${booking.referenceCode}`,
     text: [
       `Dear ${booking.contact.name},`,
       '',
@@ -231,11 +231,11 @@ export async function sendPencilConfirmation(booking: Booking): Promise<void> {
 export async function sendPencilReleased(booking: Booking): Promise<void> {
   await deliver({
     to: booking.contact.email,
-    subject: `Your tentative booking was released — ${booking.referenceCode}`,
+    subject: `Your tentative booking was released: ${booking.referenceCode}`,
     text: [
       `Dear ${booking.contact.name},`,
       '',
-      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has been released — another customer paid in full for those dates first.`,
+      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has been released. Another customer paid in full for those dates first.`,
       '',
       booking.amountPaid > 0
         ? `A refund of ₹${booking.amountPaid.toLocaleString('en-IN')} is being processed to your original payment method.`
@@ -253,7 +253,7 @@ export async function sendPencilReleased(booking: Booking): Promise<void> {
 export async function sendPencilExpiring(booking: Booking): Promise<void> {
   await deliver({
     to: booking.contact.email,
-    subject: `Your tentative booking has expired — ${booking.referenceCode}`,
+    subject: `Your tentative booking has expired: ${booking.referenceCode}`,
     text: [
       `Dear ${booking.contact.name},`,
       '',
@@ -275,7 +275,7 @@ export async function sendPencilExpiring(booking: Booking): Promise<void> {
 export async function sendBalanceReminder(booking: Booking): Promise<void> {
   await deliver({
     to: booking.contact.email,
-    subject: `Balance due on your tentative booking — ${booking.referenceCode}`,
+    subject: `Balance due on your tentative booking: ${booking.referenceCode}`,
     text: [
       `Dear ${booking.contact.name},`,
       '',

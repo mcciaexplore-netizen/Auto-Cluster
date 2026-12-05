@@ -112,7 +112,7 @@ export class SlotUnavailableError extends Error {
 
 export class HallNotBookableError extends Error {
   constructor() {
-    super('This hall does not have a price set yet — it cannot be booked online.')
+    super('This hall does not have a price set yet. It cannot be booked online.')
   }
 }
 
