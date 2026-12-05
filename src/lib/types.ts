@@ -70,8 +70,6 @@ export interface Equipment {
   image?: ImageRef
   /** Within NABL ISO/IEC 17025:2017 scope. */
   isAccredited: boolean
-  /** Indicative rate, transcribed from Core-Operation-Rates-1.jpg. */
-  rate?: RateLine
 }
 
 export interface ImageRef {
@@ -85,7 +83,7 @@ export interface ImageRef {
 }
 
 export interface RateLine {
-  department: 'environmental' | 'rubber-polymer' | 'rapid-prototyping' | 'prototype'
+  department: 'environmental' | 'ev' | 'rubber-polymer' | 'rapid-prototyping' | 'prototype'
   process: string
   uom: string
   min: number
@@ -118,9 +116,19 @@ export interface Facility {
   category?: EquipmentCategory
   isAccredited: boolean
   industries: string[]
+  /** Verified key figures shown on the service card when no machine/test counts apply. */
+  highlights?: { label: string; value: string }[]
   tests?: TestMethod[]
   projects?: string[]
   team?: string[]
+  /** Structured sections for programme-style facilities (e.g. Incubation Centre). */
+  sections?: {
+    title: string
+    subtitle?: string
+    items: string[]
+  }[]
+  /** External registration or application link. */
+  registerUrl?: string
   /** Set when the page still needs a verbatim capture from the live site. */
   pendingCapture?: boolean
 }
@@ -142,6 +150,9 @@ export interface TestMethod {
  */
 export type CatalogItem = (Facility & { kind: 'facility' }) | (Equipment & { kind: 'equipment' })
 
+/** Groups the bookable spaces for the Hall Booking listing's room-type filter. */
+export type RoomType = 'Exhibition Hall' | 'Auditorium' | 'Training Hall' | 'Meeting Room' | 'Open Space'
+
 export interface Venue {
   slug: string
   name: string
@@ -153,7 +164,20 @@ export interface Venue {
   specs: Spec[]
   highlights: { label: string; value?: string }[]
   bookable: boolean
+  roomType: RoomType
   expoTypes?: string[]
+  /** A real headcount figure only — left unset where nothing but a floor area is published (see specs' `missing` flags). */
+  capacity?: number
+  /** Single-line postal address shown on the booking page's location row. */
+  address?: string
+  /** 24-hour HH:mm. Defaults to 08:00–20:00 (src/server/bookings.ts's BUSINESS_HOURS_*) when unset. */
+  workingHours?: { start: string; end: string }
+  /** A true equirectangular photograph for the Pannellum 360° viewer — unset until ACDRI supplies one; the viewer falls back to a flat photo rather than stretching one that isn't equirectangular. */
+  panorama360?: ImageRef
+  /** Short tag + icon tiles for "Included facilities" (Podium, Projector, WiFi, ...). */
+  includedFacilityTags?: string[]
+  /** "Facilities on additional payment" — can be empty; no fabricated prices where none are published. */
+  paidFacilityTags?: { label: string; price?: number }[]
 }
 
 export type EnquiryDepartment =
@@ -163,5 +187,4 @@ export type EnquiryDepartment =
   | 'venue'
   | 'training'
   | 'careers'
-  | 'tenders'
   | 'general'

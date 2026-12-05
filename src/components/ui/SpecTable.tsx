@@ -63,7 +63,7 @@ export function SpecTable({
 /** ASTM / ISO number, rendered as a scannable chip. */
 export function StandardChip({ children }: { children: string }) {
   return (
-    <code className="font-mono text-[11px] bg-paper-2 border border-rule rounded-sm px-1.5 py-1 text-ink-700">
+    <code className="inline-block font-mono text-[11.5px] leading-none bg-paper-2 border border-rule rounded px-2 py-1.5 text-ink-700">
       {children}
     </code>
   )
@@ -72,12 +72,66 @@ export function StandardChip({ children }: { children: string }) {
 export function StandardList({ standards }: { standards: string[] }) {
   if (standards.length === 0) return null
   return (
-    <ul className="flex flex-wrap gap-1.5 list-none p-0 m-0">
+    <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
       {standards.map((s) => (
         <li key={s}>
           <StandardChip>{s}</StandardChip>
         </li>
       ))}
     </ul>
+  )
+}
+
+const STANDARD_FAMILY_ORDER = ['ASTM', 'ISO', 'IS', 'IEC', 'AIS', 'SAE', 'Other'] as const
+
+function standardFamily(code: string): (typeof STANDARD_FAMILY_ORDER)[number] {
+  const upper = code.trim().toUpperCase()
+  if (/^ASTM\b/.test(upper)) return 'ASTM'
+  if (/^ISO\b/.test(upper)) return 'ISO'
+  if (/^IS\b/.test(upper)) return 'IS'
+  if (/^IEC\b/.test(upper)) return 'IEC'
+  if (/^AIS\b/.test(upper)) return 'AIS'
+  if (/^SAE\b/.test(upper)) return 'SAE'
+  return 'Other'
+}
+
+/** Groups a large list of standards by issuing body (ASTM, ISO, IS, IEC, etc.). */
+export function GroupedStandardList({ standards }: { standards: string[] }) {
+  if (standards.length === 0) return null
+
+  const groups = new Map<string, string[]>()
+  for (const s of standards) {
+    const family = standardFamily(s)
+    const list = groups.get(family)
+    if (list) list.push(s)
+    else groups.set(family, [s])
+  }
+
+  const ordered = STANDARD_FAMILY_ORDER.filter((f) => groups.has(f)).map((f) => ({
+    family: f,
+    items: groups.get(f)!,
+  }))
+
+  return (
+    <div className="rounded-lg border border-rule bg-white divide-y divide-rule">
+      {ordered.map(({ family, items }) => (
+        <div
+          key={family}
+          className="flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-6 p-4 sm:px-5"
+        >
+          <div className="sm:w-32 shrink-0 flex items-center gap-2">
+            <span className="font-mono text-[12px] font-semibold tracking-[0.08em] uppercase text-brand-700">
+              {family}
+            </span>
+            <span className="font-mono text-[10.5px] text-ink-400 tabular-nums">
+              {items.length}
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <StandardList standards={items} />
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }

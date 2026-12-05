@@ -67,14 +67,8 @@ export const site = {
 
   accreditation: {
     nabl: 'NABL ISO/IEC 17025:2017',
+    nablCertificate: 'NABLT0926MH19496',
     iso: 'ISO 9001:2015',
-  },
-
-  /** The MD's message. Loads as a facade; the embed only on click. */
-  video: {
-    youtubeId: 'LI4k2qjh-Xw',
-    title: "Auto Cluster | MD's Message",
-    poster: 'https://i.ytimg.com/vi/LI4k2qjh-Xw/maxresdefault.jpg',
   },
 
   gtmId: process.env.NEXT_PUBLIC_GTM_ID,
@@ -163,10 +157,9 @@ export const mainNav: NavItem[] = [
   // The first six entries are the desktop bar (Header.tsx slices to 6);
   // Events/Careers/Achievements sit ahead of About here so that's the order
   // that shows, rather than their position implying more importance than
-  // Tenders/Contact, which still render in the mobile drawer and footer.
+  // Contact, which still renders in the mobile drawer and footer.
   { label: 'Events', href: '/events' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Achievements', href: '/about#achievements' },
   {
     label: 'About',
     href: '/about',
@@ -174,54 +167,13 @@ export const mainNav: NavItem[] = [
       { label: 'Overview', href: '/about#overview' },
       { label: 'Certifications', href: '/about#certifications' },
       { label: 'Vision & Mission', href: '/about#vision-mission' },
-      { label: "MD's Message", href: '/about#md-message' },
       { label: 'Our Team', href: '/about#team' },
-      { label: 'Board of Directors', href: '/about#board' },
-      { label: 'Our Achievements', href: '/about#achievements' },
+      { label: 'Board of Directors', href: '/about/board-of-directors' },
+      { label: "Who's Who", href: '/about/whos-who' },
+      { label: 'Our Achievements', href: '/about/achievements' },
     ],
   },
-  { label: 'Tenders', href: '/tenders' },
   { label: 'Contact', href: '/contact' },
-]
-
-/**
- * Footer: three curated columns.
- * Replaces the unstyled ~28-link WordPress "Pages" widget dump, which exposed
- * both privacy policies and all six orphaned equipment pages.
- */
-export const footerNav: { heading: string; items: NavItem[] }[] = [
-  {
-    heading: 'Services',
-    items: [
-      { label: 'Prototype Production', href: '/services/prototype-production-facility' },
-      { label: 'Rapid Prototyping', href: '/services/rapid-prototyping' },
-      { label: 'Environmental Testing', href: '/services/environmental-testing' },
-      { label: 'Rubber & Polymer Testing', href: '/services/rubber-polymer-testing' },
-      { label: 'Large Bed CMM & Metrology', href: '/services/large-bed-cmm-services' },
-      { label: 'Battery & Cell Testing Lab', href: '/services/battery-cell-testing-lab' },
-      { label: 'Equipment catalogue', href: '/services#equipment' },
-      { label: 'NABL scope', href: '/services/nabl-scope' },
-    ],
-  },
-  {
-    heading: 'Hall Booking',
-    items: [
-      { label: 'Exhibition Centre', href: '/hall-booking/exhibition-centre' },
-      { label: 'Auditorium', href: '/hall-booking/auditorium' },
-      { label: 'Training & Seminar Hall', href: '/hall-booking/training-seminar-hall' },
-      { label: 'Book a hall', href: '/hall-booking/book' },
-      { label: 'Events', href: '/events' },
-    ],
-  },
-  {
-    heading: 'Institute',
-    items: [
-      { label: 'About ACDRI', href: '/about' },
-      { label: 'Tenders', href: '/tenders' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
 ]
 
 export const legalNav: NavItem[] = [
@@ -288,19 +240,38 @@ export const logo = {
  * Resolved CONTENT_QUESTIONS.md CQ-57 / CQ-70 — these four figures were
  * supplied by ACDRI directly (superseding an earlier, slightly different
  * set from a draft marketing brief).
+ *
+ * The customer/project pair is sourced from ACDRI's "ORG Chart.xlsx" (Impact
+ * Number sheet) and kept per financial year rather than collapsed into a
+ * single lifetime total: FY 2025-26 is closed (a constant, final count),
+ * FY 2026-27 is the current year and still accumulating (shown with a "+").
  */
 export const credentials = [
   {
-    key: 'Industries & MSMEs Served',
-    value: '5000+',
-    note: 'Businesses supported through our facilities and services',
+    key: 'Customers Served — FY 2025-26',
+    value: '811',
+    note: 'Industries and MSMEs supported, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Projects Completed',
-    value: '600+',
-    note: 'Engineering, testing and development projects',
+    key: 'Projects Completed — FY 2025-26',
+    value: '2898',
+    note: 'Engineering, testing and development projects, final count for the closed year',
+    source: 'Provided by ACDRI',
+    countUp: true,
+  },
+  {
+    key: 'Customers Served — FY 2026-27',
+    value: '533+',
+    note: 'Industries and MSMEs supported so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+  },
+  {
+    key: 'Projects Completed — FY 2026-27',
+    value: '1974+',
+    note: 'Engineering, testing and development projects so far this year, still counting',
     source: 'Provided by ACDRI',
     countUp: true,
   },

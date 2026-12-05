@@ -8,7 +8,7 @@ in the page content so it is visible to anyone reviewing the site before launch.
 `[VERIFY]` on the page · `ASSET` a file or photograph is needed · `SCOPE` a decision about
 what we build.
 
-Maintained throughout the build. Last updated 30 November 2026: fully resolved items are removed
+Maintained throughout the build. Last updated 1 December 2026: fully resolved items are removed
 from this list entirely rather than marked done, so what remains below is only what still needs
 an answer.
 
@@ -20,22 +20,13 @@ an answer.
 The homepage claims *"we have 02 big Co-ordinate Measuring Machines (CMM)"*. The equipment
 library catalogues one (Accurate / Cordimesur). The live Large Bed CMM page has the exact same
 contradiction on its own: its capabilities line says **"2 Big Machines for Inspection"**, but
-its own machine-spec section lists only the one. **Deliberately not purged along with the rest
-of the catalogue (CQ-06)** — `Equipment INPUT DATA01.pdf` has no Metrology/CMM section at all,
-so under a strict "only what the deck lists" rule this would be the one machine removed from
-the whole site, which would contradict this very question (it would stop being "one CMM or
-two" and become "zero"). If a second exists, we need its full record; if not, both the homepage
-and the live site's own claim need correcting.
-
-### CQ-06 · Equipment count reconciliation — now 35 `SCOPE · largely resolved`
-Reconciled the full catalogue against `Equipment INPUT DATA01.pdf` as the sole source: removed
-every machine that document doesn't list — 5+1 Axis Laser, Turn Mill Centre, Deep Hole Drilling,
-Die Sinking EDM, Wire EDM (PPF), FDM (RPT), Melt Flow Indexer, HDT & VICAT Tester, Multi Head
-Micro Hardness Tester (RPL) — from equipment pages, the rate card and facility copy alike (42 ->
-35 machines). Corrected the 3+1-axis VMC's make (TAI -> Mazak, the only 3+1-axis machine in that
-document) and published two previously-unspecified machines it does confirm: a true 5-axis Mazak
-VMC, and the second "Ultra High-Low" environmental chamber. The sole exception is the Metrology
-category (CMM) — see CQ-04 for why.
+its own machine-spec section lists only the one. **Deliberately kept as the catalogue's one
+Metrology record** even though `Equipment INPUT DATA01.pdf` (the sole source for the rest of
+the equipment reconciliation) has no Metrology/CMM section at all — a strict "only what the
+deck lists" rule would otherwise remove the one machine this question is about. The 5-axis VMC
+and the second "Ultra High-Low" chamber the deck does confirm are already published, so this is
+the only open item from the original three-way equipment contradiction. If a second CMM exists,
+we need its full record; if not, both the homepage and the live site's own claim need correcting.
 
 ---
 
@@ -114,12 +105,9 @@ migrate existing responses.
 
 ### CQ-64 · Timeline — build or remove? `SCOPE`
 
-"Infrastructure Support" confirmed removed — no real page existed anywhere (three likely
-live-site URLs all 404'd), same situation Knowledge Centre was in; it was never added to the
-rebuilt nav in the first place, so there was nothing to delete in code.
-**Still open: Timeline.** Build as an About section, or drop it? Needs ACDRI's founding date and
-milestones if built — the "18+ years" homepage figure implies roughly 2008, but that's an
-inference, not a date to publish as fact.
+Build as an About section, or drop it? Needs ACDRI's founding date and milestones if built — the
+"18+ years" homepage figure implies roughly 2008, but that's an inference, not a date to publish
+as fact.
 
 ### CQ-65 · Privacy policy needs legal sign-off `BLOCKER for launch`
 `/legal/privacy-policy` is drafted against what this site actually does, not migrated from
@@ -132,11 +120,11 @@ one and supplies or approves the text.
 ### CQ-67 · Pages not yet captured `SCOPE · affects Phase 3–7 sequencing`
 Still outstanding: Life at Auto Cluster plus its five announcement sub-pages.
 
-### CQ-68 · Training & Seminar Hall contradicts itself on capacity `INTERIM`
+### CQ-68 · Training & Seminar Hall contradicts itself on seating capacity `INTERIM`
 The live page gives "30 and 15" in its body copy and "10 and 35" in its Highlights list for
-hall seating — two different pairs of numbers on the same page. No floor area is published
-anywhere either. The rebuilt site's capacity (50, from the signed rate card) doesn't match
-either figure. ACDRI's current number is needed for all three.
+hall seating — two different pairs of numbers on the same page. The rebuilt site's capacity
+(50, from the signed rate card) doesn't match either figure. ACDRI's current seating number is
+needed to confirm 50 is correct.
 
 ### CQ-69 · Battery and Cell Testing Lab — copy not signed off `BLOCKER for /facilities/battery-cell-testing-lab`
 Not part of the original nine-page audit — this facility doesn't exist on the current live
@@ -198,7 +186,6 @@ If ACDRI can only action a few things, these unlock the most:
 1. **CQ-63** — export and import the historical Google Form responses before decommissioning
    the old form. This remains time-sensitive and independent of everything else.
 2. **CQ-60** — the hosting/data-residency answer, because it is cheapest to act on now.
-3. **CQ-04 / CQ-06** — is there a second CMM, a 4-axis VMC, and a second high-low chamber (a
-   live homepage claim and two equipment questions). Needs ACDRI's full catalogue, not just the
-   equipment highlights deck.
+3. **CQ-04** — is there a second CMM (the homepage's "02 big CMM" claim vs. the catalogue's one
+   record). Needs ACDRI's full catalogue, not just the equipment highlights deck.
 4. **CQ-59** — GST/CIN and business registration details, still not supplied anywhere.

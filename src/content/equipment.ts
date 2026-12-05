@@ -41,6 +41,17 @@ export const categories: {
    * than reusing another category's icon under a false caption — 'battery'
    * has none of its own yet. */
   image?: ImageRef
+  /**
+   * A signed rate-card PDF for this category, for the two categories
+   * `/hall-booking/k4x92pzq` doesn't cover (metrology, battery — no
+   * published figures exist in `content/rates.ts` for either). Unset until
+   * ACDRI supplies one — place the file at
+   * /public/documents/rate-cards/<category-id>.pdf and set this to that
+   * path once it exists; do not fabricate a figure or a link in the
+   * meantime. The other four categories link to their own section of the
+   * in-site rate card instead — see `rateCardHrefFor` below.
+   */
+  rateCardUrl?: string
 }[] = [
   {
     id: 'prototype',
@@ -96,6 +107,20 @@ export const categories: {
     // facilityPhotos entry (a real chamber photo) covers the card instead.
   },
 ]
+
+/** The four categories `/hall-booking/k4x92pzq` publishes real figures for — matches `RateLine['department']` in lib/types.ts. */
+const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubber-polymer', 'rapid-prototyping', 'prototype']
+
+/**
+ * Where to send a visitor who wants this category's pricing — the in-site
+ * rate card's own section for the four categories it covers, or this
+ * category's own signed PDF once one exists. `undefined` (never a
+ * fabricated link) for metrology/battery until ACDRI supplies a rate card.
+ */
+export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefined {
+  if (PUBLISHED_RATE_DEPARTMENTS.includes(categoryId)) return `/hall-booking/k4x92pzq#${categoryId}`
+  return categories.find((c) => c.id === categoryId)?.rateCardUrl
+}
 
 
 /** Placeholder for the six chambers that have no specifications at all. */
@@ -155,7 +180,6 @@ export const equipment: Equipment[] = [
     standards: [],
     image: { src: '/images/equipment/five-axis-vmc-rambaudi.png', alt: 'Rambaudi five-axis vertical machining centre', width: 500, height: 333, needsPhotography: true },
     isAccredited: false,
-    rate: { department: 'prototype', process: '5 Axis Machining', uom: 'Per hour', min: 1800, max: 2000 },
   },
   {
     slug: 'three-axis-vmc-hartford',
@@ -250,7 +274,6 @@ export const equipment: Equipment[] = [
     standards: [],
     image: { src: '/images/equipment/three-plus-one-axis-vmc-tai.jpg', alt: 'Mazak three-plus-one axis vertical machining centre', width: 560, height: 373, needsPhotography: true },
     isAccredited: false,
-    rate: { department: 'prototype', process: '3 + 1 Axis', uom: 'Per hour', min: 300, max: 400 },
   },
 
   // =========================================================================
@@ -281,7 +304,6 @@ export const equipment: Equipment[] = [
     standards: [],
     image: { src: '/images/equipment/sla-3d-systems-7000-hd.jpg', alt: '3D Systems 7000 HD stereolithography machine', width: 500, height: 333, needsPhotography: true },
     isAccredited: false,
-    rate: { department: 'rapid-prototyping', process: 'SLA (imported resin)', uom: 'Per cc', min: 40, max: 80 },
   },
   {
     slug: 'sls-eos-p385',
@@ -312,7 +334,6 @@ export const equipment: Equipment[] = [
     standards: [],
     image: { src: '/images/equipment/sls-eos-p385.jpg', alt: 'EOS P385 selective laser sintering machine', width: 500, height: 333, needsPhotography: true },
     isAccredited: false,
-    rate: { department: 'rapid-prototyping', process: 'SLS', uom: 'Per cc', min: 30, max: 40 },
   },
   {
     slug: 'vacuum-casting-klm',
@@ -394,7 +415,6 @@ export const equipment: Equipment[] = [
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
     isAccredited: false,
-    rate: { department: 'rapid-prototyping', process: 'Figure 4 - Standalone Pro black', uom: 'Per cc', min: 100, max: 120 },
   },
   {
     slug: 'dlp-stratasys-origin-one',
@@ -414,7 +434,6 @@ export const equipment: Equipment[] = [
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
     isAccredited: false,
-    rate: { department: 'rapid-prototyping', process: 'Origin 1 SLA', uom: 'Per cc', min: 55, max: 75 },
   },
   {
     slug: 'sla-uniontech-lite-600',
@@ -464,7 +483,6 @@ export const equipment: Equipment[] = [
     standards: [],
     image: { src: '/images/equipment/xenon-test-chamber.jpg', alt: 'Xenon arc weathering test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'Xenon Test Chamber', uom: 'Per hour / per 3 samples', min: 80, max: 120 },
   },
   {
     // Page copy used to refer to both a "Mini Salt Spray" and a "Big Salt
@@ -490,7 +508,6 @@ export const equipment: Equipment[] = [
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'ASTM B117', 'ISO 9227'],
     image: { src: '/images/equipment/salt-spray-test-chamber.jpg', alt: 'Mini salt spray corrosion test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'environmental', process: 'Mini Salt Spray Chamber', uom: 'Per hour', min: 40, max: 50 },
   },
   {
     // Specs and standards from Equipment INPUT DATA01.pdf — resolves CQ-53
@@ -516,7 +533,6 @@ export const equipment: Equipment[] = [
       needsPhotography: true,
     },
     isAccredited: true,
-    rate: { department: 'environmental', process: 'Dust Spray Chamber', uom: 'Per hour', min: 450, max: 550 },
   },
   {
     // The old site's "Water Spray" and "Rain" tests were near-duplicates
@@ -538,7 +554,6 @@ export const equipment: Equipment[] = [
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0203'],
     image: { src: '/images/equipment/water-spray-test-chamber.jpg', alt: 'Rain and water spray ingress test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'environmental', process: 'Water Spray Chamber', uom: 'Per hour', min: 400, max: 500 },
   },
   {
     slug: 'thermal-shock-test-chamber',
@@ -559,7 +574,6 @@ export const equipment: Equipment[] = [
     standards: ['JSS 55555', 'IS 9000', 'IEC 60068-2-14'],
     image: { src: '/images/equipment/thermal-shock-test-chamber.jpg', alt: 'Thermal shock test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'environmental', process: 'Thermal shock chamber', uom: 'Per hour', min: 190, max: 220 },
   },
   {
     slug: 'high-low-temperature-chamber',
@@ -593,7 +607,6 @@ export const equipment: Equipment[] = [
     ],
     image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'environmental', process: 'High-Low Chamber', uom: 'Per hour', min: 275, max: 320 },
   },
   {
     // `Equipment INPUT DATA01.pdf` lists this as a distinct second chamber
@@ -691,7 +704,6 @@ export const equipment: Equipment[] = [
     standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
     image: { src: '/images/equipment/universal-testing-machine-tinius-olsen.jpg', alt: 'Tinius Olsen universal testing machine', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'UTM', uom: 'Per sample', min: 1800, max: 2100 },
   },
   {
     // Previously excluded as a suspected duplicate of the Tinius Olsen UTM
@@ -803,7 +815,6 @@ export const equipment: Equipment[] = [
     standards: ['ASTM D1171', 'ASTM D1149'],
     image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'Ozone Chamber', uom: 'Per hour', min: 200, max: 250 },
   },
   {
     slug: 'impact-tester-ceast',
@@ -902,7 +913,6 @@ export const equipment: Equipment[] = [
     ],
     image: { src: '/images/equipment/accelerated-weathering-tester-quv.jpg', alt: 'Q-Lab QUV accelerated weathering tester', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'QUV Weather-Ometer', uom: 'Per hour / per 3 samples', min: 80, max: 100 },
   },
   {
     slug: 'differential-scanning-calorimeter-shimadzu',
@@ -942,7 +952,6 @@ export const equipment: Equipment[] = [
     standards: ['ASTM E928', 'ASTM D1525', 'ASTM D648'],
     image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Shimadzu DSC 60 differential scanning calorimeter', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'DSC', uom: 'Per sample', min: 2700, max: 3200 },
   },
   {
     slug: 'ftir-spectrometer-nicolet-380',
@@ -981,7 +990,6 @@ export const equipment: Equipment[] = [
     standards: ['ASTM E1252'],
     image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer', width: 500, height: 333, needsPhotography: true },
     isAccredited: true,
-    rate: { department: 'rubber-polymer', process: 'FTIR', uom: 'Per sample', min: 2500, max: 3000 },
   },
   {
     slug: 'muffle-furnace-sensoheat',

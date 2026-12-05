@@ -5,20 +5,52 @@ import Script from 'next/script'
 import { Button } from '@/components/ui/Button'
 import { gstinSchema } from '@/lib/validation'
 import { guidelinesDocument } from '@/content/venues'
+import { formatRupees, type HallRateLine } from '@/content/rates'
+import { PENCIL_MIN_DEPOSIT_PCT } from '@/content/booking-policy'
+import type { ImageRef } from '@/lib/types'
+import { VenueSummaryCard } from '@/components/hall-booking/VenueSummaryCard'
+import {
+  BookingCalendar,
+  addHours,
+  to12Hour,
+  type DayAvailability,
+  type HourlyTier,
+} from '@/components/hall-booking/BookingCalendar'
+import { BookingTypeSelector, type BookingKind } from '@/components/hall-booking/BookingTypeSelector'
+import { PaymentOptionsFieldset } from '@/components/hall-booking/PaymentOptionsFieldset'
+import { PencilPolicyNotice } from '@/components/hall-booking/PencilPolicyNotice'
+import { CustomerDetailsFieldsets } from '@/components/hall-booking/CustomerDetailsFieldsets'
+import { BookingSummarySidebar } from '@/components/hall-booking/BookingSummarySidebar'
+import { BookingConfirmation } from '@/components/hall-booking/BookingConfirmation'
+import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 
 /**
- * The real hall-booking flow: pick a hall and an open date from live
- * availability, fill company/contact details (GST autofill optional), pay
- * via Razorpay Checkout, land on a confirmation screen with a reference
- * code. Replaces the generic enquiry form on /hall-booking/book — the
- * "Prefer to enquire instead?" link next to it covers negotiated/member
- * rates this flow does not handle.
+ * The real hall-booking flow. A visitor picks a hall and open date(s), sees
+ * whether those dates are free, and — if bookable — pays in full to confirm
+ * immediately. Submits through /api/hall-booking/pencil-order +
+ * /api/hall-booking/pencil-verify (src/server/pencil-bookings.ts).
  *
- * Two pricing modes, from the live availability response:
- *   'day'    — whole day, one price (Exhibition Centre).
- *   'hourly' — pick a duration tier (2/4/8 hrs) and a start time within
- *              business hours (08:00–20:00); still one booking per date
- *              (no intraday overlap scheduling yet) — see src/server/halls.ts.
+ * The backend still supports tentative ("pencil") holds — "Pay Later"/"Pay
+ * Part Now", Exhibition-Centre-only — via `createPencilBooking` and
+ * `PencilNotAllowedForHallError`, but that choice is currently removed from
+ * this UI on request (`showTypeSelector`/`showPaymentOptions` below are
+ * hard-coded `false`): `paymentChoice` is always `'full'`, so only the
+ * confirmed/full-payment path ever runs. The components for it
+ * (`BookingTypeSelector`, `PaymentOptionsFieldset`, `PencilPolicyNotice`)
+ * are kept, not deleted, so re-enabling it later is a matter of flipping
+ * those two booleans back to real conditions rather than rebuilding them.
+ *
+ * Two pricing modes:
+ *   'day'    — a date RANGE (Exhibition Centre, Open Space). Exhibition
+ *              Centre's range automatically reserves one setup day before
+ *              and one teardown day after the event — shown to the visitor
+ *              before payment, never chosen by them.
+ *   'hourly' — a single date, a duration tier (2/4/8 hrs) and a start time
+ *              within business hours (08:00–20:00).
+ *
+ * The JSX below is a two-column layout (main column + a sticky booking
+ * summary sidebar) built from presentational components in
+ * components/hall-booking/.
  */
 
 interface HallOption {
@@ -26,17 +58,24 @@ interface HallOption {
   name: string
 }
 
-interface DayAvailability {
-  date: string
-  status: 'available' | 'blocked' | 'held' | 'booked'
-  price: number | null
+export interface HallBookingInfo {
+  roomType: string
+  hallType: 'exhibition' | 'standard'
+  summary: string
+  /** Pre-formatted — e.g. "Hall A — 2,000 sq m" or just "Air conditioned". */
+  facilities: string[]
+  rates: HallRateLine[]
 }
 
-interface HourlyTier {
-  label: string
-  hours: number
-  price: number
+type RangeCheck = {
+  blockedStartDate: string
+  blockedEndDate: string
+  status: 'available' | 'pencilled' | 'booked'
+  conflicts?: { date: string; role: 'preparation' | 'exhibition' | 'dismantling' }[]
+  quote: { subtotal: number; gstAmount: number; totalAmount: number } | null
 }
+
+type PaymentChoice = 'later' | 'part' | 'full'
 
 const BUSINESS_START_MIN = 8 * 60
 const BUSINESS_END_MIN = 20 * 60
@@ -58,6 +97,17 @@ function shiftMonth(month: string, delta: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
+function monthLabel(month: string): string {
+  const [year, mon] = month.split('-').map(Number)
+  return new Date(year, mon - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+}
+
+function daysBetweenInclusive(a: string, b: string): number {
+  const start = new Date(`${a}T00:00:00`)
+  const end = new Date(`${b}T00:00:00`)
+  return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1
+}
+
 function minutesToHHMM(mins: number): string {
   const h = Math.floor(mins / 60).toString().padStart(2, '0')
   const m = (mins % 60).toString().padStart(2, '0')
@@ -74,10 +124,16 @@ function startTimeOptions(durationHours: number): string[] {
 
 export function HallBookingForm({
   halls,
+  hallInfo,
+  venuePhotos = {},
   initialHallSlug,
   initialExpoType,
 }: {
   halls: HallOption[]
+  /** Keyed by hall slug — the summary/facilities/rates card shown above the calendar. */
+  hallInfo: Record<string, HallBookingInfo>
+  /** Keyed by hall slug — optional venue photograph for the summary card. */
+  venuePhotos?: Record<string, ImageRef>
   initialHallSlug?: string
   initialExpoType?: string
 }) {
@@ -89,7 +145,21 @@ export function HallBookingForm({
   const [tierHours, setTierHours] = useState<number | ''>('')
   const [startTime, setStartTime] = useState('')
   const [loadingDays, setLoadingDays] = useState(false)
+
+  // Hourly halls pick one date; day-priced halls pick a range (start, then end).
   const [date, setDate] = useState('')
+  const [rangeStart, setRangeStart] = useState('')
+  const [rangeEnd, setRangeEnd] = useState('')
+
+  const [rangeCheck, setRangeCheck] = useState<RangeCheck | null>(null)
+  const [checkingRange, setCheckingRange] = useState(false)
+
+  const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>('full')
+  const [depositAmount, setDepositAmount] = useState<number | ''>('')
+  // Confirmed-vs-pencil choice — only meaningful (and only ever rendered) for
+  // the Exhibition Centre. Every other hall stays 'confirmed'/'full'.
+  const [bookingKind, setBookingKind] = useState<BookingKind>('confirmed')
+  const [dailySchedule, setDailySchedule] = useState<DaySchedule[]>([])
 
   const [companyName, setCompanyName] = useState('')
   const [gstin, setGstin] = useState('')
@@ -98,26 +168,44 @@ export function HallBookingForm({
   const [pincode, setPincode] = useState('')
   const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
 
+  // Two steps on one form: pick dates/time first, then billing/contact/event
+  // details. `canSubmit` below still gates the final submit button; this only
+  // gates moving from step 1 to step 2.
+  const [step, setStep] = useState<'dates' | 'details'>('dates')
+
   const [contactName, setContactName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
 
-  // Fields from ACDRI's own paper Exhibition Space Inquiry Form that the
-  // live-booking flow didn't ask for yet.
   const [eventName, setEventName] = useState('')
   const [programmeDescription, setProgrammeDescription] = useState('')
   const [guidelinesAgreed, setGuidelinesAgreed] = useState(false)
 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
-  const [confirmedReference, setConfirmedReference] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [confirmed, setConfirmed] = useState<{
+    referenceCode: string
+    status: string
+    pencilExpiresAt?: string | null
+  } | null>(null)
+
+  const info = hallInfo[hallSlug]
+  const hallName = halls.find((h) => h.slug === hallSlug)?.name
 
   useEffect(() => {
     if (!hallSlug) return
     setLoadingDays(true)
     setDate('')
+    setRangeStart('')
+    setRangeEnd('')
     setTierHours('')
     setStartTime('')
+    setRangeCheck(null)
+    setDailySchedule([])
+    setBookingKind('confirmed')
+    setPaymentChoice('full')
+    setStep('dates')
     fetch(`/api/hall-booking/availability?hall=${hallSlug}&month=${month}`)
       .then((res) => res.json())
       .then((data) => {
@@ -128,12 +216,96 @@ export function HallBookingForm({
       .finally(() => setLoadingDays(false))
   }, [hallSlug, month])
 
-  const selectedDay = useMemo(() => days.find((d) => d.date === date), [days, date])
-  const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
-  const amount = pricingMode === 'hourly' ? selectedTier?.price : selectedDay?.price
+  // The authoritative, self-healing availability check — re-run whenever the
+  // selected date (hourly) or range (day-priced) changes. A pencil whose
+  // clock ran out shows as available here immediately, not just after the
+  // cron sweeps it.
+  useEffect(() => {
+    const start = pricingMode === 'hourly' ? date : rangeStart
+    const end = pricingMode === 'hourly' ? date : rangeEnd
+    if (!hallSlug || !start || !end) {
+      setRangeCheck(null)
+      return
+    }
+    let cancelled = false
+    setCheckingRange(true)
+    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) setRangeCheck(data)
+      })
+      .finally(() => {
+        if (!cancelled) setCheckingRange(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd])
 
-  const canSubmit =
-    Boolean(date) && (pricingMode === 'day' || Boolean(tierHours && startTime)) && guidelinesAgreed
+  const isExhibition = info?.hallType === 'exhibition'
+
+  // Keep paymentChoice valid as rangeCheck's status changes, and enforce the
+  // Exhibition-Centre-only restriction defensively here too (the server
+  // rejects a non-exhibition pencil attempt regardless — see
+  // PencilNotAllowedForHallError — this just keeps the UI from ever
+  // presenting an option that would be rejected).
+  useEffect(() => {
+    if (!isExhibition) {
+      if (bookingKind !== 'confirmed') setBookingKind('confirmed')
+      if (paymentChoice !== 'full') setPaymentChoice('full')
+      return
+    }
+    if (!rangeCheck) return
+    if (rangeCheck.status === 'pencilled' && paymentChoice !== 'full') {
+      setPaymentChoice('full')
+      setBookingKind('confirmed')
+    }
+  }, [isExhibition, rangeCheck, paymentChoice, bookingKind])
+
+  const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
+
+  // Amount before GST: for a day-priced hall this is the range's own quote;
+  // for an hourly hall it's the chosen tier's price (independent of the
+  // range check, which only reports the date's own status).
+  const subtotal = pricingMode === 'hourly' ? selectedTier?.price : rangeCheck?.quote?.subtotal
+  const gstAmount = pricingMode === 'hourly' ? (subtotal ? Math.round(subtotal * 0.18) : undefined) : rangeCheck?.quote?.gstAmount
+  const totalAmount = subtotal !== undefined && gstAmount !== undefined ? subtotal + gstAmount : undefined
+
+  const minDeposit = totalAmount ? Math.ceil(totalAmount * PENCIL_MIN_DEPOSIT_PCT) : undefined
+
+  const datesChosen = pricingMode === 'hourly' ? Boolean(date) : Boolean(rangeStart && rangeEnd)
+  const isBookable = rangeCheck?.status === 'available' || rangeCheck?.status === 'pencilled'
+  const choiceOk =
+    paymentChoice === 'full'
+      ? true
+      : rangeCheck?.status === 'available' &&
+        (paymentChoice === 'later' || (depositAmount !== '' && minDeposit !== undefined && depositAmount >= minDeposit))
+
+  // Step 1 is "done" once a bookable date (and, for hourly halls, a tier +
+  // start time) is chosen — the same date/time conditions `canSubmit` checks,
+  // minus the details-page-only ones (guidelines agreement, deposit choice).
+  const dateStepValid = datesChosen && isBookable && (pricingMode === 'day' || Boolean(tierHours && startTime))
+
+  const canSubmit = dateStepValid && guidelinesAgreed && choiceOk
+
+  // Presentational-only derived values for the summary sidebar/progress —
+  // read existing state, compute nothing pricing-related.
+  const eventStartDate = pricingMode === 'hourly' ? date : rangeStart
+  const eventEndDate = pricingMode === 'hourly' ? date : rangeEnd
+  const totalReservedDays =
+    pricingMode === 'day' && rangeCheck
+      ? daysBetweenInclusive(rangeCheck.blockedStartDate, rangeCheck.blockedEndDate)
+      : pricingMode === 'hourly' && date
+        ? 1
+        : undefined
+  const setupDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedStartDate : undefined
+  const teardownDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedEndDate : undefined
+  // The event's own days, distinct from `totalReservedDays` (which includes
+  // the setup/teardown padding for an exhibition hall) — only meaningfully
+  // different from it when that padding applies.
+  const actualExhibitionDays =
+    pricingMode === 'day' && rangeStart && rangeEnd ? daysBetweenInclusive(rangeStart, rangeEnd) : undefined
+  const hourlyEndTime = pricingMode === 'hourly' && startTime && tierHours !== '' ? addHours(startTime, Number(tierHours)) : undefined
 
   const lastLookedUpGstin = useRef('')
 
@@ -168,30 +340,64 @@ export function HallBookingForm({
     }
   }, [gstin])
 
+  function handleDayClick(d: DayAvailability) {
+    const selectable = d.status === 'available' || d.status === 'pencilled'
+    if (!selectable) return
+
+    if (pricingMode === 'hourly') {
+      setDate(d.date)
+      setTierHours('')
+      setStartTime('')
+      return
+    }
+
+    // Range picking: first click sets the start, second sets the end (or
+    // restarts if it's before the current start).
+    if (!rangeStart || (rangeStart && rangeEnd)) {
+      setRangeStart(d.date)
+      setRangeEnd('')
+    } else if (d.date < rangeStart) {
+      setRangeStart(d.date)
+    } else {
+      setRangeEnd(d.date)
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    setFieldErrors({})
 
     if (!canSubmit) {
       setError(
         !guidelinesAgreed
           ? 'Confirm you have read and agree to the Auto Cluster Guidelines.'
-          : pricingMode === 'hourly'
-            ? 'Choose a duration and start time.'
-            : 'Choose an available date first.',
+          : !datesChosen
+            ? pricingMode === 'hourly'
+              ? 'Choose an available date first.'
+              : 'Choose a start and end date first.'
+            : !isBookable
+              ? 'These dates are fully booked.'
+              : pricingMode === 'hourly' && !(tierHours && startTime)
+                ? 'Choose a duration and start time.'
+                : 'Choose a deposit of at least the minimum shown.',
       )
       return
     }
 
     setSubmitting(true)
     try {
-      const orderRes = await fetch('/api/hall-booking/order', {
+      const orderRes = await fetch('/api/hall-booking/pencil-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           hallSlug,
-          date,
+          eventStartDate,
+          eventEndDate,
+          paymentChoice,
+          ...(paymentChoice === 'part' ? { depositAmount } : {}),
           ...(pricingMode === 'hourly' ? { tierHours, startTime } : {}),
+          ...(pricingMode === 'day' && dailySchedule.length > 0 ? { dailySchedule } : {}),
           company: { name: companyName, gstin, address, state, pincode },
           contact: { name: contactName, email, phone },
           event: { name: eventName, description: programmeDescription },
@@ -201,16 +407,29 @@ export function HallBookingForm({
       const order = await orderRes.json()
       if (!orderRes.ok) {
         setError(order.message || 'Could not start this booking.')
+        setFieldErrors(order.errors || {})
         setSubmitting(false)
         return
       }
 
+      // "Pay Later" never opens Razorpay — the booking is already a pencil.
+      if (order.razorpayOrderId === null) {
+        setConfirmed({
+          referenceCode: order.referenceCode,
+          status: order.bookingStatus,
+          pencilExpiresAt: order.pencilExpiresAt,
+        })
+        setSubmitting(false)
+        return
+      }
+
+      const purpose = paymentChoice === 'part' ? 'deposit' : 'full'
       const razorpay = new window.Razorpay({
         key: order.keyId,
         amount: order.amount * 100,
         currency: 'INR',
         name: 'Auto Cluster Development and Research Institute',
-        description: `Hall booking — ${hallSlug} — ${date}`,
+        description: `Hall booking — ${hallSlug} — ${eventStartDate} to ${eventEndDate}`,
         order_id: order.razorpayOrderId,
         prefill: { name: contactName, email, contact: phone },
         handler: async (response: {
@@ -218,14 +437,18 @@ export function HallBookingForm({
           razorpay_payment_id: string
           razorpay_signature: string
         }) => {
-          const verifyRes = await fetch('/api/hall-booking/verify', {
+          const verifyRes = await fetch('/api/hall-booking/pencil-verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ bookingId: order.bookingId, ...response }),
+            body: JSON.stringify({ bookingId: order.bookingId, purpose, ...response }),
           })
           const verify = await verifyRes.json()
           if (verifyRes.ok) {
-            setConfirmedReference(verify.referenceCode)
+            setConfirmed({
+              referenceCode: verify.referenceCode,
+              status: verify.status,
+              pencilExpiresAt: verify.pencilExpiresAt,
+            })
           } else {
             setError(verify.message || 'Payment went through but we could not confirm the booking — call us with your payment reference.')
           }
@@ -242,247 +465,212 @@ export function HallBookingForm({
     }
   }
 
-  if (confirmedReference) {
+  if (confirmed) {
     return (
-      <div className="border border-rule rounded-md bg-white p-6">
-        <h3 className="text-[18px] font-display font-semibold m-0">Booking confirmed</h3>
-        <p className="mt-2 text-ink-700">
-          Reference <span className="font-mono">{confirmedReference}</span>. A confirmation has been
-          emailed to you — quote this reference in any follow-up.
-        </p>
-      </div>
+      <BookingConfirmation
+        referenceCode={confirmed.referenceCode}
+        status={confirmed.status}
+        pencilExpiresAt={confirmed.pencilExpiresAt ?? undefined}
+      />
     )
   }
+
+  // Confirmed-vs-Pencil choice, the payment-option pills and the pencil
+  // policy notice are removed from the UI on request — every hall (including
+  // the Exhibition Centre) goes straight from the calendar to the
+  // customer-details form as a plain, full-payment confirmed booking now.
+  // `bookingKind`/`paymentChoice` are still forced to 'confirmed'/'full' by
+  // the effect above (it already did this for non-exhibition halls; the
+  // backend pencil-booking logic stays in place, just unreachable via the
+  // UI, rather than being deleted, so it's easy to re-expose later).
+  const showTypeSelector = false
+  const showPaymentOptions = false
+  const availableChoices: ('later' | 'part')[] = []
 
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <label className="flex flex-col gap-1 text-[14px]">
-          Hall
-          <select
-            value={hallSlug}
-            onChange={(e) => setHallSlug(e.target.value)}
-            className="border border-rule rounded px-3 py-2"
-          >
-            {halls.map((h) => (
-              <option key={h.slug} value={h.slug}>
-                {h.name}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
+          {step === 'dates' && (
+            <>
+              {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
 
-        <div>
-          <div className="flex items-center justify-between text-[13px] mb-2">
-            <button
-              type="button"
-              onClick={() => setMonth((m) => shiftMonth(m, -1))}
-              className="text-brand-800 underline underline-offset-2"
-            >
-              ← Prev
-            </button>
-            <span className="font-semibold">
-              Pick a date <span className="font-mono text-ink-500">({month})</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setMonth((m) => shiftMonth(m, 1))}
-              className="text-brand-800 underline underline-offset-2"
-            >
-              Next →
-            </button>
-          </div>
-          {loadingDays ? (
-            <p className="text-ink-500 text-[13.5px]">Loading availability…</p>
-          ) : (
-            <div className="grid grid-cols-7 gap-1.5">
-              {days.map((d) => {
-                const open = d.status === 'available'
-                const selected = d.date === date
-                return (
-                  <button
-                    type="button"
-                    key={d.date}
-                    disabled={!open}
-                    onClick={() => setDate(d.date)}
-                    className={
-                      'text-[12px] font-mono rounded px-1 py-2 border ' +
-                      (selected
-                        ? 'bg-brand-600 text-white border-brand-600'
-                        : open
-                          ? 'bg-white text-ink-900 border-rule hover:border-brand-600'
-                          : 'bg-paper-2 text-ink-400 border-rule cursor-not-allowed')
-                    }
-                  >
-                    {d.date.slice(-2)}
-                  </button>
-                )
-              })}
-            </div>
-          )}
+              <BookingCalendar
+                month={month}
+                monthLabel={monthLabel(month)}
+                days={days}
+                loadingDays={loadingDays}
+                pricingMode={pricingMode}
+                date={date}
+                rangeStart={rangeStart}
+                rangeEnd={rangeEnd}
+                hallType={info?.hallType}
+                rangeCheck={rangeCheck}
+                checkingRange={checkingRange}
+                datesChosen={datesChosen}
+                hourlyTiers={hourlyTiers}
+                tierHours={tierHours}
+                startTime={startTime}
+                startTimeOptions={startTimeOptions}
+                onPrevMonth={() => setMonth((m) => shiftMonth(m, -1))}
+                onNextMonth={() => setMonth((m) => shiftMonth(m, 1))}
+                onDayClick={handleDayClick}
+                onSelectTier={(hours) => {
+                  setTierHours(hours)
+                  setStartTime('')
+                }}
+                onSelectStartTime={setStartTime}
+                dailySchedule={dailySchedule}
+                onDailyScheduleChange={setDailySchedule}
+              />
 
-          {pricingMode === 'day' && selectedDay?.price !== undefined && selectedDay.price !== null && date && (
-            <p className="mt-3 text-[14px]">
-              {date} — <span className="font-semibold">₹{selectedDay.price.toLocaleString('en-IN')}</span>
-            </p>
-          )}
-
-          {pricingMode === 'hourly' && date && (
-            <div className="mt-4 flex flex-col gap-3">
-              <div>
-                <span className="text-[13px] font-semibold block mb-1.5">Duration</span>
-                <div className="flex flex-wrap gap-2">
-                  {hourlyTiers.map((t) => (
-                    <button
-                      type="button"
-                      key={t.label}
-                      onClick={() => {
-                        setTierHours(t.hours)
-                        setStartTime('')
-                      }}
-                      className={
-                        'text-[13px] rounded-full px-4 py-2 border ' +
-                        (tierHours === t.hours
-                          ? 'bg-brand-600 text-white border-brand-600'
-                          : 'bg-white text-ink-900 border-rule hover:border-brand-600')
-                      }
-                    >
-                      {t.label} — ₹{t.price.toLocaleString('en-IN')}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {tierHours !== '' && (
-                <label className="flex flex-col gap-1 text-[13px]">
-                  Start time
-                  <select
-                    value={startTime}
-                    onChange={(e) => setStartTime(e.target.value)}
-                    className="border border-rule rounded px-3 py-2 w-40"
-                  >
-                    <option value="">Choose a time</option>
-                    {startTimeOptions(Number(tierHours)).map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+              {showTypeSelector && (
+                <BookingTypeSelector
+                  value={bookingKind}
+                  onChange={(kind) => {
+                    setBookingKind(kind)
+                    setPaymentChoice(kind === 'confirmed' ? 'full' : 'later')
+                  }}
+                />
               )}
-            </div>
+
+              {showPaymentOptions && (
+                <PaymentOptionsFieldset
+                  availableChoices={availableChoices}
+                  paymentChoice={paymentChoice}
+                  onChoose={setPaymentChoice}
+                  isPencilledByOther={rangeCheck?.status === 'pencilled'}
+                  totalAmount={totalAmount}
+                  minDeposit={minDeposit}
+                  depositAmount={depositAmount}
+                  onDepositChange={setDepositAmount}
+                />
+              )}
+
+              {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
+
+              {!dateStepValid && (datesChosen || pricingMode === 'hourly') && (
+                <p className="text-[13.5px] text-ink-500">
+                  {!isBookable
+                    ? 'These dates are fully booked.'
+                    : pricingMode === 'hourly'
+                      ? 'Choose a duration and start time to continue.'
+                      : 'Choose a start and end date to continue.'}
+                </p>
+              )}
+
+              <Button
+                type="button"
+                disabled={!dateStepValid}
+                onClick={() => setStep('details')}
+                className="w-full sm:w-auto"
+              >
+                Continue to your details
+              </Button>
+            </>
           )}
-        </div>
 
-        <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
-          <legend className="text-[13px] font-semibold px-1">Company details</legend>
-          <label className="flex flex-col gap-1 text-[13px]">
-            GSTIN (optional — company details fill in automatically once it's valid)
-            <input
-              value={gstin}
-              onChange={(e) => setGstin(e.target.value.toUpperCase())}
-              placeholder="22AAAAA0000A1Z5"
-              className="border border-rule rounded px-3 py-2 font-mono"
-            />
-            {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
-            {gstLookupState === 'found' && (
-              <span className="text-success text-[12.5px]">Found — company details filled in.</span>
-            )}
-            {gstLookupState === 'not-found' && (
-              <span className="text-warning text-[12.5px]">Could not find that GSTIN — fill details in manually.</span>
-            )}
-          </label>
-          <label className="flex flex-col gap-1 text-[13px]">
-            Company / organiser name
-            <input
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              required
-              className="border border-rule rounded px-3 py-2"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-[13px]">
-            Address
-            <input value={address} onChange={(e) => setAddress(e.target.value)} className="border border-rule rounded px-3 py-2" />
-          </label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1 text-[13px]">
-              State
-              <input value={state} onChange={(e) => setState(e.target.value)} className="border border-rule rounded px-3 py-2" />
-            </label>
-            <label className="flex flex-col gap-1 text-[13px]">
-              Pincode
-              <input value={pincode} onChange={(e) => setPincode(e.target.value)} className="border border-rule rounded px-3 py-2" />
-            </label>
-          </div>
-        </fieldset>
+          {step === 'details' && (
+            <>
+              <button
+                type="button"
+                onClick={() => setStep('dates')}
+                className="self-start text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+              >
+                ← Back to dates
+              </button>
 
-        <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
-          <legend className="text-[13px] font-semibold px-1">Contact details</legend>
-          <label className="flex flex-col gap-1 text-[13px]">
-            Your name
-            <input value={contactName} onChange={(e) => setContactName(e.target.value)} required className="border border-rule rounded px-3 py-2" />
-          </label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1 text-[13px]">
-              Email
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="border border-rule rounded px-3 py-2" />
-            </label>
-            <label className="flex flex-col gap-1 text-[13px]">
-              Phone
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} required className="border border-rule rounded px-3 py-2" />
-            </label>
-          </div>
-        </fieldset>
+              <CustomerDetailsFieldsets
+                gstin={gstin}
+                onGstinChange={setGstin}
+                gstLookupState={gstLookupState}
+                companyName={companyName}
+                onCompanyNameChange={setCompanyName}
+                address={address}
+                onAddressChange={setAddress}
+                state={state}
+                onStateChange={setState}
+                pincode={pincode}
+                onPincodeChange={setPincode}
+                contactName={contactName}
+                onContactNameChange={setContactName}
+                email={email}
+                onEmailChange={setEmail}
+                phone={phone}
+                onPhoneChange={setPhone}
+                eventName={eventName}
+                onEventNameChange={setEventName}
+                programmeDescription={programmeDescription}
+                onProgrammeDescriptionChange={setProgrammeDescription}
+                errors={fieldErrors}
+              />
 
-        <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
-          <legend className="text-[13px] font-semibold px-1">Event details</legend>
-          <label className="flex flex-col gap-1 text-[13px]">
-            Event name / nature of exhibition
-            <input
-              value={eventName}
-              onChange={(e) => setEventName(e.target.value)}
-              required
-              className="border border-rule rounded px-3 py-2"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-[13px]">
-            Short description of proposed programme (optional)
-            <textarea
-              value={programmeDescription}
-              onChange={(e) => setProgrammeDescription(e.target.value)}
-              rows={3}
-              className="border border-rule rounded px-3 py-2"
-            />
-          </label>
-        </fieldset>
+              <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[13px] shadow-[var(--shadow-card)]">
+                <input
+                  type="checkbox"
+                  checked={guidelinesAgreed}
+                  onChange={(e) => setGuidelinesAgreed(e.target.checked)}
+                  required
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--color-brand-600)]"
+                />
+                <span>
+                  I/we have read and agree to the{' '}
+                  <a
+                    href={guidelinesDocument.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-800 underline underline-offset-2"
+                  >
+                    Auto Cluster Guidelines
+                  </a>
+                  . Agreement is required before payment.
+                </span>
+              </label>
 
-        <label className="flex items-start gap-2 text-[13px]">
-          <input
-            type="checkbox"
-            checked={guidelinesAgreed}
-            onChange={(e) => setGuidelinesAgreed(e.target.checked)}
-            required
-            className="mt-0.5 size-4 shrink-0"
+              {error && (
+                <p role="alert" className="rounded-md border border-error/30 bg-error/10 px-3 py-2 text-error text-[13.5px]">
+                  {error}
+                </p>
+              )}
+
+              <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
+                {paymentChoice === 'later'
+                  ? 'Hold these dates'
+                  : paymentChoice === 'part' && depositAmount !== ''
+                    ? `Pay ${formatRupees(depositAmount)} deposit`
+                    : totalAmount
+                      ? `Pay ${formatRupees(totalAmount)} and confirm`
+                      : 'Pay and confirm'}
+              </Button>
+            </>
+          )}
+        </form>
+
+        <div className="lg:sticky lg:top-24">
+          <BookingSummarySidebar
+            venueName={hallName}
+            hallConfigLabel={info?.roomType}
+            bookingType={datesChosen ? (paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
+            eventStartDate={eventStartDate}
+            eventEndDate={eventEndDate}
+            startTime={pricingMode === 'hourly' && startTime ? to12Hour(startTime) : undefined}
+            endTime={hourlyEndTime ? to12Hour(hourlyEndTime) : undefined}
+            durationHours={pricingMode === 'hourly' && tierHours !== '' ? Number(tierHours) : undefined}
+            dailySchedule={pricingMode === 'day' ? dailySchedule : undefined}
+            isExhibition={isExhibition}
+            setupDate={setupDate}
+            teardownDate={teardownDate}
+            actualExhibitionDays={actualExhibitionDays}
+            totalReservedDays={totalReservedDays}
+            subtotal={subtotal}
+            gstAmount={gstAmount}
+            totalAmount={totalAmount}
+            paymentChoice={paymentChoice}
+            depositAmount={depositAmount}
           />
-          I/we have read and agree to the{' '}
-          <a
-            href={guidelinesDocument.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-brand-800 underline underline-offset-2"
-          >
-            Auto Cluster Guidelines
-          </a>
-          .
-        </label>
-
-        {error && <p className="text-error text-[13.5px]">{error}</p>}
-
-        <Button type="submit" loading={submitting} disabled={!canSubmit}>
-          {amount ? `Pay ₹${amount.toLocaleString('en-IN')} and confirm` : 'Pay and confirm'}
-        </Button>
-      </form>
+        </div>
+      </div>
     </>
   )
 }

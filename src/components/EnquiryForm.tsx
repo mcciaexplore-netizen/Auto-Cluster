@@ -19,8 +19,8 @@ import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
 
 /** service.id -> its category's isometric illustration, for the five services
- * that are also an equipment category. The other five (venue hire, training,
- * careers, tenders, general) aren't machines and get no icon. */
+ * that are also an equipment category. The other four (venue hire, training,
+ * careers, general) aren't machines and get no icon. */
 const SERVICE_ICON = Object.fromEntries(
   Object.entries(CATEGORY_TO_SERVICE).map(([categoryId, serviceId]) => [
     serviceId,
@@ -61,8 +61,8 @@ type UploadState =
  * one.
  *
  * `categoryPicker` is for pages that arrive already scoped to one machine —
- * /contact?machine=… — where the full ten-option sidebar (venue hire,
- * careers, tenders…) makes no sense next to a specific machine's enquiry.
+ * /contact?machine=… — where the full nine-option sidebar (venue hire,
+ * careers…) makes no sense next to a specific machine's enquiry.
  * It swaps the sidebar for one inline `<select>` of just the five equipment
  * categories, defaulted to the machine's own category but changeable.
  */

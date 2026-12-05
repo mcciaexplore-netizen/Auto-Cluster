@@ -1,4 +1,11 @@
 import type { Venue } from '@/lib/types'
+import { site } from '@/content/site'
+
+/** "H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019" — single campus, same address for every hall. */
+const campusAddress = [...site.address.lines, `${site.address.city} ${site.address.postalCode}`].join(', ')
+
+/** 08:00–20:00 — matches BUSINESS_HOURS_START_MIN/END_MIN in src/server/bookings.ts. */
+const defaultWorkingHours = { start: '08:00', end: '20:00' }
 
 /**
  * The guidelines/rules PDF every organiser agrees to when booking any hall —
@@ -43,6 +50,7 @@ export const venues: Venue[] = [
     h1: 'Exhibition Centre in Pune',
     h2: 'Exhibition halls for engineering, consumer and trade shows',
     bookable: true,
+    roomType: 'Exhibition Hall',
     summary:
       'Two permanent air-conditioned halls totalling 3,000 sq m, plus a 1,000 sq m open display area.',
     intro: [
@@ -73,6 +81,13 @@ export const venues: Venue[] = [
       { label: 'Cafeteria on site' },
     ],
     expoTypes: [...expoTypes],
+    // No person-capacity figure is published for the Exhibition Centre —
+    // only floor area (see `specs` above) — so `capacity` stays unset
+    // rather than guessing one from square metres.
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Parking', 'Cafeteria'],
+    paidFacilityTags: [],
   },
 
   {
@@ -82,6 +97,7 @@ export const venues: Venue[] = [
     h1: 'Auditorium for industrial events',
     h2: 'Seated, air-conditioned auditorium with stage and VIP room',
     bookable: true,
+    roomType: 'Auditorium',
     summary:
       'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
     intro: [
@@ -133,6 +149,11 @@ export const venues: Venue[] = [
       { label: 'Attached VIP room and toilet' },
       { label: 'Power backup' },
     ],
+    capacity: 175,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'VIP Room'],
+    paidFacilityTags: [],
   },
 
   {
@@ -142,6 +163,7 @@ export const venues: Venue[] = [
     h1: 'Training and Seminar Halls in Pune',
     h2: 'Seminar rooms and a CAD/CAM training centre',
     bookable: true,
+    roomType: 'Training Hall',
     summary:
       'A 50-person training hall with AC, podium, mic and projector, for industry events, alongside a CAD/CAM training centre.',
     intro: [
@@ -181,9 +203,25 @@ export const venues: Venue[] = [
       { label: 'Air conditioned' },
       { label: 'Podium, mic and projector' },
     ],
+    capacity: 50,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Podium', 'Projector', 'Mic / PA System', 'Air Conditioning'],
+    paidFacilityTags: [],
   },
 ]
 
 export function getVenue(slug: string): Venue | undefined {
   return venues.find((v) => v.slug === slug)
+}
+
+/**
+ * Pencil-booking's pre/post (setup/teardown) day blocking applies only to
+ * exhibition-type halls — never to a hall type the customer picks. The only
+ * `roomType` that maps to 'exhibition' today is Exhibition Centre itself;
+ * every other room type (Auditorium, Training Hall, Meeting Room, Open
+ * Space) is 'standard' and never gets extra blocked days.
+ */
+export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standard' {
+  return roomType === 'Exhibition Hall' ? 'exhibition' : 'standard'
 }

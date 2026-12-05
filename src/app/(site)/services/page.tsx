@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { primaryCatalog } from '@/content/service-catalog'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { facilities as allFacilities } from '@/content/facilities'
-import { serviceIdForCategory } from '@/content/services'
 import { facilityPhotos, serviceTiles } from '@/content/images'
 import { Container, PageHero, Section } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
@@ -13,7 +12,7 @@ import { ServicesSearch } from '@/components/blocks/ServicesSearch'
 import type { EquipmentCategory } from '@/lib/types'
 
 export const metadata: Metadata = {
-  title: 'Services — Facilities and Equipment in Pune',
+  title: 'Services and Equipment in Pune',
   description:
     'Environmental testing, NABL-accredited rubber and polymer testing, VMC machining, rapid prototyping, metrology, design, skill development and incubation, plus the full 30-machine equipment catalogue, at Auto Cluster, Chinchwad.',
 }
@@ -50,55 +49,45 @@ export default async function ServicesPage({
       />
 
       <Section tone="glow">
-        <h2 className="sr-only">All facilities</h2>
-        <ServicesSearch
-          facilities={allFacilities}
-          equipment={equipment}
-          categories={categories}
-          extraLinks={[
-            {
-              key: 'venue-hire',
-              href: '/hall-booking',
-              label: 'Venue hire',
-              meta: 'Hall booking',
-              terms: [
-                'exhibition centre',
-                'auditorium',
-                'training & seminar hall',
-                'training seminar hall',
-                'book a hall',
-                'hall hire',
-              ],
-            },
-          ]}
-        />
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2>All services</h2>
+            <p className="mt-2 text-[14.5px] text-ink-500 m-0">
+              {facilities.length} core services and {equipment.length} machines
+            </p>
+          </div>
+          <ServicesSearch
+            facilities={allFacilities}
+            equipment={equipment}
+            categories={categories}
+            extraLinks={[
+              {
+                key: 'venue-hire',
+                href: '/hall-booking',
+                label: 'Venue hire',
+                meta: 'Hall booking',
+                terms: [
+                  'exhibition centre',
+                  'auditorium',
+                  'training & seminar hall',
+                  'training seminar hall',
+                  'book a hall',
+                  'hall hire',
+                ],
+              },
+            ]}
+          />
+        </div>
         {/* Breathing room before the grid below. */}
-        <div className="h-5" aria-hidden="true" />
-        {/* `items-start`, against `card-grid`'s own default stretch: not
-            every card below has a photo (a few still have neither an
-            isometric equipment figure nor a facilityPhotos entry of their
-            own). Stretched to match a row-mate that does have one, a
-            photo-less card was mostly blank interior below the "View
-            facility" link. Left to their own height instead, each card is
-            only as tall as what it actually has to show.
-
-            `gridAutoRows: 'auto'` overrides `card-grid`'s own `1fr` rows —
-            that rule makes every row match the tallest row (by design,
-            elsewhere, to avoid a short orphan card), but here it stretched
-            the short image-less row's *track* to match the tall image row
-            above it. `items-start` kept the cards themselves short, so that
-            stretch became a large blank gap before the footer instead of a
-            stretched card. */}
-        <ul
-          className="card-grid items-start gap-5 list-none m-0 p-0"
-          style={{ gridAutoRows: 'auto' }}
-        >
+        <div className="h-6" aria-hidden="true" />
+        <ul className="card-grid gap-5 list-none m-0 p-0">
           {facilities.map((f) => {
             const machines = f.category ? getEquipmentByCategory(f.category) : []
-            const data = [
+            const counts = [
               ...(machines.length ? [{ label: 'Machines', value: String(machines.length) }] : []),
               ...(f.tests ? [{ label: 'Test methods', value: String(f.tests.length) }] : []),
             ]
+            const data = counts.length > 0 ? counts : (f.highlights ?? [])
             return (
               <li key={f.slug}>
                 <ServiceCard
@@ -134,22 +123,10 @@ export default async function ServicesPage({
                   (e) => e.category === c.id || e.alsoIn?.includes(c.id),
                 ).length
                 return (
-                  <li key={c.id} className="flex items-center gap-1.5">
+                  <li key={c.id}>
                     <FilterChip href={`/services?category=${c.id}`} active={active === c.id}>
                       {c.label} {count}
                     </FilterChip>
-                    {/* Every category's own direct line to the enquiry form,
-                        pre-scoped to its service — filtering the list still
-                        just narrows what's shown; this is for the visitor
-                        who already knows they want, say, rubber & polymer
-                        testing and would rather not filter, scan, then find
-                        the enquiry link at the bottom of the page. */}
-                    <Link
-                      href={`/contact?service=${serviceIdForCategory(c.id) ?? 'general'}`}
-                      className="inline-flex items-center min-h-11 px-3 rounded-md border border-rule font-mono text-[11px] tracking-[0.06em] uppercase text-brand-800 no-underline hover:border-brand-600 hover:bg-paper-2"
-                    >
-                      Enquire
-                    </Link>
                   </li>
                 )
               })}
@@ -250,6 +227,7 @@ function FilterChip({
   return (
     <Link
       href={href}
+      scroll={false}
       aria-current={active ? 'page' : undefined}
       className={
         'inline-flex items-center min-h-11 px-4 rounded-md border font-mono text-[12px] tracking-[0.06em] uppercase no-underline transition-colors duration-150 ' +

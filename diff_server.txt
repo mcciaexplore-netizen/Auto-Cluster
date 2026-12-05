@@ -1,0 +1,1254 @@
+diff --git a/src/app/api/hall-booking/webhook/route.ts b/src/app/api/hall-booking/webhook/route.ts
+index e08d45e..773fece 100644
+--- a/src/app/api/hall-booking/webhook/route.ts
++++ b/src/app/api/hall-booking/webhook/route.ts
+@@ -1,6 +1,7 @@
+ import { NextResponse } from 'next/server'
+ import { verifyWebhookSignature } from '@/server/razorpay'
+ import { confirmBooking, failBooking, getBooking } from '@/server/bookings'
++import { confirmPencilPayment } from '@/server/pencil-bookings'
+ import { sendBookingConfirmation } from '@/lib/email'
+ 
+ /**
+@@ -8,6 +9,13 @@ import { sendBookingConfirmation } from '@/lib/email'
+  * browser. Source of truth for payment state: a visitor who closes the tab
+  * right after paying never calls /verify, so this is what actually confirms
+  * (or fails) their booking. Idempotent against /verify having already run.
++ *
++ * `notes.purpose` distinguishes a pencil-flow order (set at order-creation
++ * time in src/server/pencil-bookings.ts: 'deposit' | 'balance' | 'full')
++ * from the legacy /api/hall-booking/order flow (no `purpose` note at all) —
++ * routes to `confirmPencilPayment` or `confirmBooking` accordingly.
++ * `confirmPencilPayment` sends its own notifications, so this route only
++ * sends one for the legacy path.
+  */
+ export async function POST(request: Request) {
+   const signature = request.headers.get('x-razorpay-signature')
+@@ -19,7 +27,11 @@ export async function POST(request: Request) {
+ 
+   let payload: {
+     event?: string
+-    payload?: { payment?: { entity?: { id?: string; order_id?: string; notes?: { bookingId?: string } } } }
++    payload?: {
++      payment?: {
++        entity?: { id?: string; order_id?: string; notes?: { bookingId?: string; purpose?: string } }
++      }
++    }
+   }
+   try {
+     payload = JSON.parse(rawBody)
+@@ -37,13 +49,20 @@ export async function POST(request: Request) {
+   const booking = await getBooking(bookingId)
+   if (!booking) return NextResponse.json({ ok: true })
+ 
++  const purpose = entity?.notes?.purpose
++  const isPencilFlow = purpose === 'deposit' || purpose === 'balance' || purpose === 'full'
++
+   if (payload.event === 'payment.captured' && entity?.id) {
+-    const confirmed = await confirmBooking(bookingId, entity.id)
+-    if (confirmed && confirmed.paymentStatus === 'paid') {
+-      try {
+-        await sendBookingConfirmation(confirmed)
+-      } catch (error) {
+-        console.error('[hall-booking/webhook] confirmation email failed', error)
++    if (isPencilFlow) {
++      await confirmPencilPayment(bookingId, entity.id, purpose as 'deposit' | 'balance' | 'full')
++    } else {
++      const confirmed = await confirmBooking(bookingId, entity.id)
++      if (confirmed && confirmed.paymentStatus === 'paid') {
++        try {
++          await sendBookingConfirmation(confirmed)
++        } catch (error) {
++          console.error('[hall-booking/webhook] confirmation email failed', error)
++        }
+       }
+     }
+   } else if (payload.event === 'payment.failed') {
+diff --git a/src/app/staff/actions.ts b/src/app/staff/actions.ts
+index 837d2de..7069a0b 100644
+--- a/src/app/staff/actions.ts
++++ b/src/app/staff/actions.ts
+@@ -1,6 +1,6 @@
+ 'use server'
+ 
+-import { cookies } from 'next/headers'
++import { cookies, headers } from 'next/headers'
+ import { redirect } from 'next/navigation'
+ import { revalidatePath } from 'next/cache'
+ import { findOne } from '@/server/store'
+@@ -8,8 +8,10 @@ import type { StaffUser } from '@/server/roles'
+ import { can } from '@/server/roles'
+ import { verifyPassword, sessionCookie, clearedSessionCookie, getStaffSession } from '@/server/auth'
+ import { logAudit } from '@/server/audit'
++import { checkLoginRateLimit, recordFailedLogin, clearLoginAttempts } from '@/server/login-rate-limit'
+ import { ENQUIRY_STATUSES, getEnquiry, updateEnquiryStatus, type EnquiryStatus } from '@/server/enquiries'
+ import { updateRouting } from '@/server/routing'
++import { createOpening, setOpeningActive, updateOpening } from '@/server/openings'
+ 
+ export interface LoginState {
+   error?: string
+@@ -19,10 +21,20 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
+   const email = String(formData.get('email') ?? '').trim().toLowerCase()
+   const password = String(formData.get('password') ?? '')
+ 
++  const hdrs = await headers()
++  const ip = hdrs.get('x-forwarded-for')?.split(',')[0]?.trim() ?? hdrs.get('x-real-ip') ?? 'unknown'
++
++  const waitMs = checkLoginRateLimit(email, ip)
++  if (waitMs !== null) {
++    const minutes = Math.max(1, Math.ceil(waitMs / 60000))
++    return { error: `Too many attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` }
++  }
++
+   const user = await findOne<StaffUser>('staff-users', (u) => u.email.toLowerCase() === email)
+   const valid = user?.active && (await verifyPassword(password, user.passwordHash, user.passwordSalt))
+ 
+   if (!valid || !user) {
++    recordFailedLogin(email, ip)
+     await logAudit({
+       action: 'staff.login-failed',
+       actorId: null,
+@@ -35,6 +47,8 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
+     return { error: 'Incorrect email or password.' }
+   }
+ 
++  clearLoginAttempts(email, ip)
++
+   const jar = await cookies()
+   const cookie = sessionCookie(user.id)
+   jar.set(cookie.name, cookie.value, cookie.options)
+@@ -101,3 +115,86 @@ export async function updateRoutingAction(formData: FormData) {
+ 
+   revalidatePath('/staff/settings/routing')
+ }
++
++function openingFields(formData: FormData) {
++  const vacanciesRaw = String(formData.get('vacancies') ?? '').trim()
++  return {
++    title: String(formData.get('title') ?? '').trim(),
++    qualification: String(formData.get('qualification') ?? '').trim(),
++    experience: String(formData.get('experience') ?? '').trim(),
++    summary: String(formData.get('summary') ?? '').trim(),
++    vacancies: vacanciesRaw ? Number(vacanciesRaw) : null,
++  }
++}
++
++export async function createOpeningAction(formData: FormData) {
++  const actor = await getStaffSession()
++  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
++
++  const fields = openingFields(formData)
++  if (!fields.title) return
++
++  const created = await createOpening(fields)
++
++  await logAudit({
++    action: 'job-opening.created',
++    actorId: actor.id,
++    actorEmail: actor.email,
++    actorRole: actor.role,
++    targetCollection: 'job-openings',
++    targetId: created.id,
++    summary: `Opening "${created.title}" created.`,
++  })
++
++  revalidatePath('/staff/openings')
++  revalidatePath('/careers')
++}
++
++export async function updateOpeningAction(formData: FormData) {
++  const actor = await getStaffSession()
++  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
++
++  const id = String(formData.get('id') ?? '')
++  if (!id) return
++  const fields = openingFields(formData)
++  if (!fields.title) return
++
++  await updateOpening(id, fields)
++
++  await logAudit({
++    action: 'job-opening.updated',
++    actorId: actor.id,
++    actorEmail: actor.email,
++    actorRole: actor.role,
++    targetCollection: 'job-openings',
++    targetId: id,
++    summary: `Opening "${fields.title}" updated.`,
++  })
++
++  revalidatePath('/staff/openings')
++  revalidatePath('/careers')
++}
++
++export async function toggleOpeningAction(formData: FormData) {
++  const actor = await getStaffSession()
++  if (!actor || !can(actor, 'openings:manage')) redirect('/staff')
++
++  const id = String(formData.get('id') ?? '')
++  const active = formData.get('active') === 'true'
++  if (!id) return
++
++  const updated = await setOpeningActive(id, active)
++
++  await logAudit({
++    action: 'job-opening.updated',
++    actorId: actor.id,
++    actorEmail: actor.email,
++    actorRole: actor.role,
++    targetCollection: 'job-openings',
++    targetId: id,
++    summary: `Opening "${updated?.title ?? id}" marked ${active ? 'active' : 'closed'}.`,
++  })
++
++  revalidatePath('/staff/openings')
++  revalidatePath('/careers')
++}
+diff --git a/src/components/HallBookingForm.tsx b/src/components/HallBookingForm.tsx
+index a0aeb8d..203044c 100644
+--- a/src/components/HallBookingForm.tsx
++++ b/src/components/HallBookingForm.tsx
+@@ -1,22 +1,36 @@
+ 'use client'
+ 
+-import { useEffect, useMemo, useState } from 'react'
++import { useEffect, useMemo, useRef, useState } from 'react'
+ import Script from 'next/script'
++import Link from 'next/link'
+ import { Button } from '@/components/ui/Button'
++import { gstinSchema } from '@/lib/validation'
++import { guidelinesDocument } from '@/content/venues'
++import { formatRupees, type HallRateLine } from '@/content/rates'
++import { PENCIL_MIN_DEPOSIT_PCT } from '@/content/booking-policy'
+ 
+ /**
+- * The real hall-booking flow: pick a hall and an open date from live
+- * availability, fill company/contact details (GST autofill optional), pay
+- * via Razorpay Checkout, land on a confirmation screen with a reference
+- * code. Replaces the generic enquiry form on /hall-booking/book — the
+- * "Prefer to enquire instead?" link next to it covers negotiated/member
+- * rates this flow does not handle.
++ * The real hall-booking flow — now pencil-aware. A visitor picks a hall and
++ * open date(s), sees whether those dates are free, tentatively held by
++ * someone else, or booked, and (if not fully booked) chooses:
++ *   'later' — hold with no payment, expires in 48 hours.
++ *   'part'  — hold with a 50%+ deposit; the balance is due 7 days before
++ *             the first blocked day, or the hold expires.
++ *   'full'  — pay in full now; takes over anyone else's pencil on these
++ *             dates automatically, refunding what they'd paid.
++ * Both "later" and "part" produce a tentative ("pencil") booking — the
++ * warning banner below is shown for either. Submits through
++ * /api/hall-booking/pencil-order + /api/hall-booking/pencil-verify
++ * (src/server/pencil-bookings.ts), not the older /api/hall-booking/order
++ * single-date-only flow.
+  *
+- * Two pricing modes, from the live availability response:
+- *   'day'    — whole day, one price (Exhibition Centre).
+- *   'hourly' — pick a duration tier (2/4/8 hrs) and a start time within
+- *              business hours (08:00–20:00); still one booking per date
+- *              (no intraday overlap scheduling yet) — see src/server/halls.ts.
++ * Two pricing modes:
++ *   'day'    — a date RANGE (Exhibition Centre, Open Space). Exhibition
++ *              Centre's range automatically reserves one setup day before
++ *              and one teardown day after the event — shown to the visitor
++ *              before payment, never chosen by them.
++ *   'hourly' — a single date, a duration tier (2/4/8 hrs) and a start time
++ *              within business hours (08:00–20:00), unchanged from before.
+  */
+ 
+ interface HallOption {
+@@ -24,9 +38,18 @@ interface HallOption {
+   name: string
+ }
+ 
++export interface HallBookingInfo {
++  roomType: string
++  hallType: 'exhibition' | 'standard'
++  summary: string
++  /** Pre-formatted — e.g. "Hall A — 2,000 sq m" or just "Air conditioned". */
++  facilities: string[]
++  rates: HallRateLine[]
++}
++
+ interface DayAvailability {
+   date: string
+-  status: 'available' | 'blocked' | 'held' | 'booked'
++  status: 'available' | 'blocked' | 'held' | 'pencilled' | 'booked'
+   price: number | null
+ }
+ 
+@@ -36,6 +59,15 @@ interface HourlyTier {
+   price: number
+ }
+ 
++type RangeCheck = {
++  blockedStartDate: string
++  blockedEndDate: string
++  status: 'available' | 'pencilled' | 'booked'
++  quote: { subtotal: number; gstAmount: number; totalAmount: number } | null
++}
++
++type PaymentChoice = 'later' | 'part' | 'full'
++
+ const BUSINESS_START_MIN = 8 * 60
+ const BUSINESS_END_MIN = 20 * 60
+ 
+@@ -72,10 +104,13 @@ function startTimeOptions(durationHours: number): string[] {
+ 
+ export function HallBookingForm({
+   halls,
++  hallInfo,
+   initialHallSlug,
+   initialExpoType,
+ }: {
+   halls: HallOption[]
++  /** Keyed by hall slug — the summary/facilities/rates card shown above the calendar. */
++  hallInfo: Record<string, HallBookingInfo>
+   initialHallSlug?: string
+   initialExpoType?: string
+ }) {
+@@ -87,7 +122,17 @@ export function HallBookingForm({
+   const [tierHours, setTierHours] = useState<number | ''>('')
+   const [startTime, setStartTime] = useState('')
+   const [loadingDays, setLoadingDays] = useState(false)
++
++  // Hourly halls pick one date; day-priced halls pick a range (start, then end).
+   const [date, setDate] = useState('')
++  const [rangeStart, setRangeStart] = useState('')
++  const [rangeEnd, setRangeEnd] = useState('')
++
++  const [rangeCheck, setRangeCheck] = useState<RangeCheck | null>(null)
++  const [checkingRange, setCheckingRange] = useState(false)
++
++  const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>('full')
++  const [depositAmount, setDepositAmount] = useState<number | ''>('')
+ 
+   const [companyName, setCompanyName] = useState('')
+   const [gstin, setGstin] = useState('')
+@@ -100,16 +145,25 @@ export function HallBookingForm({
+   const [email, setEmail] = useState('')
+   const [phone, setPhone] = useState('')
+ 
++  const [eventName, setEventName] = useState('')
++  const [programmeDescription, setProgrammeDescription] = useState('')
++  const [guidelinesAgreed, setGuidelinesAgreed] = useState(false)
++
+   const [submitting, setSubmitting] = useState(false)
+   const [error, setError] = useState('')
+-  const [confirmedReference, setConfirmedReference] = useState('')
++  const [confirmed, setConfirmed] = useState<{ referenceCode: string; status: string } | null>(null)
++
++  const info = hallInfo[hallSlug]
+ 
+   useEffect(() => {
+     if (!hallSlug) return
+     setLoadingDays(true)
+     setDate('')
++    setRangeStart('')
++    setRangeEnd('')
+     setTierHours('')
+     setStartTime('')
++    setRangeCheck(null)
+     fetch(`/api/hall-booking/availability?hall=${hallSlug}&month=${month}`)
+       .then((res) => res.json())
+       .then((data) => {
+@@ -120,29 +174,117 @@ export function HallBookingForm({
+       .finally(() => setLoadingDays(false))
+   }, [hallSlug, month])
+ 
+-  const selectedDay = useMemo(() => days.find((d) => d.date === date), [days, date])
++  // The authoritative, self-healing availability check — re-run whenever the
++  // selected date (hourly) or range (day-priced) changes. A pencil whose
++  // clock ran out shows as available here immediately, not just after the
++  // cron sweeps it.
++  useEffect(() => {
++    const start = pricingMode === 'hourly' ? date : rangeStart
++    const end = pricingMode === 'hourly' ? date : rangeEnd
++    if (!hallSlug || !start || !end) {
++      setRangeCheck(null)
++      return
++    }
++    let cancelled = false
++    setCheckingRange(true)
++    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}`)
++      .then((res) => res.json())
++      .then((data) => {
++        if (!cancelled) setRangeCheck(data)
++      })
++      .finally(() => {
++        if (!cancelled) setCheckingRange(false)
++      })
++    return () => {
++      cancelled = true
++    }
++  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd])
++
++  // Keep paymentChoice valid as rangeCheck's status changes.
++  useEffect(() => {
++    if (!rangeCheck) return
++    if (rangeCheck.status === 'pencilled' && paymentChoice !== 'full') setPaymentChoice('full')
++  }, [rangeCheck, paymentChoice])
++
+   const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
+-  const amount = pricingMode === 'hourly' ? selectedTier?.price : selectedDay?.price
+ 
+-  const canSubmit = Boolean(date) && (pricingMode === 'day' || Boolean(tierHours && startTime))
++  // Amount before GST: for a day-priced hall this is the range's own quote;
++  // for an hourly hall it's the chosen tier's price (independent of the
++  // range check, which only reports the date's own status).
++  const subtotal = pricingMode === 'hourly' ? selectedTier?.price : rangeCheck?.quote?.subtotal
++  const gstAmount = pricingMode === 'hourly' ? (subtotal ? Math.round(subtotal * 0.18) : undefined) : rangeCheck?.quote?.gstAmount
++  const totalAmount = subtotal !== undefined && gstAmount !== undefined ? subtotal + gstAmount : undefined
++
++  const minDeposit = totalAmount ? Math.ceil(totalAmount * PENCIL_MIN_DEPOSIT_PCT) : undefined
++
++  const datesChosen = pricingMode === 'hourly' ? Boolean(date) : Boolean(rangeStart && rangeEnd)
++  const isBookable = rangeCheck?.status === 'available' || rangeCheck?.status === 'pencilled'
++  const choiceOk =
++    paymentChoice === 'full'
++      ? true
++      : rangeCheck?.status === 'available' &&
++        (paymentChoice === 'later' || (depositAmount !== '' && minDeposit !== undefined && depositAmount >= minDeposit))
+ 
+-  async function lookupGstin() {
+-    if (!gstin) return
++  const canSubmit =
++    datesChosen &&
++    isBookable &&
++    (pricingMode === 'day' || Boolean(tierHours && startTime)) &&
++    guidelinesAgreed &&
++    choiceOk
++
++  const lastLookedUpGstin = useRef('')
++
++  useEffect(() => {
++    if (!gstinSchema.safeParse(gstin).success) return
++    if (lastLookedUpGstin.current === gstin) return
++    lastLookedUpGstin.current = gstin
++
++    let cancelled = false
+     setGstLookupState('loading')
+-    try {
+-      const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
+-      if (!res.ok) {
+-        setGstLookupState('not-found')
+-        return
++    ;(async () => {
++      try {
++        const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
++        if (cancelled) return
++        if (!res.ok) {
++          setGstLookupState('not-found')
++          return
++        }
++        const data = await res.json()
++        setCompanyName((prev) => prev || data.legalName || data.tradeName || '')
++        setAddress(data.address || '')
++        setState(data.state || '')
++        setPincode(data.pincode || '')
++        setGstLookupState('found')
++      } catch {
++        if (!cancelled) setGstLookupState('not-found')
+       }
+-      const data = await res.json()
+-      setCompanyName((prev) => prev || data.legalName || data.tradeName || '')
+-      setAddress(data.address || '')
+-      setState(data.state || '')
+-      setPincode(data.pincode || '')
+-      setGstLookupState('found')
+-    } catch {
+-      setGstLookupState('not-found')
++    })()
++
++    return () => {
++      cancelled = true
++    }
++  }, [gstin])
++
++  function handleDayClick(d: DayAvailability) {
++    const selectable = d.status === 'available' || d.status === 'pencilled'
++    if (!selectable) return
++
++    if (pricingMode === 'hourly') {
++      setDate(d.date)
++      setTierHours('')
++      setStartTime('')
++      return
++    }
++
++    // Range picking: first click sets the start, second sets the end (or
++    // restarts if it's before the current start).
++    if (!rangeStart || (rangeStart && rangeEnd)) {
++      setRangeStart(d.date)
++      setRangeEnd('')
++    } else if (d.date < rangeStart) {
++      setRangeStart(d.date)
++    } else {
++      setRangeEnd(d.date)
+     }
+   }
+ 
+@@ -151,21 +293,40 @@ export function HallBookingForm({
+     setError('')
+ 
+     if (!canSubmit) {
+-      setError(pricingMode === 'hourly' ? 'Choose a duration and start time.' : 'Choose an available date first.')
++      setError(
++        !guidelinesAgreed
++          ? 'Confirm you have read and agree to the Auto Cluster Guidelines.'
++          : !datesChosen
++            ? pricingMode === 'hourly'
++              ? 'Choose an available date first.'
++              : 'Choose a start and end date first.'
++            : !isBookable
++              ? 'These dates are fully booked.'
++              : pricingMode === 'hourly' && !(tierHours && startTime)
++                ? 'Choose a duration and start time.'
++                : 'Choose a deposit of at least the minimum shown.',
++      )
+       return
+     }
+ 
+     setSubmitting(true)
+     try {
+-      const orderRes = await fetch('/api/hall-booking/order', {
++      const eventStartDate = pricingMode === 'hourly' ? date : rangeStart
++      const eventEndDate = pricingMode === 'hourly' ? date : rangeEnd
++
++      const orderRes = await fetch('/api/hall-booking/pencil-order', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           hallSlug,
+-          date,
++          eventStartDate,
++          eventEndDate,
++          paymentChoice,
++          ...(paymentChoice === 'part' ? { depositAmount } : {}),
+           ...(pricingMode === 'hourly' ? { tierHours, startTime } : {}),
+           company: { name: companyName, gstin, address, state, pincode },
+           contact: { name: contactName, email, phone },
++          event: { name: eventName, description: programmeDescription },
+           expoType: initialExpoType || '',
+         }),
+       })
+@@ -176,12 +337,20 @@ export function HallBookingForm({
+         return
+       }
+ 
++      // "Pay Later" never opens Razorpay — the booking is already a pencil.
++      if (order.razorpayOrderId === null) {
++        setConfirmed({ referenceCode: order.referenceCode, status: order.bookingStatus })
++        setSubmitting(false)
++        return
++      }
++
++      const purpose = paymentChoice === 'part' ? 'deposit' : 'full'
+       const razorpay = new window.Razorpay({
+         key: order.keyId,
+         amount: order.amount * 100,
+         currency: 'INR',
+         name: 'Auto Cluster Development and Research Institute',
+-        description: `Hall booking — ${hallSlug} — ${date}`,
++        description: `Hall booking — ${hallSlug} — ${eventStartDate} to ${eventEndDate}`,
+         order_id: order.razorpayOrderId,
+         prefill: { name: contactName, email, contact: phone },
+         handler: async (response: {
+@@ -189,14 +358,14 @@ export function HallBookingForm({
+           razorpay_payment_id: string
+           razorpay_signature: string
+         }) => {
+-          const verifyRes = await fetch('/api/hall-booking/verify', {
++          const verifyRes = await fetch('/api/hall-booking/pencil-verify', {
+             method: 'POST',
+             headers: { 'Content-Type': 'application/json' },
+-            body: JSON.stringify({ bookingId: order.bookingId, ...response }),
++            body: JSON.stringify({ bookingId: order.bookingId, purpose, ...response }),
+           })
+           const verify = await verifyRes.json()
+           if (verifyRes.ok) {
+-            setConfirmedReference(verify.referenceCode)
++            setConfirmed({ referenceCode: verify.referenceCode, status: verify.status })
+           } else {
+             setError(verify.message || 'Payment went through but we could not confirm the booking — call us with your payment reference.')
+           }
+@@ -213,14 +382,28 @@ export function HallBookingForm({
+     }
+   }
+ 
+-  if (confirmedReference) {
++  if (confirmed) {
++    const isPencil = confirmed.status === 'pencil'
+     return (
+       <div className="border border-rule rounded-md bg-white p-6">
+-        <h3 className="text-[18px] font-display font-semibold m-0">Booking confirmed</h3>
++        <h3 className="text-[18px] font-display font-semibold m-0">
++          {isPencil ? 'Tentative booking held' : 'Booking confirmed'}
++        </h3>
+         <p className="mt-2 text-ink-700">
+-          Reference <span className="font-mono">{confirmedReference}</span>. A confirmation has been
++          Reference <span className="font-mono">{confirmed.referenceCode}</span>. A confirmation has been
+           emailed to you — quote this reference in any follow-up.
+         </p>
++        {isPencil && (
++          <p className="mt-3 text-[13.5px] text-ink-500">
++            <Link
++              href={`/hall-booking/manage/${confirmed.referenceCode}`}
++              className="text-brand-800 underline underline-offset-2"
++            >
++              Manage this booking
++            </Link>{' '}
++            to pay the balance or check your deadline.
++          </p>
++        )}
+       </div>
+     )
+   }
+@@ -244,6 +427,55 @@ export function HallBookingForm({
+           </select>
+         </label>
+ 
++        {info && (
++          <div className="border border-rule rounded-md bg-white p-5">
++            <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-brand-600">
++              {info.roomType}
++            </span>
++            <p className="mt-1.5 text-[14px] text-ink-700">{info.summary}</p>
++
++            {info.facilities.length > 0 && (
++              <div className="mt-3 flex flex-wrap gap-2">
++                {info.facilities.map((f) => (
++                  <span
++                    key={f}
++                    className="font-mono text-[11px] text-ink-700 border border-rule rounded-full px-3 py-1"
++                  >
++                    {f}
++                  </span>
++                ))}
++              </div>
++            )}
++
++            {info.rates.length > 0 && (
++              <div className="mt-4 pt-4 border-t border-rule">
++                <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400">
++                  Rates (GST additional)
++                </span>
++                <div className={'mt-3 grid gap-4' + (info.rates.length > 1 ? ' sm:grid-cols-2' : '')}>
++                  {info.rates.map((line) => (
++                    <div key={line.facility}>
++                      {info.rates.length > 1 && (
++                        <span className="block text-[13px] font-semibold text-ink-900 mb-1.5">
++                          {line.facility}
++                        </span>
++                      )}
++                      <ul className="flex flex-col gap-1 list-none m-0 p-0">
++                        {line.tiers.map((t) => (
++                          <li key={t.label} className="flex items-baseline justify-between text-[13.5px]">
++                            <span className="text-ink-700">{t.label}</span>
++                            <span className="font-semibold tabular-nums">{formatRupees(t.rate)}</span>
++                          </li>
++                        ))}
++                      </ul>
++                    </div>
++                  ))}
++                </div>
++              </div>
++            )}
++          </div>
++        )}
++
+         <div>
+           <div className="flex items-center justify-between text-[13px] mb-2">
+             <button
+@@ -254,7 +486,8 @@ export function HallBookingForm({
+               ← Prev
+             </button>
+             <span className="font-semibold">
+-              Pick a date <span className="font-mono text-ink-500">({month})</span>
++              {pricingMode === 'hourly' ? 'Pick a date' : 'Pick a start and end date'}{' '}
++              <span className="font-mono text-ink-500">({month})</span>
+             </span>
+             <button
+               type="button"
+@@ -269,21 +502,29 @@ export function HallBookingForm({
+           ) : (
+             <div className="grid grid-cols-7 gap-1.5">
+               {days.map((d) => {
+-                const open = d.status === 'available'
+-                const selected = d.date === date
++                const selectable = d.status === 'available' || d.status === 'pencilled'
++                const selected =
++                  pricingMode === 'hourly'
++                    ? d.date === date
++                    : (rangeStart && d.date === rangeStart) ||
++                      (rangeEnd && d.date === rangeEnd) ||
++                      (rangeStart && rangeEnd && d.date > rangeStart && d.date < rangeEnd)
+                 return (
+                   <button
+                     type="button"
+                     key={d.date}
+-                    disabled={!open}
+-                    onClick={() => setDate(d.date)}
++                    disabled={!selectable}
++                    onClick={() => handleDayClick(d)}
++                    title={d.status === 'pencilled' ? 'Tentatively held — bookable with full payment' : undefined}
+                     className={
+                       'text-[12px] font-mono rounded px-1 py-2 border ' +
+                       (selected
+                         ? 'bg-brand-600 text-white border-brand-600'
+-                        : open
+-                          ? 'bg-white text-ink-900 border-rule hover:border-brand-600'
+-                          : 'bg-paper-2 text-ink-400 border-rule cursor-not-allowed')
++                        : d.status === 'pencilled'
++                          ? 'bg-warning/15 text-ink-900 border-warning hover:border-brand-600'
++                          : selectable
++                            ? 'bg-white text-ink-900 border-rule hover:border-brand-600'
++                            : 'bg-paper-2 text-ink-400 border-rule cursor-not-allowed')
+                     }
+                   >
+                     {d.date.slice(-2)}
+@@ -292,10 +533,20 @@ export function HallBookingForm({
+               })}
+             </div>
+           )}
+-
+-          {pricingMode === 'day' && selectedDay?.price !== undefined && selectedDay.price !== null && date && (
+-            <p className="mt-3 text-[14px]">
+-              {date} — <span className="font-semibold">₹{selectedDay.price.toLocaleString('en-IN')}</span>
++          <p className="mt-2 text-[12px] text-ink-500">
++            <span className="inline-block size-2.5 rounded-sm bg-warning/40 align-middle mr-1" /> tentatively
++            held (bookable with full payment only)
++          </p>
++
++          {pricingMode === 'day' && rangeStart && (
++            <p className="mt-3 text-[13.5px] text-ink-700">
++              {rangeEnd ? `${rangeStart} to ${rangeEnd}` : `${rangeStart} — now choose an end date`}
++              {info?.hallType === 'exhibition' && rangeCheck && (
++                <span className="block mt-1 text-ink-500">
++                  Setup day {rangeCheck.blockedStartDate}, teardown day {rangeCheck.blockedEndDate} are
++                  reserved automatically.
++                </span>
++              )}
+             </p>
+           )}
+ 
+@@ -319,10 +570,11 @@ export function HallBookingForm({
+                           : 'bg-white text-ink-900 border-rule hover:border-brand-600')
+                       }
+                     >
+-                      {t.label} — ₹{t.price.toLocaleString('en-IN')}
++                      {t.label} — {formatRupees(t.price)}
+                     </button>
+                   ))}
+                 </div>
++                <span className="block mt-1.5 text-[12px] text-ink-500">Rates above exclude GST.</span>
+               </div>
+               {tierHours !== '' && (
+                 <label className="flex flex-col gap-1 text-[13px]">
+@@ -343,23 +595,80 @@ export function HallBookingForm({
+               )}
+             </div>
+           )}
++
++          {checkingRange && datesChosen && <p className="mt-2 text-[12.5px] text-ink-500">Checking…</p>}
++          {!checkingRange && rangeCheck?.status === 'booked' && (
++            <p className="mt-2 text-[13px] text-error">These dates are fully booked.</p>
++          )}
+         </div>
+ 
++        {datesChosen && rangeCheck && rangeCheck.status !== 'booked' && (
++          <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
++            <legend className="text-[13px] font-semibold px-1">How do you want to pay?</legend>
++            <div className="flex flex-wrap gap-2">
++              {(['later', 'part', 'full'] as const)
++                .filter((choice) => choice === 'full' || rangeCheck.status === 'available')
++                .map((choice) => (
++                  <button
++                    type="button"
++                    key={choice}
++                    onClick={() => setPaymentChoice(choice)}
++                    className={
++                      'text-[13px] rounded-full px-4 py-2 border capitalize ' +
++                      (paymentChoice === choice
++                        ? 'bg-brand-600 text-white border-brand-600'
++                        : 'bg-white text-ink-900 border-rule hover:border-brand-600')
++                    }
++                  >
++                    {choice === 'later' ? 'Pay Later' : choice === 'part' ? 'Pay Part Now' : 'Pay Full'}
++                  </button>
++                ))}
++            </div>
++
++            {rangeCheck.status === 'pencilled' && (
++              <p className="text-[12.5px] text-ink-500">
++                These dates are tentatively held by another customer — only full payment is available; it
++                takes over the hold.
++              </p>
++            )}
++
++            {paymentChoice === 'part' && totalAmount !== undefined && minDeposit !== undefined && (
++              <label className="flex flex-col gap-1 text-[13px]">
++                Deposit amount (minimum {formatRupees(minDeposit)}, {Math.round(PENCIL_MIN_DEPOSIT_PCT * 100)}%)
++                <input
++                  type="number"
++                  min={minDeposit}
++                  max={totalAmount - 1}
++                  value={depositAmount}
++                  onChange={(e) => setDepositAmount(e.target.value === '' ? '' : Number(e.target.value))}
++                  className="border border-rule rounded px-3 py-2 w-48"
++                />
++              </label>
++            )}
++
++            {paymentChoice !== 'full' && (
++              <p className="text-[12.5px] text-warning bg-warning/10 border border-warning/30 rounded px-3 py-2">
++                This is a tentative booking. If someone else pays in full before you complete payment, your
++                booking will be released and your advance refunded.
++              </p>
++            )}
++          </fieldset>
++        )}
++
+         <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
+           <legend className="text-[13px] font-semibold px-1">Company details</legend>
+           <label className="flex flex-col gap-1 text-[13px]">
+-            GSTIN (optional — fetches company details automatically)
+-            <div className="flex gap-2">
+-              <input
+-                value={gstin}
+-                onChange={(e) => setGstin(e.target.value.toUpperCase())}
+-                placeholder="22AAAAA0000A1Z5"
+-                className="border border-rule rounded px-3 py-2 flex-1 font-mono"
+-              />
+-              <Button type="button" variant="secondary" size="sm" onClick={lookupGstin} loading={gstLookupState === 'loading'}>
+-                Fetch details
+-              </Button>
+-            </div>
++            GSTIN (optional — company details fill in automatically once it's valid)
++            <input
++              value={gstin}
++              onChange={(e) => setGstin(e.target.value.toUpperCase())}
++              placeholder="22AAAAA0000A1Z5"
++              className="border border-rule rounded px-3 py-2 font-mono"
++            />
++            {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
++            {gstLookupState === 'found' && (
++              <span className="text-success text-[12.5px]">Found — company details filled in.</span>
++            )}
+             {gstLookupState === 'not-found' && (
+               <span className="text-warning text-[12.5px]">Could not find that GSTIN — fill details in manually.</span>
+             )}
+@@ -407,10 +716,83 @@ export function HallBookingForm({
+           </div>
+         </fieldset>
+ 
++        <fieldset className="flex flex-col gap-3 border border-rule rounded-md p-4">
++          <legend className="text-[13px] font-semibold px-1">Event details</legend>
++          <label className="flex flex-col gap-1 text-[13px]">
++            Event name / nature of exhibition
++            <input
++              value={eventName}
++              onChange={(e) => setEventName(e.target.value)}
++              required
++              className="border border-rule rounded px-3 py-2"
++            />
++          </label>
++          <label className="flex flex-col gap-1 text-[13px]">
++            Short description of proposed programme (optional)
++            <textarea
++              value={programmeDescription}
++              onChange={(e) => setProgrammeDescription(e.target.value)}
++              rows={3}
++              className="border border-rule rounded px-3 py-2"
++            />
++          </label>
++        </fieldset>
++
++        <label className="flex items-start gap-2 text-[13px]">
++          <input
++            type="checkbox"
++            checked={guidelinesAgreed}
++            onChange={(e) => setGuidelinesAgreed(e.target.checked)}
++            required
++            className="mt-0.5 size-4 shrink-0"
++          />
++          I/we have read and agree to the{' '}
++          <a
++            href={guidelinesDocument.url}
++            target="_blank"
++            rel="noopener noreferrer"
++            className="text-brand-800 underline underline-offset-2"
++          >
++            Auto Cluster Guidelines
++          </a>
++          .
++        </label>
++
++        {totalAmount !== undefined && subtotal !== undefined && gstAmount !== undefined && (
++          <div className="border border-rule rounded-md bg-paper-2 p-4 flex flex-col gap-1.5 text-[14px]">
++            <div className="flex items-center justify-between">
++              <span className="text-ink-700">Rate</span>
++              <span className="tabular-nums">{formatRupees(subtotal)}</span>
++            </div>
++            <div className="flex items-center justify-between">
++              <span className="text-ink-700">GST (18%)</span>
++              <span className="tabular-nums">{formatRupees(gstAmount)}</span>
++            </div>
++            <div className="flex items-center justify-between border-t border-rule pt-1.5 mt-0.5 font-semibold">
++              <span>Total payable</span>
++              <span className="tabular-nums">{formatRupees(totalAmount)}</span>
++            </div>
++            {paymentChoice === 'part' && depositAmount !== '' && (
++              <div className="flex items-center justify-between text-ink-500">
++                <span>Deposit now / balance later</span>
++                <span className="tabular-nums">
++                  {formatRupees(depositAmount)} / {formatRupees(totalAmount - depositAmount)}
++                </span>
++              </div>
++            )}
++          </div>
++        )}
++
+         {error && <p className="text-error text-[13.5px]">{error}</p>}
+ 
+         <Button type="submit" loading={submitting} disabled={!canSubmit}>
+-          {amount ? `Pay ₹${amount.toLocaleString('en-IN')} and confirm` : 'Pay and confirm'}
++          {paymentChoice === 'later'
++            ? 'Hold these dates'
++            : paymentChoice === 'part' && depositAmount !== ''
++              ? `Pay ${formatRupees(depositAmount)} deposit`
++              : totalAmount
++                ? `Pay ${formatRupees(totalAmount)} and confirm`
++                : 'Pay and confirm'}
+         </Button>
+       </form>
+     </>
+diff --git a/src/server/halls.ts b/src/server/halls.ts
+index f54cfb4..69ce09a 100644
+--- a/src/server/halls.ts
++++ b/src/server/halls.ts
+@@ -1,21 +1,25 @@
+-import { venues } from '@/content/venues'
+-import { hallRates, type HallRateLine } from '@/content/rates'
++import { venues, hallTypeFor } from '@/content/venues'
++import { hallRates, venueRateConfig, type HallRateLine } from '@/content/rates'
+ import { findAll, findOne, insert, update, type Stamped } from './store'
+ import { logAudit } from './audit'
+ import type { StaffUser } from './roles'
+ 
+ /**
+- * Bookable halls — one record per `src/content/venues.ts` entry with a
+- * public page (Exhibition Centre, Auditorium, Training Hall), plus two
+- * meeting rooms that have no public venue page but are real, rate-carded
+- * bookable facilities (per the "Exhibition Space Inquiry Form" and the
+- * "Facility Details and Rates" sheet). Seeded once on first read so there is
+- * nothing to run by hand before the staff calendar has something to show.
++ * Bookable halls — one record per `src/content/venues.ts` entry (every one
++ * is `bookable: true`: Exhibition Centre, Auditorium, Training Hall, the two
++ * Meeting Rooms and Open Space, matching the official "Exhibition Space
++ * Inquiry Form" and the signed "Facility Details and Rates" sheet). Seeded
++ * on first read, and backfilled for any bookable venue added since — so
++ * there is nothing to run by hand before the staff calendar has something
++ * to show, in a fresh environment or one that already has halls stored.
+  *
+- * Two pricing modes:
+- *   'day'    — Exhibition Centre. One price for the whole day, staff-set
+- *              (the signed rate card prices Hall A / B / A+B separately by
+- *              combination, which this single-hall record doesn't model yet).
++ * Two pricing modes, both driven by `venueRateConfig` (src/content/rates.ts
++ * — the single source the public rate table reads too):
++ *   'day'    — Exhibition Centre (staff-set: the signed rate card prices
++ *              Hall A / B / A+B separately by combination, which this
++ *              single-hall record doesn't model yet) and Open Space (seeded
++ *              from the rate card's single flat day rate, since it has no
++ *              combinations to model).
+  *   'hourly' — Auditorium, Training Hall, both meeting rooms. Seeded directly
+  *              from the signed rate card's duration tiers (2/4/8 hours); a
+  *              booking picks one tier and a start time, still one booking
+@@ -35,10 +39,20 @@ export interface Hall extends Stamped {
+   name: string
+   capacity: string
+   pricingMode: 'day' | 'hourly'
+-  /** Rupees, whole-day hire. Only meaningful when pricingMode is 'day'; null until staff set a real price. */
++  /** Rupees, whole-day hire. Only meaningful when pricingMode is 'day' and `hallType` is 'standard'; null until staff set a real price. */
+   basePricePerDay: number | null
+   /** Only meaningful when pricingMode is 'hourly'. */
+   hourlyTiers: HourlyTier[]
++  /**
++   * 'exhibition' automatically blocks (and charges, at the "Set-up day" rate)
++   * one extra day before and after the event — see src/server/pencil-bookings.ts.
++   * Never customer-selectable; derived from the venue's `roomType`.
++   */
++  hallType: 'exhibition' | 'standard'
++  /** Only meaningful when hallType is 'exhibition' — the rate for the automatically-blocked day before/after the event. */
++  setupDayPrice: number | null
++  /** Only meaningful when hallType is 'exhibition' — the rate charged per event day (not per blocked day). */
++  eventDayPrice: number | null
+   active: boolean
+ }
+ 
+@@ -48,56 +62,74 @@ function tiersFromRateCard(facility: string): HourlyTier[] {
+   return line.tiers.map((t) => ({ label: t.label, hours: Number.parseInt(t.label, 10) || 0, price: t.rate }))
+ }
+ 
+-const EXTRA_HALLS: Omit<Hall, keyof Stamped>[] = [
+-  {
+-    slug: 'meeting-room-1',
+-    name: 'Meeting Room 1',
+-    capacity: '10, AC system, screen, whiteboard',
+-    pricingMode: 'hourly',
+-    basePricePerDay: null,
+-    hourlyTiers: tiersFromRateCard('Meeting room 1'),
+-    active: true,
+-  },
+-  {
+-    slug: 'meeting-room-2',
+-    name: 'Meeting Room 2',
+-    capacity: '10, AC system, whiteboard',
+-    pricingMode: 'hourly',
+-    basePricePerDay: null,
+-    hourlyTiers: tiersFromRateCard('Meeting room 2'),
+-    active: true,
+-  },
+-]
+-
+-/** Venue slugs priced by the hour rather than the whole day, per the signed rate card. */
+-const HOURLY_VENUE_SLUGS: Record<string, string> = {
+-  auditorium: 'Auditorium',
+-  'training-seminar-hall': 'Training hall',
++/** Single flat day rate from the rate card (Open Space: one "Per day" tier, no combinations). */
++function dayRateFromRateCard(facility: string): number | null {
++  const line = hallRates.find((h: HallRateLine) => h.facility.toLowerCase() === facility.toLowerCase())
++  return line?.tiers[0]?.rate ?? null
+ }
+ 
++/** Set-up day / Event day rates for an exhibition-type hall (Exhibition Centre's "Hall A + B" row). */
++function setupEventRatesFromRateCard(facility: string): { setupDayPrice: number | null; eventDayPrice: number | null } {
++  const line = hallRates.find((h: HallRateLine) => h.facility.toLowerCase() === facility.toLowerCase())
++  const setupDayPrice = line?.tiers.find((t) => t.label === 'Set-up day')?.rate ?? null
++  const eventDayPrice = line?.tiers.find((t) => t.label === 'Event day')?.rate ?? null
++  return { setupDayPrice, eventDayPrice }
++}
++
++/**
++ * Seeds any bookable venue not yet stored as a `Hall` — on an empty
++ * collection that's every bookable venue; on one already populated (an
++ * existing checkout, or a venue added after the first deploy) it backfills
++ * just the missing ones, so a newly-added venue like Open Space isn't stuck
++ * unbookable until someone clears the store by hand. Also backfills
++ * `hallType`/`setupDayPrice`/`eventDayPrice` onto any hall stored before
++ * those fields existed, so an older checkout doesn't end up with `undefined`
++ * where pencil-booking logic reads a real value.
++ */
+ async function seedIfEmpty(): Promise<Hall[]> {
+   const existing = await findAll<Hall>(COLLECTION)
+-  if (existing.length > 0) return existing
++  const existingSlugs = new Set(existing.map((h) => h.slug))
++  const venueBySlug = new Map(venues.map((v) => [v.slug, v]))
+ 
+   const seeded: Hall[] = []
++  for (const hall of existing) {
++    if (hall.hallType && hall.setupDayPrice !== undefined && hall.eventDayPrice !== undefined) {
++      seeded.push(hall)
++      continue
++    }
++    const venue = venueBySlug.get(hall.slug)
++    const hallType = venue ? hallTypeFor(venue.roomType) : 'standard'
++    const config = venue ? venueRateConfig[venue.slug] : undefined
++    const { setupDayPrice, eventDayPrice } = config?.setupEventFacility
++      ? setupEventRatesFromRateCard(config.setupEventFacility)
++      : { setupDayPrice: null, eventDayPrice: null }
++    const patch = { hallType, setupDayPrice, eventDayPrice }
++    seeded.push((await update<Hall>(COLLECTION, hall.id, patch)) ?? { ...hall, ...patch })
++  }
++
+   for (const venue of venues) {
+-    if (!venue.bookable) continue
+-    const hourlyFacility = HOURLY_VENUE_SLUGS[venue.slug]
++    if (!venue.bookable || existingSlugs.has(venue.slug)) continue
++    const config = venueRateConfig[venue.slug]
++    const hourlyTiers = config?.hourlyFacility ? tiersFromRateCard(config.hourlyFacility) : []
++    const basePricePerDay = config?.dayRateFacility ? dayRateFromRateCard(config.dayRateFacility) : null
++    const { setupDayPrice, eventDayPrice } = config?.setupEventFacility
++      ? setupEventRatesFromRateCard(config.setupEventFacility)
++      : { setupDayPrice: null, eventDayPrice: null }
+     seeded.push(
+       await insert<Hall>(COLLECTION, {
+         slug: venue.slug,
+         name: venue.name,
+         capacity: venue.summary,
+-        pricingMode: hourlyFacility ? 'hourly' : 'day',
+-        basePricePerDay: null,
+-        hourlyTiers: hourlyFacility ? tiersFromRateCard(hourlyFacility) : [],
++        pricingMode: hourlyTiers.length > 0 ? 'hourly' : 'day',
++        basePricePerDay,
++        hourlyTiers,
++        hallType: hallTypeFor(venue.roomType),
++        setupDayPrice,
++        eventDayPrice,
+         active: true,
+       }),
+     )
+   }
+-  for (const extra of EXTRA_HALLS) {
+-    seeded.push(await insert<Hall>(COLLECTION, extra))
+-  }
+   return seeded
+ }
+ 
+diff --git a/src/server/routing.ts b/src/server/routing.ts
+index 7cb9281..68bc97c 100644
+--- a/src/server/routing.ts
++++ b/src/server/routing.ts
+@@ -4,12 +4,22 @@ import { transaction, update, type Stamped } from './store'
+ 
+ /**
+  * "Service-to-department-to-email mapping table, editable by staff, not
+- * hardcoded." One row per service (services.ts already pins each service to
+- * a department, so a service is the finer and sufficient key). Seeded once
+- * from the same env vars the old hardcoded `ROUTES` table in lib/email.ts
+- * used, so existing deployment config keeps working the first time this
+- * runs — after that, the seed values are just this table's starting data,
+- * editable from /staff/settings/routing without a deploy.
++ * hardcoded." One row per service. Seeded once from env vars, so existing
++ * deployment config keeps working the first time this runs — after that,
++ * the seed values are just this table's starting data, editable from
++ * /staff/settings/routing without a deploy.
++ *
++ * Keyed by service id, not by `service.department` — CONTENT_QUESTIONS.md's
++ * CQ-07 originally resolved every core department to a shared
++ * customersupport@ inbox, but ACDRI's own `RESPONSIBLE PERSONS DATA` sheet
++ * gives a direct address per real department (RPT, PPF, ENV, RPL, Skill),
++ * and those don't line up with the coarser `department` grouping: both
++ * `prototype-production` (PPF) and `rapid-prototyping` (RPT) share
++ * `department: 'prototyping'` but have different real inboxes, same for
++ * `environmental-testing` (ENV) and `rubber-polymer-testing` (RPL) under
++ * `department: 'testing'`. Routing by service id lets each get its own
++ * address while `department` still does its original job of scoping staff
++ * permissions (see server/roles.ts) unchanged.
+  */
+ 
+ const COLLECTION = 'routing-map'
+@@ -23,17 +33,19 @@ export interface RoutingMapEntry extends Stamped {
+ }
+ 
+ function defaultEmailFor(service: Service): string {
+-  const byDepartment: Record<string, string | undefined> = {
+-    testing: process.env.EMAIL_TO_TESTING,
+-    prototyping: process.env.EMAIL_TO_PROTOTYPING,
+-    ev: process.env.EMAIL_TO_EV,
+-    venue: process.env.EMAIL_TO_VENUE,
++  const byService: Record<string, string | undefined> = {
++    'prototype-production': process.env.EMAIL_TO_PPF,
++    'rapid-prototyping': process.env.EMAIL_TO_RPT,
++    'environmental-testing': process.env.EMAIL_TO_ENV,
++    'rubber-polymer-testing': process.env.EMAIL_TO_RPL,
++    // No direct address for Metrology/CMM in ACDRI's data — falls through.
++    'ev-battery-testing': process.env.EMAIL_TO_EV,
++    'venue-hire': process.env.EMAIL_TO_VENUE,
+     training: process.env.EMAIL_TO_TRAINING,
+     careers: process.env.EMAIL_TO_CAREERS,
+-    tenders: process.env.EMAIL_TO_TENDERS,
+     general: process.env.EMAIL_TO_GENERAL,
+   }
+-  return byDepartment[service.department] ?? FALLBACK_EMAIL
++  return byService[service.id] ?? FALLBACK_EMAIL
+ }
+ 
+ /** Seeds one row per known service on first use. Runs inside the collection's lock, so two concurrent first-calls can't both seed. */
+diff --git a/src/server/slots.ts b/src/server/slots.ts
+index 80da632..5089c5a 100644
+--- a/src/server/slots.ts
++++ b/src/server/slots.ts
+@@ -21,7 +21,14 @@ const COLLECTION = 'slots'
+ export const FULL_DAY_START = '00:00'
+ export const FULL_DAY_END = '23:59'
+ 
+-export type SlotStatus = 'available' | 'blocked' | 'held' | 'booked'
++/**
++ * 'pencilled' is a long-lived tentative hold (pencil booking) — unlike
++ * 'held' (a brief, non-overridable mid-checkout reservation that always
++ * expires within minutes), a 'pencilled' date stays blocked for its pencil's
++ * full expiry window but can still be taken over by a full-payment booking —
++ * see src/server/pencil-bookings.ts.
++ */
++export type SlotStatus = 'available' | 'blocked' | 'held' | 'pencilled' | 'booked'
+ 
+ export interface Slot extends Stamped {
+   hallId: string
+@@ -31,6 +38,8 @@ export interface Slot extends Stamped {
+   status: SlotStatus
+   priceOverride: number | null
+   note: string
++  /** The booking currently occupying this slot — set for 'held'/'pencilled'/'booked', null otherwise. */
++  bookingId: string | null
+ }
+ 
+ export type DayAvailability = {
+@@ -102,12 +111,13 @@ export async function setDayBlocked(
+         status: 'blocked',
+         priceOverride: null,
+         note: '',
++        bookingId: null,
+         createdAt: now,
+         updatedAt: now,
+       }
+       return { records: [...records, row], result: undefined }
+     }
+-    if (records[index].status === 'held' || records[index].status === 'booked') {
++    if (records[index].status === 'held' || records[index].status === 'pencilled' || records[index].status === 'booked') {
+       // Already booked — a block request on a booked date is a no-op, not an overwrite.
+       return { records, result: undefined }
+     }
+@@ -148,6 +158,7 @@ export async function setDayPriceOverride(
+         status: 'available',
+         priceOverride: price,
+         note: '',
++        bookingId: null,
+         createdAt: now,
+         updatedAt: now,
+       }
+diff --git a/src/server/store.ts b/src/server/store.ts
+index 9d35ae0..b7485c8 100644
+--- a/src/server/store.ts
++++ b/src/server/store.ts
+@@ -19,7 +19,10 @@ import path from 'node:path'
+  * single-instance deploy; not a substitute for Postgres at scale.
+  */
+ 
+-const DATA_DIR = path.join(process.cwd(), '.data', 'db')
++// Overridable so tests (vitest.config.ts) can point each test file at its own
++// isolated temp directory instead of the real dev store or the running dev
++// server's — never set outside of tests.
++const DATA_DIR = process.env.TEST_DATA_DIR || path.join(process.cwd(), '.data', 'db')
+ 
+ const locks = new Map<string, Promise<unknown>>()
+ 
+@@ -99,6 +102,27 @@ export async function insert<T extends Stamped>(
+   })
+ }
+ 
++/**
++ * Like `insert`, but with a caller-chosen id — for the rare case where
++ * another record (a `Slot` row's `bookingId`, say) must be written in the
++ * same atomic step as this one and needs to know the id up front, rather
++ * than in a second round-trip after `insert` hands back a random one.
++ */
++export async function insertWithId<T extends Stamped>(
++  collection: string,
++  id: string,
++  data: Omit<T, keyof Stamped>,
++): Promise<T> {
++  return withLock(collection, async () => {
++    const records = await readAll<T>(collection)
++    const now = new Date().toISOString()
++    const record = { ...data, id, createdAt: now, updatedAt: now } as T
++    records.push(record)
++    await writeAll(collection, records)
++    return record
++  })
++}
++
+ /**
+  * Read-modify-write under the collection's lock — the primitive every
+  * "don't lose a concurrent update" requirement (seat counts, hold slots,

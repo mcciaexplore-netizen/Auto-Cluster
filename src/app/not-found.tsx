@@ -7,7 +7,7 @@ import { site } from '@/content/site'
  */
 export default function NotFound() {
   const suggestions = [
-    { href: '/services', label: 'Services', note: 'Facilities, labs and 30 machines with full specifications' },
+    { href: '/services', label: 'Services', note: 'Services, labs and 30 machines with full specifications' },
     { href: '/hall-booking', label: 'Hall Booking', note: 'Exhibition halls, auditorium, training rooms' },
     { href: '/contact', label: 'Contact', note: 'Send an enquiry or call us' },
   ]

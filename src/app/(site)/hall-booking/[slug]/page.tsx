@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getVenue, guidelinesDocument, venues } from '@/content/venues'
 import { site } from '@/content/site'
-import { venuePhotos } from '@/content/images'
+import { exhibitionGallery, venuePhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
@@ -34,7 +34,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
     '@type': 'EventVenue',
     name: `${site.shortName} ${venue.name}`,
     description: venue.summary,
-    ...(venue.slug === 'auditorium' && { maximumAttendeeCapacity: 174 }),
+    ...(venue.slug === 'auditorium' && { maximumAttendeeCapacity: 175 }),
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.lines.join(', '),
@@ -50,9 +50,6 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       <PageHero eyebrow="Hall Booking" title={venue.h1} subtitle={venue.h2}>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/hall-booking/book?venue=${venue.slug}`}>Book</ButtonLink>
-          <ButtonLink href="/hall-booking/rate-card" variant="secondary">
-            Rate card
-          </ButtonLink>
           <ButtonLink href={guidelinesDocument.url} variant="secondary" download>
             Guidelines (PDF)
           </ButtonLink>
@@ -86,6 +83,19 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       {/* Types of exhibition moved to /events — browsing expo categories is
           an events-page concern, not this venue page's. The section still
           books through this same venue's flow (see events/page.tsx). */}
+
+      {venue.slug === 'exhibition-centre' && (
+        <Section tone="white">
+          <h2 className="text-[22px]">Photo gallery</h2>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+            {exhibitionGallery.map((img) => (
+              <li key={img.src}>
+                <Figure image={img} sizes="(min-width: 640px) 50vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="accent">
         <h2 className="text-[24px]">Request a booking</h2>

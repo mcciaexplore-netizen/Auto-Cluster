@@ -24,6 +24,10 @@ export type AuditAction =
   | 'certificate.revoked'
   | 'job-opening.created'
   | 'job-opening.updated'
+  | 'booking.pencil-created'
+  | 'booking.pencil-released'
+  | 'booking.pencil-expired'
+  | 'booking.payment-confirmed'
 
 export interface AuditEntry extends Stamped {
   action: AuditAction

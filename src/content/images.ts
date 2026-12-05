@@ -192,10 +192,10 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
   ],
   'incubation-centre': [
     {
-      src: '/images/facilities/incubation-centre-team.jpeg',
-      alt: 'The Incubation Centre team, three people, outside the Auto Cluster entrance',
-      width: 720,
-      height: 1280,
+      src: '/images/facilities/incubation-centre.jpg',
+      alt: 'The Incubation Centre workspace with collaborative benches, CAD workstations, and machined automotive prototype parts',
+      width: 1264,
+      height: 848,
     },
   ],
   // Supplied directly, low-resolution (a phone photo and a cropped slide
@@ -267,6 +267,21 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
   // battery-cell-testing-lab entry instead (see services/page.tsx and
   // page.tsx), same mechanism Design Centre and Skill Development use.
 }
+
+/**
+ * The services mega-menu's own imagery — these same real shop-floor and
+ * laboratory photographs, keyed by facility slug instead of equipment
+ * category id, so the dropdown shows an actual photo of the facility rather
+ * than `facilityHeroImages`' isometric illustration. Battery has no
+ * `serviceTiles` entry (see above) and so no mega-menu image, same as Design
+ * Centre, Skill Development, Incubation Centre and NABL Scope — all five
+ * already render without one in the panel.
+ */
+export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
+  equipmentCategories
+    .filter((c) => serviceTiles[c.id])
+    .map((c) => [c.facility, serviceTiles[c.id]!]),
+)
 
 /* ------------------------------------------------------------------------ */
 /* Home                                                                      */
@@ -344,6 +359,33 @@ export const exhibitionBanner: ImageRef = {
   height: 600,
 }
 
+export const exhibitionGallery: ImageRef[] = [
+  {
+    src: '/images/venues/exhibition-gallery-1.jpg',
+    alt: 'Auto Cluster Exhibition Centre main hall interior',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-2.jpg',
+    alt: 'Exhibition hall floor space and lighting setup',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-3.jpg',
+    alt: 'Exhibition hall stalls and visitor aisle',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: '/images/venues/exhibition-gallery-4.jpg',
+    alt: 'Exhibition Centre exterior and entrance',
+    width: 1600,
+    height: 1067,
+  },
+]
+
 /**
  * Board portraits, keyed by the board member's name as it appears in
  * `about/page.tsx`.
@@ -367,13 +409,80 @@ export const boardPortraits: Record<string, ImageRef> = {
 /**
  * Board portraits, keyed by the BOD.pdf-confirmed slug `about/page.tsx` now
  * uses (not by name, since `boardPortraits` above shows what went wrong
- * keying by name the first time). Deliberately empty: the files above were
- * captured under names BOD.pdf since corrected or dropped entirely (CQ-08),
- * so which real director's face is in e.g. `sanjay-kirloskar.jpg` is itself
- * unconfirmed — reusing them under the corrected names would just repeat
- * the original mis-pairing risk with new labels. Add an entry here, keyed
- * by the member's `slug` from the `board` array, once a confirmed photo
- * exists at `/public/images/about/board/<slug>.jpg` — the page falls back
- * to an initials placeholder for anyone not listed here.
+ * keying by name the first time).
+ *
+ * Eight of the ten current directors are wired in here because the live
+ * site's photo can be matched to the same real person with confidence —
+ * either the filename names them directly (Girbane, Gadgil, Jindal, Bhirud)
+ * or the photo sits alone against that one heading with no other candidate
+ * (Suryawanshi, Lonkar, Karandikar), and Mathai's is a spelling fix
+ * ("Regi" → "Reji"), not a different person.
+ *
+ * `sandeep-rokade` is deliberately NOT here. BOD.pdf corrected that board
+ * seat from the live site's "S. G. Rajput" — a rotating government/chamber
+ * post whose holder changed, not a typo — so the live site's photo for that
+ * name is a real photo of the *previous* office-holder, not of Rokade. Using
+ * it would put the wrong real person's face under the current director's
+ * name. It falls back to the initials placeholder until ACDRI supplies a
+ * photo of the actual current holder.
+ *
+ * `arvind-goel`'s photo was supplied directly (not sourced from the live
+ * site's "Sanjay Kirloskar" entry, which has the same previous-office-holder
+ * problem as Rajput above).
  */
-export const boardPhotos: Partial<Record<string, ImageRef>> = {}
+export const boardPhotos: Partial<Record<string, ImageRef>> = {
+  'vijay-suryawanshi': {
+    src: '/images/about/board/vijay-suryawanshi.jpg',
+    alt: 'Dr. Vijay Suryawanshi (IAS)',
+    width: 640,
+    height: 800,
+  },
+  'prashant-girbane': {
+    src: '/images/about/board/prashant-girbane.jpg',
+    alt: 'Mr. Prashant Girbane',
+    width: 640,
+    height: 800,
+  },
+  'deepak-karandikar': {
+    src: '/images/about/board/deepak-karandikar.jpg',
+    alt: 'Mr. Deepak Karandikar',
+    width: 640,
+    height: 800,
+  },
+  'reji-mathai': {
+    src: '/images/about/board/regi-mathai.jpg',
+    alt: 'Dr. Reji Mathai',
+    width: 640,
+    height: 800,
+  },
+  'shrikrishna-gadgil': {
+    src: '/images/about/board/shrikrishna-gadgil.jpg',
+    alt: 'Mr. Shrikrishna Gadgil',
+    width: 640,
+    height: 800,
+  },
+  'manoj-lonkar': {
+    src: '/images/about/board/manoj-lonkar.jpeg',
+    alt: 'Mr. Manoj Lonkar',
+    width: 640,
+    height: 800,
+  },
+  'sunil-bhirud': {
+    src: '/images/about/board/sunil-bhirud.jpg',
+    alt: 'Prof. Sunil Bhirud',
+    width: 640,
+    height: 800,
+  },
+  'ak-jindal': {
+    src: '/images/about/board/ak-jindal.jpg',
+    alt: 'Dr. A. K. Jindal',
+    width: 640,
+    height: 800,
+  },
+  'arvind-goel': {
+    src: '/images/about/board/arvind-goel.jpg',
+    alt: 'Mr. Arvind Goel',
+    width: 640,
+    height: 800,
+  },
+}

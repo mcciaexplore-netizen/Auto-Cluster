@@ -9,11 +9,18 @@ import Razorpay from 'razorpay'
 
 let client: Razorpay | null = null
 
+export class RazorpayNotConfiguredError extends Error {
+  constructor() {
+    super('Online payments are not configured.')
+    this.name = 'RazorpayNotConfiguredError'
+  }
+}
+
 function keys(): { keyId: string; keySecret: string } {
   const keyId = process.env.RAZORPAY_KEY_ID
   const keySecret = process.env.RAZORPAY_KEY_SECRET
   if (!keyId || !keySecret) {
-    throw new Error('RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set.')
+    throw new RazorpayNotConfiguredError()
   }
   return { keyId, keySecret }
 }
@@ -53,4 +60,22 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
   const a = Buffer.from(expected)
   const b = Buffer.from(signature)
   return a.length === b.length && timingSafeEqual(a, b)
+}
+
+/**
+ * Refunds one payment — used when a pencil booking is released by someone
+ * else's full payment (src/server/pencil-bookings.ts). `amount` is rupees,
+ * not paise; omit it for a full refund of that payment.
+ */
+export async function refundPayment(
+  razorpayPaymentId: string,
+  amount: number | undefined,
+  reason: string,
+): Promise<{ id: string }> {
+  const refund = await razorpayClient().payments.refund(razorpayPaymentId, {
+    ...(amount !== undefined ? { amount: Math.round(amount * 100) } : {}),
+    speed: 'normal',
+    notes: { reason },
+  })
+  return { id: refund.id }
 }

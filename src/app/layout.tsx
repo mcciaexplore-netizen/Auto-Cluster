@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      'Auto Cluster Development and Research Institute — NABL Testing, Prototyping & Exhibition Facilities in Pune',
+      'Auto Cluster Development and Research Institute — NABL Testing, Prototyping & Exhibition Services in Pune',
     template: `%s | ${site.shortName}`,
   },
   description:
-    'NABL ISO/IEC 17025:2017 accredited testing, VMC machining, 3D printing and exhibition facilities for MSMEs in Chinchwad, Pune. Government-promoted, MCCIA-initiated.',
+    'NABL ISO/IEC 17025:2017 accredited testing, VMC machining, 3D printing and exhibition services for MSMEs in Chinchwad, Pune. Government-promoted, MCCIA-initiated.',
   openGraph: {
     type: 'website',
     locale: 'en_IN',

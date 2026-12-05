@@ -11,12 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '/',
     '/about',
+    '/about/board-of-directors',
+    '/about/achievements',
     '/services',
     '/hall-booking',
     '/hall-booking/book',
-    '/hall-booking/rate-card',
     '/events',
-    '/tenders',
     '/careers',
     '/contact',
   ]

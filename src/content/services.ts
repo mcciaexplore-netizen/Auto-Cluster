@@ -93,13 +93,6 @@ export const services: Service[] = [
     description: 'Apply for a role, or send a general career enquiry.',
   },
   {
-    id: 'tenders',
-    label: 'Tenders and procurement',
-    kind: 'general',
-    department: 'tenders',
-    description: 'Questions about an open tender or the procurement process.',
-  },
-  {
     id: 'general',
     label: 'General enquiry',
     kind: 'general',

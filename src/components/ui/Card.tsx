@@ -55,8 +55,8 @@ export function LinkCard({
     <Link
       href={href}
       className={cn(
-        'group relative isolate bg-paper rounded-md border border-rule p-7 sm:p-8',
-        'flex flex-col gap-4 no-underline shadow-[var(--shadow-card)]',
+        'group relative isolate bg-paper rounded-md border border-rule p-6',
+        'flex flex-col gap-3.5 no-underline shadow-[var(--shadow-card)]',
         'transition-transform duration-200 ease-out',
         'hover:-translate-y-0.5',
         // The lift is the target signal; reduced-motion keeps the shadow only.
@@ -88,7 +88,7 @@ export function ServiceCard({
   badge,
   data,
   image,
-  cta = 'View facility',
+  cta = 'View service',
 }: {
   href: string
   title: string
@@ -116,7 +116,7 @@ export function ServiceCard({
       {image && (
         <CardImage
           image={{ ...image, alt: '' }}
-          bleed="-mx-7 -mt-7 sm:-mx-8 sm:-mt-8 rounded-t-md"
+          bleed="-mx-6 -mt-6 rounded-t-md"
         />
       )}
 
@@ -126,12 +126,11 @@ export function ServiceCard({
         </span>
       )}
 
-      {/* min-h + line-clamp on both the title row and the description: a
-          card grid only reads as boxy if the divider below lands on the
-          same line for every card, not just wherever that card's own
-          title/description happened to wrap to. */}
+      {/* min-h without line-clamp so full titles and full descriptions are
+          always visible with no ellipsis truncation, while keeping divider
+          alignment consistent across cards. */}
       <div className="flex items-start justify-between gap-3 min-h-[3.25rem]">
-        <h3 className="text-[20px] leading-tight line-clamp-2">{title}</h3>
+        <h3 className="text-[19px] leading-snug">{title}</h3>
         {badge && (
           <span className="font-mono text-[10.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-1.5 py-1 whitespace-nowrap shrink-0">
             {badge}
@@ -139,12 +138,12 @@ export function ServiceCard({
         )}
       </div>
 
-      <p className="text-[14.5px] leading-snug text-ink-500 m-0 min-h-[3.75rem] line-clamp-3">
+      <p className="text-[14px] leading-relaxed text-ink-500 m-0 min-h-[4.25rem]">
         {description}
       </p>
 
       {data && data.length > 0 && (
-        <dl className="flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 m-0">
+        <dl className="mt-auto flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 m-0">
           {data.map((d) => (
             <div key={d.label} className="flex flex-col gap-0.5">
               <dt className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400">
@@ -158,7 +157,12 @@ export function ServiceCard({
         </dl>
       )}
 
-      <span className="mt-auto pt-2 text-[14.5px] font-semibold text-brand-800 group-hover:underline underline-offset-4">
+      <span
+        className={cn(
+          'pt-2 text-[14.5px] font-semibold text-brand-800 group-hover:underline underline-offset-4',
+          (!data || data.length === 0) && 'mt-auto',
+        )}
+      >
         {cta} <span aria-hidden="true">→</span>
       </span>
     </LinkCard>

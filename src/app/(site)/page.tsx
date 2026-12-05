@@ -9,7 +9,6 @@ import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
-import { HeroVideoIntro } from '@/components/HeroVideoIntro'
 import styles from './home.module.css'
 
 /**
@@ -35,9 +34,8 @@ export default function HomePage() {
           dead band of extra height below it (worse the taller the
           viewport, since the floor is viewport-relative and the content
           isn't) before the next section began. */}
-      <HeroVideoIntro>
-      <div className={`${styles.home} bg-white flex flex-col`}>
-        <Container className="w-full py-8 lg:py-10 flex-1">
+      <div className={`${styles.home} bg-white flex flex-col min-h-[calc(100svh-4.5rem)] justify-between`}>
+        <Container className="w-full py-6 lg:py-8 flex-1">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
               room for both side by side, so it stacks — copy first, image
@@ -66,20 +64,21 @@ export default function HomePage() {
                   the CTA below the fold. Below `lg` the column is full width
                   again, so the base clamp is kept there. */}
               <h1 className="max-w-[22ch] lg:text-[clamp(34px,3.0vw,60px)]">
-                {site.tagline}
+                Engineering Innovation. Enabling Excellence.
               </h1>
 
               <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
-                Promoted by Govt. of India · PCMC · Govt. of Maharashtra · MCCIA initiative
+                Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
-              <p className="mt-2 text-[clamp(16px,1.2vw,20px)] leading-relaxed text-ink-700 max-w-[46ch]">
-                In the Chinchwad–Talegaon–Chakan automotive belt of Pune, ACDRI gives small and
-                medium enterprises access to the validation, machining and exhibition
-                infrastructure they cannot justify buying alone.
+              <p className="mt-3 text-[clamp(16px,1.2vw,19px)] leading-relaxed text-ink-700 max-w-[48ch]">
+                Auto Cluster Development &amp; Research Institute (ACDRI) is a comprehensive
+                industrial support centre empowering industries, MSMEs, OEMs, Startups and
+                professionals through advanced engineering infrastructure and technology-driven
+                solutions.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
                 <ButtonLink href="/services#equipment" variant="secondary">
                   Browse {equipment.length} machines
@@ -109,7 +108,7 @@ export default function HomePage() {
                 the column's own width instead, so the crop stays consistent
                 across phone/tablet sizes; `lg:aspect-auto` drops it back to
                 filling the grid row once the two-column layout kicks in. */}
-            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px]">
+            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] bg-ink-900 rounded-2xl overflow-hidden">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -117,7 +116,7 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                className="absolute inset-0 w-full h-full object-contain"
               />
             </Reveal>
           </div>
@@ -134,15 +133,15 @@ export default function HomePage() {
           <Reveal
             as="ul"
             stagger
-            className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
+            className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
           >
             {promoters.map((p) => (
-              <li key={p.caption}>
+              <li key={p.caption} className="min-w-0 h-full">
                 <a
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col items-center gap-3 rounded-lg border border-rule p-4 lg:px-2 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-lg border border-rule p-4.5 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
                 >
                   <Image
                     src={p.src}
@@ -150,17 +149,10 @@ export default function HomePage() {
                     width={p.width}
                     height={p.height}
                     style={{ aspectRatio: `${p.width} / ${p.height}` }}
-                    className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="h-16.5 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                  <hr className="w-full border-rule" />
-                  {/* `lg:whitespace-nowrap` + a touch smaller at `lg`: at 4
-                      columns the longest caption ("Mahratta Chamber of
-                      Commerce, Industries and Agriculture") was wrapping to
-                      two lines even though the card had the width for it at
-                      13px — this keeps every caption on one line at `lg`
-                      without changing the wrap-as-needed behaviour below it,
-                      where the cards are much narrower (2-up). */}
-                  <span className="text-[13px] lg:text-[12px] font-bold leading-snug text-ink-700 lg:whitespace-nowrap">
+                  <hr className="w-full shrink-0 border-rule" />
+                  <span className="my-auto text-[14.5px] font-bold leading-snug text-ink-700 text-balance">
                     {p.caption}
                   </span>
                 </a>
@@ -169,15 +161,14 @@ export default function HomePage() {
           </Reveal>
         </Container>
       </div>
-      </HeroVideoIntro>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Facilities                                                        */}
+      {/* Services                                                          */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="glow" border={false} compact>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2>Auto Cluster facilities</h2>
+            <h2>Auto Cluster Services</h2>
             <p className="mt-4 text-ink-700 max-w-[66ch]">
               Auto Cluster provides its expertise to MSMEs looking for cost-effective
               infrastructure support and help with innovation. We ensure that products are
@@ -188,7 +179,7 @@ export default function HomePage() {
             href="/services"
             className="shrink-0 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
           >
-            View all facilities →
+            View all services →
           </Link>
         </div>
 
@@ -231,7 +222,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
-          <Reveal stagger className="grid gap-8 grid-cols-2 md:grid-cols-4">
+          <Reveal stagger className="grid gap-8 grid-cols-2 md:grid-cols-3">
             {credentials.map((c) => (
               <Stat
                 key={c.key}
@@ -249,7 +240,7 @@ export default function HomePage() {
       {/* Hall Booking                                                      */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="white" compact>
-        <h2>Auto Cluster hall booking</h2>
+        <h2>Auto Cluster Hall Booking</h2>
         <p className="mt-4 text-ink-700">
           Creating infrastructural support to promote innovation and collective learning.
           Our halls are designed to meet international standards, and have hosted more
@@ -280,15 +271,70 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------------- */}
+      {/* Impact & Product Development Journey                              */}
+      {/* ---------------------------------------------------------------- */}
+      <Section tone="white">
+        <div className="max-w-[66ch]">
+          <span className="label">Our Impact &amp; Achievements</span>
+          <h2 className="mt-2">Creating Measurable Impact. Strengthening Industry.</h2>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
+          {[
+            { value: '5,000+', label: 'Industries & MSMEs Served', desc: 'Businesses supported through our facilities and services' },
+            { value: '600+', label: 'Projects Completed', desc: 'Engineering, testing and development projects' },
+            { value: '1,476+', label: 'Training Participants', desc: 'Individuals trained and skilled' },
+            { value: '18+', label: 'Years of Excellence', desc: 'Supporting industrial development' },
+          ].map((stat) => (
+            <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
+              <span className="font-display font-semibold text-[32px] leading-none text-brand-600 tabular-nums block">
+                {stat.value}
+              </span>
+              <span className="block mt-2 font-display font-semibold text-[16px] text-ink-900">
+                {stat.label}
+              </span>
+              <p className="mt-1.5 text-[13.5px] text-ink-600 m-0">{stat.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section>
+        <div className="max-w-[66ch]">
+          <span className="label">A Complete Product Development Journey</span>
+          <h2 className="mt-2">From Concept to Creation. From Testing to Confidence.</h2>
+        </div>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            { title: 'Concept & Innovation', desc: 'Idea development, innovation and technical consultation.' },
+            { title: 'Design & Engineering', desc: 'CAD modelling, reverse engineering and simulation.' },
+            { title: 'Prototyping', desc: '3D printing, machining, tooling and prototype development.' },
+            { title: 'Testing & Validation', desc: 'Material testing, environmental testing, EV testing, and product validation.' },
+            { title: 'Quality & Improvement', desc: 'Engineering evaluation, inspection and performance improvement.' },
+            { title: 'Incubation & Skill Development', desc: 'Training, incubation, knowledge sharing and industry collaboration.' },
+          ].map((step, idx) => (
+            <li key={step.title} className="border border-rule rounded-md bg-white p-5">
+              <span className="font-mono text-[12px] text-brand-600 block">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+                {step.title}
+              </span>
+              <p className="mt-2 text-[14px] text-ink-600 m-0">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ---------------------------------------------------------------- */}
       {/* CTA                                                               */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="accent" compact>
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
-            <h2>Tell us what you need tested or made.</h2>
-            <p className="mt-4 text-ink-700">
-              One enquiry form, routed to the team that can answer it. We acknowledge every
-              enquiry we receive.
+            <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
+            <p className="mt-4 text-[18.5px] text-ink-700">
+              Your Challenges. Our Expertise. Shared Success. Connect with Auto Cluster today
+              to turn your engineering requirements into practical solutions.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href="/contact">Send an enquiry</ButtonLink>

@@ -7,6 +7,7 @@ Development and Research Institute, Chinchwad, Pune.
 - **Open questions for the client:** [CONTENT_QUESTIONS.md](./CONTENT_QUESTIONS.md)
 - **Site audit (14 files):** [docs/audit/](./docs/audit/)
 - **Content recovered from images:** [docs/extracted/](./docs/extracted/)
+- **Deploying to production (Hostinger KVM 2):** [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)
 
 ---
 
@@ -53,7 +54,6 @@ src/
 │   ├── forms/     EnquiryForm
 │   └── blocks/    PendingPage, BuildNote
 ├── content/       typed content modules — the CMS seam
-├── payload/       Payload CMS schema (see "Connecting Payload")
 ├── lib/           types, validation, email, flags
 └── middleware.ts  legacy URL redirects
 redirects.mjs      legacy URL map — single source of truth
@@ -61,9 +61,8 @@ redirects.mjs      legacy URL map — single source of truth
 
 ### The content seam
 
-Pages read from typed modules in `src/content/`, which mirror the Payload collections
-exactly. Swapping a static import for a Payload query is a one-line change per page —
-no component touches raw data shapes.
+Pages read from typed modules in `src/content/` — no component touches raw data shapes,
+so a future CMS swap is a one-line change per page rather than a rewrite.
 
 | Module | Contents |
 |---|---|
@@ -113,33 +112,6 @@ normalised with a 308.
 
 The map lives in [`redirects.mjs`](./redirects.mjs) and is consumed by both the middleware
 and `next.config.mjs` (as defence in depth). Add legacy URLs there and nowhere else.
-
----
-
-## Connecting Payload
-
-The schema is complete and type-checked in `src/payload/` — 13 collections and 3 globals,
-per `docs/audit/00-ARCHITECTURE.md` §3. **It is not yet wired into the app**, because that
-needs a running PostgreSQL instance.
-
-To connect it:
-
-```bash
-npm i @payloadcms/next @payloadcms/db-postgres @payloadcms/richtext-lexical sharp
-```
-
-1. Uncomment the `db:` adapter in `src/payload/payload.config.ts`.
-2. Set `DATABASE_URI` and `PAYLOAD_SECRET` in `.env.local`.
-3. Wrap the export in `next.config.mjs` with `withPayload()`.
-4. Add the `src/app/(payload)/` admin route group.
-5. Migrate `src/content/*` into the collections, then switch page imports to Payload queries.
-
-Two schema-level guarantees worth keeping:
-
-- **`navigation` rejects `href="#"`.** Dead nav links are a validation error, not a QA
-  finding — the current site has seven.
-- **`media.alt` rejects filenames**, `null`, and bare words like "image". The current site
-  has roughly 24 of 30 machine images with no alt text at all.
 
 ---
 

@@ -22,7 +22,6 @@ export const departments = [
   'venue',
   'training',
   'careers',
-  'tenders',
   'general',
 ] as const
 
@@ -33,7 +32,6 @@ export const departmentLabels: Record<(typeof departments)[number], string> = {
   venue: 'Venue hire — exhibition, auditorium, training hall',
   training: 'Training programs',
   careers: 'Careers',
-  tenders: 'Tenders and procurement',
   general: 'General enquiry',
 }
 
@@ -249,11 +247,85 @@ export const hallBookingSchema = z.object({
 
 export type HallBookingInput = z.infer<typeof hallBookingSchema>
 
-/** Field-keyed errors, shaped for inline rendering next to each input. */
+/**
+ * Pencil-booking's unified creation schema — covers both day-priced halls
+ * (a real eventStartDate/eventEndDate range) and hourly-priced halls (where
+ * eventStartDate === eventEndDate and tierHours/startTime are also required).
+ * Reuses the same company/contact/event shapes as `hallBookingSchema`.
+ */
+export const pencilBookingSchema = z.object({
+  hallSlug: z.string().min(1, 'Choose a hall.'),
+  eventStartDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a start date.'),
+  eventEndDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose an end date.'),
+  paymentChoice: z.enum(['later', 'part', 'full']),
+  /** Rupees. Only read for `paymentChoice: 'part'` — clamped server-side to the 50% minimum, never trusted outright. */
+  depositAmount: z.number().positive().optional(),
+  tierHours: z.number().int().positive().optional(),
+  startTime: z
+    .string()
+    .trim()
+    .regex(/^\d{2}:\d{2}$/, 'Choose a start time.')
+    .optional(),
+  company: z.object({
+    name: z.string().trim().min(2, 'Enter the company or organiser name.').max(200),
+    gstin: gstinSchema.optional().or(z.literal('')),
+    address: z.string().trim().max(300).optional().or(z.literal('')),
+    state: z.string().trim().max(100).optional().or(z.literal('')),
+    pincode: z.string().trim().max(10).optional().or(z.literal('')),
+  }),
+  contact: z.object({
+    name: z.string().trim().min(2, 'Enter your name.').max(120),
+    email: z.string().trim().email('Enter an email address we can reply to.').max(200),
+    phone: z
+      .string()
+      .trim()
+      .regex(
+        /^(\+?91[\s-]?)?[0-9][0-9\s-]{7,14}$/,
+        'Enter a phone number we can reach you on.',
+      ),
+  }),
+  expoType: z.string().trim().max(100).optional().or(z.literal('')),
+  event: z.object({
+    name: z.string().trim().min(2, 'Enter the event name or nature of the exhibition.').max(200),
+    description: z.string().trim().max(1000).optional().or(z.literal('')),
+  }),
+  /** Descriptive only — the organiser's planned hours per day for a multi-day event. Never used for pricing or availability. */
+  dailySchedule: z
+    .array(
+      z.object({
+        date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
+        startTime: z.string().trim().regex(/^\d{2}:\d{2}$/),
+        endTime: z.string().trim().regex(/^\d{2}:\d{2}$/),
+      }),
+    )
+    .optional(),
+})
+
+export type PencilBookingInput = z.infer<typeof pencilBookingSchema>
+
+export const pencilBalanceSchema = z.object({
+  bookingId: z.string().min(1),
+})
+
+/**
+ * Field-keyed errors, shaped for inline rendering next to each input. The
+ * key is the issue's full dot-joined path (e.g. "company.gstin"), not just
+ * its first segment — for a flat schema (one path segment) this is
+ * identical to before; for a nested one (company/contact/event objects, as
+ * in `pencilBookingSchema`) it's what lets the UI highlight the actual
+ * failing sub-field instead of collapsing every nested error onto one
+ * generic top-level key.
+ */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {}
   for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? 'form')
+    const key = issue.path.length > 0 ? issue.path.join('.') : 'form'
     if (!out[key]) out[key] = issue.message
   }
   return out

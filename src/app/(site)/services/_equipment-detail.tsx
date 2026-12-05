@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Equipment } from '@/lib/types'
-import { categories } from '@/content/equipment'
-import { formatRupees } from '@/content/rates'
+import { categories, rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { Container, Section } from '@/components/ui/Section'
 import { SpecTable, StandardList } from '@/components/ui/SpecTable'
@@ -17,6 +16,7 @@ import { ButtonLink } from '@/components/ui/Button'
  */
 export function EquipmentDetail({ item }: { item: Equipment }) {
   const category = categories.find((c) => c.id === item.category)
+  const rateCardHref = rateCardHrefFor(item.category)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -32,29 +32,6 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
     <>
       <div className="bg-white border-b border-rule">
         <Container className="py-10 md:py-14">
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex flex-wrap list-none m-0 p-0 font-mono text-[11px] tracking-[0.08em] text-ink-400">
-              <li>
-                <Link href="/services" className="text-ink-400 no-underline hover:text-brand-800 hover:underline">
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href={`/services?category=${item.category}`}
-                  className="text-ink-400 no-underline hover:text-brand-800 hover:underline"
-                >
-                  {category?.label}
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-ink-700">
-                {item.name}
-              </li>
-            </ol>
-          </nav>
-
           {/* Large uncropped photograph, with all machine details alongside it. */}
           <div className={item.image ? 'grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start' : 'min-w-0'}>
             {item.image && (
@@ -93,22 +70,6 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
               </div>
             </div>
           </div>
-          {item.rate && (
-            <div className="mt-6 border border-rule rounded-md bg-white p-6 shadow-[var(--shadow-card)]">
-              <h3 className="text-[19px] m-0">Rate</h3>
-              <p className="mt-2 text-[28px] font-display font-semibold text-brand-800 tabular-nums">
-                {formatRupees(item.rate.min)} – {formatRupees(item.rate.max)}
-                <span className="ml-2 text-[14px] font-normal text-ink-500">{item.rate.uom}</span>
-              </p>
-              <p className="mt-2 text-[14px] text-ink-500 m-0">
-                MSME rate to OEM / Tier 1-2 rate — MCCIA members receive a further 10% discount.
-                See the <Link href="/hall-booking/rate-card" className="text-brand-800 underline underline-offset-2">rate card</Link> for conditions.
-              </p>
-              <div className="mt-4">
-                <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire</ButtonLink>
-              </div>
-            </div>
-          )}
         </Container>
       </div>
 
@@ -145,9 +106,16 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
 
       <Section tone="accent" compact>
         <h2 className="text-[26px]">Enquire about the {item.name}</h2>
-        <p className="mt-3 text-[16px] text-ink-700">
-          Tell us about your sample or part and we will confirm suitability, turnaround and
-          cost.
+        <p className="mt-3 text-[16px] text-ink-700 sm:whitespace-nowrap">
+          Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
+          {rateCardHref ? (
+            <Link href={rateCardHref} className="text-brand-800 underline underline-offset-2">
+              cost
+            </Link>
+          ) : (
+            'cost'
+          )}
+          .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire about this machine</ButtonLink>

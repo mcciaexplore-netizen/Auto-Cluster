@@ -1,50 +1,15 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { site } from '@/content/site'
-import { aboutPhotos, badges, boardPhotos } from '@/content/images'
+import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
-import { BuildNote } from '@/components/blocks/BuildNote'
-import { testimonials } from '@/content/testimonials'
 
 export const metadata: Metadata = {
   title: 'About ACDRI — Government-Promoted Automotive Cluster Institute in Pune',
   description:
     'Auto Cluster Development and Research Institute, established under the IIUS scheme of DIPP, Ministry of Commerce and Industry, with the initiative of MCCIA and support from PCMC and the Government of Maharashtra.',
-}
-
-// Roster and designations per ACDRI's own "BOD.pdf" — the prior list (carried
-// over from the old WordPress site) misnamed two directors (Sanjay Kirloskar,
-// S. G. Rajput) and misspelled a third (Regi → Reji Mathai).
-//
-// `slug` is where a real photo will go, once supplied: drop it in at
-// `/public/images/about/board/<slug>.jpg` and set `photo: boardPhotos[slug]`
-// below (see images.ts). Until then every member renders the same initials
-// placeholder rather than guessing a pairing — CQ-08's original problem was
-// exactly a photo matched to the wrong name.
-const board = [
-  { slug: 'vijay-suryawanshi', name: 'Dr. Vijay Suryawanshi (IAS)', role: 'Chairman — Commissioner, PCMC' },
-  { slug: 'deepak-karandikar', name: 'Mr. Deepak Karandikar', role: 'Representative of MCCIA' },
-  { slug: 'prashant-girbane', name: 'Mr. Prashant Girbane', role: 'Director General, MCCIA' },
-  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: 'Director, ARAI' },
-  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: 'Managing Director, Auto Cluster' },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: 'Joint Commissioner, PCMC' },
-  { slug: 'sandeep-rokade', name: 'Mr. Sandeep Rokade', role: 'Joint Director of Industries, Pune Region' },
-  { slug: 'sunil-bhirud', name: 'Prof. Sunil Bhirud', role: 'Director, COEP' },
-  { slug: 'ak-jindal', name: 'Dr. A. K. Jindal', role: 'Director, Advisory, Tata AutoComp Systems' },
-  { slug: 'arvind-goel', name: 'Mr. Arvind Goel', role: 'President, MCCIA — Chairman, Tata AutoComp Systems' },
-]
-
-/** "Dr. Vijay Suryawanshi (IAS)" → "VS" — for the placeholder avatar. */
-function initials(name: string): string {
-  return name
-    .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
-    .split(/\s+/)
-    .filter((w) => /^[A-Z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
 }
 
 export default function AboutPage() {
@@ -126,8 +91,8 @@ export default function AboutPage() {
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
                 Certified by TÜV SÜD South Asia for the provision and management of engineering
-                services and facilities — development, inspection and testing, training
-                facilities, auditorium and exhibition centres.
+                services — development, inspection and testing, training
+                services, auditorium and exhibition centres.
               </p>
             </div>
           </li>
@@ -189,43 +154,11 @@ export default function AboutPage() {
             <p className="text-ink-700">
               We commit to providing MSMEs and the automotive and engineering industries
               with prototype development, testing, skill development, training and
-              exhibition centre facilities that meet applicable requirements with consistent
+              exhibition centre services that meet applicable requirements with consistent
               quality, confidentiality and reliability — achieved by working as a team, using
               best practices, and continually improving for our customers' satisfaction.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section id="md-message">
-        <h2>Our MD&rsquo;s message</h2>
-        <div className="mt-6">
-          <a
-            href={`https://www.youtube.com/watch?v=${site.video.youtubeId}`}
-            className="group block relative border border-rule rounded-md overflow-hidden bg-paper-2 no-underline"
-            rel="noopener"
-          >
-            {/* Facade. The real embed only loads on click — the current site
-                loads the full YouTube payload on every page view. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.video.poster}
-              alt=""
-              width={1280}
-              height={720}
-              className="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-150"
-            />
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="inline-flex items-center gap-2.5 bg-accent-700 text-white font-semibold text-[15px] px-5 py-3 rounded-md">
-                <span aria-hidden="true">▶</span> Play {site.video.title}
-              </span>
-            </span>
-          </a>
-          <p className="mt-4 text-[13.5px] text-ink-500">Opens on YouTube.</p>
-          <BuildNote>
-            Needs a transcript and captions before launch. The existing embed has neither
-            and is clipped to a 45-second excerpt.
-          </BuildNote>
         </div>
       </Section>
 
@@ -235,11 +168,13 @@ export default function AboutPage() {
           className="mt-5"
           paragraphs={[
             'Our team is committed to providing services that meet national and international standards to client requirements. They are qualified, professional and skilled, and current with industry trends.',
+            'Department heads: Ms. Kiran Gojre (Design Centre, Rapid Prototyping, Prototype Production Facility), Mr. Prathamesh Phansekar (Environmental, Rubber & Polymer and EV Testing Labs), and Mr. Amol Joshi (Administration, Incubation Centre, Skill Development). The full department contact directory is on the Who’s Who page.',
           ]}
         />
-        {/* The whole staff in one frame. Nobody is named — designations do
-            not exist for any team member (CQ-11) and a group caption that
-            named some faces and not others would be worse than none. The
+        {/* The whole staff in one frame — individual faces aren't
+            captioned, but the three department heads above are now named
+            per RESPONSIBLE PERSONS DATA.pdf (CQ-11 is otherwise unchanged:
+            no other team member has a published designation). The
             individual facility teams appear on their own pages. */}
         <Figure
           className="mt-8"
@@ -249,59 +184,171 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section id="board">
-        <h2>Board of directors</h2>
-        <ul className="mt-6 tile-grid gap-4 list-none m-0 p-0">
-          {board.map((member) => {
-            const photo = boardPhotos[member.slug]
-            return (
-              <li key={member.slug} className="border border-rule rounded-md bg-white p-5">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-paper-2">
-                  {photo ? (
-                    <Image src={photo.src} alt="" fill sizes="64px" className="object-cover" />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center font-display text-[18px] font-semibold text-ink-400">
-                      {initials(member.name)}
-                    </span>
-                  )}
-                </div>
-                <span className="block mt-3 font-display font-semibold text-[16px] text-ink-900">
-                  {member.name}
-                </span>
-                <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
-                  {member.role}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        <BuildNote question="CQ-08">
-          Photographs pending from ACDRI — each director currently shows an initials
-          placeholder rather than a guessed likeness. Add a file at
-          /public/images/about/board/&lt;slug&gt;.jpg and an entry in boardPhotos (images.ts)
-          once confirmed.
-        </BuildNote>
-      </Section>
-
-      {/* Moved here from the retired Life at Auto Cluster section — it was
-          one of five announcement sub-pages there, all still "awaiting
-          capture" placeholders, and this is the only one with a home now. */}
-      <Section id="achievements" tone="white">
-        <h2 className="text-[22px]">What our customers say</h2>
+      <Section id="facilities-services" tone="white">
+        <h2>Our integrated facilities &amp; services</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
-          Feedback from the companies, institutes and exhibitors who have used our facilities.
+          From initial concept to final product validation, Auto Cluster offers a wide range of
+          facilities and services designed to support the complete product development and
+          industrial growth journey.
         </p>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
-          {testimonials.map((t) => (
-            <li key={`${t.name}-${t.company}`} className="border border-rule rounded-md bg-paper-2 p-5 flex flex-col">
-              <p className="text-[14.5px] leading-relaxed text-ink-700 m-0 grow">“{t.quote}”</p>
-              <div className="mt-4 pt-3 border-t border-rule">
-                <span className="block text-[13.5px] font-semibold text-ink-900">{t.name}</span>
-                {t.role && <span className="block text-[12px] text-ink-500">{t.role}</span>}
-                <span className="block text-[12px] text-ink-500">{t.company}</span>
-              </div>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            'Design Centre',
+            'Rapid Prototype Service (RPT)',
+            'Prototype Production Facility – Machine Shop (PPF)',
+            'Rubber & Polymer Testing Lab Service (RPL Lab)',
+            'Environment Testing Lab Service (ENV Lab)',
+            'EV Testing Lab Service (Battery & Cell Testing)',
+            'Skill Development Program (for industry, especially MSMEs)',
+            'Incubation Centre',
+            'Exhibition Centre & Convention Facilities',
+          ].map((item, idx) => (
+            <li key={item} className="border border-rule rounded-md bg-paper-2 p-4 flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-brand-600 shrink-0">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="text-[15px] text-ink-900 font-medium">{item}</span>
             </li>
           ))}
+        </ol>
+      </Section>
+
+      <Section id="industries">
+        <h2>Industries we serve</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          Our infrastructure and technical capabilities support a wide range of industrial sectors,
+          helping MSMEs address their product development, testing, quality and technology
+          requirements.
+        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            'Automotive',
+            'Electric Mobility',
+            'Industrial Machinery',
+            'Engineering & Manufacturing',
+            'Aerospace & Defense',
+            'Consumer Products',
+          ].map((sector) => (
+            <li key={sector} className="relative pl-6 text-ink-800 text-[15px] font-medium">
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
+              />
+              {sector}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-[14px] text-ink-500 max-w-[66ch]">
+          Additional sectors include electrical, electronics, rubber, plastics, medical and allied
+          industries, depending on the applicable facility and service scope.
+        </p>
+      </Section>
+
+      <Section id="why-choose" tone="white">
+        <h2>Why choose Auto Cluster?</h2>
+        <p className="mt-4 text-ink-700 max-w-[66ch]">
+          We combine infrastructure, technical knowledge and industry-oriented support to help
+          customers achieve their business and engineering objectives.
+        </p>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {[
+            {
+              title: 'Integrated Infrastructure',
+              desc: 'Engineering, testing, prototyping and training facilities in one ecosystem.',
+            },
+            {
+              title: 'Technical Expertise',
+              desc: 'Access to experienced professionals and specialized technical resources.',
+            },
+            {
+              title: 'Competitive & Cost-Effective Solutions',
+              desc: 'Affordable access to advanced industrial infrastructure and technical services.',
+            },
+            {
+              title: 'Industry-Focused Approach',
+              desc: 'Solutions aligned with practical industry and customer requirements.',
+            },
+            {
+              title: 'Faster Service Delivery',
+              desc: 'Reduced waiting time and efficient project execution.',
+            },
+            {
+              title: 'Quality & Reliability',
+              desc: 'A commitment to quality systems, precision and dependable service.',
+            },
+            {
+              title: 'Innovation & Technology',
+              desc: 'Encouraging new product development, technology adoption and continuous improvement.',
+            },
+            {
+              title: 'Skill & Knowledge Development',
+              desc: 'Connecting industry requirements with practical learning and professional development.',
+            },
+            {
+              title: 'Incubation Support',
+              desc: 'Developing industry-ready talent and nurturing entrepreneurship.',
+            },
+          ].map((pillar, idx) => (
+            <li key={pillar.title} className="border border-rule rounded-md bg-white p-5">
+              <span className="font-mono text-[12px] text-brand-600 block">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+                {pillar.title}
+              </span>
+              <p className="mt-2 text-[14px] text-ink-600 m-0">{pillar.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* Board of directors and Achievements each moved to their own page —
+          this card just signposts them from here instead of repeating
+          their content in-page. */}
+      <Section tone="white">
+        <h2>More about ACDRI</h2>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Board of directors
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              The governing board overseeing ACDRI, drawn from government, industry and
+              academia.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/board-of-directors" variant="secondary" size="sm">
+                View the board
+              </ButtonLink>
+            </div>
+          </li>
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Who&rsquo;s who
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              The department-wise contact directory for our facilities and support teams.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/whos-who" variant="secondary" size="sm">
+                View the directory
+              </ButtonLink>
+            </div>
+          </li>
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="block font-display font-semibold text-[18px] text-ink-900">
+              Achievements
+            </span>
+            <p className="mt-2 text-[14px] text-ink-500">
+              Feedback from the companies, institutes and exhibitors who have used our
+              services.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/about/achievements" variant="secondary" size="sm">
+                View achievements
+              </ButtonLink>
+            </div>
+          </li>
         </ul>
       </Section>
     </>

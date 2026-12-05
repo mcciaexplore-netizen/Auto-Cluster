@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 /**
- * A statistic that counts up when it scrolls into view.
+ * A statistic that counts up every time it scrolls into view — on first
+ * load, and again on every subsequent scroll back into the viewport.
  *
  * The real figure is server-rendered and is what a crawler, a reader with
  * JavaScript off, and a screen reader all receive. The animation only ever
@@ -34,7 +35,10 @@ function parse(value: string): { prefix: string; target: number; suffix: string;
 const DURATION = 1100
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
-const callbacks = new WeakMap<Element, () => void>()
+/** `entering` is true when the element has just scrolled into view, false
+ * when it has just scrolled out — the element stays observed either way, so
+ * the next re-entry fires again. */
+const callbacks = new WeakMap<Element, (entering: boolean) => void>()
 let sharedObserver: IntersectionObserver | null = null
 
 function getObserver(): IntersectionObserver {
@@ -42,10 +46,7 @@ function getObserver(): IntersectionObserver {
   sharedObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        sharedObserver?.unobserve(entry.target)
-        callbacks.get(entry.target)?.()
-        callbacks.delete(entry.target)
+        callbacks.get(entry.target)?.(entry.isIntersecting)
       }
     },
     { threshold: 0.4 },
@@ -58,7 +59,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
   const ref = useRef<HTMLSpanElement>(null)
   /** The node holding the painted digits. Written to directly — see below. */
   const digits = useRef<HTMLSpanElement>(null)
-  const done = useRef(false)
+  const frame = useRef(0)
 
   // The digits are written straight to the DOM node rather than held in
   // state. This used to call setState once per animation frame, which meant
@@ -82,17 +83,22 @@ export function CountUp({ value, className }: { value: string; className?: strin
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !parsed || done.current) return
+    if (!el || !parsed) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (typeof IntersectionObserver === 'undefined') return
 
-    let frame = 0
+    const { prefix, target, suffix, grouped } = parsed
 
-    callbacks.set(el, () => {
-      if (done.current) return
-      done.current = true
+    callbacks.set(el, (entering) => {
+      cancelAnimationFrame(frame.current)
 
-      const { prefix, target, suffix, grouped } = parsed
+      if (!entering) {
+        // Reset to zero while off-screen, so the next entry counts up again
+        // instead of flashing the already-final figure.
+        if (digits.current) digits.current.textContent = `${prefix}0${suffix}`
+        return
+      }
+
       const start = performance.now()
       let painted = ''
       const tick = (now: number) => {
@@ -106,9 +112,9 @@ export function CountUp({ value, className }: { value: string; className?: strin
           digits.current.textContent = next
           painted = next
         }
-        if (progress < 1) frame = requestAnimationFrame(tick)
+        if (progress < 1) frame.current = requestAnimationFrame(tick)
       }
-      frame = requestAnimationFrame(tick)
+      frame.current = requestAnimationFrame(tick)
     })
 
     const observer = getObserver()
@@ -116,7 +122,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     return () => {
       observer.unobserve(el)
       callbacks.delete(el)
-      cancelAnimationFrame(frame)
+      cancelAnimationFrame(frame.current)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])

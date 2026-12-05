@@ -1,0 +1,276 @@
+diff --git a/src/app/(site)/hall-booking/book/page.tsx b/src/app/(site)/hall-booking/book/page.tsx
+index 6ba2a56..a7757d9 100644
+--- a/src/app/(site)/hall-booking/book/page.tsx
++++ b/src/app/(site)/hall-booking/book/page.tsx
+@@ -22,9 +22,9 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
+ )
+ 
+ export const metadata: Metadata = {
+-  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall and Meeting Rooms',
++  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall',
+   description:
+-    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium, Training and Seminar Hall, either Meeting Room or the Open Space in Chinchwad, Pune. All 12 expo categories bookable.',
++    'Request a booking for the Auto Cluster Exhibition Centre, Auditorium or Training and Seminar Hall in Chinchwad, Pune. All 12 expo categories bookable.',
+ }
+ 
+ /**
+diff --git a/src/app/(site)/hall-booking/page.tsx b/src/app/(site)/hall-booking/page.tsx
+index e01eb50..22c55d8 100644
+--- a/src/app/(site)/hall-booking/page.tsx
++++ b/src/app/(site)/hall-booking/page.tsx
+@@ -8,9 +8,9 @@ import { ButtonLink } from '@/components/ui/Button'
+ import { HallListing, type HallListingItem } from '@/components/HallListing'
+ 
+ export const metadata: Metadata = {
+-  title: 'Hall Booking — Exhibition Halls, Auditorium, Training and Meeting Rooms in Pune',
++  title: 'Hall Booking — Exhibition Halls, Auditorium and Training Rooms in Pune',
+   description:
+-    '4,000 sq m of exhibition space across two air-conditioned halls and an open display area, a 175-seat auditorium, a CAD/CAM training centre and two meeting rooms in Chinchwad, Pune.',
++    '4,000 sq m of exhibition space across two air-conditioned halls and an open display area, a 175-seat auditorium, and a CAD/CAM training centre in Chinchwad, Pune.',
+ }
+ 
+ const listingItems: HallListingItem[] = venues.map((venue) => ({
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index 2828f64..c8f9f29 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -1,11 +1,14 @@
+ import Image from 'next/image'
+ import Link from 'next/link'
+-import { legalNav, logo, site } from '@/content/site'
++import { legalNav, logo, mainNav, site } from '@/content/site'
+ import { Container } from '@/components/ui/Section'
+ 
++/** The top-level site sections — same 6 entries the desktop header bar shows (mainNav.slice(0,6)), Contact excluded since it's already this column's neighbour. */
++const exploreNav = mainNav.slice(0, 6)
++
+ /**
+- * Contact block, a legal row and the masthead logo in the bottom-right
+- * corner.
++ * Contact block, a nav column mirroring the header, a legal row and the
++ * masthead logo in the bottom-right corner.
+  *
+  * Replaces the unstyled ~28-link WordPress "Pages" widget dump that sits below
+  * the copyright on the current site, exposing both privacy policies and all
+@@ -16,53 +19,71 @@ export function Footer() {
+ 
+   return (
+     <footer className="bg-white border-t border-rule text-ink-700">
+-      <Container className="py-12">
+-        <div>
+-          <h2 className="text-solid font-mono text-[11.5px] font-medium tracking-[0.14em] uppercase text-brand-400 mb-4">
+-            Contact
+-          </h2>
+-          <address className="not-italic text-[14.5px] leading-relaxed text-ink-700">
+-            {address.organisation}
+-            <br />
+-            {address.lines.join(', ')}
+-            <br />
+-            {address.city} – {address.postalCode}
+-            <br />
+-            {address.region}, {address.country}
+-          </address>
++      <Container className="py-8">
++        <div className="grid gap-8 sm:grid-cols-[1.3fr_1fr]">
++          <div>
++            <h2 className="text-solid font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brand-400 mb-3">
++              Contact
++            </h2>
++            <address className="not-italic text-[13.5px] leading-snug text-ink-700">
++              {address.organisation}
++              <br />
++              {address.lines.join(', ')}
++              <br />
++              {address.city} – {address.postalCode}
++              <br />
++              {address.region}, {address.country}
++            </address>
++
++            <div className="mt-3 flex flex-col gap-1.5 text-[13.5px]">
++              <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline">
++                {site.phone.display}
++              </a>
++              <a
++                href={`mailto:${site.email.marketing}`}
++                className="text-ink-700 no-underline hover:text-brand-800 hover:underline"
++              >
++                {site.email.marketing}
++              </a>
++              <a
++                href={`mailto:${site.email.customerSupport}`}
++                className="text-ink-700 no-underline hover:text-brand-800 hover:underline"
++              >
++                {site.email.customerSupport}
++              </a>
++            </div>
++          </div>
+ 
+-          <div className="mt-4 flex flex-col gap-2 text-[14.5px]">
+-            <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline">
+-              {site.phone.display}
+-            </a>
+-            <a
+-              href={`mailto:${site.email.marketing}`}
+-              className="text-ink-700 no-underline hover:text-brand-800 hover:underline"
+-            >
+-              {site.email.marketing}
+-            </a>
+-            <a
+-              href={`mailto:${site.email.customerSupport}`}
+-              className="text-ink-700 no-underline hover:text-brand-800 hover:underline"
+-            >
+-              {site.email.customerSupport}
+-            </a>
++          <div>
++            <h2 className="text-solid font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brand-400 mb-3">
++              Explore
++            </h2>
++            <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[13.5px]">
++              {exploreNav.map((item) => (
++                <li key={item.href}>
++                  <Link
++                    href={item.href}
++                    className="text-ink-700 no-underline hover:text-brand-800 hover:underline underline-offset-4"
++                  >
++                    {item.label}
++                  </Link>
++                </li>
++              ))}
++            </ul>
+           </div>
+         </div>
+ 
+-        {/* Legal row — the masthead logo sits bottom-right, above the NABL
+-            reference, so the footer still carries the mark without the
+-            nav columns that used to anchor it up top. */}
++        {/* Legal row — the masthead logo sits bottom-right, above the NABL reference. */}
+         <nav
+           aria-label="Legal"
+-          className="mt-8 pt-6 border-t border-rule flex flex-wrap items-end justify-between gap-x-6 gap-y-4"
++          className="mt-6 pt-4 border-t border-rule flex flex-wrap items-end justify-between gap-x-6 gap-y-3"
+         >
+-          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-6 gap-y-2">
++          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-5 gap-y-2">
+             {legalNav.map((item) => (
+               <li key={item.href}>
+                 <Link
+                   href={item.href}
+-                  className="text-[13px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
++                  className="text-[12.5px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
+                 >
+                   {item.label}
+                 </Link>
+@@ -70,9 +91,9 @@ export function Footer() {
+             ))}
+           </ul>
+ 
+-          <Link href="/" className="flex flex-col items-end gap-2" aria-label={`${site.name} — home`}>
+-            <Image src={logo.src} alt={site.name} width={logo.width} height={logo.height} className="h-12 w-auto" />
+-            <span className="font-mono text-[11.5px] tracking-[0.05em] text-brand-400">
++          <Link href="/" className="flex flex-col items-end gap-1.5" aria-label={`${site.name} — home`}>
++            <Image src={logo.src} alt={site.name} width={logo.width} height={logo.height} className="h-9 w-auto" />
++            <span className="font-mono text-[10.5px] tracking-[0.05em] text-brand-400">
+               {site.accreditation.nabl}
+             </span>
+           </Link>
+diff --git a/src/content/site.ts b/src/content/site.ts
+index e317306..4a6d765 100644
+--- a/src/content/site.ts
++++ b/src/content/site.ts
+@@ -157,21 +157,6 @@ export const mainNav: NavItem[] = [
+         href: '/hall-booking/training-seminar-hall',
+         description: 'Seminar halls and a CAD/CAM training centre',
+       },
+-      {
+-        label: 'Meeting Room 1',
+-        href: '/hall-booking/meeting-room-1',
+-        description: '10-seat room with a screen and whiteboard',
+-      },
+-      {
+-        label: 'Meeting Room 2',
+-        href: '/hall-booking/meeting-room-2',
+-        description: '10-seat room with a whiteboard',
+-      },
+-      {
+-        label: 'Open Space',
+-        href: '/hall-booking/open-space',
+-        description: '1,000 sq ft open display area',
+-      },
+       { label: 'Book a hall', href: '/hall-booking/book' },
+     ],
+   },
+diff --git a/src/content/venues.ts b/src/content/venues.ts
+index 071a1c5..73954b6 100644
+--- a/src/content/venues.ts
++++ b/src/content/venues.ts
+@@ -185,70 +185,6 @@ export const venues: Venue[] = [
+       { label: 'Podium, mic and projector' },
+     ],
+   },
+-
+-  {
+-    slug: 'meeting-room-1',
+-    name: 'Meeting Room 1',
+-    navLabel: 'Meeting Room 1',
+-    h1: 'Meeting Room 1 in Pune',
+-    h2: 'Small air-conditioned meeting room with a screen and whiteboard',
+-    bookable: true,
+-    roomType: 'Meeting Room',
+-    summary: 'A 10-seat air-conditioned meeting room with a screen and whiteboard.',
+-    intro: [
+-      'Meeting Room 1 is one of two smaller rooms at Auto Cluster for internal meetings, client discussions and small workshops, alongside the larger Training and Seminar Hall.',
+-    ],
+-    specs: [
+-      { label: 'Capacity', value: '10' },
+-      { label: 'Air conditioning', value: 'Yes' },
+-      { label: 'Facilities', value: 'Screen, whiteboard' },
+-    ],
+-    highlights: [
+-      { label: 'Capacity', value: '10' },
+-      { label: 'Air conditioned' },
+-      { label: 'Screen and whiteboard' },
+-    ],
+-  },
+-
+-  {
+-    slug: 'meeting-room-2',
+-    name: 'Meeting Room 2',
+-    navLabel: 'Meeting Room 2',
+-    h1: 'Meeting Room 2 in Pune',
+-    h2: 'Small air-conditioned meeting room with a whiteboard',
+-    bookable: true,
+-    roomType: 'Meeting Room',
+-    summary: 'A 10-seat air-conditioned meeting room with a whiteboard.',
+-    intro: [
+-      'Meeting Room 2 is the second of Auto Cluster\'s two smaller rooms, for internal meetings, client discussions and small workshops.',
+-    ],
+-    specs: [
+-      { label: 'Capacity', value: '10' },
+-      { label: 'Air conditioning', value: 'Yes' },
+-      { label: 'Facilities', value: 'Whiteboard' },
+-    ],
+-    highlights: [
+-      { label: 'Capacity', value: '10' },
+-      { label: 'Air conditioned' },
+-      { label: 'Whiteboard' },
+-    ],
+-  },
+-
+-  {
+-    slug: 'open-space',
+-    name: 'Open Space',
+-    navLabel: 'Open Space',
+-    h1: 'Open Space in Pune',
+-    h2: 'Outdoor display and event area alongside the Exhibition Centre',
+-    bookable: true,
+-    roomType: 'Open Space',
+-    summary: 'A 1,000 sq ft open display area, bookable on its own or alongside Hall A / Hall B.',
+-    intro: [
+-      'The Open Space is the same open display area attached to the Exhibition Centre, bookable as its own facility for smaller displays, stalls or outdoor event elements that don\'t need a full hall.',
+-    ],
+-    specs: [{ label: 'Area', value: '1,000 sq ft', unit: 'approx.' }],
+-    highlights: [{ label: 'Area', value: '1,000 sq ft' }],
+-  },
+ ]
+ 
+ export function getVenue(slug: string): Venue | undefined {

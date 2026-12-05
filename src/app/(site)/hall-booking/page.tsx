@@ -1,45 +1,58 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { venues } from '@/content/venues'
+import { guidelinesDocument, venues } from '@/content/venues'
+import { ratesForVenue } from '@/content/rates'
 import { exhibitionBanner, venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
-import { ServiceCard } from '@/components/ui/Card'
+import { ButtonLink } from '@/components/ui/Button'
+import { HallListing, type HallListingItem } from '@/components/HallListing'
 
 export const metadata: Metadata = {
   title: 'Hall Booking — Exhibition Halls, Auditorium and Training Rooms in Pune',
   description:
-    '4,000 sq m of exhibition space across two air-conditioned halls and an open display area, a 174-seat auditorium, and a CAD/CAM training centre in Chinchwad, Pune.',
+    '4,000 sq m of exhibition space across two air-conditioned halls and an open display area, a 175-seat auditorium, and a CAD/CAM training centre in Chinchwad, Pune.',
 }
 
-/** The Hall Booking hub. `Services` is `href="#"` on the current site. */
+const listingItems: HallListingItem[] = venues.map((venue) => ({
+  venue,
+  photo: venuePhotos[venue.slug],
+  rates: ratesForVenue(venue.slug),
+}))
+
+/**
+ * The Hall Booking hub — restructured on request to match MCCIA's own
+ * hall-booking page (mcciapune.com/hallbookings/hall-landing-page/): a
+ * room-type filter above a stack of per-hall cards, each carrying its own
+ * capacity, included facilities and rate table. ACDRI's existing live
+ * calendar + Razorpay payment flow is kept as the "Book" action rather than
+ * MCCIA's enquiry-only redirect — see each card's own "Book" button.
+ */
 export default function VenuesPage() {
   return (
     <>
       <PageHero
         eyebrow="Hall Booking"
-        title="Exhibition halls, auditorium and training rooms"
-        subtitle="More than 100 industrial exhibitions hosted over ten years, on a permanent site designed to international guidelines."
+        title="Find the Perfect Space for Your Event"
+        subtitle="Explore our versatile event spaces designed for exhibitions, conferences, training programmes and corporate gatherings."
       />
 
       <Section>
-        <h2 className="sr-only">All halls</h2>
-        <ul className="card-grid gap-5 list-none m-0 p-0">
-          {venues.map((v) => (
-            <li key={v.slug}>
-              <ServiceCard
-                href={`/hall-booking/${v.slug}`}
-                title={v.name}
-                description={v.summary}
-                image={venuePhotos[v.slug]}
-                data={v.highlights
-                  .filter((h) => h.value)
-                  .slice(0, 2)
-                  .map((h) => ({ label: h.label, value: h.value as string }))}
-                cta="View hall"
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <h2 className="text-[22px]">All halls</h2>
+            <p className="mt-2 text-[14px] text-ink-500 max-w-[60ch]">
+              Every booking is subject to our Guidelines, which every organiser agrees to before
+              confirming a hall.
+            </p>
+          </div>
+          <ButtonLink href={guidelinesDocument.url} variant="secondary" size="sm" download>
+            {guidelinesDocument.label}
+          </ButtonLink>
+        </div>
+
+        <div className="mt-8">
+          <HallListing items={listingItems} />
+        </div>
       </Section>
 
       {/* The claim in the hero subtitle, evidenced. An ACMA show in Hall A,
