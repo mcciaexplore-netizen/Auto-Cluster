@@ -5,7 +5,6 @@ import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
-import { BuildNote } from '@/components/blocks/BuildNote'
 
 export const metadata: Metadata = {
   title: 'About ACDRI — Government-Promoted Automotive Cluster Institute in Pune',
@@ -160,38 +159,6 @@ export default function AboutPage() {
               best practices, and continually improving for our customers' satisfaction.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section id="md-message">
-        <h2>Our MD&rsquo;s message</h2>
-        <div className="mt-6">
-          <a
-            href={`https://www.youtube.com/watch?v=${site.video.youtubeId}`}
-            className="group block relative border border-rule rounded-md overflow-hidden bg-paper-2 no-underline"
-            rel="noopener"
-          >
-            {/* Facade. The real embed only loads on click — the current site
-                loads the full YouTube payload on every page view. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.video.poster}
-              alt=""
-              width={1280}
-              height={720}
-              className="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-150"
-            />
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="inline-flex items-center gap-2.5 bg-accent-700 text-white font-semibold text-[15px] px-5 py-3 rounded-md">
-                <span aria-hidden="true">▶</span> Play {site.video.title}
-              </span>
-            </span>
-          </a>
-          <p className="mt-4 text-[13.5px] text-ink-500">Opens on YouTube.</p>
-          <BuildNote>
-            Needs a transcript and captions before launch. The existing embed has neither
-            and is clipped to a 45-second excerpt.
-          </BuildNote>
         </div>
       </Section>
 

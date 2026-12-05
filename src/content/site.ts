@@ -71,13 +71,6 @@ export const site = {
     iso: 'ISO 9001:2015',
   },
 
-  /** The MD's message. Loads as a facade; the embed only on click. */
-  video: {
-    youtubeId: 'LI4k2qjh-Xw',
-    title: "Auto Cluster | MD's Message",
-    poster: 'https://i.ytimg.com/vi/LI4k2qjh-Xw/maxresdefault.jpg',
-  },
-
   gtmId: process.env.NEXT_PUBLIC_GTM_ID,
 } as const
 
@@ -174,7 +167,6 @@ export const mainNav: NavItem[] = [
       { label: 'Overview', href: '/about#overview' },
       { label: 'Certifications', href: '/about#certifications' },
       { label: 'Vision & Mission', href: '/about#vision-mission' },
-      { label: "MD's Message", href: '/about#md-message' },
       { label: 'Our Team', href: '/about#team' },
       { label: 'Board of Directors', href: '/about/board-of-directors' },
       { label: "Who's Who", href: '/about/whos-who' },
