@@ -7,7 +7,7 @@ import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'About ACDRI — Government-Promoted Automotive Cluster Institute in Pune',
+  title: 'About ACDRI: Government-Promoted Automotive Cluster Institute in Pune',
   description:
     'Auto Cluster Development and Research Institute, established under the IIUS scheme of DIPP, Ministry of Commerce and Industry, with the initiative of MCCIA and support from PCMC and the Government of Maharashtra.',
 }
@@ -91,7 +91,7 @@ export default function AboutPage() {
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
                 Certified by TÜV SÜD South Asia for the provision and management of engineering
-                services — development, inspection and testing, training
+                services: development, inspection and testing, training
                 services, auditorium and exhibition centres.
               </p>
             </div>
@@ -112,7 +112,7 @@ export default function AboutPage() {
                 ISO 9001 certificate
               </span>
               <p className="mt-2 text-[14px] text-ink-500 m-0">
-                Registration no. 99 100 18903, issued by TÜV SÜD South Asia — the document
+                Registration no. 99 100 18903, issued by TÜV SÜD South Asia: the document
                 behind the badge above.
               </p>
             </div>
@@ -155,7 +155,7 @@ export default function AboutPage() {
               We commit to providing MSMEs and the automotive and engineering industries
               with prototype development, testing, skill development, training and
               exhibition centre services that meet applicable requirements with consistent
-              quality, confidentiality and reliability — achieved by working as a team, using
+              quality, confidentiality and reliability, achieved by working as a team, using
               best practices, and continually improving for our customers' satisfaction.
             </p>
           </div>

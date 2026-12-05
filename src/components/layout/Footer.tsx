@@ -149,7 +149,7 @@ export function Footer() {
         <div className="grid gap-x-5.5 gap-y-5.5 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">
           {/* Brand & Accreditation */}
           <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-block" aria-label={`${site.name} — home`}>
+            <Link href="/" className="inline-block" aria-label={`${site.name}: home`}>
               <Image
                 src={logo.src}
                 alt={site.name}

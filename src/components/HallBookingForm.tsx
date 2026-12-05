@@ -429,7 +429,7 @@ export function HallBookingForm({
         amount: order.amount * 100,
         currency: 'INR',
         name: 'Auto Cluster Development and Research Institute',
-        description: `Hall booking — ${hallSlug} — ${eventStartDate} to ${eventEndDate}`,
+        description: `Hall booking: ${hallSlug}, ${eventStartDate} to ${eventEndDate}`,
         order_id: order.razorpayOrderId,
         prefill: { name: contactName, email, contact: phone },
         handler: async (response: {
@@ -450,7 +450,7 @@ export function HallBookingForm({
               pencilExpiresAt: verify.pencilExpiresAt,
             })
           } else {
-            setError(verify.message || 'Payment went through but we could not confirm the booking — call us with your payment reference.')
+            setError(verify.message || 'Payment went through but we could not confirm the booking. Call us with your payment reference.')
           }
           setSubmitting(false)
         },

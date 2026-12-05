@@ -174,14 +174,6 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
       needsPhotography: true,
     },
   ],
-  'large-bed-cmm-services': [
-    {
-      src: '/images/facilities/large-bed-cmm.jpg',
-      alt: 'Two co-ordinate measuring machines on granite tables in the temperature-controlled metrology room',
-      width: 1900,
-      height: 700,
-    },
-  ],
   'design-centre': [
     {
       src: '/images/facilities/design-centre.jpg',
@@ -252,13 +244,6 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
   'rubber-polymer': {
     src: '/images/home/service-rubber-polymer.png',
     alt: 'The rubber and polymer laboratory, with test frames and benches down both sides of the room',
-    width: 520,
-    height: 320,
-    needsPhotography: true,
-  },
-  metrology: {
-    src: '/images/home/service-metrology.png',
-    alt: 'A benchtop measuring instrument and rotary table in the metrology room',
     width: 520,
     height: 320,
     needsPhotography: true,
@@ -397,7 +382,7 @@ export const exhibitionGallery: ImageRef[] = [
  * confirmed each pairing, and delete this note when they do.
  */
 export const boardPortraits: Record<string, ImageRef> = {
-  'Mr. Prashant Girbane': { src: '/images/about/board/prashant-girbane.jpg', alt: 'Mr. Prashant Girbane', width: 335, height: 380 },
+  'Mr. Prashant Girbane': { src: '/images/about/board/prashant-girbane.jpg', alt: 'Mr. Prashant Girbane', width: 448, height: 297 },
   'Mr. Sanjay Kirloskar': { src: '/images/about/board/sanjay-kirloskar.jpg', alt: 'Mr. Sanjay Kirloskar', width: 312, height: 312 },
   'Mr. Shrikrishna Gadgil': { src: '/images/about/board/shrikrishna-gadgil.jpg', alt: 'Mr. Shrikrishna Gadgil', width: 207, height: 264 },
   'Mr. A. K. Jindal': { src: '/images/about/board/ak-jindal.jpg', alt: 'Mr. A. K. Jindal', width: 335, height: 380 },
@@ -440,8 +425,8 @@ export const boardPhotos: Partial<Record<string, ImageRef>> = {
   'prashant-girbane': {
     src: '/images/about/board/prashant-girbane.jpg',
     alt: 'Mr. Prashant Girbane',
-    width: 640,
-    height: 800,
+    width: 448,
+    height: 297,
   },
   'deepak-karandikar': {
     src: '/images/about/board/deepak-karandikar.jpg',

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const confirmed = await confirmPencilPayment(bookingId, razorpay_payment_id, purpose)
   if (!confirmed) {
     return NextResponse.json(
-      { message: 'These dates were no longer available by the time payment completed — your payment is being refunded.' },
+      { message: 'These dates were no longer available by the time payment completed. Your payment is being refunded.' },
       { status: 409 },
     )
   }

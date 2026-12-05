@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      'Auto Cluster Development and Research Institute — NABL Testing, Prototyping & Exhibition Services in Pune',
+      'Auto Cluster Development and Research Institute: NABL Testing, Prototyping & Exhibition Services in Pune',
     template: `%s | ${site.shortName}`,
   },
   description:

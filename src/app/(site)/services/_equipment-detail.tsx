@@ -109,7 +109,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
         <p className="mt-3 text-[16px] text-ink-700 sm:whitespace-nowrap">
           Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (
-            <Link href={rateCardHref} className="text-brand-800 underline underline-offset-2">
+            <Link href={rateCardHref} className="text-brand-800">
               cost
             </Link>
           ) : (

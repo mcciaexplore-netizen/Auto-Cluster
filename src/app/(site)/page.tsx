@@ -9,6 +9,7 @@ import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
+import { CountUp } from '@/components/motion/CountUp'
 import styles from './home.module.css'
 
 /**
@@ -26,16 +27,18 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
-      {/* Sized to its own content, not to a viewport-height minimum. It
-          used to carry a `min-h-[82svh]`-ish floor so a short copy+image
-          pairing wouldn't look like a mere banner, but now that the
-          promoted-by strip lives inside this same band too, the combined
-          content is tall enough on its own — the old floor just forced a
-          dead band of extra height below it (worse the taller the
-          viewport, since the floor is viewport-relative and the content
-          isn't) before the next section began. */}
-      <div className={`${styles.home} bg-white flex flex-col min-h-[calc(100svh-4.5rem)] justify-between`}>
-        <Container className="w-full py-6 lg:py-8 flex-1">
+      {/* Sized to its own content, not to a viewport-height minimum — a
+          `min-h-[calc(100svh-4.5rem)]` floor used to sit here so a short
+          copy+image pairing wouldn't look like a mere banner, but on any
+          viewport taller than the hero's own content (most laptop/desktop
+          widths, since the copy+video row doesn't scale with viewport
+          height) `justify-between` pushed the promoted-by strip all the
+          way down to fill that floor, leaving a dead gap between them
+          instead of the two reading as one hero band. Flowing normally
+          instead means the strip always sits right under the row above it,
+          at any viewport height. */}
+      <div className={`${styles.home} bg-white`}>
+        <Container className="w-full py-6 lg:py-8">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
               room for both side by side, so it stacks — copy first, image
@@ -122,11 +125,10 @@ export default function HomePage() {
           </div>
         </Container>
 
-        {/* Promoted by — kept inside the hero band itself (same wrapper,
-            same min-h) rather than a separate section below it, so it
-            shows in the first fold alongside the hero copy instead of
-            requiring a scroll to reach. */}
-        <Container className="w-full pb-10 lg:pb-14">
+        {/* Promoted by — kept inside the hero band itself (same wrapper)
+            rather than a separate section below it, so it shows right
+            under the hero row instead of trailing after a gap. */}
+        <Container className="w-full pt-8 pb-10 lg:pt-10 lg:pb-14">
           <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
             Promoted &amp; supported by
           </p>
@@ -286,9 +288,10 @@ export default function HomePage() {
             { value: '18+', label: 'Years of Excellence', desc: 'Supporting industrial development' },
           ].map((stat) => (
             <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
-              <span className="font-display font-semibold text-[32px] leading-none text-brand-600 tabular-nums block">
-                {stat.value}
-              </span>
+              <CountUp
+                value={stat.value}
+                className="font-display font-semibold text-[32px] leading-none text-brand-600 tabular-nums block"
+              />
               <span className="block mt-2 font-display font-semibold text-[16px] text-ink-900">
                 {stat.label}
               </span>

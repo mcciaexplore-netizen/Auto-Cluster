@@ -19,14 +19,14 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
         roomType: v.roomType,
         hallType: hallTypeFor(v.roomType),
         summary: v.summary,
-        facilities: v.highlights.map((h) => (h.value ? `${h.label} — ${h.value}` : h.label)),
+        facilities: v.highlights.map((h) => (h.value ? `${h.label}: ${h.value}` : h.label)),
         rates: ratesForVenue(v.slug),
       } satisfies HallBookingInfo,
     ]),
 )
 
 export const metadata: Metadata = {
-  title: 'Hall Booking — Exhibition Centre, Auditorium, Training Hall',
+  title: 'Hall Booking: Exhibition Centre, Auditorium, Training Hall',
   description:
     'Request a booking for the Auto Cluster Exhibition Centre, Auditorium or Training and Seminar Hall in Chinchwad, Pune. All 12 expo categories bookable.',
 }

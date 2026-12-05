@@ -278,7 +278,7 @@ export function EnquiryForm({
         <div className="border border-rule rounded-md bg-white p-6 flex flex-col gap-4">
           <h3 className="text-[18px] m-0">Venue hire has its own booking flow</h3>
           <p className="text-ink-700 m-0">
-            Tell us the venue, your dates and the type of event on the booking page — it checks
+            Tell us the venue, your dates and the type of event on the booking page: it checks
             availability and starts the request directly.
           </p>
           <div>
@@ -289,7 +289,7 @@ export function EnquiryForm({
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           {service.kind === 'training' && (
             <p className="text-[13.5px] text-ink-500 border border-rule rounded-md bg-paper-2 px-4 py-3 m-0">
-              Training registration isn&rsquo;t a self-serve flow yet — this reaches our training
+              Training registration isn&rsquo;t a self-serve flow yet: this reaches our training
               coordinator directly.
             </p>
           )}
@@ -348,7 +348,7 @@ export function EnquiryForm({
                   id="gstin"
                   label="GSTIN"
                   error={errors.gstin}
-                  hint="Optional — company details fill in automatically once it's valid"
+                  hint="Optional: company details fill in automatically once it's valid"
                 >
                   <input
                     id="gstin"
@@ -363,7 +363,7 @@ export function EnquiryForm({
                     <span className="text-[12.5px] text-ink-500">Checking…</span>
                   )}
                   {gstLookupState === 'found' && (
-                    <span className="text-[12.5px] text-success">Found — company details filled in.</span>
+                    <span className="text-[12.5px] text-success">Found: company details filled in.</span>
                   )}
                   {gstLookupState === 'not-found' && (
                     <span className="text-[12.5px] text-warning">Could not find that GSTIN.</span>
@@ -477,7 +477,7 @@ export function EnquiryForm({
                   ))}
                 </select>
               </Field>
-              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
+              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
@@ -536,7 +536,7 @@ export function EnquiryForm({
               <Field id="witnessBody" label="Witnessing body" error={errors.witnessBody} hint="If a witness is required">
                 <input id="witnessBody" name="witnessBody" type="text" className={inputCls(errors.witnessBody)} />
               </Field>
-              <FileField label="Drawing / spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP — up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
+              <FileField label="Drawing / spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
@@ -580,7 +580,7 @@ export function EnquiryForm({
               <FileField
                 id="resumeFileToken"
                 label="Résumé / CV"
-                hint="PDF or Word — up to 25MB."
+                hint="PDF or Word, up to 25MB."
                 required
                 error={errors.resumeFileToken}
                 upload={upload}
@@ -597,7 +597,7 @@ export function EnquiryForm({
             hint={
               formKind === 'careers'
                 ? "Why you'd be a good fit, your availability, and a portfolio or LinkedIn link if you have one."
-                : "Anything above doesn't cover — deadline, budget, or context that helps us answer quickly."
+                : "Anything above doesn't cover: deadline, budget, or context that helps us answer quickly."
             }
             required
           >
@@ -651,7 +651,7 @@ export function EnquiryForm({
             Choose a category
           </p>
           <p className="text-[13.5px] text-ink-500 mb-3 max-w-none">
-            Pick the one closest to your enquiry — the fields on the left adjust to match it.
+            Pick the one closest to your enquiry: the fields on the left adjust to match it.
           </p>
           <Reveal
             as="div"

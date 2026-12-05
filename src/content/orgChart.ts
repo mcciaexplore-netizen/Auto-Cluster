@@ -66,13 +66,13 @@ export const branches: OrgBranch[] = [
     heads: [
       {
         name: 'Mr. Prathmesh Phansekar',
-        title: 'Sr. Manager — Head of RPL / ENV / EV',
+        title: 'Sr. Manager, Head of RPL / ENV / EV',
         email: 'rplhod@autoclusterpune.org',
         phone: '9867034122',
       },
       {
         name: 'Ms. Kiran Gojare',
-        title: 'Manager — Head of RPT / PPF / Design',
+        title: 'Manager, Head of RPT / PPF / Design',
         email: 'rpthod@autoclusterpune.org',
         phone: '9561485287',
       },
@@ -125,13 +125,13 @@ export const branches: OrgBranch[] = [
         ],
       },
       {
-        dept: 'EV — Battery & Cell Testing Lab',
+        dept: 'EV: Battery & Cell Testing Lab',
         members: [
           { name: 'Mr. Jayesh Wagh', title: 'Technician', email: 'ev@autoclusterpune.org', phone: '8446705783' },
         ],
       },
       {
-        dept: 'BDCO — Business Development & Commercial Operations',
+        dept: 'BDCO: Business Development & Commercial Operations',
         members: [
           { name: 'Mr. Yogesh Apune', title: 'Asst. Manager', email: 'customersupport@autoclusterpune.org', phone: '8669637004' },
           { name: 'Mrs. Supriya Sattegiri', title: 'Sr. Technician', email: 'customersupport@autoclusterpune.org', phone: '8669637008' },
@@ -199,3 +199,64 @@ export const branches: OrgBranch[] = [
     ],
   },
 ]
+
+/**
+ * Job titles for the facility-page "Meet the team" rosters (`facilities.ts`
+ * `team` arrays), keyed by the exact name string as it appears there — those
+ * arrays carry the live site's own name spellings (e.g. "Pramod dhade",
+ * "Shambhji Khetmali"), which don't always match this org chart's spelling
+ * of the same person (e.g. "Mr. Pramod Dhade", "Mr. Sambhaji Khetmalis") or
+ * the 2024 chart it was drawn from.
+ *
+ * Only names resolved with confidence are listed here. A roster name left
+ * out (e.g. "Gajanan Wadkar", "Pritam Patil", "Priyanka Pawar", "Rohit
+ * Raserao", "Digvijay Jagtap") doesn't appear in the org chart at all, so it
+ * keeps the honest "Designation pending" fallback rather than a guess.
+ */
+export const facilityTeamTitles: Record<string, string> = {
+  'Amit Desai': leadership[0].title,
+  'Kiran Gojare': 'Manager, Head of RPT / PPF / Design',
+  'Sagar Shemane': 'Asst. Manager',
+  'Pramod dhade': 'Technician',
+  'Parag Patil': 'Jr. Technician',
+  'Shivanand Kokulwar': 'Technician',
+  'Suresh Dalavi': 'Asst. Manager',
+  'Sandeep Mohite': 'Technician',
+  'Shambhji Khetmali': 'Technician',
+  'Raj Shenvi': 'Assistant Manager',
+  'Abhilash Dhamanskar': 'Technician',
+  'Mohit Kakade': 'Technician',
+  'Popat Kaitke': 'Jr. Technician',
+  'Prabhakar Bansod': 'Technician',
+  'Abhijit Shinde': 'Asst. Manager',
+  'Prathamesh Phansekar': 'Sr. Manager, Head of RPL / ENV / EV',
+  'Prashant Patil': 'Technician',
+  'Jayesh Wagh': 'Technician',
+  'Geetali Deshpande': 'Sr. Technician',
+  'Supriya Sattigeri': 'Sr. Technician',
+  'Vrushali Thete': 'Jr. Technician',
+  'Swapnil Adagale': 'Technician',
+  'Awadhoot Mahadik': 'Jr. Technician',
+}
+
+/**
+ * Named contact per public-facing department, for the Contact page's "Who
+ * handles what" list. Mapped from this same org chart — each entry is the
+ * person who actually owns that department's mailbox, not a guess:
+ * `testing`/`ev` to the RPL/ENV/EV head, `prototyping` to the RPT/PPF/Design
+ * head, `venue` to BDCO (the commercial-operations team that handles hall
+ * hire enquiries), `training` to Skill Development, `careers` to HR, and
+ * `general` to the AGM's own business mailbox.
+ */
+export const departmentContacts: Record<
+  'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'general',
+  OrgPerson
+> = {
+  testing: branches[0].heads![0],
+  prototyping: branches[0].heads![1],
+  ev: branches[0].teams.find((t) => t.dept === 'EV: Battery & Cell Testing Lab')!.members[0],
+  venue: branches[0].teams.find((t) => t.dept === 'BDCO: Business Development & Commercial Operations')!.members[0],
+  training: branches[2].teams.find((t) => t.dept === 'Skill Development')!.members[0],
+  careers: leadership[2],
+  general: leadership[0],
+}

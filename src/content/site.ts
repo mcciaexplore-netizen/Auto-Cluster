@@ -108,11 +108,6 @@ export const mainNav: NavItem[] = [
         description: 'FTIR, TGA, DSC, UTM, ozone and weathering',
       },
       {
-        label: 'Large Bed CMM & Metrology',
-        href: '/services/large-bed-cmm-services',
-        description: 'Co-ordinate measuring for dies and large parts',
-      },
-      {
         label: 'Battery & Cell Testing Lab',
         href: '/services/battery-cell-testing-lab',
         description: 'NABL-accredited EV cell, module and battery pack testing',
@@ -128,7 +123,7 @@ export const mainNav: NavItem[] = [
       {
         label: 'Equipment catalogue',
         href: '/services#equipment',
-        description: '30 machines with full specifications',
+        description: '34 machines with full specifications',
       },
     ],
   },
@@ -248,28 +243,28 @@ export const logo = {
  */
 export const credentials = [
   {
-    key: 'Customers Served — FY 2025-26',
+    key: 'Customers Served, FY 2025-26',
     value: '811',
     note: 'Industries and MSMEs supported, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Projects Completed — FY 2025-26',
+    key: 'Projects Completed, FY 2025-26',
     value: '2898',
     note: 'Engineering, testing and development projects, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Customers Served — FY 2026-27',
+    key: 'Customers Served, FY 2026-27',
     value: '533+',
     note: 'Industries and MSMEs supported so far this year, still counting',
     source: 'Provided by ACDRI',
     countUp: true,
   },
   {
-    key: 'Projects Completed — FY 2026-27',
+    key: 'Projects Completed, FY 2026-27',
     value: '1974+',
     note: 'Engineering, testing and development projects so far this year, still counting',
     source: 'Provided by ACDRI',

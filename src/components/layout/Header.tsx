@@ -77,7 +77,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white text-ink-700">
       <Container className="flex items-center gap-6 py-7">
-        <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
+        <Link href="/" className="shrink-0" aria-label={`${site.name}: home`}>
           {/* The masthead sits in a sticky bar on every page, so it is the
               first thing painted. Hot-linking it from the WordPress install
               put a cross-origin round-trip on that critical path. */}

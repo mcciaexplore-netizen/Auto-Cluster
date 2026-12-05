@@ -5,9 +5,9 @@ import { EnquiryForm } from '@/components/EnquiryForm'
 import { listActiveOpenings } from '@/server/openings'
 
 export const metadata: Metadata = {
-  title: 'Careers — Work at Auto Cluster',
+  title: 'Careers: Work at Auto Cluster',
   description:
-    'Apply for a role at the Auto Cluster Development and Research Institute, Chinchwad, Pune — testing laboratories, the machining facility and venue operations.',
+    'Apply for a role at the Auto Cluster Development and Research Institute, Chinchwad, Pune: testing laboratories, the machining facility and venue operations.',
 }
 
 export default async function CareersPage() {
@@ -27,7 +27,7 @@ export default async function CareersPage() {
           <li>
             <h3 className="text-[17px] mb-1.5">NABL-accredited testing labs</h3>
             <p className="text-ink-700 m-0">
-              Environmental, rubber &amp; polymer and metrology labs working to{' '}
+              Environmental and rubber &amp; polymer labs working to{' '}
               {site.accreditation.nabl}.
             </p>
           </li>
@@ -89,7 +89,7 @@ export default async function CareersPage() {
         <h2>Apply at Auto Cluster</h2>
         <p className="mt-4 text-ink-700">
           Applying for one of the roles above? Enter its title in "Role you're applying for"
-          below. Don't see a fit? This also works as an open application — tell us the role
+          below. Don't see a fit? This also works as an open application: tell us the role
           you're interested in and attach your résumé, and it reaches our HR team directly.
           Students, fresh graduates and working professionals are all welcome to apply.
         </p>

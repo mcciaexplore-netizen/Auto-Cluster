@@ -269,13 +269,13 @@ export function BookingCalendar({
                     onClick={() => onDayClick(d)}
                     title={
                       isPast
-                        ? 'In the past — not bookable'
+                        ? 'In the past: not bookable'
                         : isPrepOrDismantling
                           ? d.date === rangeCheck!.blockedStartDate
-                            ? 'Preparation day — reserved automatically'
-                            : 'Dismantling day — reserved automatically'
+                            ? 'Preparation day: reserved automatically'
+                            : 'Dismantling day: reserved automatically'
                           : d.status === 'pencilled'
-                            ? 'Tentatively held — bookable with full payment'
+                            ? 'Tentatively held: bookable with full payment'
                             : undefined
                     }
                     className={cn(
@@ -341,7 +341,7 @@ export function BookingCalendar({
                           : 'bg-white text-ink-900 border-rule hover:border-brand-600',
                       )}
                     >
-                      {t.label} — {formatRupees(t.price)}
+                      {t.label}: {formatRupees(t.price)}
                     </button>
                   ))}
                 </div>
@@ -388,13 +388,13 @@ export function BookingCalendar({
                 </span>
               ) : (
                 <>
-                  <span className="font-semibold text-ink-900">{rangeStart}</span> — now choose an end date
+                  <span className="font-semibold text-ink-900">{rangeStart}</span>: now choose an end date
                 </>
               )}
               {hallType === 'exhibition' && rangeCheck && (
                 <span className="block mt-1 text-ink-500">
                   Setup day {rangeCheck.blockedStartDate} and teardown day {rangeCheck.blockedEndDate} are reserved
-                  automatically — these are blocked for site preparation and breakdown, not extra event days.
+                  automatically: these are blocked for site preparation and breakdown, not extra event days.
                 </span>
               )}
             </div>
@@ -417,7 +417,7 @@ export function BookingCalendar({
             {rangeCheck.conflicts && rangeCheck.conflicts.length > 0 ? (
               rangeCheck.conflicts.map((c) => (
                 <p key={c.date} className="text-[13px] text-error">
-                  {CONFLICT_LABEL[c.role]} {c.date} conflicts with an existing booking — choose different dates.
+                  {CONFLICT_LABEL[c.role]} {c.date} conflicts with an existing booking. Choose different dates.
                 </p>
               ))
             ) : (

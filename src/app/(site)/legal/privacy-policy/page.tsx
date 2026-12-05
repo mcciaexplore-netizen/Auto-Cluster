@@ -4,7 +4,7 @@ import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { BuildNote } from '@/components/blocks/BuildNote'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Auto Cluster',
+  title: 'Privacy Policy: Auto Cluster',
   description: 'How Auto Cluster Development and Research Institute collects, uses and protects the information visitors and customers give us.',
   robots: { index: true, follow: true },
 }
@@ -42,9 +42,9 @@ export default function PrivacyPolicyPage() {
           className="mt-4"
           wide
           paragraphs={[
-            'When you submit an enquiry, apply for a role, or book a hall or exhibition space, we collect what you enter in that form — typically your name, company name and address, email, phone number, GSTIN (for a business enquiry), and the details of what you need. Enquiry and booking forms that accept a file let you upload a CAD file, résumé or similar document, which we store to act on your request.',
+            'When you submit an enquiry, apply for a role, or book a hall or exhibition space, we collect what you enter in that form: typically your name, company name and address, email, phone number, GSTIN (for a business enquiry), and the details of what you need. Enquiry and booking forms that accept a file let you upload a CAD file, résumé or similar document, which we store to act on your request.',
             'If you contact us by phone or email instead of a form, we keep a record of that correspondence the same way we would a form submission.',
-            'Our servers automatically log standard technical information (such as IP address and request timing) for security purposes — for example, to detect and limit abusive login attempts on the staff sign-in page. We do not use this to track visitors across the site.',
+            'Our servers automatically log standard technical information (such as IP address and request timing) for security purposes, for example to detect and limit abusive login attempts on the staff sign-in page. We do not use this to track visitors across the site.',
           ]}
         />
 
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
           className="mt-4"
           wide
           paragraphs={[
-            'This site does not use advertising or analytics cookies. The only cookie it sets is a signed session cookie for staff members who sign in to the internal admin console — it identifies that staff session and is not set for ordinary visitors browsing the public site.',
+            'This site does not use advertising or analytics cookies. The only cookie it sets is a signed session cookie for staff members who sign in to the internal admin console: it identifies that staff session and is not set for ordinary visitors browsing the public site.',
           ]}
         />
 
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
         <ul className="mt-4 ml-5 list-disc text-ink-700 max-w-[66ch]">
           <li className="mt-1">
             <strong>Razorpay</strong>, our payment processor, handles hall-booking payments
-            directly — we do not store your card or bank details ourselves.
+            directly. We do not store your card or bank details ourselves.
           </li>
         </ul>
         <Prose
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
 
         <BuildNote question="CQ-65">
           Drafted fresh against this site's actual data practices, replacing the live site's two
-          conflicting WordPress templates — neither was migrated verbatim. This is not a
+          conflicting WordPress templates. Neither was migrated verbatim. This is not a
           substitute for legal review: confirm the retention-period wording and India's DPDP Act
           2023 position with counsel before launch.
         </BuildNote>

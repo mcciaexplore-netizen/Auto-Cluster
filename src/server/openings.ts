@@ -24,7 +24,7 @@ export interface JobOpening extends Stamped {
 // seeded once so the page isn't empty before anyone touches /staff/openings.
 const SEED_OPENINGS: Omit<JobOpening, keyof Stamped>[] = [
   {
-    title: 'BDCO — Enquiry & Documentation',
+    title: 'BDCO: Enquiry & Documentation',
     qualification: 'Graduate, any stream',
     experience: 'Fresher with good Excel skills, or 1–3 years',
     summary:
@@ -33,7 +33,7 @@ const SEED_OPENINGS: Omit<JobOpening, keyof Stamped>[] = [
     active: true,
   },
   {
-    title: 'BDCO — Quotation & ERP Executive',
+    title: 'BDCO: Quotation & ERP Executive',
     qualification: 'Graduate / Diploma (Mechanical)',
     experience: '1–3 years preferred',
     summary:
@@ -46,12 +46,12 @@ const SEED_OPENINGS: Omit<JobOpening, keyof Stamped>[] = [
     qualification: 'Marketing department',
     experience: 'Not specified',
     summary:
-      'Promotes the machine shop, 3D printing, rubber & polymer and environmental testing facilities — customer visits, exhibitions, website/social updates and payment follow-ups.',
+      'Promotes the machine shop, 3D printing, rubber & polymer and environmental testing facilities: customer visits, exhibitions, website/social updates and payment follow-ups.',
     vacancies: null,
     active: true,
   },
   {
-    title: 'Lab Assistant — Rubber & Polymer Lab',
+    title: 'Lab Assistant: Rubber & Polymer Lab',
     qualification: 'M.Sc (Polymer) / B.Sc (Chemistry)',
     experience: 'Fresher',
     summary:
@@ -64,7 +64,7 @@ const SEED_OPENINGS: Omit<JobOpening, keyof Stamped>[] = [
     qualification: 'Diploma (Mechanical/Automobile) or ITI (Machinist)',
     experience: 'Fresher',
     summary:
-      'On-the-job training on Fanuc/Siemens/Mazak/Mitsubishi VMCs — drilling, milling and tapping under supervision, with a path to Operator and Machine Setter.',
+      'On-the-job training on Fanuc/Siemens/Mazak/Mitsubishi VMCs: drilling, milling and tapping under supervision, with a path to Operator and Machine Setter.',
     vacancies: null,
     active: true,
   },

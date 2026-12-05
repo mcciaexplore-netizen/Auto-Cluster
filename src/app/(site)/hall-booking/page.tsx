@@ -8,7 +8,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { HallListing, type HallListingItem } from '@/components/HallListing'
 
 export const metadata: Metadata = {
-  title: 'Hall Booking — Exhibition Halls, Auditorium and Training Rooms in Pune',
+  title: 'Hall Booking: Exhibition Halls, Auditorium and Training Rooms in Pune',
   description:
     '4,000 sq m of exhibition space across two air-conditioned halls and an open display area, a 175-seat auditorium, and a CAD/CAM training centre in Chinchwad, Pune.',
 }

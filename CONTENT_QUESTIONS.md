@@ -103,12 +103,6 @@ as CSV or Excel and import those responses into the site's enquiry history befor
 is decommissioned. The export and import are still outstanding; the new in-site form does not
 migrate existing responses.
 
-### CQ-64 · Timeline — build or remove? `SCOPE`
-
-Build as an About section, or drop it? Needs ACDRI's founding date and milestones if built — the
-"18+ years" homepage figure implies roughly 2008, but that's an inference, not a date to publish
-as fact.
-
 ### CQ-65 · Privacy policy needs legal sign-off `BLOCKER for launch`
 `/legal/privacy-policy` is drafted against what this site actually does, not migrated from
 either of the live site's two conflicting templates — but it is a draft, not a legal review.

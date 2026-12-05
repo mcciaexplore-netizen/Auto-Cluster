@@ -50,7 +50,6 @@ export type EquipmentCategory =
   | 'rapid-prototyping'
   | 'environmental'
   | 'rubber-polymer'
-  | 'metrology'
   | 'battery'
 
 export interface Equipment {

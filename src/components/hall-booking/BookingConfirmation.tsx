@@ -29,7 +29,7 @@ export function BookingConfirmation({
       <p className="mt-2 text-ink-700">
         {isPencil
           ? 'Your Exhibition Hall dates have been tentatively held. Your booking is not yet confirmed. Please complete the confirmation process before the hold expires.'
-          : 'A confirmation has been emailed to you — quote this reference in any follow-up.'}
+          : 'A confirmation has been emailed to you: quote this reference in any follow-up.'}
       </p>
 
       <div className="mt-4 flex items-center justify-center gap-3">

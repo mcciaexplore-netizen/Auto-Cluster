@@ -40,13 +40,13 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'Special thanks to the Polymer testing team — we were able to complete Process Validation in EPS & EPP foam moulding, mainly tensile and shear testing of our products.',
+      'Special thanks to the Polymer testing team: we were able to complete Process Validation in EPS & EPP foam moulding, mainly tensile and shear testing of our products.',
     name: 'Deepak B. Bhalerao',
     company: 'K.K. Nag Private Limited',
   },
   {
     quote:
-      'Sincere appreciation to the entire team for the smooth and efficient completion of our DSC testing — professionalism and commitment played a vital role in the project’s success.',
+      'Sincere appreciation to the entire team for the smooth and efficient completion of our DSC testing. Professionalism and commitment played a vital role in the project’s success.',
     name: 'Ashish Pawar',
     company: 'Emerson, Appleton Group',
   },
@@ -69,7 +69,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'Partnering with Auto Cluster has proven invaluable — state-of-the-art facilities for prototype development and testing, equipped with cutting-edge technology that empowers innovation.',
+      'Partnering with Auto Cluster has proven invaluable: state-of-the-art facilities for prototype development and testing, equipped with cutting-edge technology that empowers innovation.',
     name: 'Jitendra Badhe',
     company: 'Sandeep Technologies Pvt. Ltd.',
   },
@@ -102,28 +102,28 @@ export const testimonials: Testimonial[] = [
     company: 'Inthink Technologies',
   },
   {
-    quote: 'Truly grateful to Auto Cluster for believing in my idea and selecting me for incubation — the jury round was filled with learning, encouragement and inspiration.',
+    quote: 'Truly grateful to Auto Cluster for believing in my idea and selecting me for incubation. The jury round was filled with learning, encouragement and inspiration.',
     name: 'Jaykumar Vishnu Choudhary',
     company: 'RADARSNIPERS (OPC) Pvt. Ltd.',
   },
   {
     quote:
-      'The incubation centre provides not only space but a panel of mentors from diverse backgrounds — webinars and in-person guidance help founders from company formation through fund-raising.',
+      'The incubation centre provides not only space but a panel of mentors from diverse backgrounds: webinars and in-person guidance help founders from company formation through fund-raising.',
     name: 'Sathish Pathak',
     company: 'Samiep Technology Innovations Pvt. Ltd.',
   },
   {
-    quote: 'Tooling Expo Pune — the Exhibition Hall space is quite large, and being located in the centre of the city, the response from visitors is pretty good.',
+    quote: 'Tooling Expo Pune: the Exhibition Hall space is quite large, and being located in the centre of the city, the response from visitors is pretty good.',
     name: 'NTTF Alumni Association',
     company: 'Pune Chapter',
   },
   {
-    quote: 'Metal Forming & Fastener Expo — our first time exhibiting here, and we got an abundance of response from visitors.',
+    quote: 'Metal Forming & Fastener Expo: our first time exhibiting here, and we got an abundance of response from visitors.',
     name: 'Future Market Event',
     company: 'Future Market Event',
   },
   {
-    quote: 'Electronics For You Expo — staff is pretty co-operative, complaints are resolved on time, and the premises were cleaned and maintained very well.',
+    quote: 'Electronics For You Expo: staff is pretty co-operative, complaints are resolved on time, and the premises were cleaned and maintained very well.',
     name: 'EFY Enterprises Pvt. Ltd.',
     company: 'EFY Enterprises Pvt. Ltd.',
   },
@@ -168,7 +168,7 @@ export const testimonials: Testimonial[] = [
     company: 'Philips India Ltd.',
   },
   {
-    quote: 'The facilities are based on the latest advanced technologies, highly beneficial for the Mechanical Engineering domain — a wonderful experience for our students.',
+    quote: 'The facilities are based on the latest advanced technologies, highly beneficial for the Mechanical Engineering domain: a wonderful experience for our students.',
     name: 'Dr. Manisha Lande',
     company: 'Vidya Pratishthan’s Kamalnayan Bajaj Institute of Engineering & Technology, Baramati',
   },
@@ -180,7 +180,7 @@ export const testimonials: Testimonial[] = [
     company: 'Dr D. Y. Patil Institute of Technology, Pimpri',
   },
   {
-    quote: 'The Incubation Centre’s structured support — from mentorship and technical guidance to funding access and networking — creates a fertile ground for startups to thrive.',
+    quote: 'The Incubation Centre’s structured support, from mentorship and technical guidance to funding access and networking, creates a fertile ground for startups to thrive.',
     name: 'V. Ashwin Kumar',
     company: 'Digitso Futurewise LLP',
   },

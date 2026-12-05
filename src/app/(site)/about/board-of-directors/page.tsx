@@ -5,7 +5,7 @@ import { PageHero, Section } from '@/components/ui/Section'
 import { initials } from '@/lib/people'
 
 export const metadata: Metadata = {
-  title: 'Board of Directors — ACDRI',
+  title: 'Board of Directors: ACDRI',
   description:
     'The governing board of the Auto Cluster Development and Research Institute, Chinchwad, Pune.',
 }

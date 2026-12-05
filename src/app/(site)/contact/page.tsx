@@ -3,14 +3,13 @@ import { site } from '@/content/site'
 import { departments, departmentLabels } from '@/lib/validation'
 import { serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
 import { getServiceItem } from '@/content/service-catalog'
+import { departmentContacts } from '@/content/orgChart'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
-import { EmptyState } from '@/components/ui/Card'
-import { BuildNote } from '@/components/blocks/BuildNote'
 import { cn } from '@/lib/cn'
 
 export const metadata: Metadata = {
-  title: 'Contact — Testing, Prototyping & Venue Enquiries',
+  title: 'Contact: Testing, Prototyping & Venue Enquiries',
   description:
     'Contact Auto Cluster Development and Research Institute, H-Block, Plot No. C-181, Chinchwad East, Pune 411 019. Phone +91 20 6633 3700.',
 }
@@ -168,52 +167,37 @@ export default async function ContactPage({
             empty tracks as a wide blank gap. grow fills a short row; centre
             it once grow hits the width cap below. */}
         <ul className="mt-5 flex flex-wrap justify-center gap-3 list-none m-0 p-0">
-          {departments.map((d) => (
-            <li
-              key={d}
-              className="grow basis-[13rem] max-w-[17rem] border border-rule rounded-md bg-white p-4"
-            >
-              <span className="block font-display font-semibold text-[15px] text-brand-600">
-                {departmentLabels[d]}
-              </span>
-              <span className="block mt-1 font-mono text-[11px] tracking-[0.08em] uppercase text-ink-400">
-                Named contact pending
-              </span>
-            </li>
-          ))}
+          {departments.map((d) => {
+            const contact = departmentContacts[d]
+            return (
+              <li
+                key={d}
+                className="grow basis-[13rem] max-w-[17rem] border border-rule rounded-md bg-white p-4"
+              >
+                <span className="block font-display font-semibold text-[15px] text-brand-600">
+                  {departmentLabels[d]}
+                </span>
+                <span className="block mt-2 text-[13.5px] text-ink-900">{contact.name}</span>
+                {contact.email && (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="block mt-0.5 text-[13px] text-brand-800 no-underline hover:underline"
+                  >
+                    {contact.email}
+                  </a>
+                )}
+                {contact.phone && (
+                  <a
+                    href={`tel:+91${contact.phone}`}
+                    className="block mt-0.5 text-[13px] text-brand-800 no-underline hover:underline"
+                  >
+                    {contact.phone}
+                  </a>
+                )}
+              </li>
+            )
+          })}
         </ul>
-        <BuildNote question="CQ-07">
-          The current site shows three email addresses with no stated purpose for any of
-          them, and names nobody. Department owners have been requested from ACDRI.
-        </BuildNote>
-      </Section>
-
-      <Section>
-        <h2 className="text-[22px]">Getting here</h2>
-        {/* The map itself now lives in "Address and contact" above — this
-            is what's still actually missing, not a second copy of the map
-            placeholder.
-
-            Two cards, not one: visitor logistics (directions/hours) and
-            procurement's business-registration ask (GST/CIN) are different
-            audiences with the same status — both genuinely absent from
-            every document and from the live site itself (CQ-59) — so they
-            sit side by side rather than inventing a reason to separate
-            them onto different pages. */}
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <EmptyState
-            title="Directions, parking and opening hours"
-            body="Driving directions, parking guidance and reception hours will be published here. For a sample drop-off, call ahead and we will confirm timings."
-          />
-          <EmptyState
-            title="Business details for procurement"
-            body="Our GSTIN and any other registration numbers your procurement process needs will be published here once confirmed."
-          />
-        </div>
-        <BuildNote question="CQ-59">
-          GST number, CIN/registration details and office hours don't appear in any document
-          supplied so far, nor on the current live site. Requested from ACDRI directly.
-        </BuildNote>
       </Section>
     </>
   )
