@@ -169,9 +169,8 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
       // photograph rather than given a machine record.
       src: '/images/facilities/rubber-polymer-utm.jpg',
       alt: 'An FIE UNITER 9450 universal testing frame and its control cabinet in the rubber and polymer laboratory',
-      width: 522,
-      height: 569,
-      needsPhotography: true,
+      width: 1600,
+      height: 2400,
     },
   ],
   'design-centre': [
@@ -195,20 +194,18 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
   // for Battery/EV, and gives Skill Development its first photo.
   'battery-cell-testing-lab': [
     {
-      src: '/images/facilities/battery-cell-testing-chamber.jpg',
-      alt: 'A high-low temperature and humidity test chamber in the EV/battery lab',
-      width: 321,
-      height: 388,
-      needsPhotography: true,
+      src: '/images/facilities/battery-cell-testing-bay.jpg',
+      alt: 'A Diggaj Motors electric three-wheeler and an electric scooter parked in the EV/battery test bay',
+      width: 2400,
+      height: 1600,
     },
   ],
   'skill-development': [
     {
-      src: '/images/facilities/skill-development-classroom.jpg',
+      src: '/images/facilities/skill-development-classroom-new.jpg',
       alt: 'A classroom in the Skill Development Centre, with desks facing a wall-mounted screen',
-      width: 265,
-      height: 280,
-      needsPhotography: true,
+      width: 2400,
+      height: 1600,
     },
   ],
 }
@@ -221,32 +218,28 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
  */
 export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
   prototype: {
-    src: '/images/home/service-prototype.png',
-    alt: 'Two Hartford vertical machining centres on the shop floor with a tooling trolley between them',
-    width: 520,
-    height: 320,
-    needsPhotography: true,
+    src: '/images/home/service-prototype.jpg',
+    alt: 'The Prototype Production Facility shop floor, with CNC machines and office cabins along the wall',
+    width: 1600,
+    height: 2400,
   },
   'rapid-prototyping': {
-    src: '/images/home/service-rapid-prototyping.png',
-    alt: 'The SLS machine and its control station, with sintered parts on the rack behind',
-    width: 520,
-    height: 320,
-    needsPhotography: true,
+    src: '/images/home/service-rapid-prototyping.jpg',
+    alt: 'The EOS EOSINT P385 selective laser sintering machine',
+    width: 2400,
+    height: 1600,
   },
   environmental: {
-    src: '/images/home/service-environmental-testing.png',
+    src: '/images/home/service-environmental-testing.jpg',
     alt: 'A row of environmental test chambers along the length of the testing hall',
-    width: 520,
-    height: 320,
-    needsPhotography: true,
+    width: 2400,
+    height: 1600,
   },
   'rubber-polymer': {
-    src: '/images/home/service-rubber-polymer.png',
+    src: '/images/home/service-rubber-polymer.jpg',
     alt: 'The rubber and polymer laboratory, with test frames and benches down both sides of the room',
-    width: 520,
-    height: 320,
-    needsPhotography: true,
+    width: 2400,
+    height: 1600,
   },
   // No `battery` entry — its card now falls back to facilityPhotos'
   // battery-cell-testing-lab entry instead (see services/page.tsx and
