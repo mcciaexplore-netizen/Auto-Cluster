@@ -36,10 +36,10 @@ export function VenueSummaryCard({ info, photo }: { info: VenueSummaryInfo; phot
         {info.rates.length > 0 && (
           <div className="mt-4 pt-4 border-t border-rule">
             <Link
-              href="/hall-booking/rate-card"
+              href="/hall-booking/k4x92pzq"
               className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-2"
             >
-              View rates on the rate card →
+              View full pricing →
             </Link>
           </div>
         )}

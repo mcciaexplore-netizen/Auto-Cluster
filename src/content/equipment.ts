@@ -43,7 +43,7 @@ export const categories: {
   image?: ImageRef
   /**
    * A signed rate-card PDF for this category, for the two categories
-   * `/hall-booking/rate-card` doesn't cover (metrology, battery — no
+   * `/hall-booking/k4x92pzq` doesn't cover (metrology, battery — no
    * published figures exist in `content/rates.ts` for either). Unset until
    * ACDRI supplies one — place the file at
    * /public/documents/rate-cards/<category-id>.pdf and set this to that
@@ -108,7 +108,7 @@ export const categories: {
   },
 ]
 
-/** The four categories `/hall-booking/rate-card` publishes real figures for — matches `RateLine['department']` in lib/types.ts. */
+/** The four categories `/hall-booking/k4x92pzq` publishes real figures for — matches `RateLine['department']` in lib/types.ts. */
 const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubber-polymer', 'rapid-prototyping', 'prototype']
 
 /**
@@ -118,7 +118,7 @@ const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubbe
  * fabricated link) for metrology/battery until ACDRI supplies a rate card.
  */
 export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefined {
-  if (PUBLISHED_RATE_DEPARTMENTS.includes(categoryId)) return `/hall-booking/rate-card#${categoryId}`
+  if (PUBLISHED_RATE_DEPARTMENTS.includes(categoryId)) return `/hall-booking/k4x92pzq#${categoryId}`
   return categories.find((c) => c.id === categoryId)?.rateCardUrl
 }
 

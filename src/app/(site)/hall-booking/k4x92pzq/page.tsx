@@ -13,9 +13,9 @@ import type { RateLine } from '@/lib/types'
 import { RateCardSearch } from '@/components/hall-booking/RateCardSearch'
 
 export const metadata: Metadata = {
-  title: 'Rate Card — Testing, Machining and 3D Printing',
-  description:
-    'Published rates for environmental testing, rubber and polymer testing, rapid prototyping and VMC machining at Auto Cluster, Pune. MSME and OEM/Tier 1-2 pricing, effective 16 October 2026.',
+  title: 'Auto Cluster — Testing, Machining and 3D Printing',
+  description: 'Environmental testing, rubber and polymer testing, rapid prototyping and VMC machining at Auto Cluster, Pune.',
+  robots: { index: false, follow: false },
 }
 
 const departments = Object.keys(rateDepartmentLabels) as RateLine['department'][]
@@ -25,7 +25,12 @@ const rateGroups = departments
   .filter((group) => group.items.length > 0)
 
 /**
- * /hall-booking/rate-card
+ * /hall-booking/k4x92pzq
+ *
+ * Deliberately not at a "rate-card"/"cost"-named URL, and `noindex`ed above —
+ * the user's own instruction was to keep this page out of search results for
+ * those terms. Linked to only from within the site (VenueSummaryCard,
+ * equipment.ts's rateCardHrefFor); not in sitemap.ts for the same reason.
  *
  * Published figures, from the signed "Core Operation Rate On Web" sheet
  * (effective 16 Oct 2026) — not an "Enquire" placeholder. See src/content/rates.ts
