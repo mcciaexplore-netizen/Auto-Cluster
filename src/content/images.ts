@@ -48,18 +48,16 @@ export const venuePhotos: Record<string, ImageRef> = {
     height: 768,
   },
   auditorium: {
-    src: '/images/venues/auditorium.png',
-    alt: 'The auditorium seen from the stage, with banked rows of green upholstered seats and acoustic wall panels',
-    width: 590,
-    height: 440,
-    needsPhotography: true,
+    src: '/images/venues/auditorium.jpg',
+    alt: 'The auditorium seen from the back of the hall, with rows of upholstered seats facing the stage and projector screen',
+    width: 2400,
+    height: 1600,
   },
   'training-seminar-hall': {
-    src: '/images/venues/training-seminar-hall.png',
-    alt: 'The training centre, with rows of desks in facing pairs, each carrying a monitor and keyboard',
-    width: 590,
-    height: 440,
-    needsPhotography: true,
+    src: '/images/venues/training-seminar-hall.jpg',
+    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    width: 2400,
+    height: 1600,
   },
 }
 

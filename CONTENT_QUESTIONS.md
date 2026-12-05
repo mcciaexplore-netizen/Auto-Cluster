@@ -28,6 +28,18 @@ and the second "Ultra High-Low" chamber the deck does confirm are already publis
 the only open item from the original three-way equipment contradiction. If a second CMM exists,
 we need its full record; if not, both the homepage and the live site's own claim need correcting.
 
+### CQ-70 · Two "removed" machines turned up in the December 2026 facility photoshoot `BLOCKER`
+`Equipment INPUT DATA01.pdf` lists no Melt Flow Indexer, HDT & VICAT Tester or Multi Head Micro
+Hardness Tester, so all three were removed from the catalogue as machines ACDRI doesn't run
+(CQ-06, CQ-15). A full survey of the facility's own camera dump, done to source real equipment
+photography, turned up two of the three still physically present in the Rubber & Polymer lab:
+an Extrusion Plastometer / Melt Flow Index tester (asset tag AC/MC/61) and a GIBITRE "Multi Unit
+Hardness Tester IRHD Normal" multihead precision densimeter alongside a Shore A/D hardness
+bench — photographed, not inferred. The third (HDT & VICAT Tester) did not turn up in the
+survey. Either the data sheet is simply incomplete for machines still in active use, or these
+are retired/idle units left in the lab — needs ACDRI confirmation before deciding whether to
+re-add either machine to the published catalogue.
+
 ---
 
 ## B. Technical corrections applied — confirm before launch
