@@ -92,8 +92,20 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-10 list-none m-0 p-0">
+        {/* `flex-1` on the nav plus `justify-between` on its list, not a
+            content-sized cluster: the Container runs edge-to-edge on wide
+            viewports (`--page-max: none`), so the nav now stretches to
+            fill the whole band between the logo and the Enquire button,
+            with its links spread evenly across that space — logo pinned
+            left, button pinned right, nav owning everything between.
+            `max-w-[900px] justify-end` on the nav itself stops that spread
+            from growing without bound on an ultra-wide monitor — past
+            900px the six links would otherwise sit so far apart that the
+            bar stops reading as one nav. Capped, the nav just hugs the
+            button group instead, the way it already does below that
+            width. */}
+        <nav aria-label="Main" className="hidden lg:flex lg:flex-1 lg:justify-end">
+          <ul className="flex items-center justify-between gap-10 w-full max-w-[900px] list-none m-0 p-0">
             {mainNav.slice(0, 6).map((item) => {
               const mega = megaMenus[item.href]
               return (
@@ -109,7 +121,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onFocus={() => mega && setOpenMenu(item.href)}
-                    className="flex items-center gap-1.5 py-2 text-[15.5px] font-bold uppercase tracking-wide text-ink-700 no-underline hover:text-brand-800"
+                    className="flex items-center gap-1.5 py-2 text-[15.5px] font-bold uppercase tracking-wide text-brand-800 no-underline hover:text-brand-600"
                   >
                     {item.label}
                     {mega && (

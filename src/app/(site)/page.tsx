@@ -111,7 +111,16 @@ export default function HomePage() {
                 the column's own width instead, so the crop stays consistent
                 across phone/tablet sizes; `lg:aspect-auto` drops it back to
                 filling the grid row once the two-column layout kicks in. */}
-            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] bg-ink-900 rounded-2xl overflow-hidden">
+            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] bg-white rounded-2xl overflow-hidden">
+              {/* `object-cover`, not `object-contain`: the box's own aspect
+                  ratio shifts with viewport width (it tracks the text
+                  column's height, not a fixed ratio), so `object-contain`
+                  left a gap on whichever side happened to be narrower than
+                  the video's fixed 16:9 at that width — sometimes the
+                  sides, sometimes top/bottom. `object-cover` fills the box
+                  at any ratio, so there's never a gap to color in the
+                  first place, at the cost of cropping the video's edges
+                  slightly instead of showing the full frame. */}
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -119,7 +128,7 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-contain"
+                className="absolute inset-0 w-full h-full object-cover"
               />
             </Reveal>
           </div>
