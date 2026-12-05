@@ -268,6 +268,21 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
   // page.tsx), same mechanism Design Centre and Skill Development use.
 }
 
+/**
+ * The services mega-menu's own imagery — these same real shop-floor and
+ * laboratory photographs, keyed by facility slug instead of equipment
+ * category id, so the dropdown shows an actual photo of the facility rather
+ * than `facilityHeroImages`' isometric illustration. Battery has no
+ * `serviceTiles` entry (see above) and so no mega-menu image, same as Design
+ * Centre, Skill Development, Incubation Centre and NABL Scope — all five
+ * already render without one in the panel.
+ */
+export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
+  equipmentCategories
+    .filter((c) => serviceTiles[c.id])
+    .map((c) => [c.facility, serviceTiles[c.id]!]),
+)
+
 /* ------------------------------------------------------------------------ */
 /* Home                                                                      */
 /* ------------------------------------------------------------------------ */

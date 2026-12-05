@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { logo, mainNav, site } from '@/content/site'
-import { aboutPhotos, facilityHeroImages, venuePhotos } from '@/content/images'
+import { aboutPhotos, facilityMegaPhotos, venuePhotos } from '@/content/images'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/cn'
@@ -28,17 +28,17 @@ const servicesNav = mainNav.find((i) => i.href === '/services')
 const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
-/* Only the five facility children that are also an equipment category —
-   the same five isometric illustrations the old separate Equipment menu
-   used, under their facility names. Design Centre, Skill Development,
+/* Only the five facility children with a real shop-floor or laboratory
+   photograph (serviceTiles, via facilityMegaPhotos) — not the isometric
+   illustrations facilityHeroImages uses. Design Centre, Skill Development,
    Incubation Centre, NABL Scope and the trailing "Equipment catalogue"
-   link have no illustration of their own and so no mega-menu image;
+   link have no photograph of their own and so no mega-menu image;
    keeping them out of this list rather than showing them with no image
    (or the previous item's) is what keeps the panel the same compact
    height as every other mega menu. All eleven children still show on
    /services itself, via "View all services" below. */
 const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
-  facilityHeroImages[slugFromHref(c.href)],
+  facilityMegaPhotos[slugFromHref(c.href)],
 ).filter((item) => item.image)
 
 /* Every bookable space, not filtered down to only the photographed ones —
