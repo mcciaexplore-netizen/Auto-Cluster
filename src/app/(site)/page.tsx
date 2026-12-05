@@ -108,7 +108,7 @@ export default function HomePage() {
                 the column's own width instead, so the crop stays consistent
                 across phone/tablet sizes; `lg:aspect-auto` drops it back to
                 filling the grid row once the two-column layout kicks in. */}
-            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px]">
+            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] bg-ink-900 rounded-2xl overflow-hidden">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -116,7 +116,7 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                className="absolute inset-0 w-full h-full object-contain"
               />
             </Reveal>
           </div>
