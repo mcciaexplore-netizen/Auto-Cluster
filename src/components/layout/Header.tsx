@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { logo, mainNav, site } from '@/content/site'
 import { aboutPhotos, facilityMegaPhotos, venuePhotos } from '@/content/images'
@@ -62,6 +63,14 @@ const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
   '/about': { items: aboutMegaItems, viewAllLabel: 'View full page' },
 }
 
+/** `/services` matches `/services` and `/services/anything`, but `/` only
+ *  matches the home page itself — otherwise every route would count as a
+ *  match for it. */
+function isNavItemActive(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === '/'
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 /**
  * Sticky dark header with a two-level mega nav on desktop and a full-screen
  * drawer on mobile.
@@ -70,6 +79,7 @@ const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
  * navigation items are dead links on the current site.
  */
 export function Header() {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
@@ -121,10 +131,21 @@ export function Header() {
         isStuck && 'shadow-[0_4px_18px_rgba(0,86,122,0.14)]',
       )}
     >
+      {/* A mega-menu panel is a fixed 640px, and whichever direction it opens
+          it ends up overlapping real page content — the hero video, in
+          particular, is busy and brightly lit, and a plain white panel
+          sitting on top of it with no transition between the two reads as
+          misplaced rather than as a menu that's deliberately in focus. Dimming
+          everything else while one is open is the standard fix: it gives the
+          panel a backdrop to visually separate from, wherever it lands. */}
+      {openMenu && (
+        <div className="fixed inset-0 z-40 bg-ink-900/30" aria-hidden="true" onClick={() => setOpenMenu(null)} />
+      )}
+
       <Container
         className={cn(
-          'flex items-center gap-6 py-3 transition-[padding] duration-200',
-          isStuck && 'py-2',
+          'flex items-center gap-6 py-3.5 transition-[padding] duration-200',
+          isStuck && 'py-2.5',
         )}
       >
         <Link href="/" className="shrink-0" aria-label={`${site.name}: home`}>
@@ -132,21 +153,19 @@ export function Header() {
               first thing painted. Hot-linking it from the WordPress install
               put a cross-origin round-trip on that critical path.
 
-              Sized by height, not width (h-11 = 44px, matching the mobile
-              toggle button's own 44px so both sit on the same visual line) —
-              a shorter, denser bar reads more like a utility nav and less
-              like a hero banner, and leaves more vertical space for page
-              content above the fold. Shrinks one step further (h-9) once
-              `isStuck`, the same "compact on scroll" most sticky bars do,
-              so the saved space isn't only a one-time gain at the top of
-              the page. */}
+              Sized by height, not width (h-12 = 48px) — a shorter, denser
+              bar reads more like a utility nav and less like a hero banner,
+              and leaves more vertical space for page content above the
+              fold. Shrinks one step further (h-10) once `isStuck`, the
+              same "compact on scroll" most sticky bars do, so the saved
+              space isn't only a one-time gain at the top of the page. */}
           <Image
             src={logo.src}
             alt={site.name}
             width={logo.width}
             height={logo.height}
             priority
-            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-9' : 'h-11')}
+            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-10' : 'h-12')}
           />
         </Link>
 
@@ -157,16 +176,28 @@ export function Header() {
             fill the whole band between the logo and the Enquire button,
             with its links spread evenly across that space — logo pinned
             left, button pinned right, nav owning everything between.
-            `max-w-[900px] justify-end` on the nav itself stops that spread
-            from growing without bound on an ultra-wide monitor — past
-            900px the six links would otherwise sit so far apart that the
-            bar stops reading as one nav. Capped, the nav just hugs the
-            button group instead, the way it already does below that
-            width. */}
-        <nav aria-label="Main" className="hidden lg:flex lg:flex-1 lg:justify-end" ref={navRef}>
-          <ul className="flex items-center justify-between gap-10 w-full max-w-[900px] list-none m-0 p-0">
+            `max-w-[900px]` on the nav itself stops that spread from growing
+            without bound on an ultra-wide monitor — past 900px the six
+            links would otherwise sit so far apart that the bar stops
+            reading as one nav.
+
+            `justify-center`, not `justify-end`: with `-end`, every pixel of
+            slack between the logo and that 900px cap landed on the left —
+            a lopsided gap between the logo and SERVICES, with CONTACT
+            crowding the Enquire button on the right. Centered, the same
+            slack splits evenly on both sides instead.
+
+            `gap-6`/`text-[14px]` at `lg`, stepping up to `gap-10`/`text-[16px]`
+            only at `xl` (1280px): the six links at full size need roughly
+            1090px of room — logo, Enquire button and Container padding
+            included — which is more than the 1024px viewport that first
+            turns this nav on. Without this, 1024–1279px (common laptop and
+            iPad-Pro-landscape widths) is exactly where it would overflow. */}
+        <nav aria-label="Main" className="hidden lg:flex lg:flex-1 lg:justify-center" ref={navRef}>
+          <ul className="flex items-center justify-between gap-6 xl:gap-10 w-full max-w-[900px] list-none m-0 p-0">
             {mainNav.slice(0, 6).map((item) => {
               const mega = megaMenus[item.href]
+              const active = isNavItemActive(pathname, item.href)
               return (
                 <li
                   key={item.href}
@@ -182,19 +213,47 @@ export function Header() {
                     onFocus={() => mega && openMegaMenu(item.href)}
                     aria-haspopup={mega ? 'true' : undefined}
                     aria-expanded={mega ? openMenu === item.href : undefined}
-                    className="flex items-center gap-1.5 py-1.5 text-[15px] font-bold uppercase tracking-wide text-brand-800 no-underline hover:text-brand-600"
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      // px-2 -mx-2: room for the open-state tint below without
+                      // nudging where each link actually sits in the row — the
+                      // negative margin cancels the padding back out spacing-wise.
+                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[14px] xl:text-[16px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
+                      active
+                        ? 'text-brand-600 border-brand-600'
+                        : 'text-brand-800 border-transparent hover:text-brand-600',
+                      // A plain color change on the trigger wasn't enough of a
+                      // cue that THIS is the one whose panel is open, once more
+                      // than one dropdown is visible in the row at a glance.
+                      mega && openMenu === item.href && 'bg-paper-2',
+                    )}
                   >
                     {item.label}
                     {mega && (
-                      <span
+                      // An SVG, not the "▾" glyph it replaces — a text character
+                      // for an icon renders at a different weight and baseline on
+                      // every OS/browser font, never quite centred against the
+                      // label next to it. `stroke="currentColor"` picks up the
+                      // link's own text color automatically (brand-600 active,
+                      // brand-800 otherwise), so no separate color class is
+                      // needed for it to match either state.
+                      <svg
                         aria-hidden="true"
+                        viewBox="0 0 10 6"
                         className={cn(
-                          'text-[11px] transition-transform duration-200',
+                          'w-2.5 h-2.5 shrink-0 transition-transform duration-200',
                           openMenu === item.href && 'rotate-180',
                         )}
                       >
-                        ▾
-                      </span>
+                        <path
+                          d="M1 1L5 5L9 1"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          fill="none"
+                        />
+                      </svg>
                     )}
                   </Link>
 
@@ -210,6 +269,12 @@ export function Header() {
                       viewAllHref={item.href}
                       viewAllLabel={mega.viewAllLabel}
                       onClose={() => setOpenMenu(null)}
+                      // ABOUT sits at the right-hand end of the nav row, and the
+                      // panel is a fixed 640px wide — anchored to its trigger's
+                      // left edge like the others, it ran off the right edge of
+                      // the viewport. Anchoring it to the trigger's right edge
+                      // instead keeps it fully on-screen.
+                      align={item.href === '/about' ? 'right' : 'left'}
                     />
                   )}
                 </li>
@@ -278,6 +343,7 @@ export function Header() {
                   <MobileNavItem
                     key={item.href}
                     item={item}
+                    active={isNavItemActive(pathname, item.href)}
                     expanded={expanded === item.href}
                     onToggle={() =>
                       setExpanded((cur) => (cur === item.href ? null : item.href))
@@ -308,11 +374,13 @@ export function Header() {
 
 function MobileNavItem({
   item,
+  active,
   expanded,
   onToggle,
   onNavigate,
 }: {
   item: NavItem
+  active: boolean
   expanded: boolean
   onToggle: () => void
   onNavigate: () => void
@@ -323,7 +391,11 @@ function MobileNavItem({
         <Link
           href={item.href}
           onClick={onNavigate}
-          className="flex-1 py-3.5 text-[15px] text-brand-800 no-underline"
+          aria-current={active ? 'page' : undefined}
+          className={cn(
+            'flex-1 py-3.5 text-[15px] no-underline',
+            active ? 'font-semibold text-brand-600' : 'text-brand-800',
+          )}
         >
           {item.label}
         </Link>
@@ -337,13 +409,25 @@ function MobileNavItem({
             <span className="sr-only">
               {expanded ? `Collapse ${item.label}` : `Expand ${item.label}`}
             </span>
-            {/* Rotates 90° open, same as the fly-out arrow in MCCIA's navbar. */}
-            <span
+            {/* The same chevron as the desktop dropdowns above, not a separate
+                "›" glyph — one icon style across the whole header instead of
+                two. Sits rotated -90° (pointing right, a closed disclosure
+                triangle) and turns to point down, matching the desktop
+                chevron's own rest state, once expanded. */}
+            <svg
               aria-hidden="true"
-              className={cn('inline-block transition-transform duration-200', expanded && 'rotate-90')}
+              viewBox="0 0 10 6"
+              className={cn('w-2.5 h-2.5 transition-transform duration-200', expanded ? 'rotate-0' : '-rotate-90')}
             >
-              ›
-            </span>
+              <path
+                d="M1 1L5 5L9 1"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+            </svg>
           </button>
         )}
       </div>
@@ -374,21 +458,23 @@ function MobileNavItem({
  * from whatever imagery actually exists for it.
  *
  * A child with no image (Facilities' Skill Development and NABL Scope,
- * for instance) still highlights on hover — `hoveredHref` tracks that
- * regardless — but `activeImage` only updates when the hovered child
- * actually has one, so the panel keeps showing the last real image
- * instead of going blank.
+ * for instance) still highlights on hover via plain CSS — but `activeImage`
+ * only updates when the hovered child actually has one, so the panel keeps
+ * showing the last real image instead of going blank.
  */
 function NavMegaMenu({
   items,
   viewAllHref,
   viewAllLabel,
   onClose,
+  align = 'left',
 }: {
   items: MegaItem[]
   viewAllHref: string
   viewAllLabel: string
   onClose: () => void
+  /** Which edge of the trigger the panel's own edge lines up with. */
+  align?: 'left' | 'right'
 }) {
   const firstWithImage = items.find((i) => i.image) ?? items[0]
   const [activeImage, setActiveImage] = useState(firstWithImage.image)
@@ -405,7 +491,9 @@ function NavMegaMenu({
   }
 
   return (
-    <div className="absolute left-0 top-full pt-2 w-[640px]">
+    // z-50: above the z-40 dimming backdrop in Header, or it would paint
+    // underneath that overlay instead of above it.
+    <div className={cn('absolute top-full pt-2 w-[640px] z-50', align === 'right' ? 'right-0' : 'left-0')}>
       <div className="flex bg-white rounded-2xl shadow-[0_10px_28px_rgba(0,0,0,0.22)] overflow-hidden">
         <ul className="w-[280px] shrink-0 border-r border-rule p-2 list-none m-0 flex flex-col">
           {items.map((item) => (
@@ -415,12 +503,7 @@ function NavMegaMenu({
                 onMouseEnter={() => handleEnter(item)}
                 onFocus={() => handleEnter(item)}
                 onClick={onClose}
-                className={cn(
-                  'block px-3 py-2 rounded-[10px] text-[15.5px] font-medium no-underline transition-colors',
-                  hoveredHref === item.href
-                    ? 'bg-brand-600 text-white'
-                    : 'text-ink-900 hover:bg-brand-600 hover:text-white',
-                )}
+                className="block px-3 py-2 rounded-[10px] text-[15.5px] font-medium text-ink-900 no-underline transition-colors hover:bg-brand-600 hover:text-white focus-visible:bg-brand-600 focus-visible:text-white focus-visible:outline-none"
               >
                 {item.label}
               </Link>
