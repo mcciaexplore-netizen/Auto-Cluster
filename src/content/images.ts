@@ -74,7 +74,7 @@ export const venuePhotos: Record<string, ImageRef> = {
  * filenames, which are sequence numbers in scrape order and do not follow the
  * order of `expoTypes`.
  */
-export const expoTiles: Partial<Record<ExpoType, ImageRef>> = {
+export const expoTiles: Record<ExpoType, ImageRef> = {
   'Engineering Expo': { src: '/images/venues/expo/engineering.png', alt: '', width: 410, height: 275 },
   'Auto Ancillary Expo': { src: '/images/venues/expo/auto-ancillary.png', alt: '', width: 410, height: 275 },
   'Automotive Engineering Expo': { src: '/images/venues/expo/automotive-engineering.png', alt: '', width: 410, height: 275 },
@@ -87,6 +87,7 @@ export const expoTiles: Partial<Record<ExpoType, ImageRef>> = {
   'Education Expo': { src: '/images/venues/expo/education.png', alt: '', width: 410, height: 275 },
   'Property Expo': { src: '/images/venues/expo/property.png', alt: '', width: 410, height: 275 },
   'Jewellery Expo': { src: '/images/venues/expo/jewellery.png', alt: '', width: 410, height: 275 },
+  'Defence Expo': { src: '/images/venues/expo/defence.png', alt: '', width: 410, height: 275 },
 }
 
 /**
