@@ -67,10 +67,10 @@ export default function AboutPage() {
             />
             <div className="min-w-0">
               <span className="label block">Laboratory accreditation</span>
-              <span className="block mt-2 font-display font-semibold text-[20px] text-brand-600">
+              <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
                 {site.accreditation.nabl}
               </span>
-              <p className="mt-2 text-[14px] text-ink-500 m-0">
+              <p className="mt-2 text-[15px] text-ink-500 m-0">
                 Certificate NABLT0926MH19496, for our Rubber Polymer, Environmental and
                 Battery/Cell testing laboratories.
               </p>
@@ -86,10 +86,10 @@ export default function AboutPage() {
             />
             <div className="min-w-0">
               <span className="label block">Quality management</span>
-              <span className="block mt-2 font-display font-semibold text-[20px] text-brand-600">
+              <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
                 {site.accreditation.iso}
               </span>
-              <p className="mt-2 text-[14px] text-ink-500 m-0">
+              <p className="mt-2 text-[15px] text-ink-500 m-0">
                 Certified by TÜV SÜD South Asia for the provision and management of engineering
                 services: development, inspection and testing, training
                 services, auditorium and exhibition centres.
@@ -108,10 +108,10 @@ export default function AboutPage() {
             </div>
             <div className="min-w-0">
               <span className="label block">Certification record</span>
-              <span className="block mt-2 font-display font-semibold text-[20px] text-brand-600">
+              <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
                 ISO 9001 certificate
               </span>
-              <p className="mt-2 text-[14px] text-ink-500 m-0">
+              <p className="mt-2 text-[15px] text-ink-500 m-0">
                 Registration no. 99 100 18903, issued by TÜV SÜD South Asia: the document
                 behind the badge above.
               </p>
@@ -204,10 +204,10 @@ export default function AboutPage() {
             'Exhibition Centre & Convention Facilities',
           ].map((item, idx) => (
             <li key={item} className="border border-rule rounded-md bg-paper-2 p-4 flex items-baseline gap-3">
-              <span className="font-mono text-[12px] text-brand-600 shrink-0">
+              <span className="font-mono text-[13px] text-brand-600 shrink-0">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="text-[15px] text-ink-900 font-medium">{item}</span>
+              <span className="text-[16px] text-ink-900 font-medium">{item}</span>
             </li>
           ))}
         </ol>
@@ -229,7 +229,7 @@ export default function AboutPage() {
             'Aerospace & Defense',
             'Consumer Products',
           ].map((sector) => (
-            <li key={sector} className="relative pl-6 text-ink-800 text-[15px] font-medium">
+            <li key={sector} className="relative pl-6 text-ink-800 text-[16px] font-medium">
               <span
                 aria-hidden="true"
                 className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
@@ -238,7 +238,7 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-[14px] text-ink-500 max-w-[66ch]">
+        <p className="mt-5 text-[15px] text-ink-500 max-w-[66ch]">
           Additional sectors include electrical, electronics, rubber, plastics, medical and allied
           industries, depending on the applicable facility and service scope.
         </p>
@@ -290,13 +290,13 @@ export default function AboutPage() {
             },
           ].map((pillar, idx) => (
             <li key={pillar.title} className="border border-rule rounded-md bg-white p-5">
-              <span className="font-mono text-[12px] text-brand-600 block">
+              <span className="font-mono text-[13px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+              <span className="block mt-1 font-display font-semibold text-[17px] text-ink-900">
                 {pillar.title}
               </span>
-              <p className="mt-2 text-[14px] text-ink-600 m-0">{pillar.desc}</p>
+              <p className="mt-2 text-[15px] text-ink-600 m-0">{pillar.desc}</p>
             </li>
           ))}
         </ol>
@@ -309,10 +309,10 @@ export default function AboutPage() {
         <h2>More about ACDRI</h2>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-6">
-            <span className="block font-display font-semibold text-[18px] text-ink-900">
+            <span className="block font-display font-semibold text-[19px] text-ink-900">
               Board of directors
             </span>
-            <p className="mt-2 text-[14px] text-ink-500">
+            <p className="mt-2 text-[15px] text-ink-500">
               The governing board overseeing ACDRI, drawn from government, industry and
               academia.
             </p>
@@ -323,10 +323,10 @@ export default function AboutPage() {
             </div>
           </li>
           <li className="border border-rule rounded-md bg-white p-6">
-            <span className="block font-display font-semibold text-[18px] text-ink-900">
+            <span className="block font-display font-semibold text-[19px] text-ink-900">
               Who&rsquo;s who
             </span>
-            <p className="mt-2 text-[14px] text-ink-500">
+            <p className="mt-2 text-[15px] text-ink-500">
               The department-wise contact directory for our facilities and support teams.
             </p>
             <div className="mt-4">
@@ -336,10 +336,10 @@ export default function AboutPage() {
             </div>
           </li>
           <li className="border border-rule rounded-md bg-white p-6">
-            <span className="block font-display font-semibold text-[18px] text-ink-900">
+            <span className="block font-display font-semibold text-[19px] text-ink-900">
               Achievements
             </span>
-            <p className="mt-2 text-[14px] text-ink-500">
+            <p className="mt-2 text-[15px] text-ink-500">
               Feedback from the companies, institutes and exhibitors who have used our
               services.
             </p>

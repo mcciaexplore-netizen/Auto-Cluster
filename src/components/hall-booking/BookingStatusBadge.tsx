@@ -16,7 +16,7 @@ export function BookingStatusBadge({ status, className }: { status: string; clas
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.05em] uppercase',
+        'inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold tracking-[0.05em] uppercase',
         style.className,
         className,
       )}

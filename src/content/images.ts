@@ -87,6 +87,7 @@ export const expoTiles: Record<ExpoType, ImageRef> = {
   'Education Expo': { src: '/images/venues/expo/education.png', alt: '', width: 410, height: 275 },
   'Property Expo': { src: '/images/venues/expo/property.png', alt: '', width: 410, height: 275 },
   'Jewellery Expo': { src: '/images/venues/expo/jewellery.png', alt: '', width: 410, height: 275 },
+  'Defence Expo': { src: '/images/venues/expo/defence.png', alt: '', width: 410, height: 275 },
 }
 
 /**
@@ -104,19 +105,44 @@ export function expoTile(name: string): ImageRef | undefined {
 /* ------------------------------------------------------------------------ */
 
 /**
- * A facility page's hero illustration — opt-in (PageHero's `image` prop).
+ * A facility page's hero photo — opt-in (PageHero's `image` prop).
  *
- * The same isometric machine illustrations used on the equipment mega-menu
- * (src/content/equipment.ts `categories`), keyed by facility slug instead of
- * category id — one asset, two placements, rather than a second render
- * commissioned for the same five machines. Facilities with no equipment
- * category (Design Centre, Skill Development, Incubation Centre, NABL
- * scope) have no isometric figure and fall back to PageHero's single-column
- * layout.
+ * Real shop-floor and laboratory photographs, not the isometric machine
+ * illustrations `equipment.ts`'s `categories` still carry for the mega-menu
+ * card — a hero is the first full-bleed image on the page, at a size where
+ * a stock-looking render reads as placeholder art rather than this specific
+ * facility. PageHero's box is a landscape `aspect-[3/2]` with
+ * `object-contain`, hence the landscape crop on all four. Facilities with
+ * no equipment category (Design Centre, Skill Development, Incubation
+ * Centre, NABL scope) have no photo here yet and fall back to PageHero's
+ * single-column layout.
  */
-export const facilityHeroImages: Partial<Record<string, ImageRef>> = Object.fromEntries(
-  equipmentCategories.map((c) => [c.facility, c.image]),
-)
+export const facilityHeroImages: Partial<Record<string, ImageRef>> = {
+  'prototype-production-facility': {
+    src: '/images/facilities/prototype-production-hero.jpg',
+    alt: 'A Mazak VMC spindle machining an aluminium component, coolant spray visible',
+    width: 2400,
+    height: 1600,
+  },
+  'rapid-prototyping': {
+    src: '/images/home/service-rapid-prototyping.jpg',
+    alt: 'The EOS EOSINT P385 selective laser sintering machine',
+    width: 2400,
+    height: 1600,
+  },
+  'environmental-testing': {
+    src: '/images/home/service-environmental-testing.jpg',
+    alt: 'A row of environmental test chambers along the length of the testing hall',
+    width: 2400,
+    height: 1600,
+  },
+  'rubber-polymer-testing': {
+    src: '/images/home/service-rubber-polymer.jpg',
+    alt: 'The rubber and polymer laboratory, with test frames and benches down both sides of the room',
+    width: 2400,
+    height: 1600,
+  },
+}
 
 /**
  * Facility figures, keyed by facility slug.
@@ -239,19 +265,21 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
     width: 2400,
     height: 1600,
   },
-  // No `battery` entry — its card now falls back to facilityPhotos'
-  // battery-cell-testing-lab entry instead (see services/page.tsx and
-  // page.tsx), same mechanism Design Centre and Skill Development use.
+  battery: {
+    src: '/images/facilities/battery-cell-testing-bay.jpg',
+    alt: 'A Diggaj Motors electric three-wheeler and an electric scooter parked in the EV/battery test bay',
+    width: 2400,
+    height: 1600,
+  },
 }
 
 /**
  * The services mega-menu's own imagery — these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id, so the dropdown shows an actual photo of the facility rather
- * than `facilityHeroImages`' isometric illustration. Battery has no
- * `serviceTiles` entry (see above) and so no mega-menu image, same as Design
- * Centre, Skill Development, Incubation Centre and NABL Scope — all five
- * already render without one in the panel.
+ * category id. Design Centre, Skill Development, Incubation Centre and NABL
+ * Scope have no `serviceTiles` entry and so no mega-menu image — they don't
+ * render in the panel at all (see `servicesMegaItems`'s own filter in
+ * Header.tsx).
  */
 export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
   equipmentCategories
@@ -394,13 +422,10 @@ export const boardPortraits: Record<string, ImageRef> = {
  * (Suryawanshi, Lonkar, Karandikar), and Mathai's is a spelling fix
  * ("Regi" → "Reji"), not a different person.
  *
- * `sandeep-rokade` is deliberately NOT here. BOD.pdf corrected that board
- * seat from the live site's "S. G. Rajput" — a rotating government/chamber
- * post whose holder changed, not a typo — so the live site's photo for that
- * name is a real photo of the *previous* office-holder, not of Rokade. Using
- * it would put the wrong real person's face under the current director's
- * name. It falls back to the initials placeholder until ACDRI supplies a
- * photo of the actual current holder.
+ * `sandeep-rokade`'s photo was supplied directly, the same way as
+ * `arvind-goel`'s below — not sourced from the live site's "S. G. Rajput"
+ * entry, which is a real photo of the *previous* holder of that rotating
+ * government/chamber seat, not of Rokade.
  *
  * `arvind-goel`'s photo was supplied directly (not sourced from the live
  * site's "Sanjay Kirloskar" entry, which has the same previous-office-holder
@@ -459,6 +484,12 @@ export const boardPhotos: Partial<Record<string, ImageRef>> = {
     src: '/images/about/board/arvind-goel.jpg',
     alt: 'Mr. Arvind Goel',
     width: 640,
+    height: 800,
+  },
+  'sandeep-rokade': {
+    src: '/images/about/board/sandeep-rokade.jpg',
+    alt: 'Mr. Sandeep Rokade',
+    width: 800,
     height: 800,
   },
 }

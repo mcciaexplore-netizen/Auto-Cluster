@@ -17,13 +17,13 @@ export function BookingConfirmation({
     <div className="rounded-lg border border-rule bg-white p-8 shadow-[var(--shadow-card)] text-center">
       <span
         className={
-          'mx-auto flex size-12 items-center justify-center rounded-full text-[22px] ' +
+          'mx-auto flex size-12 items-center justify-center rounded-full text-[23px] ' +
           (isPencil ? 'bg-warning/15 text-warning' : 'bg-success/15 text-success')
         }
       >
         {isPencil ? '🕐' : '✓'}
       </span>
-      <h3 className="mt-4 text-[19px] font-display font-semibold m-0">
+      <h3 className="mt-4 text-[20px] font-display font-semibold m-0">
         {isPencil ? 'Pencil Booking Request Submitted' : 'Booking confirmed'}
       </h3>
       <p className="mt-2 text-ink-700">
@@ -38,7 +38,7 @@ export function BookingConfirmation({
       </div>
 
       {isPencil && pencilExpiresAt && (
-        <p className="mt-3 text-[13.5px] text-ink-500">
+        <p className="mt-3 text-[14.5px] text-ink-500">
           Hold expires <span className="font-semibold text-ink-900">{new Date(pencilExpiresAt).toLocaleString('en-IN')}</span>
         </p>
       )}
@@ -52,7 +52,7 @@ export function BookingConfirmation({
             Proceed to Confirm Booking
           </ButtonLink>
         )}
-        <Link href="/hall-booking/book" className="text-[13.5px] text-brand-800 underline underline-offset-2">
+        <Link href="/hall-booking/book" className="text-[14.5px] text-brand-800 underline underline-offset-2">
           Return to Booking Page
         </Link>
       </div>

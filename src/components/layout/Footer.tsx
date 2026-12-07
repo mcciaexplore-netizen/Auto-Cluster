@@ -67,7 +67,7 @@ function ArrowIcon({ className }: { className?: string }) {
 /** A compact accreditation badge — a small check mark plus the certification label. */
 function CertBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3 py-1.5 font-mono text-[10.5px] tracking-[0.05em] text-brand-700">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3.5 py-1.5 font-mono text-[13.5px] tracking-[0.05em] text-brand-700">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden className="size-3 shrink-0 text-accent-700">
         <path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -79,7 +79,7 @@ function CertBadge({ label }: { label: string }) {
 /** A nav column heading — small, uppercase, deep-teal label with restrained tracking. */
 function ColumnHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-solid font-mono text-[12px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3">
+    <h2 className="text-solid font-mono text-[15px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3">
       {children}
     </h2>
   )
@@ -107,8 +107,8 @@ function FooterLink({ href, children, arrow }: { href: string; children: ReactNo
 /** A small pill-style CTA for "Get directions" / "Send an enquiry" — lighter than a full Button, but still a clear call to action. */
 function FooterCta({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   const className =
-    'inline-flex items-center gap-2.5 rounded-full border border-rule-strong/50 bg-white px-4 py-2.5 ' +
-    'text-[12px] font-semibold text-brand-800 no-underline transition-colors duration-150 ' +
+    'inline-flex items-center gap-2.5 rounded-full border border-rule-strong/50 bg-white px-4 py-2 ' +
+    'text-[14px] font-semibold text-brand-800 no-underline transition-colors duration-150 ' +
     'hover:border-brand-600 hover:bg-brand-50 ' +
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600'
   const content = (
@@ -145,7 +145,11 @@ export function Footer() {
 
   return (
     <footer className="bg-paper-2 border-t border-rule text-ink-700">
-      <Container className="py-5.5 lg:py-6.5">
+      {/* py-5/lg:py-6, not the old py-5.5/lg:py-6.5: every text size in this
+          footer went up a notch on request, without changing the footer's
+          overall height — trimming a little padding and a few of the
+          internal gaps below is what pays for the extra line-height. */}
+      <Container className="py-5 lg:py-6">
         <div className="grid gap-x-5.5 gap-y-5.5 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">
           {/* Brand & Accreditation */}
           <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
@@ -155,10 +159,10 @@ export function Footer() {
                 alt={site.name}
                 width={logo.width}
                 height={logo.height}
-                className="h-8.5 w-auto"
+                className="h-14 w-auto"
               />
             </Link>
-            <p className="text-[12.5px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
+            <p className="text-[16px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
             <div className="flex flex-wrap gap-3">
               <CertBadge label={site.accreditation.nabl} />
               <CertBadge label={site.accreditation.iso} />
@@ -168,7 +172,7 @@ export function Footer() {
           {/* Explore */}
           <div>
             <ColumnHeading>Explore</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[12.5px]">
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
               {exploreNav.map((item) => (
                 <li key={item.href}>
                   <FooterLink href={item.href}>{item.label}</FooterLink>
@@ -180,7 +184,7 @@ export function Footer() {
           {/* Quick links */}
           <div>
             <ColumnHeading>Quick links</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[12.5px]">
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
               {quickLinks.map((item) => (
                 <li key={item.href}>
                   <FooterLink href={item.href} arrow>
@@ -198,14 +202,14 @@ export function Footer() {
             <div className="flex gap-3">
               <LocationIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
               <div className="min-w-0">
-                <address className="not-italic text-[12.5px] leading-snug text-ink-700">
+                <address className="not-italic text-[14.5px] leading-snug text-ink-700">
                   {address.organisation}
                   <br />
                   {address.lines.join(', ')}
                   <br />
                   {address.city} – {address.postalCode}, {address.region}, {address.country}
                 </address>
-                <div className="mt-2.5">
+                <div className="mt-2">
                   <FooterCta href={address.mapsShareUrl} external>
                     Get directions
                   </FooterCta>
@@ -213,7 +217,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mt-3 flex flex-col gap-2.5 text-[12.5px]">
+            <div className="mt-2.5 flex flex-col gap-2 text-[14.5px]">
               <div className="flex items-center gap-3">
                 <PhoneIcon className="size-4.5 shrink-0 text-brand-600" />
                 <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline underline-offset-2">
@@ -223,7 +227,7 @@ export function Footer() {
               <div className="flex items-start gap-3">
                 <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
                 <div className="min-w-0">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
+                  <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500">
                     General / Marketing
                   </span>
                   <a
@@ -237,7 +241,7 @@ export function Footer() {
               <div className="flex items-start gap-3">
                 <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
                 <div className="min-w-0">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
+                  <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500">
                     Support
                   </span>
                   <a
@@ -255,14 +259,14 @@ export function Footer() {
         {/* Legal & copyright row */}
         <nav
           aria-label="Legal"
-          className="mt-4.5 pt-4 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5"
+          className="mt-4 pt-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         >
-          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-4.5 gap-y-2.5">
+          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-4.5 gap-y-2">
             {legalNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-[12px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
+                  className="text-[14px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
                 >
                   {item.label}
                 </Link>
@@ -270,7 +274,7 @@ export function Footer() {
             ))}
           </ul>
 
-          <p className="m-0 max-w-none text-[12px] text-ink-500">
+          <p className="m-0 max-w-none text-[14px] text-ink-500">
             © {year} {site.name}
           </p>
         </nav>

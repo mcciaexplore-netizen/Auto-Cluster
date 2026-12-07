@@ -30,12 +30,11 @@ const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
 /* Only the five facility children with a real shop-floor or laboratory
-   photograph (serviceTiles, via facilityMegaPhotos) — not the isometric
-   illustrations facilityHeroImages uses. Design Centre, Skill Development,
-   Incubation Centre, NABL Scope and the trailing "Equipment catalogue"
-   link have no photograph of their own and so no mega-menu image;
-   keeping them out of this list rather than showing them with no image
-   (or the previous item's) is what keeps the panel the same compact
+   photograph (serviceTiles, via facilityMegaPhotos). Design Centre, Skill
+   Development, Incubation Centre, NABL Scope and the trailing "Equipment
+   catalogue" link have no photograph of their own and so no mega-menu
+   image; keeping them out of this list rather than showing them with no
+   image (or the previous item's) is what keeps the panel the same compact
    height as every other mega menu. All eleven children still show on
    /services itself, via "View all services" below. */
 const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
@@ -142,10 +141,18 @@ export function Header() {
         <div className="fixed inset-0 z-40 bg-ink-900/30" aria-hidden="true" onClick={() => setOpenMenu(null)} />
       )}
 
+      {/* relative z-50: the backdrop above is `fixed inset-0`, which covers the
+          whole viewport — this header's own bar included, not just the page
+          content behind it. Without an explicit z-index here, the nav's links,
+          logo and Enquire button (all z-index:auto) painted *underneath* the
+          backdrop's explicit z-40 the moment a menu opened, even though they
+          sit later in the DOM — auto doesn't out-stack an explicit value. That
+          silently ate every click and hover on the rest of the nav while any
+          dropdown was open. z-50 here lifts this whole block above it again. */}
       <Container
         className={cn(
-          'flex items-center gap-6 py-3.5 transition-[padding] duration-200',
-          isStuck && 'py-2.5',
+          'relative z-50 flex items-center gap-6 py-5 transition-[padding] duration-200',
+          isStuck && 'py-3.5',
         )}
       >
         <Link href="/" className="shrink-0" aria-label={`${site.name}: home`}>
@@ -153,19 +160,20 @@ export function Header() {
               first thing painted. Hot-linking it from the WordPress install
               put a cross-origin round-trip on that critical path.
 
-              Sized by height, not width (h-12 = 48px) — a shorter, denser
-              bar reads more like a utility nav and less like a hero banner,
-              and leaves more vertical space for page content above the
-              fold. Shrinks one step further (h-10) once `isStuck`, the
-              same "compact on scroll" most sticky bars do, so the saved
-              space isn't only a one-time gain at the top of the page. */}
+              Sized by height, not width (h-14 = 56px) — leaves more vertical
+              space for page content above the fold than a full-width logo
+              would, while still giving the bar enough presence to not read
+              as a cramped utility strip. Shrinks one step (h-12) once
+              `isStuck`, the same "compact on scroll" most sticky bars do,
+              so the saved space isn't only a one-time gain at the top of
+              the page. */}
           <Image
             src={logo.src}
             alt={site.name}
             width={logo.width}
             height={logo.height}
             priority
-            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-10' : 'h-12')}
+            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-12' : 'h-14')}
           />
         </Link>
 
@@ -187,7 +195,7 @@ export function Header() {
             crowding the Enquire button on the right. Centered, the same
             slack splits evenly on both sides instead.
 
-            `gap-6`/`text-[14px]` at `lg`, stepping up to `gap-10`/`text-[16px]`
+            `gap-6`/`text-[15px]` at `lg`, stepping up to `gap-10`/`text-[17px]`
             only at `xl` (1280px): the six links at full size need roughly
             1090px of room — logo, Enquire button and Container padding
             included — which is more than the 1024px viewport that first
@@ -218,7 +226,7 @@ export function Header() {
                       // px-2 -mx-2: room for the open-state tint below without
                       // nudging where each link actually sits in the row — the
                       // negative margin cancels the padding back out spacing-wise.
-                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[14px] xl:text-[16px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
+                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[15px] xl:text-[17px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
                       active
                         ? 'text-brand-600 border-brand-600'
                         : 'text-brand-800 border-transparent hover:text-brand-600',
@@ -360,7 +368,7 @@ export function Header() {
               </ButtonLink>
               <a
                 href={site.phone.href}
-                className="font-mono text-[13px] text-ink-500 hover:text-brand-800"
+                className="font-mono text-[14px] text-ink-500 hover:text-brand-800"
               >
                 Call {site.phone.display}
               </a>
@@ -393,7 +401,7 @@ function MobileNavItem({
           onClick={onNavigate}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'flex-1 py-3.5 text-[15px] no-underline',
+            'flex-1 py-3.5 text-[16px] no-underline',
             active ? 'font-semibold text-brand-600' : 'text-brand-800',
           )}
         >
@@ -439,7 +447,7 @@ function MobileNavItem({
               <Link
                 href={child.href}
                 onClick={onNavigate}
-                className="block px-3 py-2.5 rounded text-[14.5px] text-white/90 no-underline hover:bg-white/10 hover:text-white"
+                className="block px-3 py-2.5 rounded text-[15.5px] text-white/90 no-underline hover:bg-white/10 hover:text-white"
               >
                 {child.label}
               </Link>
@@ -503,7 +511,7 @@ function NavMegaMenu({
                 onMouseEnter={() => handleEnter(item)}
                 onFocus={() => handleEnter(item)}
                 onClick={onClose}
-                className="block px-3 py-2 rounded-[10px] text-[15.5px] font-medium text-ink-900 no-underline transition-colors hover:bg-brand-600 hover:text-white focus-visible:bg-brand-600 focus-visible:text-white focus-visible:outline-none"
+                className="block px-3 py-2 rounded-[10px] text-[16.5px] font-medium text-ink-900 no-underline transition-colors hover:bg-brand-600 hover:text-white focus-visible:bg-brand-600 focus-visible:text-white focus-visible:outline-none"
               >
                 {item.label}
               </Link>
@@ -514,7 +522,7 @@ function NavMegaMenu({
             <Link
               href={viewAllHref}
               onClick={onClose}
-              className="block px-3 py-2 text-[13px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+              className="block px-3 py-2 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
             >
               {viewAllLabel} →
             </Link>

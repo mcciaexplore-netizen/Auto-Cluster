@@ -57,7 +57,7 @@ export function Figure({
         />
       </div>
       {caption && (
-        <figcaption className="text-[13px] leading-snug text-ink-500">{caption}</figcaption>
+        <figcaption className="text-[14px] leading-snug text-ink-500">{caption}</figcaption>
       )}
     </figure>
   )

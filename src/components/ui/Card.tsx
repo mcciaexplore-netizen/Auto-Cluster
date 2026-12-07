@@ -121,7 +121,7 @@ export function ServiceCard({
       )}
 
       {eyebrow && (
-        <span className="self-start inline-flex items-center font-mono text-[10px] tracking-[0.12em] uppercase text-brand-600 bg-brand-50 border border-brand-600/20 rounded-full px-2.5 py-1">
+        <span className="self-start inline-flex items-center font-mono text-[11px] tracking-[0.12em] uppercase text-brand-600 bg-brand-50 border border-brand-600/20 rounded-full px-2.5 py-1">
           {eyebrow}
         </span>
       )}
@@ -130,15 +130,15 @@ export function ServiceCard({
           always visible with no ellipsis truncation, while keeping divider
           alignment consistent across cards. */}
       <div className="flex items-start justify-between gap-3 min-h-[3.25rem]">
-        <h3 className="text-[19px] leading-snug">{title}</h3>
+        <h3 className="text-[20px] leading-snug">{title}</h3>
         {badge && (
-          <span className="font-mono text-[10.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-1.5 py-1 whitespace-nowrap shrink-0">
+          <span className="font-mono text-[11.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-1.5 py-1 whitespace-nowrap shrink-0">
             {badge}
           </span>
         )}
       </div>
 
-      <p className="text-[14px] leading-relaxed text-ink-500 m-0 min-h-[4.25rem]">
+      <p className="text-[15px] leading-relaxed text-ink-500 m-0 min-h-[4.25rem]">
         {description}
       </p>
 
@@ -146,10 +146,10 @@ export function ServiceCard({
         <dl className="mt-auto flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 m-0">
           {data.map((d) => (
             <div key={d.label} className="flex flex-col gap-0.5">
-              <dt className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400">
+              <dt className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400">
                 {d.label}
               </dt>
-              <dd className="font-display font-semibold text-[17px] text-ink-900 tabular-nums m-0">
+              <dd className="font-display font-semibold text-[18px] text-ink-900 tabular-nums m-0">
                 {d.value}
               </dd>
             </div>
@@ -159,7 +159,7 @@ export function ServiceCard({
 
       <span
         className={cn(
-          'pt-2 text-[14.5px] font-semibold text-brand-800 group-hover:underline underline-offset-4',
+          'pt-2 text-[15.5px] font-semibold text-brand-800 group-hover:underline underline-offset-4',
           (!data || data.length === 0) && 'mt-auto',
         )}
       >
@@ -181,8 +181,8 @@ export function EmptyState({
 }) {
   return (
     <div className="bg-paper-2/60 border border-dashed border-rule-strong rounded-md p-6 flex flex-col gap-3">
-      <h3 className="text-solid text-ink-500 text-[19px] m-0">{title}</h3>
-      <p className="text-[14px] text-ink-500 m-0">{body}</p>
+      <h3 className="text-solid text-ink-500 text-[20px] m-0">{title}</h3>
+      <p className="text-[15px] text-ink-500 m-0">{body}</p>
       {action}
     </div>
   )

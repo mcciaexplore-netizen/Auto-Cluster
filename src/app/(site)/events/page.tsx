@@ -50,7 +50,7 @@ export default function EventsPage() {
                       className="block w-full h-auto aspect-[3/2] object-cover border-b border-rule"
                     />
                   )}
-                  <span className="flex items-center flex-1 min-h-11 px-4 py-3 text-[14.5px] text-ink-900 group-hover:text-brand-600">
+                  <span className="flex items-center flex-1 min-h-11 px-4 py-3 text-[15.5px] text-ink-900 group-hover:text-brand-600">
                     {t}
                   </span>
                 </a>

@@ -551,7 +551,7 @@ export function HallBookingForm({
               {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
 
               {!dateStepValid && (datesChosen || pricingMode === 'hourly') && (
-                <p className="text-[13.5px] text-ink-500">
+                <p className="text-[14.5px] text-ink-500">
                   {!isBookable
                     ? 'These dates are fully booked.'
                     : pricingMode === 'hourly'
@@ -576,7 +576,7 @@ export function HallBookingForm({
               <button
                 type="button"
                 onClick={() => setStep('dates')}
-                className="self-start text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+                className="self-start text-[14.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
               >
                 ← Back to dates
               </button>
@@ -606,7 +606,7 @@ export function HallBookingForm({
                 errors={fieldErrors}
               />
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[13px] shadow-[var(--shadow-card)]">
+              <label className="flex items-start gap-2.5 rounded-lg border border-rule bg-white p-4 text-[14px] shadow-[var(--shadow-card)]">
                 <input
                   type="checkbox"
                   checked={guidelinesAgreed}
@@ -629,7 +629,7 @@ export function HallBookingForm({
               </label>
 
               {error && (
-                <p role="alert" className="rounded-md border border-error/30 bg-error/10 px-3 py-2 text-error text-[13.5px]">
+                <p role="alert" className="rounded-md border border-error/30 bg-error/10 px-3 py-2 text-error text-[14.5px]">
                   {error}
                 </p>
               )}

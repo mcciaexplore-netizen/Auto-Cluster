@@ -62,18 +62,18 @@ export function BookingSummarySidebar({
   return (
     <div className="rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10.5px] tracking-[0.12em] uppercase text-brand-600">Booking summary</span>
+        <span className="font-mono text-[11.5px] tracking-[0.12em] uppercase text-brand-600">Booking summary</span>
         {bookingType && <BookingStatusBadge status={bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
       </div>
 
-      <dl className="mt-4 flex flex-col gap-2.5 text-[13.5px] m-0">
+      <dl className="mt-4 flex flex-col gap-2.5 text-[14.5px] m-0">
         <Row label="Venue" value={venueName} />
         {hallConfigLabel && <Row label="Configuration" value={hallConfigLabel} />}
         {bookingType && <Row label="Booking type" value={bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />}
         {hasDates ? (
           isExhibition ? (
             <>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-400">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-400">
                 Exhibition Reservation Schedule
               </span>
               <Row label="Exhibition start" value={eventStartDate} />
@@ -110,8 +110,8 @@ export function BookingSummarySidebar({
 
       {showDailySchedule && (
         <div className="mt-4 border-t border-rule pt-4">
-          <span className="text-[12px] font-semibold text-ink-700">Daily schedule</span>
-          <ul className="mt-1.5 flex flex-col gap-1 list-none m-0 p-0 text-[12.5px] text-ink-700">
+          <span className="text-[13px] font-semibold text-ink-700">Daily schedule</span>
+          <ul className="mt-1.5 flex flex-col gap-1 list-none m-0 p-0 text-[13.5px] text-ink-700">
             {dailySchedule!.map((d) => (
               <li key={d.date} className="flex items-center justify-between">
                 <span>{d.date}</span>
@@ -125,9 +125,9 @@ export function BookingSummarySidebar({
       )}
 
       {totalAmount !== undefined && subtotal !== undefined && gstAmount !== undefined ? (
-        <div className="mt-4 border-t border-rule pt-4 flex flex-col gap-1.5 text-[14px]">
+        <div className="mt-4 border-t border-rule pt-4 flex flex-col gap-1.5 text-[15px]">
           {estimated && (
-            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-400">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-400">
               Estimated, not yet collected
             </span>
           )}
@@ -153,7 +153,7 @@ export function BookingSummarySidebar({
           )}
         </div>
       ) : (
-        <p className="mt-4 border-t border-rule pt-4 text-ink-500 text-[13px]">
+        <p className="mt-4 border-t border-rule pt-4 text-ink-500 text-[14px]">
           Pricing appears once your dates are confirmed as available.
         </p>
       )}

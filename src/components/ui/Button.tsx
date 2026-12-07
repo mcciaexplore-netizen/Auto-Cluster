@@ -45,7 +45,7 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = {
   sm: 'text-sm px-6 py-2.5',
-  md: 'text-[15px] px-8 py-3.5',
+  md: 'text-[16px] px-8 py-3.5',
 }
 
 interface Common {

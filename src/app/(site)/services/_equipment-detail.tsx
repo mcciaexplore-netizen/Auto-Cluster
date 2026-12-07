@@ -45,7 +45,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
             <div className="min-w-0">
               <div className="flex flex-wrap items-start gap-3 mb-2">
                 {item.isAccredited && (
-                  <span className="font-mono text-[10.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-2 py-1">
+                  <span className="font-mono text-[11.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-2 py-1">
                     {site.accreditation.nabl}
                   </span>
                 )}
@@ -54,12 +54,12 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
               <h1 className="text-[clamp(32px,3.4vw,56px)] [overflow-wrap:anywhere]">{item.name}</h1>
 
               {(item.make || item.model) && (
-                <p className="mt-2 font-mono text-[15px] text-ink-500">
+                <p className="mt-2 font-mono text-[16px] text-ink-500">
                   {[item.make, item.model, item.machineType].filter(Boolean).join(' · ')}
                 </p>
               )}
 
-              <p className="mt-3 text-[18px] text-ink-500 max-w-[58ch]">{item.summary}</p>
+              <p className="mt-3 text-[19px] text-ink-500 max-w-[58ch]">{item.summary}</p>
               <div className="mt-6">
                 <h2 className="sr-only">Specification</h2>
                 <SpecTable
@@ -78,12 +78,12 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
           <div className={item.standards.length > 0 ? 'grid gap-10 md:grid-cols-2' : 'grid gap-10'}>
             {item.applications.length > 0 && (
               <div>
-                <h2 className="text-[24px]">Applications</h2>
+                <h2 className="text-[25px]">Applications</h2>
                 <ul className="mt-4 grid gap-4 sm:grid-cols-2 list-none m-0 p-0">
                   {item.applications.map((a) => (
                     <li
                       key={a}
-                      className="min-w-0 border border-rule rounded-md p-4 font-poppins text-[16px] font-medium leading-relaxed text-brand-800"
+                      className="min-w-0 border border-rule rounded-md p-4 font-poppins text-[17px] font-medium leading-relaxed text-brand-800"
                     >
                       {a}
                     </li>
@@ -94,7 +94,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
 
             {item.standards.length > 0 && (
               <div>
-                <h2 className="text-[24px]">Test standards</h2>
+                <h2 className="text-[25px]">Test standards</h2>
                 <div className="mt-4">
                   <StandardList standards={item.standards} />
                 </div>
@@ -105,8 +105,8 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
       )}
 
       <Section tone="accent" compact>
-        <h2 className="text-[26px]">Enquire about the {item.name}</h2>
-        <p className="mt-3 text-[16px] text-ink-700 sm:whitespace-nowrap">
+        <h2 className="text-[27px]">Enquire about the {item.name}</h2>
+        <p className="mt-3 text-[17px] text-ink-700 sm:whitespace-nowrap">
           Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (
             <Link href={rateCardHref} className="text-brand-800">

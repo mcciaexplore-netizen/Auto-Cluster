@@ -151,12 +151,16 @@ export function PageHero({
                 44px, but at 68px it forces a headline into five short lines. */}
             <h1 className="max-w-[20ch]">{title}</h1>
             {eyebrow && (
-              <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-4 max-w-none">
+              <p className="font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-4 max-w-none">
                 {eyebrow}
               </p>
             )}
             {subtitle && (
-              <p className="mt-3 text-[clamp(18px,1.4vw,23px)] leading-relaxed text-ink-700 max-w-[58ch]">
+              // mt-5, not mt-3: at mt-3 the eyebrow and subtitle read as one
+              // run-on block rather than two tiers (a short label, then the
+              // actual description) — the extra few pixels is what separates
+              // them visually.
+              <p className="mt-5 text-[clamp(18px,1.4vw,23px)] leading-relaxed text-ink-700 max-w-[58ch]">
                 {subtitle}
               </p>
             )}
@@ -211,7 +215,7 @@ export function Stat({
     'font-display font-semibold text-[clamp(26px,2vw,34px)] leading-tight tabular-nums text-brand-800'
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-ink-400">
+      <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-ink-400">
         {label}
       </span>
       {count ? (
@@ -219,7 +223,7 @@ export function Stat({
       ) : (
         <span className={valueClass}>{value}</span>
       )}
-      {note && <span className="text-[13.5px] text-ink-500">{note}</span>}
+      {note && <span className="text-[14.5px] text-ink-500">{note}</span>}
     </div>
   )
 }

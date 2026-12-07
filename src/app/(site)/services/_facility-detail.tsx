@@ -54,6 +54,15 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
             )}
             {machines.length > 0 && (
               <ButtonLink href={`/services?category=${facility.category}`} variant="secondary">
+                {/* A small grid glyph, so this reads as "browse a filtered list"
+                    rather than as a second call-to-action competing with "Send
+                    an enquiry" right next to it. */}
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0">
+                  <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" />
+                  <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" />
+                  <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" />
+                  <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
+                </svg>
                 {machines.length} machines
               </ButtonLink>
             )}
@@ -87,7 +96,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {photos.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[22px]">Photos</h2>
+          <h2 className="text-[23px]">Photos</h2>
           <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
             {photos.map((photo) => (
               <li key={photo.src}>
@@ -100,7 +109,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.capabilities && facility.capabilities.length > 0 && (
         <Section>
-          <h2 className="text-[22px]">Our {facility.name.toLowerCase()} capabilities</h2>
+          <h2 className="text-[23px]">Our {facility.name.toLowerCase()} capabilities</h2>
           <p className={cn('mt-4 text-ink-700', facility.slug === 'environmental-testing' && 'max-w-none')}>
             Auto Cluster Development and Research Institute Pune is equipped with the
             following chamber types.
@@ -113,7 +122,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
             }
           >
             {facility.capabilities.map((c) => (
-              <li key={c} className="relative pl-6 text-ink-700 text-[15px]">
+              <li key={c} className="relative pl-6 text-ink-700 text-[16px]">
                 <span
                   aria-hidden="true"
                   className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
@@ -146,15 +155,15 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
                 >
                   {m.image && <CardImage image={{ ...m.image, alt: '' }} bleed="-mx-5 -mt-5 rounded-t-md" />}
 
-                  <span className="block mt-1 font-display font-semibold text-[17px] leading-tight text-brand-600">
+                  <span className="block mt-1 font-display font-semibold text-[18px] leading-tight text-brand-600">
                     {m.name}
                   </span>
                   {m.make && (
-                    <span className="block mt-1 font-mono text-[12px] text-ink-400">
+                    <span className="block mt-1 font-mono text-[13px] text-ink-400">
                       {[m.make, m.model].filter(Boolean).join(' · ')}
                     </span>
                   )}
-                  <span className="block mt-2 text-[13.5px] leading-snug text-ink-500">{m.summary}</span>
+                  <span className="block mt-2 text-[14.5px] leading-snug text-ink-500">{m.summary}</span>
                 </Link>
               </li>
             ))}
@@ -167,11 +176,11 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           <div className="grid gap-10 md:grid-cols-2">
             {facility.sections.map((sec) => (
               <div key={sec.title}>
-                <h2 className="text-[20px]">{sec.title}</h2>
-                {sec.subtitle && <p className="mt-2 text-[14.5px] text-ink-600">{sec.subtitle}</p>}
+                <h2 className="text-[21px]">{sec.title}</h2>
+                {sec.subtitle && <p className="mt-2 text-[15.5px] text-ink-600">{sec.subtitle}</p>}
                 <ul className="mt-4 flex flex-col gap-2 list-none m-0 p-0">
                   {sec.items.map((item) => (
-                    <li key={item} className="relative pl-6 text-ink-700 text-[15px]">
+                    <li key={item} className="relative pl-6 text-ink-700 text-[16px]">
                       <span
                         aria-hidden="true"
                         className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
@@ -205,13 +214,13 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         <Section>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2>Standards we test to</h2>
-            <p className="text-[13.5px] text-ink-500 m-0 max-w-none">
+            <p className="text-[14.5px] text-ink-500 m-0 max-w-none">
               {standards.length} {standards.length === 1 ? 'standard' : 'standards'} on record
               {facility.isAccredited && (
                 <>
                   {' '}
                   ·{' '}
-                  <span className="font-mono text-[12px] text-brand-700">
+                  <span className="font-mono text-[13px] text-brand-700">
                     {site.accreditation.nabl} ({site.accreditation.nablCertificate})
                   </span>
                 </>
@@ -234,10 +243,10 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.industries.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[22px]">Industries we serve</h2>
+          <h2 className="text-[23px]">Industries we serve</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0'}>
             {facility.industries.map((i) => (
-              <li key={i} className="relative pl-6 text-ink-700 text-[15px]">
+              <li key={i} className="relative pl-6 text-ink-700 text-[16px]">
                 <span
                   aria-hidden="true"
                   className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
@@ -251,10 +260,10 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.projects && facility.projects.length > 0 && (
         <Section>
-          <h2 className="text-[22px]">Special projects undertaken</h2>
+          <h2 className="text-[23px]">Special projects undertaken</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 flex flex-col gap-3 list-none m-0 p-0'}>
             {facility.projects.map((p) => (
-              <li key={p} className="relative pl-6 text-ink-700 text-[15px] max-w-[66ch]">
+              <li key={p} className="relative pl-6 text-ink-700 text-[16px] max-w-[66ch]">
                 <span
                   aria-hidden="true"
                   className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
@@ -268,14 +277,14 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.team && facility.team.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[22px]">Meet the team</h2>
+          <h2 className="text-[23px]">Meet the team</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0">
             {facility.team.map((name) => {
               const title = facilityTeamTitles[name]
               return (
                 <li key={name} className="border-b border-rule pb-3">
-                  <span className="block text-[15px] font-semibold text-ink-900">{name}</span>
-                  <span className="block font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400 mt-1">
+                  <span className="block text-[16px] font-semibold text-ink-900">{name}</span>
+                  <span className="block font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mt-1">
                     {title ?? 'Designation pending'}
                   </span>
                 </li>
@@ -292,7 +301,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       )}
 
       <Section tone="accent">
-        <h2 className="text-[24px]">Talk to the {facility.name} team</h2>
+        <h2 className="text-[25px]">Talk to the {facility.name} team</h2>
         <p className="mt-3 text-ink-700">
           Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (

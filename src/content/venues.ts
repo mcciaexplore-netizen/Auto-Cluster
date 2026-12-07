@@ -38,6 +38,7 @@ export const expoTypes = [
   'Education Expo',
   'Property Expo',
   'Jewellery Expo',
+  'Defence Expo',
 ] as const
 
 export type ExpoType = (typeof expoTypes)[number]

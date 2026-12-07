@@ -1,0 +1,48 @@
+/* Two independently-animated marquee rows. Plain CSS, not JS: the whole
+   effect is a transform animation plus a :hover pause, which needs no state
+   — keeping TestimonialSlider a server component instead of 'use client'. */
+
+.rowViewport {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  padding-block: 0.25rem;
+  animation: marquee 70s linear infinite;
+}
+
+/* Row 1 reads "left to right": the base keyframe below moves content
+   leftward (0% -> -50%), so row 1 runs it in reverse instead of writing a
+   second, mirrored keyframe. */
+.trackReverse {
+  animation-direction: reverse;
+}
+
+.rowViewport:hover .track {
+  animation-play-state: paused;
+}
+
+/* The two halves of `.track` are the same 15 cards twice over (see the
+   component) — animating exactly one half's width (-50%) is what makes the
+   loop seamless: by the time the first copy has scrolled fully out of view,
+   the second copy is sitting exactly where the first one started. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

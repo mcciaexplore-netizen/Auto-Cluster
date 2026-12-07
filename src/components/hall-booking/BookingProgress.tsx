@@ -22,7 +22,7 @@ export function BookingProgress({ current }: { current: 1 | 2 | 3 }) {
             <span className="flex items-center gap-2">
               <span
                 className={cn(
-                  'flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold',
+                  'flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-[13px] font-semibold',
                   done
                     ? 'bg-brand-600 text-white'
                     : active
@@ -34,7 +34,7 @@ export function BookingProgress({ current }: { current: 1 | 2 | 3 }) {
               </span>
               <span
                 className={cn(
-                  'text-[13px] font-semibold',
+                  'text-[14px] font-semibold',
                   active ? 'text-ink-900' : done ? 'text-ink-700' : 'text-ink-400',
                 )}
               >

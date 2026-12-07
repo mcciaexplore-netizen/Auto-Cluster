@@ -20,7 +20,7 @@ export function BuildNote({
     return (
       <div className="bg-flag-warn-bg border-b border-flag-warn-edge">
         <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)] py-4">
-          <p className="text-[13.5px] text-flag-warn-fg m-0 max-w-none">
+          <p className="text-[14.5px] text-flag-warn-fg m-0 max-w-none">
             <strong className="font-semibold">Content pending.</strong> {children}
             {question && ` See CONTENT_QUESTIONS.md ${question}.`}
           </p>
@@ -30,7 +30,7 @@ export function BuildNote({
   }
 
   return (
-    <p className="mt-5 text-[13.5px] text-flag-warn-fg border-l-2 border-flag-warn-edge pl-3">
+    <p className="mt-5 text-[14.5px] text-flag-warn-fg border-l-2 border-flag-warn-edge pl-3">
       {children}
       {question && ` See CONTENT_QUESTIONS.md ${question}.`}
     </p>
