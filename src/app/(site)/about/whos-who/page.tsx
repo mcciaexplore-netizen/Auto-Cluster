@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { PageHero, Section, Stat } from '@/components/ui/Section'
 import { branches, leadership, managingDirector } from '@/content/orgChart'
-import { boardPhotos } from '@/content/images'
 import { site } from '@/content/site'
 import { PeopleDirectory, type PeopleCategory } from '@/components/people/PeopleDirectory'
 
@@ -78,13 +77,6 @@ const peopleCount = new Set(
   ),
 ).size
 
-// Only the Managing Director has a confirmed portrait on file (see
-// `boardPhotos` in content/images.ts) — everyone else gets an initials
-// avatar until ACDRI supplies more.
-const photos = {
-  [managingDirector.name]: boardPhotos['shrikrishna-gadgil']!,
-}
-
 export default function WhosWhoPage() {
   return (
     <>
@@ -101,7 +93,7 @@ export default function WhosWhoPage() {
       </PageHero>
 
       <Section tone="white">
-        <PeopleDirectory categories={categories} photos={photos} />
+        <PeopleDirectory categories={categories} />
       </Section>
     </>
   )

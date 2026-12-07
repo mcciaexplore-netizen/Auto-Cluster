@@ -102,10 +102,25 @@ function PersonRow({ person, dept }: { person: OrgPerson; dept?: string }) {
   )
 }
 
-/** A department head or senior-leadership card — larger, and set apart with a tinted ground so it reads as the anchor of the group below it. */
-function AnchorCard({ person, size = 'md', photo }: { person: OrgPerson; size?: 'md' | 'lg'; photo?: ImageRef }) {
+/** A department head or senior-leadership card — larger, and set apart with a tinted ground so it reads as the anchor of the group below it. `center` is for a lone head card spanning the full row width, where a left-pinned avatar+name block would otherwise sit oddly far from the card's center. */
+function AnchorCard({
+  person,
+  size = 'md',
+  photo,
+  center,
+}: {
+  person: OrgPerson
+  size?: 'md' | 'lg'
+  photo?: ImageRef
+  center?: boolean
+}) {
   return (
-    <div className="group flex h-full flex-col items-start gap-3 rounded-lg border border-rule bg-paper-2 p-5 focus-within:ring-2 focus-within:ring-brand-400 sm:flex-row sm:items-center">
+    <div
+      className={cn(
+        'group flex h-full flex-col items-start gap-3 rounded-lg border border-rule bg-paper-2 p-5 focus-within:ring-2 focus-within:ring-brand-400 sm:flex-row sm:items-center',
+        center && 'sm:justify-center',
+      )}
+    >
       <Avatar name={person.name} photo={photo} size={size === 'lg' ? 'lg' : 'md'} />
       <div className="min-w-0">
         <PersonName person={person} size={size === 'lg' ? 'lg' : 'md'} />
@@ -208,10 +223,14 @@ export function PeopleDirectory({
             </div>
 
             {category.heads && category.heads.length > 0 && (
-              <ul className="grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+              <ul className={cn('grid gap-5 list-none m-0 p-0', category.heads.length > 1 && 'sm:grid-cols-2')}>
                 {category.heads.map((head) => (
                   <li key={head.name}>
-                    <AnchorCard person={head} photo={photos[head.name]} />
+                    <AnchorCard
+                      person={head}
+                      photo={photos[head.name]}
+                      center={category.heads!.length === 1}
+                    />
                   </li>
                 ))}
               </ul>
