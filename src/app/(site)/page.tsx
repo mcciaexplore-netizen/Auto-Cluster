@@ -27,17 +27,22 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
-      {/* Sized to its own content, not to a viewport-height minimum — a
-          `min-h-[calc(100svh-4.5rem)]` floor used to sit here so a short
-          copy+image pairing wouldn't look like a mere banner, but on any
-          viewport taller than the hero's own content (most laptop/desktop
-          widths, since the copy+video row doesn't scale with viewport
-          height) `justify-between` pushed the promoted-by strip all the
-          way down to fill that floor, leaving a dead gap between them
-          instead of the two reading as one hero band. Flowing normally
-          instead means the strip always sits right under the row above it,
-          at any viewport height. */}
-      <div className={`${styles.home} bg-white`}>
+      {/* A `min-h-[calc(100svh-4.5rem)]` floor used to sit here with
+          `justify-between`, so on any viewport taller than the hero's own
+          content it pushed the promoted-by strip all the way down to fill
+          that floor, leaving a dead gap between the hero row and the strip.
+          That was removed in favour of flowing at natural height — but the
+          Services section below then started bleeding into view on first
+          load on most laptop/desktop screens, which is its own problem: the
+          "fold" should be the end of the hero, not partway through it.
+          `justify-center` is the fix for both at once — the floor keeps
+          Services off-screen until the hero is scrolled past, and centering
+          the content within it (instead of `-between`) splits any leftover
+          space evenly above and below the block as a whole, rather than
+          punching it specifically between the hero row and the strip.
+          `6rem`, not the old `4.5rem`: the header's own height changed
+          since that figure was set (now `py-5` plus a `h-14` logo). */}
+      <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6rem)]`}>
         <Container className="w-full py-6 lg:py-8">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
@@ -96,31 +101,15 @@ export default function HomePage() {
                 keeps it going without a pause/replay control, since there's
                 no audio track to miss.
 
-                `w-full h-full` (not `aspect-[1350/1165]` + `lg:w-auto`):
-                the old image was sized *from the text column's height* via
-                its own aspect ratio, which left it narrower than the `1fr`
-                track whenever the row was taller than that ratio demanded.
-                Filling the grid cell on both axes instead means the video
-                always reaches the column's actual width and row height.
-
-                Below `lg` the grid stacks to one column, so this block has
-                no row height to inherit — `h-full` collapsed to a flat
-                `min-h-[320px]` regardless of viewport width, cropping a
-                narrow phone's frame far more than a wide tablet's for the
-                same fixed height. `aspect-video` there scales the box with
-                the column's own width instead, so the crop stays consistent
-                across phone/tablet sizes; `lg:aspect-auto` drops it back to
-                filling the grid row once the two-column layout kicks in. */}
-            <Reveal className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] bg-white rounded-2xl overflow-hidden">
-              {/* `object-cover`, not `object-contain`: the box's own aspect
-                  ratio shifts with viewport width (it tracks the text
-                  column's height, not a fixed ratio), so `object-contain`
-                  left a gap on whichever side happened to be narrower than
-                  the video's fixed 16:9 at that width — sometimes the
-                  sides, sometimes top/bottom. `object-cover` fills the box
-                  at any ratio, so there's never a gap to color in the
-                  first place, at the cost of cropping the video's edges
-                  slightly instead of showing the full frame. */}
+                `aspect-video` on every breakpoint (not `lg:aspect-auto
+                lg:h-full`, which stretched the box to the text column's
+                height): the source file is a fixed 1600x900 (16:9), so
+                sizing the box to the text column's height — a ratio with
+                no relation to the video's own — forced `object-cover` to
+                crop whichever edge didn't fit. Matching the box to the
+                video's real ratio instead means the whole frame always
+                fits with no crop, at any viewport width. */}
+            <Reveal className="relative w-full aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -128,7 +117,7 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-contain"
               />
             </Reveal>
           </div>

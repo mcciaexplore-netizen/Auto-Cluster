@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 // each director's role is exactly as that sheet lists it, including the
 // multi-line designations (e.g. Goel's three roles, Mathai's two).
 //
-// `slug` doubles as the key into `boardPhotos` (content/images.ts) — nine of
-// the ten have a confirmed photo there; Rokade still renders an initials
-// placeholder until ACDRI supplies one, since the live site's only candidate
-// photo for that seat is of the *previous* office-holder, not this director —
+// `slug` doubles as the key into `boardPhotos` (content/images.ts) — all ten
+// now have a confirmed photo there; Rokade's and Goel's were both supplied
+// directly rather than sourced from the live site, whose only candidate
+// photos for those two seats are of each seat's *previous* office-holder —
 // see the note in images.ts.
 const board = [
   {

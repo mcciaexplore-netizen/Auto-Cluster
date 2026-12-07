@@ -417,13 +417,10 @@ export const boardPortraits: Record<string, ImageRef> = {
  * (Suryawanshi, Lonkar, Karandikar), and Mathai's is a spelling fix
  * ("Regi" → "Reji"), not a different person.
  *
- * `sandeep-rokade` is deliberately NOT here. BOD.pdf corrected that board
- * seat from the live site's "S. G. Rajput" — a rotating government/chamber
- * post whose holder changed, not a typo — so the live site's photo for that
- * name is a real photo of the *previous* office-holder, not of Rokade. Using
- * it would put the wrong real person's face under the current director's
- * name. It falls back to the initials placeholder until ACDRI supplies a
- * photo of the actual current holder.
+ * `sandeep-rokade`'s photo was supplied directly, the same way as
+ * `arvind-goel`'s below — not sourced from the live site's "S. G. Rajput"
+ * entry, which is a real photo of the *previous* holder of that rotating
+ * government/chamber seat, not of Rokade.
  *
  * `arvind-goel`'s photo was supplied directly (not sourced from the live
  * site's "Sanjay Kirloskar" entry, which has the same previous-office-holder
@@ -482,6 +479,12 @@ export const boardPhotos: Partial<Record<string, ImageRef>> = {
     src: '/images/about/board/arvind-goel.jpg',
     alt: 'Mr. Arvind Goel',
     width: 640,
+    height: 800,
+  },
+  'sandeep-rokade': {
+    src: '/images/about/board/sandeep-rokade.jpg',
+    alt: 'Mr. Sandeep Rokade',
+    width: 800,
     height: 800,
   },
 }
