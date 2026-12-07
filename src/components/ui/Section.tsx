@@ -160,7 +160,7 @@ export function PageHero({
               // run-on block rather than two tiers (a short label, then the
               // actual description) — the extra few pixels is what separates
               // them visually.
-              <p className="mt-5 text-[clamp(18px,1.4vw,23px)] leading-relaxed text-ink-700 max-w-[58ch]">
+              <p className="mt-5 text-[clamp(19px,1.4vw,24px)] leading-relaxed text-ink-700 max-w-[58ch]">
                 {subtitle}
               </p>
             )}
@@ -212,7 +212,7 @@ export function Stat({
   if (!value) return null
   // One appearance now. The `onDark` variant went with the dark grounds.
   const valueClass =
-    'font-display font-semibold text-[clamp(26px,2vw,34px)] leading-tight tabular-nums text-brand-800'
+    'font-display font-semibold text-[clamp(27px,2vw,35px)] leading-tight tabular-nums text-brand-800'
   return (
     <div className="flex flex-col gap-1.5">
       <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-ink-400">

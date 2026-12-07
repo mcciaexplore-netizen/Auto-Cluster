@@ -51,7 +51,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
                 )}
               </div>
 
-              <h1 className="text-[clamp(32px,3.4vw,56px)] [overflow-wrap:anywhere]">{item.name}</h1>
+              <h1 className="text-[clamp(33px,3.4vw,57px)] [overflow-wrap:anywhere]">{item.name}</h1>
 
               {(item.make || item.model) && (
                 <p className="mt-2 font-mono text-[16px] text-ink-500">

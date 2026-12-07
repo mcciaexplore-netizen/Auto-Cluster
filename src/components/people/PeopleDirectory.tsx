@@ -202,18 +202,18 @@ export function PeopleDirectory({
         category.featured ? (
           <div key={category.id} className="flex flex-col gap-6">
             <h2 className="font-mono text-[14px] uppercase tracking-[0.1em] text-ink-400">{category.label}</h2>
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)]">
-              {category.groups[0]?.members[0] && (
-                <AnchorCard person={category.groups[0].members[0]} size="lg" photo={photos[category.groups[0].members[0].name]} />
-              )}
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
-                {category.groups[0]?.members.slice(1).map((person) => (
-                  <li key={person.name}>
-                    <AnchorCard person={person} photo={photos[person.name]} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* One uniform grid, the MD included at the same AnchorCard size
+                as everyone else — the MD used to get its own wide 1.3fr
+                column (size="lg") next to a separate, narrower 2fr grid for
+                the rest, so that card came out noticeably bigger than the
+                other three instead of reading as one even row. */}
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
+              {category.groups[0]?.members.map((person) => (
+                <li key={person.name}>
+                  <AnchorCard person={person} photo={photos[person.name]} />
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
           <div key={category.id} className="flex flex-col gap-6 border-t border-rule pt-10">
@@ -225,7 +225,14 @@ export function PeopleDirectory({
             {category.heads && category.heads.length > 0 && (
               <ul className={cn('grid gap-5 list-none m-0 p-0', category.heads.length > 1 && 'sm:grid-cols-2')}>
                 {category.heads.map((head) => (
-                  <li key={head.name}>
+                  // A lone head's card used to stay full-width (the grid has
+                  // nothing to split it against) with just its *content*
+                  // centred inside that width — a wide, short bar with a
+                  // name floating in the middle of a lot of empty card
+                  // background on both sides. mx-auto + max-w-xl shrinks the
+                  // card itself too, so it reads as one compact card sitting
+                  // in the centre of the row instead.
+                  <li key={head.name} className={category.heads!.length === 1 ? 'mx-auto w-full max-w-xl' : undefined}>
                     <AnchorCard
                       person={head}
                       photo={photos[head.name]}
