@@ -202,9 +202,9 @@
     background: var(--color-paper);
     color: var(--color-ink-900);
     font-family: var(--font-body);
-    /* 17 -> 18 -> 20. The page is now full-bleed to 1920px; 17px running
+    /* 17 -> 18 -> 20 -> 21. The page is now full-bleed to 1920px; 17px running
        text against a 70px headline read as undersized at that measure. */
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -305,14 +305,14 @@
   }
 
   h1 {
-    font-size: clamp(38px, 5.1vw, 76px);
+    font-size: clamp(39px, 5.1vw, 77px);
     line-height: 1.04;
     letter-spacing: -0.028em;
     font-weight: 700;
   }
 
   h2 {
-    font-size: clamp(29px, 2.9vw, 47px);
+    font-size: clamp(30px, 2.9vw, 48px);
     line-height: 1.12;
     letter-spacing: -0.02em;
     font-weight: 700;
@@ -328,14 +328,14 @@
   }
 
   h3 {
-    font-size: clamp(22px, 1.7vw, 29px);
+    font-size: clamp(23px, 1.7vw, 30px);
     line-height: 1.24;
     letter-spacing: -0.012em;
     font-weight: 600;
   }
 
   h4 {
-    font-size: clamp(21px, 1.3vw, 23px);
+    font-size: clamp(22px, 1.3vw, 24px);
     line-height: 1.3;
     font-weight: 600;
   }
@@ -383,7 +383,7 @@
   /* The monospace label. Used wherever a label is a label — spec rows,
      eyebrows, table headers, section rails. */
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;

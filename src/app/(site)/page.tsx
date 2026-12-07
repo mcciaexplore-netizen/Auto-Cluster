@@ -39,9 +39,13 @@ export default function HomePage() {
           the content within it (instead of `-between`) splits any leftover
           space evenly above and below the block as a whole, rather than
           punching it specifically between the hero row and the strip.
-          `6rem`, not the old `4.5rem`: the header's own height changed
-          since that figure was set (now `py-5` plus a `h-14` logo). */}
-      <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6rem)]`}>
+          `6.25rem`, not the old `4.5rem`: the header's own height changed
+          since that figure was set (now `py-5` plus a `h-14` logo = 6rem
+          exactly) — the extra quarter-rem on top of that exact figure is
+          slack for sub-pixel rendering/scrollbar-width variance across
+          browsers, so a sliver of Services can't still peek through on
+          some screens even when the maths above is otherwise exact. */}
+      <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6.25rem)]`}>
         <Container className="w-full py-6 lg:py-8">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
@@ -70,7 +74,7 @@ export default function HomePage() {
                   wrapped it across 4-5 short lines instead of 2-3, pushing
                   the CTA below the fold. Below `lg` the column is full width
                   again, so the base clamp is kept there. */}
-              <h1 className="max-w-[22ch] lg:text-[clamp(34px,3.0vw,60px)]">
+              <h1 className="max-w-[22ch] lg:text-[clamp(35px,3.0vw,61px)]">
                 Engineering Innovation. Enabling Excellence.
               </h1>
 
@@ -78,7 +82,7 @@ export default function HomePage() {
                 Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
-              <p className="mt-3 text-[clamp(16px,1.2vw,19px)] leading-relaxed text-ink-700 max-w-[48ch]">
+              <p className="mt-3 text-[clamp(17px,1.2vw,20px)] leading-relaxed text-ink-700 max-w-[48ch]">
                 Auto Cluster Development &amp; Research Institute (ACDRI) is a comprehensive
                 industrial support centre empowering industries, MSMEs, OEMs, Startups and
                 professionals through advanced engineering infrastructure and technology-driven
@@ -312,7 +316,7 @@ export default function HomePage() {
       <Section tone="accent" compact>
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
-            <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
+            <h2 className="text-[calc(clamp(30px,2.9vw,48px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
             <p className="mt-4 text-[19.5px] text-ink-700">
               Your Challenges. Our Expertise. Shared Success. Connect with Auto Cluster today
               to turn your engineering requirements into practical solutions.

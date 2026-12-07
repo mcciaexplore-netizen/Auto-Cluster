@@ -18,12 +18,18 @@ export const guidelinesDocument = {
 }
 
 /**
- * All twelve expo categories.
+ * Thirteen expo categories.
  *
  * The current booking form offers four of these. Plasto, Renewable Energy,
- * Rubber Die & Mould, Consumer, Dental, Education, Property and Jewellery are
- * advertised on the Exhibition Centre page but cannot be selected when
- * booking — the single most costly conversion defect on the site.
+ * Rubber Die & Mould, Consumer, Dental, Education, Property, Jewellery and
+ * Defence are advertised on the Exhibition Centre page but cannot be
+ * selected when booking — the single most costly conversion defect on the
+ * site.
+ *
+ * Defence Expo: `defence.png` already sat in
+ * `public/images/venues/expo/`, correctly named and sized (410x275) exactly
+ * like the other twelve, but this list didn't include it — almost
+ * certainly dropped from the original reconciliation by oversight.
  */
 export const expoTypes = [
   'Engineering Expo',
