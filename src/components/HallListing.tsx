@@ -227,7 +227,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
                 fill
                 sizes="(min-width: 1024px) 360px, 100vw"
                 className={cn(
-                  'object-cover transition-transform duration-500 ease-out',
+                  'object-contain transition-transform duration-500 ease-out',
                   'group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100',
                 )}
               />
