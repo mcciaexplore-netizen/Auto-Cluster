@@ -111,8 +111,18 @@ export default function HomePage() {
                 no relation to the video's own — forced `object-cover` to
                 crop whichever edge didn't fit. Matching the box to the
                 video's real ratio instead means the whole frame always
-                fits with no crop, at any viewport width. */}
-            <Reveal className="relative w-full aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
+                fits with no crop, at any viewport width.
+
+                `lg:max-w-[600px]`: with `--page-max: none` this column has
+                no outer cap, so on a wide desktop screen the video (still
+                full column width below that) grew tall enough — combined
+                with the recent site-wide +1px type bump — to push the
+                "Promoted by" row's bottom past the viewport-height floor
+                below, slicing its caption text off at the fold. Capping the
+                video's own width keeps its height in check regardless of
+                screen width, which is what actually drives the hero band's
+                total height short enough to fit one screen again. */}
+            <Reveal className="relative w-full lg:max-w-[600px] aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
