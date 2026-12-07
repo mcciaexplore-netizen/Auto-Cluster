@@ -19,13 +19,13 @@ export function RateCardSearch({ groups }: { groups: FilterGroup<RateLine>[] }) 
       />
 
       {query.trim() !== '' && filtered.length === 0 ? (
-        <p className="text-[14px] text-ink-500">No matches for &ldquo;{query}&rdquo;.</p>
+        <p className="text-[15px] text-ink-500">No matches for &ldquo;{query}&rdquo;.</p>
       ) : (
         filtered.map(({ group, items }) => (
           <section key={group.key} id={group.key}>
-            <h3 className="text-[20px]">{group.title}</h3>
+            <h3 className="text-[21px]">{group.title}</h3>
             <div className="mt-4 overflow-x-auto border border-rule rounded-md bg-white">
-              <table className="w-full text-[13.5px] border-collapse">
+              <table className="w-full text-[14.5px] border-collapse">
                 <thead>
                   <tr className="border-b border-rule text-left">
                     <th className="px-4 py-2.5 font-semibold">Machine / process</th>
@@ -94,7 +94,7 @@ export function SearchBox({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete="off"
-        className="w-full min-h-12 pl-10 pr-4 py-2.5 bg-white rounded-lg border border-rule shadow-[var(--shadow-card)] text-[14.5px] text-ink-900 placeholder:text-ink-400 transition-all duration-150 hover:border-rule-strong focus:border-brand-600 focus:shadow-[var(--shadow-hover)] focus:outline-none"
+        className="w-full min-h-12 pl-10 pr-4 py-2.5 bg-white rounded-lg border border-rule shadow-[var(--shadow-card)] text-[15.5px] text-ink-900 placeholder:text-ink-400 transition-all duration-150 hover:border-rule-strong focus:border-brand-600 focus:shadow-[var(--shadow-hover)] focus:outline-none"
       />
     </div>
   )

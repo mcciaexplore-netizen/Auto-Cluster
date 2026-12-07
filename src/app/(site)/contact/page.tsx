@@ -97,7 +97,7 @@ export default async function ContactPage({
         <div className="mt-5 grid gap-8 items-start md:grid-cols-3">
           <div>
             <h3 className="text-solid label mb-3">Postal address</h3>
-            <address className="not-italic text-[16px] leading-relaxed text-ink-900">
+            <address className="not-italic text-[17px] leading-relaxed text-ink-900">
               {address.organisation}
               <br />
               {address.lines.join(', ')}
@@ -113,7 +113,7 @@ export default async function ContactPage({
               <h3 className="text-solid label mb-2">Phone</h3>
               <a
                 href={site.phone.href}
-                className="text-[16px] text-brand-800 no-underline hover:underline"
+                className="text-[17px] text-brand-800 no-underline hover:underline"
               >
                 {site.phone.display}
               </a>
@@ -123,13 +123,13 @@ export default async function ContactPage({
               <div className="flex flex-col gap-1.5">
                 <a
                   href={`mailto:${site.email.marketing}`}
-                  className="text-[16px] text-brand-800 no-underline hover:underline"
+                  className="text-[17px] text-brand-800 no-underline hover:underline"
                 >
                   {site.email.marketing}
                 </a>
                 <a
                   href={`mailto:${site.email.customerSupport}`}
-                  className="text-[16px] text-brand-800 no-underline hover:underline"
+                  className="text-[17px] text-brand-800 no-underline hover:underline"
                 >
                   {site.email.customerSupport}
                 </a>
@@ -152,7 +152,7 @@ export default async function ContactPage({
               href={address.mapsShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block text-[16px] text-brand-800 no-underline hover:underline"
+              className="mt-2 inline-block text-[17px] text-brand-800 no-underline hover:underline"
             >
               Open in Google Maps ↗
             </a>
@@ -161,7 +161,7 @@ export default async function ContactPage({
       </Section>
 
       <Section tone="white">
-        <h2 className="text-[22px]">Who handles what</h2>
+        <h2 className="text-[23px]">Who handles what</h2>
         {/* flex-wrap, not tile-grid: 7 departments don't divide evenly into
             tile-grid's fixed column count, which left the trailing row's
             empty tracks as a wide blank gap. grow fills a short row; centre
@@ -174,14 +174,14 @@ export default async function ContactPage({
                 key={d}
                 className="grow basis-[13rem] max-w-[17rem] border border-rule rounded-md bg-white p-4"
               >
-                <span className="block font-display font-semibold text-[15px] text-brand-600">
+                <span className="block font-display font-semibold text-[16px] text-brand-600">
                   {departmentLabels[d]}
                 </span>
-                <span className="block mt-2 text-[13.5px] text-ink-900">{contact.name}</span>
+                <span className="block mt-2 text-[14.5px] text-ink-900">{contact.name}</span>
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="block mt-0.5 text-[13px] text-brand-800 no-underline hover:underline"
+                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.email}
                   </a>
@@ -189,7 +189,7 @@ export default async function ContactPage({
                 {contact.phone && (
                   <a
                     href={`tel:+91${contact.phone}`}
-                    className="block mt-0.5 text-[13px] text-brand-800 no-underline hover:underline"
+                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.phone}
                   </a>

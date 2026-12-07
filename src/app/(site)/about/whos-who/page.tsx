@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 function PersonCard({ person }: { person: OrgPerson }) {
   return (
     <div className="h-full flex flex-col items-start text-left border border-rule rounded-md bg-white p-5">
-      <span className="font-display font-semibold text-[20px] leading-snug text-brand-600">
+      <span className="font-display font-semibold text-[21px] leading-snug text-brand-600">
         {person.email ? (
           <a href={`mailto:${person.email}`} className="no-underline hover:underline underline-offset-2">
             {person.name}
@@ -25,7 +25,7 @@ function PersonCard({ person }: { person: OrgPerson }) {
           person.name
         )}
       </span>
-      <span className="mt-1 text-[16px] leading-snug text-ink-500">{person.title}</span>
+      <span className="mt-1 text-[17px] leading-snug text-ink-500">{person.title}</span>
     </div>
   )
 }
@@ -38,7 +38,7 @@ function PersonCard({ person }: { person: OrgPerson }) {
 function PersonRow({ person }: { person: OrgPerson }) {
   return (
     <div className="h-full flex flex-col items-start text-left border border-rule rounded-md bg-white p-4">
-      <span className="font-display font-semibold text-[17px] leading-snug text-brand-600">
+      <span className="font-display font-semibold text-[18px] leading-snug text-brand-600">
         {person.email ? (
           <a href={`mailto:${person.email}`} className="no-underline hover:underline underline-offset-2">
             {person.name}
@@ -47,7 +47,7 @@ function PersonRow({ person }: { person: OrgPerson }) {
           person.name
         )}
       </span>
-      <span className="mt-0.5 text-[15px] leading-snug text-ink-500">{person.title}</span>
+      <span className="mt-0.5 text-[16px] leading-snug text-ink-500">{person.title}</span>
     </div>
   )
 }
@@ -62,7 +62,7 @@ export default function WhosWhoPage() {
       />
 
       <Section tone="white">
-        <h2 className="font-mono text-[13px] uppercase tracking-[0.1em] text-ink-400">Leadership</h2>
+        <h2 className="font-mono text-[14px] uppercase tracking-[0.1em] text-ink-400">Leadership</h2>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
           <li>
             <PersonCard person={managingDirector} />
@@ -77,7 +77,7 @@ export default function WhosWhoPage() {
 
       {branches.map((branch) => (
         <Section key={branch.branch} tone="white" className="border-t border-rule">
-          <h2 className="font-display font-semibold text-[24px] text-ink-900">{branch.branch}</h2>
+          <h2 className="font-display font-semibold text-[25px] text-ink-900">{branch.branch}</h2>
 
           {branch.heads && branch.heads.length > 0 && (
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
@@ -92,7 +92,7 @@ export default function WhosWhoPage() {
           <div className="mt-8 flex flex-col gap-8">
             {branch.teams.map((team) => (
               <div key={team.dept}>
-                <h3 className="font-mono text-[13px] uppercase tracking-[0.08em] text-ink-400">{team.dept}</h3>
+                <h3 className="font-mono text-[14px] uppercase tracking-[0.08em] text-ink-400">{team.dept}</h3>
                 <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
                   {team.members.map((member) => (
                     <li key={member.name}>

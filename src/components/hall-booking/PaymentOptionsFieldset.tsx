@@ -43,7 +43,7 @@ export function PaymentOptionsFieldset({
 }) {
   return (
     <fieldset className="flex flex-col gap-3 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-      <legend className="text-[14px] font-semibold px-1">How do you want to pay?</legend>
+      <legend className="text-[15px] font-semibold px-1">How do you want to pay?</legend>
 
       <div className="grid gap-2.5 sm:grid-cols-3">
         {availableChoices.map((choice) => (
@@ -59,8 +59,8 @@ export function PaymentOptionsFieldset({
                 : 'bg-white border-rule text-ink-900 hover:border-brand-600',
             )}
           >
-            <span className="text-[13.5px] font-semibold">{CHOICE_LABEL[choice]}</span>
-            <span className={cn('text-[11.5px] leading-snug', paymentChoice === choice ? 'text-white/85' : 'text-ink-500')}>
+            <span className="text-[14.5px] font-semibold">{CHOICE_LABEL[choice]}</span>
+            <span className={cn('text-[12.5px] leading-snug', paymentChoice === choice ? 'text-white/85' : 'text-ink-500')}>
               {CHOICE_DESCRIPTION[choice]}
             </span>
           </button>
@@ -68,14 +68,14 @@ export function PaymentOptionsFieldset({
       </div>
 
       {isPencilledByOther && (
-        <p className="text-[12.5px] text-ink-500">
+        <p className="text-[13.5px] text-ink-500">
           These dates are tentatively held by another customer, only full payment is available; it takes over
           the hold.
         </p>
       )}
 
       {paymentChoice === 'part' && totalAmount !== undefined && minDeposit !== undefined && (
-        <label className="flex flex-col gap-1 text-[13px]">
+        <label className="flex flex-col gap-1 text-[14px]">
           Deposit amount (minimum {formatRupees(minDeposit)}, {Math.round(PENCIL_MIN_DEPOSIT_PCT * 100)}%)
           <input
             type="number"
@@ -89,7 +89,7 @@ export function PaymentOptionsFieldset({
       )}
 
       {paymentChoice !== 'full' && (
-        <p className="text-[12.5px] text-warning bg-warning/10 border border-warning/30 rounded px-3 py-2">
+        <p className="text-[13.5px] text-warning bg-warning/10 border border-warning/30 rounded px-3 py-2">
           This is a tentative booking, not a confirmed reservation. If someone else pays in full before you
           complete payment, your booking will be released and your advance refunded.
         </p>

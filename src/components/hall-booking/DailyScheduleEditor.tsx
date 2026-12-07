@@ -7,7 +7,7 @@ export interface DaySchedule {
 }
 
 const timeInputClass =
-  'border border-rule rounded-md px-2.5 py-1.5 text-[13px] focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
+  'border border-rule rounded-md px-2.5 py-1.5 text-[14px] focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
 
 /**
  * Descriptive-only daily schedule for a multi-day, day-priced booking (the
@@ -54,13 +54,13 @@ export function DailyScheduleEditor({
 
   return (
     <div className="rounded-lg border border-rule bg-white p-4">
-      <span className="text-[13px] font-semibold text-ink-900">Daily schedule</span>
-      <p className="mt-1 text-[12px] text-ink-500">
+      <span className="text-[14px] font-semibold text-ink-900">Daily schedule</span>
+      <p className="mt-1 text-[13px] text-ink-500">
         Applies to every day by default. Edit a specific day if its hours differ.
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-[12px] text-ink-700">
+        <label className="flex flex-col gap-1 text-[13px] text-ink-700">
           Start (all days)
           <input
             type="time"
@@ -69,7 +69,7 @@ export function DailyScheduleEditor({
             className={timeInputClass}
           />
         </label>
-        <label className="flex flex-col gap-1 text-[12px] text-ink-700">
+        <label className="flex flex-col gap-1 text-[13px] text-ink-700">
           End (all days)
           <input
             type="time"
@@ -86,7 +86,7 @@ export function DailyScheduleEditor({
           const isEditing = editingDate === day.date
           return (
             <li key={day.date} className="flex flex-col gap-1">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
                 <span className="font-medium text-ink-900">{day.date}</span>
                 {isEditing ? (
                   <div className="flex items-center gap-2">
@@ -106,7 +106,7 @@ export function DailyScheduleEditor({
                     <button
                       type="button"
                       onClick={() => setEditingDate(null)}
-                      className="text-[12px] text-brand-800 underline underline-offset-2"
+                      className="text-[13px] text-brand-800 underline underline-offset-2"
                     >
                       Done
                     </button>
@@ -120,11 +120,11 @@ export function DailyScheduleEditor({
                     <span className="tabular-nums">
                       {day.startTime} to {day.endTime}
                     </span>
-                    <span className="text-[12px] underline underline-offset-2">Edit</span>
+                    <span className="text-[13px] underline underline-offset-2">Edit</span>
                   </button>
                 )}
               </div>
-              {invalid && <span className="text-[11.5px] text-error">End time must be after start time.</span>}
+              {invalid && <span className="text-[12.5px] text-error">End time must be after start time.</span>}
             </li>
           )
         })}

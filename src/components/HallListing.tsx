@@ -55,7 +55,7 @@ export function HallListing({ items }: { items: HallListingItem[] }) {
               onClick={() => setRoomType(t)}
               aria-pressed={active}
               className={cn(
-                'font-mono text-[12px] tracking-[0.08em] uppercase px-5 py-2.5 rounded-full',
+                'font-mono text-[13px] tracking-[0.08em] uppercase px-5 py-2.5 rounded-full',
                 'transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out',
                 'active:translate-y-px motion-reduce:active:translate-y-0',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
@@ -221,14 +221,14 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
             />
           ) : (
             <div className="h-full flex items-center justify-center">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-400">
+              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink-400">
                 Photo pending
               </span>
             </div>
           )}
           {/* Faint foot-of-image wash so the category label stays legible over any photo, without darkening the photo itself. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" />
-          <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.1em] uppercase bg-white/95 text-brand-600 border border-white/60 rounded-full px-3 py-1.5 shadow-sm">
+          <span className="absolute top-3 left-3 font-mono text-[11px] tracking-[0.1em] uppercase bg-white/95 text-brand-600 border border-white/60 rounded-full px-3 py-1.5 shadow-sm">
             {venue.roomType}
           </span>
         </div>
@@ -236,15 +236,15 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
         <div className="p-6 sm:p-7 lg:p-8 flex flex-col gap-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h3 className="text-[22px] m-0">{venue.name}</h3>
-              <p className="mt-1.5 text-[14.5px] text-ink-500 m-0 max-w-[52ch]">{venue.summary}</p>
+              <h3 className="text-[23px] m-0">{venue.name}</h3>
+              <p className="mt-1.5 text-[15.5px] text-ink-500 m-0 max-w-[52ch]">{venue.summary}</p>
             </div>
             {headline && (
               <div className="shrink-0 text-right rounded-md bg-paper-2 border border-rule px-4 py-2.5">
-                <span className="block font-display font-semibold text-[26px] text-brand-800 tabular-nums leading-none">
+                <span className="block font-display font-semibold text-[27px] text-brand-800 tabular-nums leading-none">
                   {headline.value}
                 </span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-ink-400 mt-1">
+                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-400 mt-1">
                   {headline.label}
                 </span>
               </div>
@@ -256,7 +256,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
               {facilities.map((f) => (
                 <li
                   key={f.label}
-                  className="flex items-center gap-2.5 text-[13.5px] text-ink-600"
+                  className="flex items-center gap-2.5 text-[14.5px] text-ink-600"
                 >
                   <FacilityIcon label={f.label} className="size-[18px] shrink-0 text-brand-600" />
                   <span className="min-w-0">{f.value ? `${f.label}: ${f.value}` : f.label}</span>
@@ -268,10 +268,10 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
           {rates.length > 0 && (
             <div className="border-t border-rule pt-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3.5">
-                <h4 className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-700">
+                <h4 className="m-0 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-700">
                   Pricing
                 </h4>
-                <span className="text-[12px] text-ink-500">GST additional</span>
+                <span className="text-[13px] text-ink-500">GST additional</span>
               </div>
               <div
                 className={cn(
@@ -283,13 +283,13 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
                 {rates.map((line) => (
                   <div key={line.facility} className="rounded-md border border-rule bg-paper-2 p-4">
                     {rates.length > 1 && (
-                      <span className="block text-[14px] font-semibold text-ink-900 mb-2">
+                      <span className="block text-[15px] font-semibold text-ink-900 mb-2">
                         {line.facility}
                       </span>
                     )}
                     <ul className="flex flex-col gap-1.5 list-none m-0 p-0">
                       {line.tiers.map((t) => (
-                        <li key={t.label} className="flex items-baseline justify-between gap-4 text-[13.5px]">
+                        <li key={t.label} className="flex items-baseline justify-between gap-4 text-[14.5px]">
                           <span className="min-w-0 text-ink-600">{t.label}</span>
                           <span className="shrink-0 font-semibold tabular-nums text-brand-700">{formatRupees(t.rate)}</span>
                         </li>
@@ -302,7 +302,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
           )}
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-rule">
-            <div className="flex flex-col xs:flex-row xs:items-center gap-x-4 gap-y-1 text-[13px] text-ink-500">
+            <div className="flex flex-col xs:flex-row xs:items-center gap-x-4 gap-y-1 text-[14px] text-ink-500">
               <a href={site.phone.href} className="text-brand-800 underline underline-offset-2 hover:text-brand-600">
                 {site.phone.display}
               </a>

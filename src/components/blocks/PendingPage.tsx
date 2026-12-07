@@ -39,7 +39,7 @@ export function PendingPage({
       {children}
 
       <Section>
-        <h2 className="text-[22px]">In the meantime</h2>
+        <h2 className="text-[23px]">In the meantime</h2>
         <p className="mt-4 text-ink-700">
           Call us on{' '}
           <a href={site.phone.href} className="text-brand-800">
@@ -71,13 +71,13 @@ export function PendingList({
 }) {
   return (
     <Section tone="white">
-      <h2 className="text-[22px]">{heading}</h2>
+      <h2 className="text-[23px]">{heading}</h2>
       <ul className="mt-5 card-grid gap-3 list-none m-0 p-0">
         {items.map((i) => (
           <li key={i.href}>
             <Link
               href={i.href}
-              className="flex items-center min-h-11 px-4 bg-white border border-rule rounded-md text-[14.5px] text-ink-900 no-underline transition-colors duration-150 hover:border-brand-600 hover:text-brand-600"
+              className="flex items-center min-h-11 px-4 bg-white border border-rule rounded-md text-[15.5px] text-ink-900 no-underline transition-colors duration-150 hover:border-brand-600 hover:text-brand-600"
             >
               {i.label}
             </Link>

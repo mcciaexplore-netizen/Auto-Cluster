@@ -9,7 +9,6 @@ import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
-import { CountUp } from '@/components/motion/CountUp'
 import styles from './home.module.css'
 
 /**
@@ -17,8 +16,8 @@ import styles from './home.module.css'
  *
  * The hero answers "what is this place" in one line and routes three
  * different visitors in one glance. The credential strip carries only figures
- * ACDRI can evidence — the current site's five animated counters all render
- * `1 +` and stay off the page until real numbers arrive (CQ-57).
+ * ACDRI can evidence — all six are now real, ACDRI-supplied counts (CQ-57
+ * resolved; it used to document these as `1 +` placeholders).
  */
 
 export default function HomePage() {
@@ -75,7 +74,7 @@ export default function HomePage() {
                 Engineering Innovation. Enabling Excellence.
               </h1>
 
-              <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
+              <p className="font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
                 Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
@@ -127,7 +126,7 @@ export default function HomePage() {
             rather than a separate section below it, so it shows right
             under the hero row instead of trailing after a gap. */}
         <Container className="w-full pt-8 pb-10 lg:pt-10 lg:pb-14">
-          <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
+          <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
             Promoted &amp; supported by
           </p>
           <Reveal
@@ -152,7 +151,7 @@ export default function HomePage() {
                     className="h-16.5 w-auto max-w-full shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <hr className="w-full shrink-0 border-rule" />
-                  <span className="my-auto text-[14.5px] font-bold leading-snug text-ink-700 text-balance">
+                  <span className="my-auto text-[15.5px] font-bold leading-snug text-ink-700 text-balance">
                     {p.caption}
                   </span>
                 </a>
@@ -177,7 +176,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/services"
-            className="shrink-0 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+            className="shrink-0 text-[15px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
           >
             View all services →
           </Link>
@@ -222,15 +221,18 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
-          <Reveal stagger className="grid gap-8 grid-cols-2 md:grid-cols-3">
+          {/* 3 columns, matching `credentials`' own order (content/site.ts):
+              that array is arranged specifically for this layout — each
+              column holds one metric's two years stacked (Customers above
+              Customers, Projects above Projects), Training and Years
+              sharing the third — rather than row-major over the figures as
+              ACDRI supplied them, which split each FY pair diagonally
+              across the row break instead of stacking it. */}
+          <Reveal stagger className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {credentials.map((c) => (
-              <Stat
-                key={c.key}
-                label={c.key}
-                value={c.value}
-                note={c.note}
-                count={c.countUp}
-              />
+              <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+              </div>
             ))}
           </Reveal>
         </Container>
@@ -271,34 +273,12 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Impact & Product Development Journey                              */}
+      {/* Product Development Journey                                       */}
       {/* ---------------------------------------------------------------- */}
-      <Section tone="white">
-        <div className="max-w-[66ch]">
-          <span className="label">Our Impact &amp; Achievements</span>
-          <h2 className="mt-2">Creating Measurable Impact. Strengthening Industry.</h2>
-        </div>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
-          {[
-            { value: '5,000+', label: 'Industries & MSMEs Served', desc: 'Businesses supported through our facilities and services' },
-            { value: '600+', label: 'Projects Completed', desc: 'Engineering, testing and development projects' },
-            { value: '1,476+', label: 'Training Participants', desc: 'Individuals trained and skilled' },
-            { value: '18+', label: 'Years of Excellence', desc: 'Supporting industrial development' },
-          ].map((stat) => (
-            <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
-              <CountUp
-                value={stat.value}
-                className="font-display font-semibold text-[32px] leading-none text-brand-600 tabular-nums block"
-              />
-              <span className="block mt-2 font-display font-semibold text-[16px] text-ink-900">
-                {stat.label}
-              </span>
-              <p className="mt-1.5 text-[13.5px] text-ink-600 m-0">{stat.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
+      {/* The "Our Impact & Achievements" stat block that used to open this
+          section moved to /about/achievements — it's the same subject as
+          that page's own name, and duplicating it on the homepage too just
+          meant the same four numbers appeared twice on the site. */}
       <Section>
         <div className="max-w-[66ch]">
           <span className="label">A Complete Product Development Journey</span>
@@ -314,13 +294,13 @@ export default function HomePage() {
             { title: 'Incubation & Skill Development', desc: 'Training, incubation, knowledge sharing and industry collaboration.' },
           ].map((step, idx) => (
             <li key={step.title} className="border border-rule rounded-md bg-white p-5">
-              <span className="font-mono text-[12px] text-brand-600 block">
+              <span className="font-mono text-[13px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="block mt-1 font-display font-semibold text-[16px] text-ink-900">
+              <span className="block mt-1 font-display font-semibold text-[17px] text-ink-900">
                 {step.title}
               </span>
-              <p className="mt-2 text-[14px] text-ink-600 m-0">{step.desc}</p>
+              <p className="mt-2 text-[15px] text-ink-600 m-0">{step.desc}</p>
             </li>
           ))}
         </ol>
@@ -333,7 +313,7 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
             <h2 className="text-[calc(clamp(29px,2.9vw,47px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
-            <p className="mt-4 text-[18.5px] text-ink-700">
+            <p className="mt-4 text-[19.5px] text-ink-700">
               Your Challenges. Our Expertise. Shared Success. Connect with Auto Cluster today
               to turn your engineering requirements into practical solutions.
             </p>

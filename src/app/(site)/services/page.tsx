@@ -52,7 +52,7 @@ export default async function ServicesPage({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2>All services</h2>
-            <p className="mt-2 text-[14.5px] text-ink-500 m-0">
+            <p className="mt-2 text-[15.5px] text-ink-500 m-0">
               {facilities.length} core services and {equipment.length} machines
             </p>
           </div>
@@ -164,30 +164,30 @@ export default async function ServicesPage({
                   )}
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400">
+                    <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400">
                       {categories.find((c) => c.id === item.category)?.label}
                     </span>
                     {item.isAccredited && (
-                      <span className="font-mono text-[10px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-1.5 py-0.5 shrink-0">
+                      <span className="font-mono text-[11px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-1.5 py-0.5 shrink-0">
                         NABL
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-[19px] leading-tight">{item.name}</h3>
+                  <h3 className="text-[20px] leading-tight">{item.name}</h3>
 
                   {(item.make || item.model) && (
-                    <p className="font-mono text-[12.5px] text-ink-500 m-0">
+                    <p className="font-mono text-[13.5px] text-ink-500 m-0">
                       {[item.make, item.model].filter(Boolean).join(' · ')}
                     </p>
                   )}
 
-                  <p className="text-[14px] leading-snug text-ink-500 m-0">{item.summary}</p>
+                  <p className="text-[15px] leading-snug text-ink-500 m-0">{item.summary}</p>
 
                   {item.standards.length > 0 && <StandardList standards={item.standards.slice(0, 3)} />}
 
                   {incomplete && (
-                    <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-warning">
+                    <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-warning">
                       Specifications pending
                     </span>
                   )}
@@ -230,7 +230,7 @@ function FilterChip({
       scroll={false}
       aria-current={active ? 'page' : undefined}
       className={
-        'inline-flex items-center min-h-11 px-4 rounded-md border font-mono text-[12px] tracking-[0.06em] uppercase no-underline transition-colors duration-150 ' +
+        'inline-flex items-center min-h-11 px-4 rounded-md border font-mono text-[13px] tracking-[0.06em] uppercase no-underline transition-colors duration-150 ' +
         (active
           ? 'bg-brand-600 text-white border-brand-600'
           : 'bg-white text-ink-700 border-rule hover:border-brand-600 hover:text-brand-600')

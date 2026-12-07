@@ -16,10 +16,10 @@ export default function NotFound() {
     <main className="min-h-[70vh] flex items-center bg-paper-2">
       <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)] py-20">
         <h1 className="max-w-[16ch]">We could not find that page.</h1>
-        <p className="font-poppins text-[13px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-4 max-w-none">
+        <p className="font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-4 max-w-none">
           Error 404
         </p>
-        <p className="mt-3 text-[17px] text-ink-700 max-w-[52ch]">
+        <p className="mt-3 text-[18px] text-ink-700 max-w-[52ch]">
           The link may be out of date, or the page may have moved during our site rebuild.
           Here is where most people are heading.
         </p>
@@ -31,10 +31,10 @@ export default function NotFound() {
                 href={s.href}
                 className="block h-full bg-white border border-rule rounded-md p-5 no-underline transition-colors duration-150 hover:border-rule-strong hover:bg-brand-50"
               >
-                <span className="block font-display font-semibold text-[17px] text-brand-800">
+                <span className="block font-display font-semibold text-[18px] text-brand-800">
                   {s.label}
                 </span>
-                <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
+                <span className="block mt-1 text-[14.5px] leading-snug text-ink-500">
                   {s.note}
                 </span>
               </Link>
@@ -42,7 +42,7 @@ export default function NotFound() {
           ))}
         </ul>
 
-        <p className="mt-10 text-[14.5px] text-ink-700">
+        <p className="mt-10 text-[15.5px] text-ink-700">
           Still stuck? Call{' '}
           <a href={site.phone.href} className="text-brand-800 font-semibold underline underline-offset-4">
             {site.phone.display}

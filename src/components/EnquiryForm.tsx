@@ -239,7 +239,7 @@ export function EnquiryForm({
   if (status === 'success') {
     return (
       <div role="status" className="border border-success rounded-md bg-white p-6 flex flex-col gap-3">
-        <h3 className="text-solid text-success text-[20px] m-0">
+        <h3 className="text-solid text-success text-[21px] m-0">
           {formKind === 'careers' ? 'Application sent' : 'Enquiry sent'}
         </h3>
         {referenceCode && (
@@ -276,7 +276,7 @@ export function EnquiryForm({
     >
       {!lockedServiceId && !categoryPicker && service.kind === 'venue' ? (
         <div className="border border-rule rounded-md bg-white p-6 flex flex-col gap-4">
-          <h3 className="text-[18px] m-0">Venue hire has its own booking flow</h3>
+          <h3 className="text-[19px] m-0">Venue hire has its own booking flow</h3>
           <p className="text-ink-700 m-0">
             Tell us the venue, your dates and the type of event on the booking page: it checks
             availability and starts the request directly.
@@ -288,14 +288,14 @@ export function EnquiryForm({
       ) : (
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           {service.kind === 'training' && (
-            <p className="text-[13.5px] text-ink-500 border border-rule rounded-md bg-paper-2 px-4 py-3 m-0">
+            <p className="text-[14.5px] text-ink-500 border border-rule rounded-md bg-paper-2 px-4 py-3 m-0">
               Training registration isn&rsquo;t a self-serve flow yet: this reaches our training
               coordinator directly.
             </p>
           )}
 
           {formError && (
-            <div role="alert" className="border border-error rounded-md bg-white px-4 py-3 text-[14px] text-error">
+            <div role="alert" className="border border-error rounded-md bg-white px-4 py-3 text-[15px] text-error">
               {formError}
             </div>
           )}
@@ -360,13 +360,13 @@ export function EnquiryForm({
                     className={cn(inputCls(errors.gstin), 'font-mono')}
                   />
                   {gstLookupState === 'loading' && (
-                    <span className="text-[12.5px] text-ink-500">Checking…</span>
+                    <span className="text-[13.5px] text-ink-500">Checking…</span>
                   )}
                   {gstLookupState === 'found' && (
-                    <span className="text-[12.5px] text-success">Found: company details filled in.</span>
+                    <span className="text-[13.5px] text-success">Found: company details filled in.</span>
                   )}
                   {gstLookupState === 'not-found' && (
-                    <span className="text-[12.5px] text-warning">Could not find that GSTIN.</span>
+                    <span className="text-[13.5px] text-warning">Could not find that GSTIN.</span>
                   )}
                 </Field>
                 <Field id="companyType" label="Type of company" error={errors.companyType} hint="Optional">
@@ -412,12 +412,12 @@ export function EnquiryForm({
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
               {PROCESS_OPTIONS[serviceId] && (
                 <div className="sm:col-span-2">
-                  <span className="text-[14px] font-semibold text-ink-900 block mb-2">
+                  <span className="text-[15px] font-semibold text-ink-900 block mb-2">
                     Technology / service required
                   </span>
                   <div className="flex flex-wrap gap-x-5 gap-y-2">
                     {PROCESS_OPTIONS[serviceId].map((option) => (
-                      <label key={option} className="flex items-center gap-2 text-[14px] text-ink-700">
+                      <label key={option} className="flex items-center gap-2 text-[15px] text-ink-700">
                         <input
                           type="checkbox"
                           checked={Boolean(processChecks[option])}
@@ -457,7 +457,7 @@ export function EnquiryForm({
                 <input id="specialRequirement" name="specialRequirement" type="text" className={inputCls(errors.specialRequirement)} />
               </Field>
               {(serviceId === 'prototype-production' || serviceId === 'rapid-prototyping') && (
-                <label htmlFor="cmmReportRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700 sm:col-span-2">
+                <label htmlFor="cmmReportRequired" className="flex items-start gap-3 text-[15.5px] text-ink-700 sm:col-span-2">
                   <input
                     id="cmmReportRequired"
                     name="cmmReportRequired"
@@ -495,19 +495,19 @@ export function EnquiryForm({
               <Field id="batchId" label="Batch / identification no." error={errors.batchId} hint="Optional">
                 <input id="batchId" name="batchId" type="text" className={inputCls(errors.batchId)} />
               </Field>
-              <label htmlFor="nablScope" className="flex items-start gap-3 text-[14.5px] text-ink-700 sm:col-span-2">
+              <label htmlFor="nablScope" className="flex items-start gap-3 text-[15.5px] text-ink-700 sm:col-span-2">
                 <input id="nablScope" name="nablScope" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>This test must be within our NABL ISO/IEC 17025:2017 scope.</span>
               </label>
-              <label htmlFor="sampleReturnable" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+              <label htmlFor="sampleReturnable" className="flex items-start gap-3 text-[15.5px] text-ink-700">
                 <input id="sampleReturnable" name="sampleReturnable" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>Please return the sample after testing.</span>
               </label>
-              <label htmlFor="conformityRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+              <label htmlFor="conformityRequired" className="flex items-start gap-3 text-[15.5px] text-ink-700">
                 <input id="conformityRequired" name="conformityRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>We need a statement of conformity with this report.</span>
               </label>
-              <label htmlFor="preConditioningRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+              <label htmlFor="preConditioningRequired" className="flex items-start gap-3 text-[15.5px] text-ink-700">
                 <input
                   id="preConditioningRequired"
                   name="preConditioningRequired"
@@ -529,7 +529,7 @@ export function EnquiryForm({
                   className={inputCls(errors.conditioningParameters)}
                 />
               </Field>
-              <label htmlFor="witnessRequired" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+              <label htmlFor="witnessRequired" className="flex items-start gap-3 text-[15.5px] text-ink-700">
                 <input id="witnessRequired" name="witnessRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>A third party needs to witness this test.</span>
               </label>
@@ -611,7 +611,7 @@ export function EnquiryForm({
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="consent" className="flex items-start gap-3 text-[14.5px] text-ink-700">
+            <label htmlFor="consent" className="flex items-start gap-3 text-[15.5px] text-ink-700">
               <input id="consent" name="consent" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
               <span>
                 {formKind === 'careers'
@@ -621,7 +621,7 @@ export function EnquiryForm({
               </span>
             </label>
             {errors.consent && (
-              <p className="text-[13px] text-error m-0" id="consent-error">
+              <p className="text-[14px] text-error m-0" id="consent-error">
                 {errors.consent}
               </p>
             )}
@@ -647,10 +647,10 @@ export function EnquiryForm({
         // short and wide instead of tall and narrow. `sticky` still follows
         // the page for whatever height it does end up at.
         <nav aria-label="Choose a service" className="lg:sticky lg:top-24">
-          <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400 mb-3">
+          <p className="font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mb-3">
             Choose a category
           </p>
-          <p className="text-[13.5px] text-ink-500 mb-3 max-w-none">
+          <p className="text-[14.5px] text-ink-500 mb-3 max-w-none">
             Pick the one closest to your enquiry: the fields on the left adjust to match it.
           </p>
           <Reveal
@@ -679,8 +679,8 @@ export function EnquiryForm({
                     </span>
                   )}
                   <span className="flex flex-col min-w-0">
-                    <span className="block text-[14.5px] font-semibold text-ink-900">{s.label}</span>
-                    <span className="block mt-0.5 text-[12.5px] leading-snug text-ink-500">
+                    <span className="block text-[15.5px] font-semibold text-ink-900">{s.label}</span>
+                    <span className="block mt-0.5 text-[13.5px] leading-snug text-ink-500">
                       {s.description}
                     </span>
                   </span>
@@ -696,7 +696,7 @@ export function EnquiryForm({
 
 function inputCls(error?: string) {
   return cn(
-    'w-full min-h-11 px-3.5 py-2.5 bg-white rounded-md border text-[15px] text-ink-900',
+    'w-full min-h-11 px-3.5 py-2.5 bg-white rounded-md border text-[16px] text-ink-900',
     'transition-colors duration-150',
     error ? 'border-error' : 'border-rule-strong hover:border-ink-400',
   )
@@ -721,7 +721,7 @@ function Field({
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-[14px] font-semibold text-ink-900">
+      <label htmlFor={id} className="text-[15px] font-semibold text-ink-900">
         {label}
         {required && <span className="text-error"> *</span>}
       </label>
@@ -729,7 +729,7 @@ function Field({
           line would otherwise push its input down a row while this one's
           stays put, and the two no longer line up across the grid. */}
       <p
-        className="text-[12.5px] text-ink-400 m-0 max-w-none"
+        className="text-[13.5px] text-ink-400 m-0 max-w-none"
         id={hint ? `${id}-hint` : undefined}
         aria-hidden={hint ? undefined : true}
       >
@@ -737,7 +737,7 @@ function Field({
       </p>
       {children}
       {error && (
-        <p className="text-[13px] text-error m-0 max-w-none" id={`${id}-error`} role="alert">
+        <p className="text-[14px] text-error m-0 max-w-none" id={`${id}-error`} role="alert">
           {error}
         </p>
       )}
@@ -768,32 +768,32 @@ function FileField({
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-[14px] font-semibold text-ink-900">
+      <label htmlFor={id} className="text-[15px] font-semibold text-ink-900">
         {label}
         {required && <span className="text-error"> *</span>}
       </label>
-      <p className="text-[12.5px] text-ink-400 m-0 max-w-none" aria-hidden={hint ? undefined : true}>
+      <p className="text-[13.5px] text-ink-400 m-0 max-w-none" aria-hidden={hint ? undefined : true}>
         {hint || ' '}
       </p>
       <input
         id={id}
         type="file"
         onChange={onChange}
-        className="text-[13.5px] file:mr-3 file:min-h-11 file:px-4 file:rounded-md file:border file:border-rule-strong file:bg-white file:text-[13.5px] file:font-semibold file:cursor-pointer"
+        className="text-[14.5px] file:mr-3 file:min-h-11 file:px-4 file:rounded-md file:border file:border-rule-strong file:bg-white file:text-[14.5px] file:font-semibold file:cursor-pointer"
       />
       {upload.status === 'uploading' && (
-        <p className="text-[13px] text-ink-500 m-0">Uploading {upload.name}…</p>
+        <p className="text-[14px] text-ink-500 m-0">Uploading {upload.name}…</p>
       )}
       {upload.status === 'done' && (
-        <p className="text-[13px] text-success m-0">Uploaded: {upload.name}</p>
+        <p className="text-[14px] text-success m-0">Uploaded: {upload.name}</p>
       )}
       {upload.status === 'error' && (
-        <p className="text-[13px] text-error m-0" role="alert">
+        <p className="text-[14px] text-error m-0" role="alert">
           {upload.message}
         </p>
       )}
       {error && upload.status !== 'error' && (
-        <p className="text-[13px] text-error m-0" role="alert">
+        <p className="text-[14px] text-error m-0" role="alert">
           {error}
         </p>
       )}

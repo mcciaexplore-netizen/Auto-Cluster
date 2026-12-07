@@ -3,8 +3,8 @@ import { cn } from '@/lib/cn'
 type GstLookupState = 'idle' | 'loading' | 'found' | 'not-found'
 
 const inputClass =
-  'border border-rule rounded-md px-3 py-2.5 text-[14px] transition-colors focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
-const labelClass = 'flex flex-col gap-1.5 text-[13px] font-medium text-ink-700'
+  'border border-rule rounded-md px-3 py-2.5 text-[15px] transition-colors focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
+const labelClass = 'flex flex-col gap-1.5 text-[14px] font-medium text-ink-700'
 
 /** Red border once a server-side field error exists for this key — cleared the moment the server-returned error map itself clears (on the next submit attempt). */
 function fieldInputClass(error?: string) {
@@ -14,7 +14,7 @@ function fieldInputClass(error?: string) {
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
   return (
-    <span role="alert" className="text-error text-[12.5px]">
+    <span role="alert" className="text-error text-[13.5px]">
       {message}
     </span>
   )
@@ -76,7 +76,7 @@ export function CustomerDetailsFieldsets({
   return (
     <div className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[14px] font-semibold px-1">Billing address</legend>
+        <legend className="text-[15px] font-semibold px-1">Billing address</legend>
         <label className={labelClass}>
           <span>
             GSTIN <span className="font-normal text-ink-400">(optional: fills in company details once valid)</span>
@@ -87,12 +87,12 @@ export function CustomerDetailsFieldsets({
             placeholder="22AAAAA0000A1Z5"
             className={cn(fieldInputClass(errors['company.gstin']), 'font-mono')}
           />
-          {gstLookupState === 'loading' && <span className="text-ink-500 text-[12.5px]">Checking…</span>}
+          {gstLookupState === 'loading' && <span className="text-ink-500 text-[13.5px]">Checking…</span>}
           {gstLookupState === 'found' && (
-            <span className="text-success text-[12.5px]">Found: company details filled in.</span>
+            <span className="text-success text-[13.5px]">Found: company details filled in.</span>
           )}
           {gstLookupState === 'not-found' && (
-            <span className="text-warning text-[12.5px]">Could not find that GSTIN. Fill details in manually.</span>
+            <span className="text-warning text-[13.5px]">Could not find that GSTIN. Fill details in manually.</span>
           )}
           <FieldError message={errors['company.gstin']} />
         </label>
@@ -140,7 +140,7 @@ export function CustomerDetailsFieldsets({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[14px] font-semibold px-1">Contact details</legend>
+        <legend className="text-[15px] font-semibold px-1">Contact details</legend>
         <label className={labelClass}>
           <span>
             Your name <span className="text-error">*</span>
@@ -183,7 +183,7 @@ export function CustomerDetailsFieldsets({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[14px] font-semibold px-1">Event details</legend>
+        <legend className="text-[15px] font-semibold px-1">Event details</legend>
         <label className={labelClass}>
           <span>
             Event name / nature of exhibition <span className="text-error">*</span>

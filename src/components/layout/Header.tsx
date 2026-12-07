@@ -195,7 +195,7 @@ export function Header() {
             crowding the Enquire button on the right. Centered, the same
             slack splits evenly on both sides instead.
 
-            `gap-6`/`text-[14px]` at `lg`, stepping up to `gap-10`/`text-[16px]`
+            `gap-6`/`text-[15px]` at `lg`, stepping up to `gap-10`/`text-[17px]`
             only at `xl` (1280px): the six links at full size need roughly
             1090px of room — logo, Enquire button and Container padding
             included — which is more than the 1024px viewport that first
@@ -226,7 +226,7 @@ export function Header() {
                       // px-2 -mx-2: room for the open-state tint below without
                       // nudging where each link actually sits in the row — the
                       // negative margin cancels the padding back out spacing-wise.
-                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[14px] xl:text-[16px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
+                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[15px] xl:text-[17px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
                       active
                         ? 'text-brand-600 border-brand-600'
                         : 'text-brand-800 border-transparent hover:text-brand-600',
@@ -368,7 +368,7 @@ export function Header() {
               </ButtonLink>
               <a
                 href={site.phone.href}
-                className="font-mono text-[13px] text-ink-500 hover:text-brand-800"
+                className="font-mono text-[14px] text-ink-500 hover:text-brand-800"
               >
                 Call {site.phone.display}
               </a>
@@ -401,7 +401,7 @@ function MobileNavItem({
           onClick={onNavigate}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'flex-1 py-3.5 text-[15px] no-underline',
+            'flex-1 py-3.5 text-[16px] no-underline',
             active ? 'font-semibold text-brand-600' : 'text-brand-800',
           )}
         >
@@ -447,7 +447,7 @@ function MobileNavItem({
               <Link
                 href={child.href}
                 onClick={onNavigate}
-                className="block px-3 py-2.5 rounded text-[14.5px] text-white/90 no-underline hover:bg-white/10 hover:text-white"
+                className="block px-3 py-2.5 rounded text-[15.5px] text-white/90 no-underline hover:bg-white/10 hover:text-white"
               >
                 {child.label}
               </Link>
@@ -511,7 +511,7 @@ function NavMegaMenu({
                 onMouseEnter={() => handleEnter(item)}
                 onFocus={() => handleEnter(item)}
                 onClick={onClose}
-                className="block px-3 py-2 rounded-[10px] text-[15.5px] font-medium text-ink-900 no-underline transition-colors hover:bg-brand-600 hover:text-white focus-visible:bg-brand-600 focus-visible:text-white focus-visible:outline-none"
+                className="block px-3 py-2 rounded-[10px] text-[16.5px] font-medium text-ink-900 no-underline transition-colors hover:bg-brand-600 hover:text-white focus-visible:bg-brand-600 focus-visible:text-white focus-visible:outline-none"
               >
                 {item.label}
               </Link>
@@ -522,7 +522,7 @@ function NavMegaMenu({
             <Link
               href={viewAllHref}
               onClick={onClose}
-              className="block px-3 py-2 text-[13px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+              className="block px-3 py-2 text-[14px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
             >
               {viewAllLabel} →
             </Link>

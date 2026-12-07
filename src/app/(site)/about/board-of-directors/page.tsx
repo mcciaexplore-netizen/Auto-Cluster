@@ -86,17 +86,17 @@ export default function BoardOfDirectorsPage() {
                     />
                   ) : (
                     <span
-                      className="flex h-full w-full items-center justify-center font-display text-[28px] font-semibold text-ink-400"
+                      className="flex h-full w-full items-center justify-center font-display text-[29px] font-semibold text-ink-400"
                       aria-label={`${member.name} (no photo on file)`}
                     >
                       {initials(member.name)}
                     </span>
                   )}
                 </div>
-                <span className="mt-3 block font-display font-semibold text-[15px] leading-snug text-brand-600">
+                <span className="mt-3 block font-display font-semibold text-[16px] leading-snug text-brand-600">
                   {member.name}
                 </span>
-                <span className="mt-1 flex flex-col text-[13px] leading-snug text-ink-500">
+                <span className="mt-1 flex flex-col text-[14px] leading-snug text-ink-500">
                   {member.role.map((line) => (
                     <span key={line}>{line}</span>
                   ))}

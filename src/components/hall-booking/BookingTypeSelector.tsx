@@ -26,10 +26,10 @@ export function BookingTypeSelector({
           value === 'confirmed' ? 'border-brand-600 bg-brand-600/5' : 'border-rule bg-white hover:border-brand-600/50',
         )}
       >
-        <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink-900">
+        <span className="flex items-center gap-2 text-[15.5px] font-semibold text-ink-900">
           <span aria-hidden="true">✓</span> Confirmed Booking
         </span>
-        <span className="text-[12.5px] leading-snug text-ink-500">
+        <span className="text-[13.5px] leading-snug text-ink-500">
           Pay in full now and your event dates are confirmed immediately, no tentative period.
         </span>
       </button>
@@ -43,13 +43,13 @@ export function BookingTypeSelector({
           value === 'pencil' ? 'border-warning bg-warning/5' : 'border-rule bg-white hover:border-warning/50',
         )}
       >
-        <span className="flex items-center gap-2 text-[14.5px] font-semibold text-ink-900">
+        <span className="flex items-center gap-2 text-[15.5px] font-semibold text-ink-900">
           <span aria-hidden="true">🕐</span> Pencil Booking
-          <span className="rounded-full border border-warning/40 bg-warning/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] text-warning">
+          <span className="rounded-full border border-warning/40 bg-warning/15 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.05em] text-warning">
             Tentative
           </span>
         </span>
-        <span className="text-[12.5px] leading-snug text-ink-500">
+        <span className="text-[13.5px] leading-snug text-ink-500">
           Hold these dates while you finalise your plans. No immediate payment required. Not a confirmed
           booking: the hold expires if not converted in time.
         </span>

@@ -51,11 +51,11 @@ export default function RateCardPage() {
       </Section>
 
       <Section tone="white">
-        <h2 className="text-[22px]">Conditions</h2>
+        <h2 className="text-[23px]">Conditions</h2>
         <ol className="mt-5 flex flex-col gap-3 list-none m-0 p-0">
           {rateConditions.map((c, i) => (
-            <li key={c} className="flex gap-4 text-[15px] text-ink-700 max-w-[66ch]">
-              <span className="font-mono text-[12px] text-ink-400 tabular-nums shrink-0 pt-1">
+            <li key={c} className="flex gap-4 text-[16px] text-ink-700 max-w-[66ch]">
+              <span className="font-mono text-[13px] text-ink-400 tabular-nums shrink-0 pt-1">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span>{c}</span>
@@ -65,20 +65,20 @@ export default function RateCardPage() {
       </Section>
 
       <Section>
-        <h2 className="text-[22px]">Hall, auditorium, training hall and meeting room rates</h2>
-        <p className="mt-3 text-[14px] text-ink-500">
+        <h2 className="text-[23px]">Hall, auditorium, training hall and meeting room rates</h2>
+        <p className="mt-3 text-[15px] text-ink-500">
           {`Applicable ${new Date(hallRatesPeriod.from).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} – ${new Date(hallRatesPeriod.to).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. GST additional on all rates below.`}
         </p>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           {hallRates.map((h) => (
             <div key={h.facility} className="border border-rule rounded-md bg-white p-5">
-              <h3 className="text-[16px] font-display font-semibold m-0">{h.facility}</h3>
-              <p className="mt-1 text-[12.5px] text-ink-500">
+              <h3 className="text-[17px] font-display font-semibold m-0">{h.facility}</h3>
+              <p className="mt-1 text-[13.5px] text-ink-500">
                 {[h.area, h.capacity && `Capacity ${h.capacity}`, h.features].filter(Boolean).join(' · ')}
               </p>
               <ul className="mt-3 flex flex-col gap-1.5 list-none m-0 p-0">
                 {h.tiers.map((t) => (
-                  <li key={t.label} className="flex items-baseline justify-between text-[14px]">
+                  <li key={t.label} className="flex items-baseline justify-between text-[15px]">
                     <span className="text-ink-700">{t.label}</span>
                     <span className="font-semibold tabular-nums">{formatRupees(t.rate)}</span>
                   </li>

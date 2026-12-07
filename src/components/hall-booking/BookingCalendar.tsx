@@ -59,8 +59,8 @@ function DateField({ label, value, onClick }: { label: string; value: string; on
       onClick={onClick}
       className="flex flex-col items-start gap-1 rounded-md border border-rule px-3 py-2 text-left hover:border-brand-600"
     >
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-400">{label}</span>
-      <span className={cn('text-[13.5px]', value ? 'font-semibold text-ink-900' : 'text-ink-400')}>
+      <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-ink-400">{label}</span>
+      <span className={cn('text-[14.5px]', value ? 'font-semibold text-ink-900' : 'text-ink-400')}>
         {value || 'Select date'}
       </span>
     </button>
@@ -168,14 +168,14 @@ export function BookingCalendar({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="text-[12.5px] text-brand-800 underline underline-offset-2"
+            className="text-[13.5px] text-brand-800 underline underline-offset-2"
           >
             Change dates
           </button>
         </div>
 
         {hallType === 'exhibition' && rangeCheck && (
-          <p className="mt-3 text-[12.5px] text-ink-500">
+          <p className="mt-3 text-[13.5px] text-ink-500">
             Setup day {rangeCheck.blockedStartDate} and teardown day {rangeCheck.blockedEndDate} are reserved
             automatically.
           </p>
@@ -207,8 +207,8 @@ export function BookingCalendar({
             ←
           </button>
           <div className="text-center">
-            <span className="block font-display text-[16px] font-semibold text-ink-900">{monthLabel}</span>
-            <span className="block text-[12.5px] text-ink-500">
+            <span className="block font-display text-[17px] font-semibold text-ink-900">{monthLabel}</span>
+            <span className="block text-[13.5px] text-ink-500">
               {pricingMode === 'hourly' ? 'Pick a date' : 'Pick a start and end date'}
             </span>
           </div>
@@ -223,7 +223,7 @@ export function BookingCalendar({
         </div>
 
         {loadingDays ? (
-          <p className="mt-6 text-center text-ink-500 text-[13.5px]">Loading availability…</p>
+          <p className="mt-6 text-center text-ink-500 text-[14.5px]">Loading availability…</p>
         ) : (
           <div
             className={
@@ -235,7 +235,7 @@ export function BookingCalendar({
           <div>
             <div className="mx-auto grid max-w-[360px] grid-cols-7 gap-1.5">
               {WEEKDAYS.map((w) => (
-                <span key={w} className="text-center font-mono text-[11px] font-semibold text-ink-400 pb-1">
+                <span key={w} className="text-center font-mono text-[12px] font-semibold text-ink-400 pb-1">
                   {w}
                 </span>
               ))}
@@ -279,7 +279,7 @@ export function BookingCalendar({
                             : undefined
                     }
                     className={cn(
-                      'relative aspect-square text-[15px] font-mono font-semibold rounded-md border transition-all duration-150',
+                      'relative aspect-square text-[16px] font-mono font-semibold rounded-md border transition-all duration-150',
                       isToday && !selected && 'ring-2 ring-brand-400 ring-offset-1',
                       isPrepOrDismantling
                         ? 'bg-warning text-white border-warning shadow-sm'
@@ -300,7 +300,7 @@ export function BookingCalendar({
               })}
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-ink-500">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-500">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block size-2.5 rounded-full bg-success" /> Available
               </span>
@@ -327,7 +327,7 @@ export function BookingCalendar({
           {pricingMode === 'hourly' && date && (
             <div className="flex flex-col gap-4">
               <div>
-                <span className="block text-center text-[13px] font-semibold mb-2 lg:text-left">Choose your price band</span>
+                <span className="block text-center text-[14px] font-semibold mb-2 lg:text-left">Choose your price band</span>
                 <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
                   {hourlyTiers.map((t) => (
                     <button
@@ -335,7 +335,7 @@ export function BookingCalendar({
                       key={t.label}
                       onClick={() => onSelectTier(t.hours)}
                       className={cn(
-                        'text-[13px] rounded-full px-4 py-2 border',
+                        'text-[14px] rounded-full px-4 py-2 border',
                         tierHours === t.hours
                           ? 'bg-brand-600 text-white border-brand-600'
                           : 'bg-white text-ink-900 border-rule hover:border-brand-600',
@@ -345,12 +345,12 @@ export function BookingCalendar({
                     </button>
                   ))}
                 </div>
-                <span className="block mt-1.5 text-center text-[12px] text-ink-500 lg:text-left">Rates above exclude GST.</span>
+                <span className="block mt-1.5 text-center text-[13px] text-ink-500 lg:text-left">Rates above exclude GST.</span>
               </div>
 
               {tierHours !== '' && (
                 <div>
-                  <span className="block text-center text-[13px] font-semibold mb-2 lg:text-left">Choose a time slot</span>
+                  <span className="block text-center text-[14px] font-semibold mb-2 lg:text-left">Choose a time slot</span>
                   <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
                     {startTimeOptions(Number(tierHours)).map((t) => {
                       const end = addHours(t, Number(tierHours))
@@ -361,7 +361,7 @@ export function BookingCalendar({
                           key={t}
                           onClick={() => onSelectStartTime(t)}
                           className={cn(
-                            'text-[13px] font-mono rounded-full px-4 py-2 border transition-colors',
+                            'text-[14px] font-mono rounded-full px-4 py-2 border transition-colors',
                             isSelected
                               ? 'bg-brand-600 text-white border-brand-600'
                               : 'bg-white text-ink-900 border-rule hover:border-brand-600',
@@ -381,7 +381,7 @@ export function BookingCalendar({
 
         {pricingMode === 'day' && rangeStart && (
           <>
-            <div className="mt-4 rounded-md bg-paper-2 px-4 py-3 text-[13.5px] text-ink-700">
+            <div className="mt-4 rounded-md bg-paper-2 px-4 py-3 text-[14.5px] text-ink-700">
               {rangeEnd ? (
                 <span className="font-semibold text-ink-900">
                   {rangeStart} to {rangeEnd}
@@ -411,17 +411,17 @@ export function BookingCalendar({
           </>
         )}
 
-        {checkingRange && datesChosen && <p className="mt-2 text-center text-[12.5px] text-ink-500">Checking…</p>}
+        {checkingRange && datesChosen && <p className="mt-2 text-center text-[13.5px] text-ink-500">Checking…</p>}
         {!checkingRange && rangeCheck?.status === 'booked' && (
           <div className="mt-2 flex flex-col gap-1">
             {rangeCheck.conflicts && rangeCheck.conflicts.length > 0 ? (
               rangeCheck.conflicts.map((c) => (
-                <p key={c.date} className="text-[13px] text-error">
+                <p key={c.date} className="text-[14px] text-error">
                   {CONFLICT_LABEL[c.role]} {c.date} conflicts with an existing booking. Choose different dates.
                 </p>
               ))
             ) : (
-              <p className="text-[13px] text-error">These dates are fully booked.</p>
+              <p className="text-[14px] text-error">These dates are fully booked.</p>
             )}
           </div>
         )}

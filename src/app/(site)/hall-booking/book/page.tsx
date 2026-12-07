@@ -57,7 +57,7 @@ export default async function BookVenuePage({
 
       <Section tone="white">
         <div className={PAGE_WIDTH}>
-          <h2 className="text-[22px]">Halls available</h2>
+          <h2 className="text-[23px]">Halls available</h2>
           <ul className="mt-5 card-grid gap-4 list-none m-0 p-0">
             {venues.map((v) => (
               <li key={v.slug}>
@@ -68,10 +68,10 @@ export default async function BookVenuePage({
                     (v.slug === venue ? 'border-brand-600' : 'border-rule')
                   }
                 >
-                  <span className="block font-display font-semibold text-[16px] text-brand-600">
+                  <span className="block font-display font-semibold text-[17px] text-brand-600">
                     {v.name}
                   </span>
-                  <span className="block mt-1 text-[13.5px] leading-snug text-ink-500">
+                  <span className="block mt-1 text-[14.5px] leading-snug text-ink-500">
                     {v.summary}
                   </span>
                 </Link>
@@ -92,7 +92,7 @@ export default async function BookVenuePage({
               initialHallSlug={venue}
               initialExpoType={expo}
             />
-            <p className="mt-6 text-[13.5px] text-ink-500">
+            <p className="mt-6 text-[14.5px] text-ink-500">
               Negotiating an MSME, MCCIA-member or multi-day rate instead?{' '}
               <Link href={`/contact?department=venue`} className="text-brand-800 underline underline-offset-2">
                 Send an enquiry

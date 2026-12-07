@@ -29,7 +29,7 @@ export function NablScopeSearch({ tests }: { tests: TestMethod[] }) {
       />
 
       {query.trim() !== '' && filtered.length === 0 ? (
-        <p className="text-[14px] text-ink-500">No matches for &ldquo;{query}&rdquo;.</p>
+        <p className="text-[15px] text-ink-500">No matches for &ldquo;{query}&rdquo;.</p>
       ) : !isFiltering ? (
         <div>
           {filtered.map(({ group }) => {
@@ -37,9 +37,9 @@ export function NablScopeSearch({ tests }: { tests: TestMethod[] }) {
             return (
               <details key={group.key} className="group border-b border-rule first:border-t">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-4 min-h-11">
-                  <h3 className="text-solid text-[18px] m-0 text-ink-900 group-open:text-brand-600">
+                  <h3 className="text-solid text-[19px] m-0 text-ink-900 group-open:text-brand-600">
                     {test.name}{' '}
-                    <span className="font-mono text-[12px] font-normal text-ink-400">
+                    <span className="font-mono text-[13px] font-normal text-ink-400">
                       ({test.body.length})
                     </span>
                   </h3>
@@ -52,7 +52,7 @@ export function NablScopeSearch({ tests }: { tests: TestMethod[] }) {
                 </summary>
                 <div className="pb-5 flex flex-col gap-3">
                   {test.body.map((p, i) => (
-                    <p key={i} className="text-[15px] text-ink-700 m-0">
+                    <p key={i} className="text-[16px] text-ink-700 m-0">
                       {p}
                     </p>
                   ))}
@@ -72,15 +72,15 @@ export function NablScopeSearch({ tests }: { tests: TestMethod[] }) {
             const test = byKey.get(group.key)!
             return (
               <div key={group.key} className="border-b border-rule pb-5 last:border-0">
-                <h3 className="text-solid text-[16px] text-brand-600">
+                <h3 className="text-solid text-[17px] text-brand-600">
                   {test.name}{' '}
-                  <span className="font-mono text-[12px] font-normal text-ink-400">
+                  <span className="font-mono text-[13px] font-normal text-ink-400">
                     ({items.length} of {test.body.length})
                   </span>
                 </h3>
                 <div className="mt-3 flex flex-col gap-3">
                   {items.map((p, i) => (
-                    <p key={i} className="text-[15px] text-ink-700 m-0">
+                    <p key={i} className="text-[16px] text-ink-700 m-0">
                       {p}
                     </p>
                   ))}

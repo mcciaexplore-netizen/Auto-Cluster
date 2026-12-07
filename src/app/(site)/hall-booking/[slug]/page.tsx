@@ -64,10 +64,10 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
             <ul className="grid gap-4 sm:grid-cols-2 list-none m-0 p-0">
               {venue.highlights.map((h) => (
                 <li key={h.label} className="border border-rule rounded-md bg-white p-5">
-                  <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-400 block">
+                  <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-400 block">
                     {h.value ? h.label : 'Included'}
                   </span>
-                  <span className="font-display font-semibold text-[18px] text-ink-900 block mt-1.5 tabular-nums">
+                  <span className="font-display font-semibold text-[19px] text-ink-900 block mt-1.5 tabular-nums">
                     {h.value ?? h.label}
                   </span>
                 </li>
@@ -86,7 +86,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
 
       {venue.slug === 'exhibition-centre' && (
         <Section tone="white">
-          <h2 className="text-[22px]">Photo gallery</h2>
+          <h2 className="text-[23px]">Photo gallery</h2>
           <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
             {exhibitionGallery.map((img) => (
               <li key={img.src}>
@@ -98,7 +98,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       )}
 
       <Section tone="accent">
-        <h2 className="text-[24px]">Request a booking</h2>
+        <h2 className="text-[25px]">Request a booking</h2>
         <p className="mt-3 text-ink-700">
           Send us your dates and requirements. We confirm availability and cost by return.
         </p>

@@ -68,7 +68,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
   }
 
   if (paid) {
-    return <p className="text-success text-[13.5px]">Balance paid: this booking is now confirmed.</p>
+    return <p className="text-success text-[14.5px]">Balance paid: this booking is now confirmed.</p>
   }
 
   return (
@@ -77,7 +77,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
       <Button type="button" onClick={handlePay} loading={submitting}>
         Pay {formatRupees(balance)} balance
       </Button>
-      {error && <p className="mt-2 text-error text-[13px]">{error}</p>}
+      {error && <p className="mt-2 text-error text-[14px]">{error}</p>}
     </>
   )
 }

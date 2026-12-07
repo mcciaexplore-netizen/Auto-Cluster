@@ -306,7 +306,7 @@ export function ServicesSearch({
               if (target) selectResult(target)
             }
           }}
-          className="w-full min-h-12 pl-10 pr-10 py-2.5 bg-white rounded-lg border border-rule shadow-[var(--shadow-card)] text-[14.5px] text-ink-900 placeholder:text-ink-400 transition-all duration-150 hover:border-rule-strong focus:border-brand-600 focus:shadow-[var(--shadow-hover)] focus:outline-none"
+          className="w-full min-h-12 pl-10 pr-10 py-2.5 bg-white rounded-lg border border-rule shadow-[var(--shadow-card)] text-[15.5px] text-ink-900 placeholder:text-ink-400 transition-all duration-150 hover:border-rule-strong focus:border-brand-600 focus:shadow-[var(--shadow-hover)] focus:outline-none"
         />
 
         {query !== '' && (
@@ -341,7 +341,7 @@ export function ServicesSearch({
           className="absolute z-20 mt-2 w-full bg-white rounded-lg border border-rule shadow-[var(--shadow-hover)] p-2 max-h-96 overflow-y-auto"
         >
           {flatResults.length === 0 ? (
-            <p className="px-3 py-2.5 text-[14px] text-ink-500 m-0">
+            <p className="px-3 py-2.5 text-[15px] text-ink-500 m-0">
               No matches for &ldquo;{query}&rdquo;.
             </p>
           ) : (
@@ -405,7 +405,7 @@ function SearchResultGroup({
 }) {
   return (
     <div className={cn(divided && 'border-t border-rule pt-2')}>
-      <div className="px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase text-brand-600">
+      <div className="px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-brand-600">
         {title}
       </div>
       <ul className="list-none m-0 p-0">
@@ -426,16 +426,16 @@ function SearchResultGroup({
                   isActive ? 'bg-brand-50 text-brand-900' : 'text-ink-900 hover:bg-paper-2',
                 )}
               >
-                <span className="text-[14px] min-w-0 truncate">
+                <span className="text-[15px] min-w-0 truncate">
                   <HighlightedText text={r.label} tokens={tokens} />
                 </span>
                 <span className="shrink-0 flex items-center gap-2">
                   {r.isAccredited && (
-                    <span className="font-mono text-[9.5px] tracking-[0.06em] uppercase text-brand-600 border border-brand-600/40 rounded-sm px-1.5 py-0.5">
+                    <span className="font-mono text-[10.5px] tracking-[0.06em] uppercase text-brand-600 border border-brand-600/40 rounded-sm px-1.5 py-0.5">
                       NABL
                     </span>
                   )}
-                  <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-400">
+                  <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-400">
                     {r.meta}
                   </span>
                 </span>

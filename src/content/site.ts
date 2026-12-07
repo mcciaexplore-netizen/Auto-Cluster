@@ -241,6 +241,14 @@ export const logo = {
  * single lifetime total: FY 2025-26 is closed (a constant, final count),
  * FY 2026-27 is the current year and still accumulating (shown with a "+").
  */
+// Ordered for a 3-column grid (see page.tsx), not just listed as the figures
+// came in: each column holds one metric's two years stacked (Customers
+// 25-26 above 26-27, Projects 25-26 above 26-27), with the two one-off
+// figures sharing the third column — row 1 reads as "the closed year", row
+// 2 as "this year so far, plus the two lifetime totals". A plain row-major
+// 3-up grid over the original order (Customers, Projects, Customers,
+// Projects, Training, Years) split each FY pair diagonally across the row
+// break instead.
 export const credentials = [
   {
     key: 'Customers Served, FY 2025-26',
@@ -257,6 +265,13 @@ export const credentials = [
     countUp: true,
   },
   {
+    key: 'Training Participants',
+    value: '1476+',
+    note: 'Individuals trained and skilled',
+    source: 'Provided by ACDRI',
+    countUp: true,
+  },
+  {
     key: 'Customers Served, FY 2026-27',
     value: '533+',
     note: 'Industries and MSMEs supported so far this year, still counting',
@@ -267,13 +282,6 @@ export const credentials = [
     key: 'Projects Completed, FY 2026-27',
     value: '1974+',
     note: 'Engineering, testing and development projects so far this year, still counting',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
-  {
-    key: 'Training Participants',
-    value: '1476+',
-    note: 'Individuals trained and skilled',
     source: 'Provided by ACDRI',
     countUp: true,
   },

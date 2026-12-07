@@ -25,9 +25,9 @@ export function SpecTable({
   // cap is what keeps the 38% label column a sane width in absolute terms.
   return (
     <div className={cn('overflow-x-auto max-w-[54rem]', className)}>
-      <table className="w-full border-collapse text-[17px]">
+      <table className="w-full border-collapse text-[18px]">
         {caption && (
-          <caption className="font-mono text-[13px] font-medium tracking-[0.14em] uppercase text-ink-400 caption-top text-left pb-3 border-b-2 border-brand-900">
+          <caption className="font-mono text-[14px] font-medium tracking-[0.14em] uppercase text-ink-400 caption-top text-left pb-3 border-b-2 border-brand-900">
             {caption}
           </caption>
         )}
@@ -36,16 +36,16 @@ export function SpecTable({
             <tr key={spec.label} className="border-b border-rule last:border-b-0">
               <th
                 scope="row"
-                className="font-mono text-[13px] font-medium tracking-[0.1em] uppercase text-ink-400 text-left align-top w-[38%] py-4 pr-4 normal-nums"
+                className="font-mono text-[14px] font-medium tracking-[0.1em] uppercase text-ink-400 text-left align-top w-[38%] py-4 pr-4 normal-nums"
               >
                 {spec.label}
               </th>
               <td className="align-top py-4 tabular-nums text-ink-900">
                 {spec.value ? (
-                  <span className="font-mono text-[17px] leading-relaxed">
+                  <span className="font-mono text-[18px] leading-relaxed">
                     {spec.value}
                     {spec.unit && (
-                      <span className="ml-2 font-sans text-[14.5px] text-ink-500 normal-nums">
+                      <span className="ml-2 font-sans text-[15.5px] text-ink-500 normal-nums">
                         {spec.unit}
                       </span>
                     )}
@@ -63,7 +63,7 @@ export function SpecTable({
 /** ASTM / ISO number, rendered as a scannable chip. */
 export function StandardChip({ children }: { children: string }) {
   return (
-    <code className="inline-block font-mono text-[11.5px] leading-none bg-paper-2 border border-rule rounded px-2 py-1.5 text-ink-700">
+    <code className="inline-block font-mono text-[12.5px] leading-none bg-paper-2 border border-rule rounded px-2 py-1.5 text-ink-700">
       {children}
     </code>
   )
@@ -120,10 +120,10 @@ export function GroupedStandardList({ standards }: { standards: string[] }) {
           className="flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-6 p-4 sm:px-5"
         >
           <div className="sm:w-32 shrink-0 flex items-center gap-2">
-            <span className="font-mono text-[12px] font-semibold tracking-[0.08em] uppercase text-brand-700">
+            <span className="font-mono text-[13px] font-semibold tracking-[0.08em] uppercase text-brand-700">
               {family}
             </span>
-            <span className="font-mono text-[10.5px] text-ink-400 tabular-nums">
+            <span className="font-mono text-[11.5px] text-ink-400 tabular-nums">
               {items.length}
             </span>
           </div>

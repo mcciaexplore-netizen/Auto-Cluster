@@ -35,16 +35,16 @@ export default async function ManageBookingPage({
       <Section tone="white">
         <div className="max-w-[560px] flex flex-col gap-5">
           <div className="border border-rule rounded-md bg-white p-5">
-            <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-brand-600">
+            <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-brand-600">
               {STATUS_LABEL[booking.status] ?? booking.status}
             </span>
-            <p className="mt-2 text-[14px] text-ink-700">
+            <p className="mt-2 text-[15px] text-ink-700">
               {booking.blockedStartDate === booking.blockedEndDate
                 ? booking.blockedStartDate
                 : `${booking.blockedStartDate} to ${booking.blockedEndDate}`}
             </p>
 
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[13.5px]">
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[14.5px]">
               <dt className="text-ink-500">Total amount</dt>
               <dd className="m-0 text-right tabular-nums">{formatRupees(booking.totalAmount)}</dd>
               <dt className="text-ink-500">Paid so far</dt>
@@ -70,21 +70,21 @@ export default async function ManageBookingPage({
             )}
 
             {booking.status === 'released' && (
-              <p className="mt-4 text-[13.5px] text-ink-700">
+              <p className="mt-4 text-[14.5px] text-ink-700">
                 These dates were taken over by another customer's full payment. Any amount you paid has
                 been refunded.
               </p>
             )}
 
             {booking.status === 'expired' && (
-              <p className="mt-4 text-[13.5px] text-ink-700">
+              <p className="mt-4 text-[14.5px] text-ink-700">
                 This hold expired unpaid and the dates were released. Any amount you paid has been
                 refunded.
               </p>
             )}
           </div>
 
-          <p className="text-[13px] text-ink-500">
+          <p className="text-[14px] text-ink-500">
             Questions about this booking? Call +91 20 6633 3700 and quote reference {booking.referenceCode}.
           </p>
         </div>

@@ -264,17 +264,21 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
     width: 2400,
     height: 1600,
   },
-  // No `battery` entry — its card now falls back to facilityPhotos'
-  // battery-cell-testing-lab entry instead (see services/page.tsx and
-  // page.tsx), same mechanism Design Centre and Skill Development use.
+  battery: {
+    src: '/images/facilities/battery-cell-testing-bay.jpg',
+    alt: 'A Diggaj Motors electric three-wheeler and an electric scooter parked in the EV/battery test bay',
+    width: 2400,
+    height: 1600,
+  },
 }
 
 /**
  * The services mega-menu's own imagery — these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id. Battery has no `serviceTiles` entry (see above) and so no
- * mega-menu image, same as Design Centre, Skill Development, Incubation
- * Centre and NABL Scope — all five already render without one in the panel.
+ * category id. Design Centre, Skill Development, Incubation Centre and NABL
+ * Scope have no `serviceTiles` entry and so no mega-menu image — they don't
+ * render in the panel at all (see `servicesMegaItems`'s own filter in
+ * Header.tsx).
  */
 export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
   equipmentCategories
