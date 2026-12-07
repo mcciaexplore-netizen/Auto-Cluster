@@ -206,47 +206,47 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
         'shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-hover)]',
       )}
     >
-      {/* The photo column used to stretch to match the text column's full
-          height (`lg:items-stretch`, with the photo div itself `lg:h-auto`).
-          A venue with a lot of content next to it — Exhibition Centre's
-          three-hall pricing grid — stretches that row tall, and
-          object-cover then crops the still-360px-wide box down to a narrow
-          vertical sliver of a landscape photo (mostly dead floor, barely
-          any of the hall). `lg:self-start` opts the photo out of that
-          stretch so `lg:aspect-[4/3]` can size its height from its own
-          (fixed) width instead — matching the source photos' own roughly
-          4:3–3:2 shape regardless of how tall the text column gets. The
-          divider between the two columns moves to a left border on the
-          text column below, so it still spans that column's own full
-          height even though the photo may now stop short of it. */}
+      {/* `lg:aspect-[4/3]` keeps the photo at its source photos' own
+          roughly 4:3–3:2 shape no matter how tall the text column gets
+          (Exhibition Centre's three-hall pricing grid makes that row much
+          taller than its photo at a fixed width would naturally be) — a
+          fixed-width stretch used to force a much taller crop, cutting a
+          landscape photo down to a narrow vertical sliver. Centering that
+          fixed-ratio box inside a full-height flex frame (rather than
+          anchoring it to the top) turns the leftover height into an even
+          top/bottom mat around the photo instead of one slab of dead space
+          underneath it — the frame's `bg-paper-2` tints that mat so it
+          reads as a deliberate border, not an empty gap. */}
       <div className="grid lg:grid-cols-[360px_1fr]">
-        <div className="relative lg:self-start h-56 sm:h-72 lg:h-auto lg:aspect-[4/3] lg:min-h-[280px] overflow-hidden bg-paper-2 border-b lg:border-b-0 border-rule">
-          {photo ? (
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(min-width: 1024px) 360px, 100vw"
-              className={cn(
-                'object-cover transition-transform duration-500 ease-out',
-                'group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100',
-              )}
-            />
-          ) : (
-            <div className="h-full flex items-center justify-center">
-              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink-400">
-                Photo pending
-              </span>
-            </div>
-          )}
-          {/* Faint foot-of-image wash so the category label stays legible over any photo, without darkening the photo itself. */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" />
-          <span className="absolute top-3 left-3 font-mono text-[11px] tracking-[0.1em] uppercase bg-white/95 text-brand-600 border border-white/60 rounded-full px-3 py-1.5 shadow-sm">
-            {venue.roomType}
-          </span>
+        <div className="relative lg:flex lg:h-full lg:items-center overflow-hidden bg-paper-2 border-b lg:border-b-0 lg:border-r border-rule">
+          <div className="relative h-56 sm:h-72 w-full lg:h-auto lg:aspect-[4/3]">
+            {photo ? (
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 360px, 100vw"
+                className={cn(
+                  'object-cover transition-transform duration-500 ease-out',
+                  'group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100',
+                )}
+              />
+            ) : (
+              <div className="h-full flex items-center justify-center">
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink-400">
+                  Photo pending
+                </span>
+              </div>
+            )}
+            {/* Faint foot-of-image wash so the category label stays legible over any photo, without darkening the photo itself. */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" />
+            <span className="absolute top-3 left-3 font-mono text-[11px] tracking-[0.1em] uppercase bg-white/95 text-brand-600 border border-white/60 rounded-full px-3 py-1.5 shadow-sm">
+              {venue.roomType}
+            </span>
+          </div>
         </div>
 
-        <div className="p-6 sm:p-7 lg:p-8 lg:border-l border-rule flex flex-col gap-6">
+        <div className="p-6 sm:p-7 lg:p-8 flex flex-col gap-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h3 className="text-[23px] m-0">{venue.name}</h3>
