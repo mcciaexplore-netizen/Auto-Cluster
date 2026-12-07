@@ -151,8 +151,8 @@ export function Header() {
           dropdown was open. z-50 here lifts this whole block above it again. */}
       <Container
         className={cn(
-          'relative z-50 flex items-center gap-6 py-3.5 transition-[padding] duration-200',
-          isStuck && 'py-2.5',
+          'relative z-50 flex items-center gap-6 py-5 transition-[padding] duration-200',
+          isStuck && 'py-3.5',
         )}
       >
         <Link href="/" className="shrink-0" aria-label={`${site.name}: home`}>
@@ -160,19 +160,20 @@ export function Header() {
               first thing painted. Hot-linking it from the WordPress install
               put a cross-origin round-trip on that critical path.
 
-              Sized by height, not width (h-12 = 48px) — a shorter, denser
-              bar reads more like a utility nav and less like a hero banner,
-              and leaves more vertical space for page content above the
-              fold. Shrinks one step further (h-10) once `isStuck`, the
-              same "compact on scroll" most sticky bars do, so the saved
-              space isn't only a one-time gain at the top of the page. */}
+              Sized by height, not width (h-14 = 56px) — leaves more vertical
+              space for page content above the fold than a full-width logo
+              would, while still giving the bar enough presence to not read
+              as a cramped utility strip. Shrinks one step (h-12) once
+              `isStuck`, the same "compact on scroll" most sticky bars do,
+              so the saved space isn't only a one-time gain at the top of
+              the page. */}
           <Image
             src={logo.src}
             alt={site.name}
             width={logo.width}
             height={logo.height}
             priority
-            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-10' : 'h-12')}
+            className={cn('w-auto transition-[height] duration-200', isStuck ? 'h-12' : 'h-14')}
           />
         </Link>
 

@@ -156,7 +156,11 @@ export function PageHero({
               </p>
             )}
             {subtitle && (
-              <p className="mt-3 text-[clamp(18px,1.4vw,23px)] leading-relaxed text-ink-700 max-w-[58ch]">
+              // mt-5, not mt-3: at mt-3 the eyebrow and subtitle read as one
+              // run-on block rather than two tiers (a short label, then the
+              // actual description) — the extra few pixels is what separates
+              // them visually.
+              <p className="mt-5 text-[clamp(18px,1.4vw,23px)] leading-relaxed text-ink-700 max-w-[58ch]">
                 {subtitle}
               </p>
             )}
