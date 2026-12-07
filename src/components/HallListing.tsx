@@ -206,8 +206,21 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
         'shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-hover)]',
       )}
     >
-      <div className="grid lg:grid-cols-[360px_1fr] lg:items-stretch">
-        <div className="relative h-56 sm:h-72 lg:h-auto lg:min-h-[280px] overflow-hidden bg-paper-2 border-b lg:border-b-0 lg:border-r border-rule">
+      {/* The photo column used to stretch to match the text column's full
+          height (`lg:items-stretch`, with the photo div itself `lg:h-auto`).
+          A venue with a lot of content next to it — Exhibition Centre's
+          three-hall pricing grid — stretches that row tall, and
+          object-cover then crops the still-360px-wide box down to a narrow
+          vertical sliver of a landscape photo (mostly dead floor, barely
+          any of the hall). `lg:self-start` opts the photo out of that
+          stretch so `lg:aspect-[4/3]` can size its height from its own
+          (fixed) width instead — matching the source photos' own roughly
+          4:3–3:2 shape regardless of how tall the text column gets. The
+          divider between the two columns moves to a left border on the
+          text column below, so it still spans that column's own full
+          height even though the photo may now stop short of it. */}
+      <div className="grid lg:grid-cols-[360px_1fr]">
+        <div className="relative lg:self-start h-56 sm:h-72 lg:h-auto lg:aspect-[4/3] lg:min-h-[280px] overflow-hidden bg-paper-2 border-b lg:border-b-0 border-rule">
           {photo ? (
             <Image
               src={photo.src}
@@ -233,7 +246,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
           </span>
         </div>
 
-        <div className="p-6 sm:p-7 lg:p-8 flex flex-col gap-6">
+        <div className="p-6 sm:p-7 lg:p-8 lg:border-l border-rule flex flex-col gap-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h3 className="text-[23px] m-0">{venue.name}</h3>
