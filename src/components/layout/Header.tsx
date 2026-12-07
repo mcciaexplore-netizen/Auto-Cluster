@@ -142,9 +142,17 @@ export function Header() {
         <div className="fixed inset-0 z-40 bg-ink-900/30" aria-hidden="true" onClick={() => setOpenMenu(null)} />
       )}
 
+      {/* relative z-50: the backdrop above is `fixed inset-0`, which covers the
+          whole viewport — this header's own bar included, not just the page
+          content behind it. Without an explicit z-index here, the nav's links,
+          logo and Enquire button (all z-index:auto) painted *underneath* the
+          backdrop's explicit z-40 the moment a menu opened, even though they
+          sit later in the DOM — auto doesn't out-stack an explicit value. That
+          silently ate every click and hover on the rest of the nav while any
+          dropdown was open. z-50 here lifts this whole block above it again. */}
       <Container
         className={cn(
-          'flex items-center gap-6 py-3.5 transition-[padding] duration-200',
+          'relative z-50 flex items-center gap-6 py-3.5 transition-[padding] duration-200',
           isStuck && 'py-2.5',
         )}
       >
