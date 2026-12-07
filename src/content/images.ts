@@ -104,19 +104,44 @@ export function expoTile(name: string): ImageRef | undefined {
 /* ------------------------------------------------------------------------ */
 
 /**
- * A facility page's hero illustration — opt-in (PageHero's `image` prop).
+ * A facility page's hero photo — opt-in (PageHero's `image` prop).
  *
- * The same isometric machine illustrations used on the equipment mega-menu
- * (src/content/equipment.ts `categories`), keyed by facility slug instead of
- * category id — one asset, two placements, rather than a second render
- * commissioned for the same five machines. Facilities with no equipment
- * category (Design Centre, Skill Development, Incubation Centre, NABL
- * scope) have no isometric figure and fall back to PageHero's single-column
- * layout.
+ * Real shop-floor and laboratory photographs, not the isometric machine
+ * illustrations `equipment.ts`'s `categories` still carry for the mega-menu
+ * card — a hero is the first full-bleed image on the page, at a size where
+ * a stock-looking render reads as placeholder art rather than this specific
+ * facility. PageHero's box is a landscape `aspect-[3/2]` with
+ * `object-contain`, hence the landscape crop on all four. Facilities with
+ * no equipment category (Design Centre, Skill Development, Incubation
+ * Centre, NABL scope) have no photo here yet and fall back to PageHero's
+ * single-column layout.
  */
-export const facilityHeroImages: Partial<Record<string, ImageRef>> = Object.fromEntries(
-  equipmentCategories.map((c) => [c.facility, c.image]),
-)
+export const facilityHeroImages: Partial<Record<string, ImageRef>> = {
+  'prototype-production-facility': {
+    src: '/images/facilities/prototype-production-hero.jpg',
+    alt: 'A Mazak VMC spindle machining an aluminium component, coolant spray visible',
+    width: 2400,
+    height: 1600,
+  },
+  'rapid-prototyping': {
+    src: '/images/home/service-rapid-prototyping.jpg',
+    alt: 'The EOS EOSINT P385 selective laser sintering machine',
+    width: 2400,
+    height: 1600,
+  },
+  'environmental-testing': {
+    src: '/images/home/service-environmental-testing.jpg',
+    alt: 'A row of environmental test chambers along the length of the testing hall',
+    width: 2400,
+    height: 1600,
+  },
+  'rubber-polymer-testing': {
+    src: '/images/home/service-rubber-polymer.jpg',
+    alt: 'The rubber and polymer laboratory, with test frames and benches down both sides of the room',
+    width: 2400,
+    height: 1600,
+  },
+}
 
 /**
  * Facility figures, keyed by facility slug.
@@ -247,11 +272,9 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
 /**
  * The services mega-menu's own imagery — these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id, so the dropdown shows an actual photo of the facility rather
- * than `facilityHeroImages`' isometric illustration. Battery has no
- * `serviceTiles` entry (see above) and so no mega-menu image, same as Design
- * Centre, Skill Development, Incubation Centre and NABL Scope — all five
- * already render without one in the panel.
+ * category id. Battery has no `serviceTiles` entry (see above) and so no
+ * mega-menu image, same as Design Centre, Skill Development, Incubation
+ * Centre and NABL Scope — all five already render without one in the panel.
  */
 export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
   equipmentCategories
