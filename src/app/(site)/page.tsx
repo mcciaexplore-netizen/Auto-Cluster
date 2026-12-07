@@ -46,7 +46,7 @@ export default function HomePage() {
           browsers, so a sliver of Services can't still peek through on
           some screens even when the maths above is otherwise exact. */}
       <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6.25rem)]`}>
-        <Container className="w-full py-6 lg:py-8">
+        <Container className="w-full py-5 lg:py-7">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
               room for both side by side, so it stacks — copy first, image
@@ -129,7 +129,7 @@ export default function HomePage() {
         {/* Promoted by — kept inside the hero band itself (same wrapper)
             rather than a separate section below it, so it shows right
             under the hero row instead of trailing after a gap. */}
-        <Container className="w-full pt-8 pb-10 lg:pt-10 lg:pb-14">
+        <Container className="w-full pt-6 pb-8 lg:pt-8 lg:pb-10">
           <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
             Promoted &amp; supported by
           </p>

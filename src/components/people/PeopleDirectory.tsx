@@ -74,15 +74,19 @@ function ContactReveal({ person }: { person: OrgPerson }) {
 function PersonName({ person, size }: { person: OrgPerson; size: 'sm' | 'md' | 'lg' }) {
   const sizes = { sm: 'text-[15px]', md: 'text-[17px]', lg: 'text-[21px]' }
   const name = stripHonorific(person.name)
+  // font-display, no font-semibold: this read as noticeably heavier/bolder
+  // than the footer's own links, which carry no weight class at all (plain
+  // 400). Same family (font-display and the footer's default body font are
+  // both DM Sans under the hood — see globals.css), now the same weight too.
   return person.email ? (
     <a
       href={`mailto:${person.email}`}
-      className={cn('font-display font-semibold leading-snug text-ink-900 no-underline hover:text-brand-600 hover:underline underline-offset-2', sizes[size])}
+      className={cn('font-display leading-snug text-ink-900 no-underline hover:text-brand-600 hover:underline underline-offset-2', sizes[size])}
     >
       {name}
     </a>
   ) : (
-    <span className={cn('font-display font-semibold leading-snug text-ink-900', sizes[size])}>{name}</span>
+    <span className={cn('font-display leading-snug text-ink-900', sizes[size])}>{name}</span>
   )
 }
 
