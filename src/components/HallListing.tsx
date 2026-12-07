@@ -206,20 +206,9 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
         'shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-hover)]',
       )}
     >
-      {/* `lg:aspect-[4/3]` keeps the photo at its source photos' own
-          roughly 4:3–3:2 shape no matter how tall the text column gets
-          (Exhibition Centre's three-hall pricing grid makes that row much
-          taller than its photo at a fixed width would naturally be) — a
-          fixed-width stretch used to force a much taller crop, cutting a
-          landscape photo down to a narrow vertical sliver. Centering that
-          fixed-ratio box inside a full-height flex frame (rather than
-          anchoring it to the top) turns the leftover height into an even
-          top/bottom mat around the photo instead of one slab of dead space
-          underneath it — the frame's `bg-paper-2` tints that mat so it
-          reads as a deliberate border, not an empty gap. */}
       <div className="grid lg:grid-cols-[360px_1fr]">
-        <div className="relative lg:flex lg:h-full lg:items-center overflow-hidden bg-paper-2 border-b lg:border-b-0 lg:border-r border-rule">
-          <div className="relative h-56 sm:h-72 w-full lg:h-auto lg:aspect-[4/3]">
+        <div className="relative overflow-hidden bg-paper-2 border-b lg:border-b-0 lg:border-r border-rule">
+          <div className="relative h-56 sm:h-72 w-full lg:h-full">
             {photo ? (
               <Image
                 src={photo.src}
@@ -227,7 +216,7 @@ function HallListingCard({ venue, photo, rates }: HallListingItem) {
                 fill
                 sizes="(min-width: 1024px) 360px, 100vw"
                 className={cn(
-                  'object-contain transition-transform duration-500 ease-out',
+                  'object-cover transition-transform duration-500 ease-out',
                   'group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100',
                 )}
               />
