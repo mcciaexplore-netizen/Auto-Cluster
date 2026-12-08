@@ -246,10 +246,12 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
 /**
  * The services mega-menu's own imagery — these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id, plus Design Centre, Incubation Centre and Skill Development's
- * own facility photos so all three render in the panel too. NABL Scope still
- * has no photo of its own and so still doesn't render in the panel (see
- * `servicesMegaItems`'s own filter in Header.tsx).
+ * category id, plus Design Centre and Incubation Centre's own facility
+ * photos so both render in the panel too. Skill Development was removed
+ * from the Services dropdown on request (client prefers it absent from
+ * that menu) and NABL Scope still has no photo of its own, so neither
+ * renders in the panel (see `servicesMegaItems`'s own filter in
+ * Header.tsx).
  */
 export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
   ...Object.fromEntries(
@@ -259,7 +261,6 @@ export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
   ),
   'design-centre': facilityPhotos['design-centre']?.[0],
   'incubation-centre': facilityPhotos['incubation-centre']?.[0],
-  'skill-development': facilityPhotos['skill-development']?.[0],
 }
 
 /* ------------------------------------------------------------------------ */

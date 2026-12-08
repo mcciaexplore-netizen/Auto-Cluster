@@ -30,12 +30,12 @@ const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
 /* Only the children with a real photograph of their own (facilityMegaPhotos):
-   the five equipment facilities, plus Design Centre, Incubation Centre and
-   Skill Development. NABL Scope and the trailing "Equipment catalogue" link
+   the five equipment facilities, plus Design Centre and Incubation Centre.
+   Skill Development, NABL Scope and the trailing "Equipment catalogue" link
    have no photograph and so no mega-menu image; keeping them out of this
    list rather than showing them with no image (or the previous item's) is
    what keeps the panel the same compact height as every other mega menu.
-   All eleven children still show on /services itself, via "View all
+   All nine children still show on /services itself, via "View all
    services" below. */
 const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
   facilityMegaPhotos[slugFromHref(c.href)],

@@ -113,7 +113,6 @@ export const mainNav: NavItem[] = [
         description: 'NABL-accredited EV cell, module and battery pack testing',
       },
       { label: 'Design Centre', href: '/services/design-centre' },
-      { label: 'Skill Development', href: '/services/skill-development' },
       { label: 'Incubation Centre', href: '/services/incubation-centre' },
       {
         label: 'NABL Scope',
