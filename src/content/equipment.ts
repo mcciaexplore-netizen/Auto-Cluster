@@ -1270,7 +1270,7 @@ export const equipment: Equipment[] = [
       'Drive cycle',
     ],
     standards: ['AIS 156', 'AIS 038', 'IEC 62133-2', 'IEC 60068', 'IEC 62620', 'UN 38.3', 'IS 17882'],
-    image: { src: '/images/equipment/battery-tester-ador-digatron.jpg', alt: 'Ador Digatron battery pack cycler cabinet', width: 672, height: 447 },
+    image: { src: '/images/equipment/battery-tester-ador-digatron.jpg', alt: 'Ador Digatron battery pack cycler cabinet', width: 447, height: 672 },
     isAccredited: false,
   },
   {

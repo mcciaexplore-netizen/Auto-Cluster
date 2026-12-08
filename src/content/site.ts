@@ -233,17 +233,16 @@ export const promoters = [
 
 /** The masthead logo. Self-hosted for the same reason as the promoters.
  *
- * Carries a small "®" near the mark's top-right corner, matching ACDRI's own
- * official branding (confirmed against the corner watermark in their
- * promotional video, which has it; the plain word-mark used elsewhere in
- * that same video doesn't) — the website's own logo file didn't, per the
- * client's "ACDRI – Trademark Logo" note. Added in Arial Bold rather than
- * sourced from a vector master, since none was supplied; dimensions grew
- * slightly (224x118 → 236x124) for the extra canvas room that needed. */
+ * A higher-resolution master supplied directly by the client ("use this
+ * logo everywhere"), replacing the earlier Arial-Bold "®" composite — this
+ * one carries no trademark mark, matching the file as supplied. Served at
+ * its real pixel size (453x239) rather than the old 236x124 so the masthead
+ * stays crisp on high-DPI displays; Header/Footer still render it at a
+ * fixed CSS height with `w-auto`. */
 export const logo = {
   src: '/logos/logo-new-w.png',
-  width: 236,
-  height: 124,
+  width: 453,
+  height: 239,
 }
 
 /**

@@ -2,14 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
-import { venues } from '@/content/venues'
+import { pickHeadline, venues } from '@/content/venues'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
-import { HallListingCard } from '@/components/HallListing'
 import styles from './home.module.css'
 
 /**
@@ -309,17 +308,31 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Same per-hall card used on the full /hall-booking listing —
-            photo, included facilities and a Book Now action — rather than
-            the smaller generic ServiceCard. No rate table on the card: that
-            was removed on request, pricing now lives only on the rate card
-            page, reached via the "Cost" link on the About page. */}
-        <Reveal as="ul" stagger className="mt-8 flex flex-col gap-7 list-none m-0 p-0">
-          {venues.map((v) => (
-            <li key={v.slug}>
-              <HallListingCard venue={v} photo={venuePhotos[v.slug]} />
-            </li>
-          ))}
+        {/* Same ServiceCard and fixed 5-column grid as the Services section
+            above, rather than the bigger HallListingCard the full
+            /hall-booking listing uses — all 5 venues fit this row exactly,
+            same as the 5 facilities above it. */}
+        <Reveal
+          as="ul"
+          stagger
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
+        >
+          {venues.map((v) => {
+            const headline = pickHeadline(v)
+            return (
+              <li key={v.slug}>
+                <ServiceCard
+                  href={`/hall-booking/${v.slug}`}
+                  title={v.name}
+                  description={v.summary}
+                  eyebrow={v.roomType}
+                  image={venuePhotos[v.slug]}
+                  data={headline ? [{ label: headline.label, value: headline.value }] : []}
+                  cta="View details"
+                />
+              </li>
+            )
+          })}
         </Reveal>
       </Section>
 

@@ -302,3 +302,21 @@ export function getVenue(slug: string): Venue | undefined {
 export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standard' {
   return roomType === 'Exhibition Hall' ? 'exhibition' : 'standard'
 }
+
+/**
+ * The one headline figure for a venue card (capacity, or total area).
+ *
+ * Most venues have exactly one highlight with a value (capacity, area) and
+ * the rest are plain facility bullets — picking "the first highlight with a
+ * value" works for those. Exhibition Centre breaks that: it has three area
+ * figures (Hall A, Hall B, Open display area) as highlights, none of which
+ * is "the" headline, so it uses its own `specs` "Total" figure instead and
+ * keeps all three areas in the facility chips below rather than losing two
+ * of them to whichever happened to be first in the array.
+ */
+export function pickHeadline(venue: Venue): { label: string; value: string } | undefined {
+  const totalSpec = venue.specs.find((s) => s.label === 'Total' && s.value)
+  if (totalSpec) return { label: 'Total area', value: totalSpec.value as string }
+  const highlight = venue.highlights.find((h) => h.value)
+  return highlight ? { label: highlight.label, value: highlight.value as string } : undefined
+}
