@@ -141,10 +141,10 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
                 // is picked, its name is already the active chip, so a
                 // second in-table repeat of the same label is redundant.
                 active === 'all' && (
-                  <tr key={`${section.id}-label`} className="bg-brand-50">
+                  <tr key={`${section.id}-label`} className="border-t-2 border-brand-400 bg-brand-900">
                     <th
                       colSpan={3}
-                      className="px-5 py-2 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700"
+                      className="px-5 py-3 text-left font-mono text-[12.5px] font-bold uppercase tracking-[0.08em] text-white"
                     >
                       {section.title}
                     </th>

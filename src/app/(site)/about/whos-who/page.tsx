@@ -1,87 +1,10 @@
 import type { Metadata } from 'next'
 import { PageHero, Section, Stat } from '@/components/ui/Section'
-import { branches, leadership, managingDirector, type OrgPerson } from '@/content/orgChart'
+import { branches, leadership, managingDirector } from '@/content/orgChart'
 import { site } from '@/content/site'
 import { boardPhotos } from '@/content/images'
-import { Avatar } from '@/components/people/Avatar'
 import { FullTeamDirectory, type DirectorySection } from '@/components/people/FullTeamDirectory'
-import { stripHonorific } from '@/lib/people'
-import type { ImageRef } from '@/lib/types'
-import { cn } from '@/lib/cn'
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
-      <path
-        d="M4 3h3l1.5 4-2 1.5a9 9 0 0 0 4.5 4.5l1.5-2 4 1.5v3a1 1 0 0 1-1 1A14 14 0 0 1 3 4a1 1 0 0 1 1-1Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
-      <rect x="3" y="5" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-      <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/** One org-chart node — avatar on the left, name/designation/contact to its
- * right (a horizontal "ID badge" layout, not the stacked/centred card used
- * elsewhere on this page). The Managing Director's card (`top`) reads as
- * the root: a larger avatar and a slightly stronger border, nothing louder
- * than that. The avatar+text group is centred within the card (`mx-auto`,
- * capped at `max-w-md`) rather than stretched to the card's own width — the
- * MD card in particular is wider than its content needs, and a left-packed
- * group inside it left a lopsided block of empty space on the right. */
-function LeadershipCard({ person, photo, top = false }: { person: OrgPerson; photo?: ImageRef; top?: boolean }) {
-  return (
-    <div
-      className={cn(
-        'group rounded-2xl border-2 bg-white px-10 py-11 transition-all duration-200',
-        'shadow-[0_1px_3px_rgba(16,24,40,0.08)] hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,93,133,0.18)]',
-        top ? 'border-brand-400' : 'border-brand-100 hover:border-brand-400',
-      )}
-    >
-      <div className="mx-auto flex max-w-lg items-center gap-7">
-        <Avatar name={person.name} photo={photo} size="lg" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[19px] font-semibold leading-snug text-ink-900">
-            {stripHonorific(person.name)}
-          </p>
-          <span className="mt-2 inline-block rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-700">
-            {person.title}
-          </span>
-          <div className="mt-4 flex flex-col gap-2">
-            {person.phone && (
-              <a
-                href={`tel:${person.phone}`}
-                className="flex items-center gap-1.5 text-[14px] text-ink-600 no-underline hover:text-brand-600"
-              >
-                <PhoneIcon />
-                {person.phone}
-              </a>
-            )}
-            {person.email && (
-              <a
-                href={`mailto:${person.email}`}
-                className="flex items-center gap-1.5 text-[14px] text-ink-600 no-underline hover:text-brand-600"
-              >
-                <MailIcon />
-                <span className="break-all">{person.email}</span>
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+import { LeadershipChart } from '@/components/people/LeadershipChart'
 
 export const metadata: Metadata = {
   title: "Who's Who: ACDRI",
@@ -236,42 +159,19 @@ export default function WhosWhoPage() {
         </div>
       </PageHero>
 
-      {/* The organisational chart: Managing Director at the root, the AGM,
-          Finance and HR & Admin heads reporting to that one card below —
-          a hierarchy, not a flat roster, so it keeps a connecting line
-          between the two levels. The fan-out horizontal line only draws at
-          the `lg` (true 3-in-a-row) breakpoint: at 2 columns or 1 column,
-          precisely centring it over every card's own column stops being
-          possible without the exact column math breaking on the next
-          breakpoint down, and the stacked order already reads as a
-          hierarchy on its own there (requirement: mobile stacks with
-          "a clear hierarchy", not necessarily a drawn line). */}
+      {/* The Leadership Team org chart only — the Managing Director and the
+          three people who report to them directly. No technicians, no
+          assistants, no general staff, and no further level beneath them:
+          that full roster is the separate "Full Team Directory" section
+          below, not this chart. */}
       <Section tone="white">
         <h2 className="mt-3">Our Leadership</h2>
         <p className="mt-2 text-ink-700">Meet the people leading our organisation.</p>
-        <div className="mt-12 flex flex-col items-center">
-          <div className="w-full max-w-2xl">
-            <LeadershipCard person={managingDirector} photo={boardPhotos['shrikrishna-gadgil']} top />
-          </div>
-          <div aria-hidden="true" className="h-10 w-1 rounded-full bg-brand-400" />
-          <div className="relative w-full max-w-6xl">
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 rounded-full bg-brand-400"
-            />
-            <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-              {leadership.map((person) => (
-                <div key={person.name} className="relative">
-                  <div
-                    aria-hidden="true"
-                    className="hidden lg:block absolute -top-8 left-1/2 h-8 w-1 -translate-x-1/2 rounded-full bg-brand-400"
-                  />
-                  <LeadershipCard person={person} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <LeadershipChart
+          managingDirector={managingDirector}
+          managingDirectorPhoto={boardPhotos['shrikrishna-gadgil']}
+          leadership={leadership}
+        />
       </Section>
 
       {/* The searchable, department-filterable directory covering everyone
