@@ -242,7 +242,13 @@ export default function HomePage() {
               sharing the third — rather than row-major over the figures as
               ACDRI supplied them, which split each FY pair diagonally
               across the row break instead of stacking it. */}
-          <Reveal stagger className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="max-w-[66ch]">
+            <h2>Our Impact &amp; Achievements</h2>
+            <p className="mt-4 text-ink-700">
+              Real, audited figures across our two most recent financial years.
+            </p>
+          </div>
+          <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {credentials.map((c) => (
               <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
                 <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />

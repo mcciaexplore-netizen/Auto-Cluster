@@ -34,14 +34,11 @@ export default function AchievementsPage() {
         eyebrow="About the institute"
         title="Achievements"
         subtitle="Feedback from the companies, institutes and exhibitors who have used our services."
+        compact
       />
 
       <Section tone="white">
-        <div className="max-w-[66ch]">
-          <span className="label">Our Impact &amp; Achievements</span>
-          <h2 className="mt-2">Creating Measurable Impact. Strengthening Industry.</h2>
-        </div>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
           {impactStats.map((stat) => (
             <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
               <CountUp
@@ -55,6 +52,9 @@ export default function AchievementsPage() {
             </li>
           ))}
         </ul>
+        <div className="max-w-[66ch] mt-8">
+          <h2>Creating Measurable Impact. Strengthening Industry.</h2>
+        </div>
       </Section>
 
       <Section tone="white">

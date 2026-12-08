@@ -115,6 +115,7 @@ export function PageHero({
   subtitle,
   image,
   children,
+  compact = false,
 }: {
   eyebrow?: string
   title: string
@@ -122,6 +123,13 @@ export function PageHero({
   /** Opt-in — every other PageHero call site keeps its single-column layout unchanged. */
   image?: ImageRef
   children?: ReactNode
+  /** For a page whose hero has no `children` and is immediately followed by
+   * its own content (e.g. achievements' stat cards right below): the
+   * standard 38svh floor leaves a conspicuous empty band under a short
+   * eyebrow+subtitle with nothing else in the hero to fill it. Shrinks the
+   * floor and the Container's own padding; every other call site is
+   * unaffected since this defaults to off. */
+  compact?: boolean
 }) {
   return (
     /* Not full-height. The home hero fills the screen because it is the
@@ -137,8 +145,13 @@ export function PageHero({
        so it now works as an actual floor — a safety minimum for the rare
        thin-content page — rather than the thing setting every page's
        height regardless of how little it has to show. */
-    <div className="bg-paper-2 border-b border-rule flex items-center min-h-[38svh]">
-      <Container className="w-full py-20 md:py-24">
+    <div
+      className={cn(
+        'bg-paper-2 border-b border-rule flex items-center',
+        compact ? 'min-h-[24svh]' : 'min-h-[38svh]',
+      )}
+    >
+      <Container className={compact ? 'w-full py-14 md:py-16' : 'w-full py-20 md:py-24'}>
         <div className={cn('grid gap-10 lg:gap-16 items-center', image && 'lg:grid-cols-2')}>
           {/* The hero is above the fold, so this reveals on mount rather than
               on scroll — the observer fires immediately at this position.
@@ -215,7 +228,7 @@ export function Stat({
     'font-display font-semibold text-[clamp(27px,2vw,35px)] leading-tight tabular-nums text-brand-800'
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-ink-400">
+      <span className="font-mono text-[12px] font-semibold tracking-[0.14em] uppercase text-ink-400">
         {label}
       </span>
       {count ? (
