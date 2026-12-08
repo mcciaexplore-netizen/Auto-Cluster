@@ -32,7 +32,7 @@ const FOLLOW_UP_AFTER_MS = 48 * 60 * 60 * 1000
 export interface EnquiryRecord extends Stamped {
   referenceCode: string
   serviceId: string
-  kind: 'manufacturing' | 'testing' | 'careers' | 'general'
+  kind: 'manufacturing' | 'testing' | 'careers' | 'incubation' | 'general'
   department: EnquiryDepartment
   name: string
   company: string
@@ -48,6 +48,7 @@ export interface EnquiryRecord extends Stamped {
   fields: Record<string, string | boolean>
   cadFileToken: string | null
   resumeFileToken: string | null
+  pptFileToken: string | null
   status: EnquiryStatus
   routedTo: string
   needsRoutingReview: boolean
@@ -91,6 +92,16 @@ function extraFields(input: EnquiryInput): Record<string, string | boolean> {
         position: input.position,
         education: input.education || '',
       }
+    case 'incubation':
+      return {
+        startupCategory: input.startupCategory,
+        sector: input.sector,
+        stage: input.stage,
+        problemStatement: input.problemStatement,
+        solution: input.solution,
+        registrationStatus: input.registrationStatus,
+        companyDetail: input.companyDetail || '',
+      }
     case 'general':
       return {}
   }
@@ -129,6 +140,7 @@ export async function createEnquiry(
     fields: extraFields(input),
     cadFileToken: 'cadFileToken' in input ? input.cadFileToken || null : null,
     resumeFileToken: 'resumeFileToken' in input ? input.resumeFileToken || null : null,
+    pptFileToken: 'pptFileToken' in input ? input.pptFileToken || null : null,
     status: 'new',
     routedTo,
     needsRoutingReview: needsReview,

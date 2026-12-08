@@ -185,4 +185,5 @@ export type EnquiryDepartment =
   | 'venue'
   | 'training'
   | 'careers'
+  | 'incubation'
   | 'general'

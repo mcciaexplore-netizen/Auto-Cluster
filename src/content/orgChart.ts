@@ -240,7 +240,7 @@ export function teamForFacility(slug: string): OrgPerson[] {
  * `general` to the AGM's own business mailbox.
  */
 export const departmentContacts: Record<
-  'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'general',
+  'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'incubation' | 'general',
   OrgPerson
 > = {
   testing: branches[0].heads![0],
@@ -249,5 +249,6 @@ export const departmentContacts: Record<
   venue: branches[0].teams.find((t) => t.dept === 'BDCO: Business Development & Commercial Operations')!.members[0],
   training: branches[2].teams.find((t) => t.dept === 'Skill Development')!.members[0],
   careers: leadership[2],
+  incubation: branches[2].teams.find((t) => t.dept === 'Incubation Centre')!.members[0],
   general: leadership[0],
 }

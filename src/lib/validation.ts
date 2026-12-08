@@ -22,6 +22,7 @@ export const departments = [
   'venue',
   'training',
   'careers',
+  'incubation',
   'general',
 ] as const
 
@@ -32,6 +33,7 @@ export const departmentLabels: Record<(typeof departments)[number], string> = {
   venue: 'Venue hire: exhibition, auditorium, training hall',
   training: 'Training programs',
   careers: 'Careers',
+  incubation: 'Incubation Centre',
   general: 'General enquiry',
 }
 
@@ -181,10 +183,38 @@ const careersSchema = z.object({
   resumeFileToken: z.string().min(1, 'Attach your résumé.'),
 })
 
+/** From the Incubation Centre's own Google Form ("Stage of Startup"). */
+export const startupStages = [
+  'Ideation',
+  'Proof of Concept',
+  'Minimum Viable Product',
+  'Early Revenue',
+  'Scaling',
+] as const
+
+const incubationSchema = z.object({
+  ...base,
+  kind: z.literal('incubation'),
+  /** "Startup category (e.g. Product, Manufacturing, Service, etc.)" — free text on the source form, not a fixed list. */
+  startupCategory: z.string().trim().min(1, 'Enter the startup category.').max(200),
+  /** "Sector of Startups (e.g. IT, Agriculture, Automobile, Healthtech, Food etc.)" — same reasoning. */
+  sector: z.string().trim().min(1, 'Enter the sector.').max(200),
+  stage: z.enum(startupStages, { message: 'Choose the stage of your startup.' }),
+  problemStatement: z.string().trim().min(1, 'Describe the problem your startup addresses.').max(2000),
+  solution: z.string().trim().min(1, 'Describe your solution.').max(2000),
+  /** "If you are registered? Then mention date of registration else NA." Kept free text — a real date wouldn't accept "NA". */
+  registrationStatus: z.string().trim().min(1, 'Enter your registration date, or "NA".').max(200),
+  /** "Startup / Company Detail": Udyam Aadhaar no., company PAN, incorporation certificate no. or GST certificate no. — any one or two, so optional. */
+  companyDetail: z.string().trim().max(500).optional().or(z.literal('')),
+  /** Token from a prior POST /api/upload. Optional, per the source form ("Attach your PPT" has no required asterisk). */
+  pptFileToken: z.string().optional().or(z.literal('')),
+})
+
 export const enquirySchema = z.discriminatedUnion('kind', [
   manufacturingSchema,
   testingSchema,
   careersSchema,
+  incubationSchema,
   generalSchema,
 ])
 

@@ -38,6 +38,9 @@ const ALLOWED_EXTENSIONS = new Set([
   // .doc/.docx: résumés, not CAD — added for the careers application form.
   '.doc',
   '.docx',
+  // .ppt/.pptx: a startup pitch deck — added for the Incubation Centre registration form.
+  '.ppt',
+  '.pptx',
 ])
 
 export interface UploadRecord extends Stamped {

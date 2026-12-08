@@ -565,7 +565,10 @@ export const facilities: Facility[] = [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },
     ],
-    registerUrl: 'https://forms.gle/wgJuWJWG39fM2f836',
+    // Was the external Google Form (forms.gle/wgJuWJWG39fM2f836) — now the
+    // site's own registration form (src/components/EnquiryForm.tsx's
+    // 'incubation' kind), pre-selected via ?service=.
+    registerUrl: '/contact?service=incubation-centre',
     sections: [
       {
         title: 'Steps to Incubate',
@@ -575,14 +578,6 @@ export const facilities: Facility[] = [
           '2. Internal Screening',
           '3. Jury Round Evaluation',
           '4. Selected get incubation',
-        ],
-      },
-      {
-        title: 'Fee Structure (After Selection)',
-        items: [
-          'Registration fees: ₹5,000',
-          'Monthly rent: ₹3,000',
-          "Security Deposit: ₹6,000 (2 months' rent)",
         ],
       },
       {

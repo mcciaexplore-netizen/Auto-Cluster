@@ -18,7 +18,7 @@ import type { EnquiryDepartment } from '@/lib/types'
  * form that would pretend to be one.
  */
 
-export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'general'
+export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'general'
 
 export interface Service {
   id: string
@@ -84,6 +84,13 @@ export const services: Service[] = [
     kind: 'careers',
     department: 'careers',
     description: 'Apply for a role, or send a general career enquiry.',
+  },
+  {
+    id: 'incubation-centre',
+    label: 'Incubation Centre',
+    kind: 'incubation',
+    department: 'incubation',
+    description: 'Register your startup for the 18-month incubation programme.',
   },
   {
     id: 'general',

@@ -53,7 +53,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
             {facility.registerUrl && (
-              <ButtonLink href={facility.registerUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+              <ButtonLink href={facility.registerUrl} variant="secondary">
                 Register here
               </ButtonLink>
             )}
@@ -286,9 +286,22 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           <p className="mt-3 text-ink-700 max-w-[66ch]">
             The people behind {facility.name}, with their direct email and phone number.
           </p>
-          <div className="mt-6 max-w-[42rem]">
-            <PersonList people={team} />
-          </div>
+          {/* One team is one person for several facilities — a single-column
+              list has nowhere to go but a narrow, left-aligned card on a
+              full-width section. Two or more side by side instead, so the
+              row fills the width instead of leaving it blank next to one
+              narrow column. */}
+          {team.length > 1 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {team.map((person) => (
+                <PersonList key={person.name} people={[person]} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 max-w-[42rem]">
+              <PersonList people={team} />
+            </div>
+          )}
         </Section>
       )}
 
