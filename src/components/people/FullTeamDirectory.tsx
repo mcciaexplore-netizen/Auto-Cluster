@@ -64,85 +64,47 @@ function MailIcon({ className }: { className?: string }) {
   )
 }
 
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-4 shrink-0" aria-hidden="true">
-      <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="m17 17-3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function matchesQuery(person: OrgPerson, query: string): boolean {
-  const q = query.toLowerCase()
-  return person.name.toLowerCase().includes(q) || person.title.toLowerCase().includes(q)
-}
-
 export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }) {
   const [active, setActive] = useState('all')
-  const [query, setQuery] = useState('')
 
   const visible = useMemo(() => {
-    const q = query.trim()
-    return sections
-      .filter((s) => active === 'all' || s.id === active)
-      .map((s) => ({ ...s, people: q ? s.people.filter((p) => matchesQuery(p, q)) : s.people }))
-      .filter((s) => s.people.length > 0)
-  }, [sections, active, query])
+    return sections.filter((s) => active === 'all' || s.id === active).filter((s) => s.people.length > 0)
+  }, [sections, active])
 
   const totalShown = visible.reduce((sum, s) => sum + s.people.length, 0)
 
   return (
     <div>
-      {/* `h2`/`p` get a global `max-width` (28ch / 66ch) with no auto
-          margins — `text-center` alone only centres each element's text
-          inside its own now-narrower-than-the-section box, which still
-          sits flush left; `mx-auto` centres the box itself. */}
-      <h2 className="mx-auto text-center">Full Team Directory</h2>
-      <p className="mx-auto mt-4 text-center text-ink-700">
+      <h2>Full Team Directory</h2>
+      <p className="mt-4 text-ink-700">
         Every name on this page, grouped by department: designation, phone and email.
       </p>
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
-          {[{ id: 'all', shortLabel: 'All' }, ...sections.map((s) => ({ id: s.id, shortLabel: s.shortLabel }))].map(
-            (chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setActive(chip.id)}
-                aria-pressed={active === chip.id}
-                className={cn(
-                  'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors duration-150',
-                  active === chip.id
-                    ? 'border-brand-700 bg-brand-700 text-white'
-                    : 'border-rule bg-white text-ink-700 hover:border-brand-400 hover:text-brand-600',
-                )}
-              >
-                {chip.shortLabel}
-              </button>
-            ),
-          )}
-        </div>
-        <label className="relative block w-full sm:w-72">
-          <span className="sr-only">Search by name or role</span>
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400">
-            <SearchIcon />
-          </span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name or role"
-            className="w-full rounded-full border border-rule bg-white py-2 pl-10 pr-4 text-[14.5px] text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
-          />
-        </label>
+      {/* Department filter chips only now — the search box that used to sit
+          beside them was removed on request. */}
+      <div className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
+        {[{ id: 'all', shortLabel: 'All' }, ...sections.map((s) => ({ id: s.id, shortLabel: s.shortLabel }))].map(
+          (chip) => (
+            <button
+              key={chip.id}
+              type="button"
+              onClick={() => setActive(chip.id)}
+              aria-pressed={active === chip.id}
+              className={cn(
+                'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors duration-150',
+                active === chip.id
+                  ? 'border-brand-700 bg-brand-700 text-white'
+                  : 'border-rule bg-white text-ink-700 hover:border-brand-400 hover:text-brand-600',
+              )}
+            >
+              {chip.shortLabel}
+            </button>
+          ),
+        )}
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-8 text-ink-500">
-          No one matches &ldquo;{query}&rdquo;. Try a different name, role or department.
-        </p>
+        <p className="mt-8 text-ink-500">No one matches this department.</p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-2xl border border-rule shadow-[0_4px_16px_rgba(16,24,40,0.08)]">
           <table className="w-full table-fixed border-collapse text-[14.5px] max-sm:table-auto">
@@ -251,7 +213,7 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
           </table>
           <p className="border-t border-rule bg-paper-2 px-5 py-2 text-[12.5px] text-ink-500">
             Showing {totalShown} {totalShown === 1 ? 'person' : 'people'}
-            {active !== 'all' || query ? ' matching the current filter' : ''}.
+            {active !== 'all' ? ' matching the current filter' : ''}.
           </p>
         </div>
       )}

@@ -43,25 +43,25 @@ function LeadershipCard({ person, photo, top = false }: { person: OrgPerson; pho
   return (
     <div
       className={cn(
-        'group rounded-2xl border bg-white px-7 py-7 transition-all duration-200',
+        'group rounded-2xl border-2 bg-white px-10 py-11 transition-all duration-200',
         'shadow-[0_1px_3px_rgba(16,24,40,0.08)] hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,93,133,0.18)]',
         top ? 'border-brand-400' : 'border-brand-100 hover:border-brand-400',
       )}
     >
-      <div className="mx-auto flex max-w-md items-center gap-6">
-        <Avatar name={person.name} photo={photo} size={top ? 'lg' : 'md'} />
+      <div className="mx-auto flex max-w-lg items-center gap-7">
+        <Avatar name={person.name} photo={photo} size="lg" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[17px] font-semibold leading-snug text-ink-900">
+          <p className="truncate font-display text-[19px] font-semibold leading-snug text-ink-900">
             {stripHonorific(person.name)}
           </p>
-          <span className="mt-1.5 inline-block rounded-full bg-brand-50 px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-brand-700">
+          <span className="mt-2 inline-block rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-700">
             {person.title}
           </span>
-          <div className="mt-3 flex flex-col gap-1.5">
+          <div className="mt-4 flex flex-col gap-2">
             {person.phone && (
               <a
                 href={`tel:${person.phone}`}
-                className="flex items-center gap-1.5 text-[13px] text-ink-600 no-underline hover:text-brand-600"
+                className="flex items-center gap-1.5 text-[14px] text-ink-600 no-underline hover:text-brand-600"
               >
                 <PhoneIcon />
                 {person.phone}
@@ -70,7 +70,7 @@ function LeadershipCard({ person, photo, top = false }: { person: OrgPerson; pho
             {person.email && (
               <a
                 href={`mailto:${person.email}`}
-                className="flex items-center gap-1.5 text-[13px] text-ink-600 no-underline hover:text-brand-600"
+                className="flex items-center gap-1.5 text-[14px] text-ink-600 no-underline hover:text-brand-600"
               >
                 <MailIcon />
                 <span className="break-all">{person.email}</span>
@@ -247,12 +247,8 @@ export default function WhosWhoPage() {
           hierarchy on its own there (requirement: mobile stacks with
           "a clear hierarchy", not necessarily a drawn line). */}
       <Section tone="white">
-        {/* Both `h2` and `p` get a global `max-width` (28ch / 66ch) with no
-            auto margins — `text-center` alone only centres each element's
-            text inside its own now-narrower-than-the-section box, which
-            still sits flush left. `mx-auto` centres the box itself. */}
-        <h2 className="mx-auto mt-3 text-center">Our Leadership</h2>
-        <p className="mx-auto mt-2 text-center text-ink-700">Meet the people leading our organisation.</p>
+        <h2 className="mt-3">Our Leadership</h2>
+        <p className="mt-2 text-ink-700">Meet the people leading our organisation.</p>
         <div className="mt-12 flex flex-col items-center">
           <div className="w-full max-w-2xl">
             <LeadershipCard person={managingDirector} photo={boardPhotos['shrikrishna-gadgil']} top />
@@ -263,7 +259,7 @@ export default function WhosWhoPage() {
               aria-hidden="true"
               className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 rounded-full bg-brand-400"
             />
-            <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
               {leadership.map((person) => (
                 <div key={person.name} className="relative">
                   <div
