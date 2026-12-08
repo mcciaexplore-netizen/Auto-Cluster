@@ -45,22 +45,6 @@ export const facilities: Facility[] = [
       'Machining of critical, high-finish metal dies',
       'Fixturing to MSME requirements',
     ],
-    // "Pramod dhade" (lowercase) and "Shambhji" (not "Shambhaji") are exactly
-    // how the current live page spells both names — resolves CQ-10's
-    // "dhade" vs "Dhade" question with the primary source itself, even
-    // though the lowercase surname reads like a typo on ACDRI's own site.
-    team: [
-      'Amit Desai',
-      'Kiran Gojare',
-      'Sagar Shemane',
-      'Pramod dhade',
-      'Parag Patil',
-      'Shivanand Kokulwar',
-      'Suresh Dalavi',
-      'Sandeep Mohite',
-      'Shambhji Khetmali',
-      'Gajanan Wadkar',
-    ],
   },
 
   {
@@ -89,23 +73,6 @@ export const facilities: Facility[] = [
     // Reframed from "Recently our team completed…" — this is 2020 work.
     projects: [
       'COVID-19 response, 2020: prototype development for medical instruments including oximeters and temperature guns, face shields, masks and hands-free door openers, supporting R&D operations for medical equipment manufacturers',
-    ],
-    // Resolves CQ-09 — fetched the current live page directly rather than
-    // relying on a cached copy. The live roster today is this ten-person
-    // list (an eleventh name, "Mohit kakade", was a duplicate of "Mohit
-    // Kakade" with inconsistent capitalisation — not a separate person),
-    // not the six previously published here.
-    team: [
-      'Amit Desai',
-      'Kiran Gojare',
-      'Raj Shenvi',
-      'Yogesh Apune',
-      'Pritam Patil',
-      'Abhilash Dhamanskar',
-      'Mohit Kakade',
-      'Priyanka Pawar',
-      'Popat Kaitke',
-      'Prabhakar Bansod',
     ],
   },
 
@@ -220,13 +187,6 @@ export const facilities: Facility[] = [
           'Sustained thermal exposure at designated conditions to assess thermal ageing of automotive, electrical and other components.',
         ],
       },
-    ],
-    team: [
-      'Amit Desai',
-      'Abhijit Shinde',
-      'Prathamesh Phansekar',
-      'Prashant Patil',
-      'Jayesh Wagh',
     ],
   },
 
@@ -359,17 +319,6 @@ export const facilities: Facility[] = [
         ],
       },
     ],
-    team: [
-      'Amit Desai',
-      'Prathamesh Phansekar',
-      'Geetali Deshpande',
-      'Supriya Sattigeri',
-      'Rohit Raserao',
-      'Vrushali Thete',
-      'Swapnil Adagale',
-      'Awadhoot Mahadik',
-      'Digvijay Jagtap',
-    ],
   },
 
   {
@@ -479,6 +428,58 @@ export const facilities: Facility[] = [
           'Electromagnetic analysis (EMI/EMC) for devices operating in noisy environments',
           'Design optimisation and prototyping support using validated CAE workflows',
           'HPC servers, Siemens NX licences, Ansys licences and expert engineers — on demand',
+        ],
+      },
+      {
+        title: 'Product design service',
+        items: [
+          'Component and subsystem design and development',
+          'Product modification and improvements',
+          'Benchmarking and concept development',
+          'Value engineering (cost reduction / optimisation)',
+          'Reverse engineering and re-engineering',
+          'Simulation-driven design and development',
+          'CAD modelling and detailing',
+        ],
+      },
+      {
+        title: 'FEA — structural analysis capabilities',
+        items: [
+          'Linear static',
+          'Nonlinear static (geometric, material and contact non-linearities)',
+          'Frequency response',
+          'Transient response',
+          'Spectrum analysis',
+          'PSD analysis and earthquake simulation (random vibration)',
+          'Drop and impact analysis',
+          'Heat transfer and coupled thermal analysis',
+        ],
+      },
+      {
+        title: 'CFD analysis capabilities',
+        items: [
+          'Incompressible and compressible flow simulation',
+          'Steady-state analysis',
+          'Transient analysis',
+          'Wind-load extraction for structural FEA',
+          'Conjugate heat transfer analysis',
+          'Porous media analysis',
+          'Multiple rotating flow modelling',
+          'Moving mesh simulation (dynamic motion)',
+          'Multiphase flow simulation',
+          'Particle flow simulations (DEM)',
+        ],
+      },
+      {
+        title: 'Electromagnetics analysis capabilities',
+        items: [
+          'Antenna design',
+          'Antenna placement studies',
+          'RF co-site interference studies',
+          'Radar cross-section studies',
+          'Signal and power integrity studies for PCBs',
+          'Motor design and optimisation',
+          'Power electronics',
         ],
       },
     ],

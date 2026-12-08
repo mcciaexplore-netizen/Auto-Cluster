@@ -30,8 +30,8 @@ const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
 /* Only the children with a real photograph of their own (facilityMegaPhotos):
-   the five equipment facilities, plus Design Centre and Incubation Centre.
-   Skill Development, NABL Scope and the trailing "Equipment catalogue" link
+   the five equipment facilities, plus Design Centre, Incubation Centre and
+   Skill Development. NABL Scope and the trailing "Equipment catalogue" link
    have no photograph and so no mega-menu image; keeping them out of this
    list rather than showing them with no image (or the previous item's) is
    what keeps the panel the same compact height as every other mega menu.
@@ -49,9 +49,8 @@ const venuesMegaItems: MegaItem[] = buildMegaItems(venuesNav?.children ?? [], (c
 )
 
 /* About's children are anchors on one page, not separate destinations, and
-   only two have anything to show a picture of. */
+   only one has anything to show a picture of. */
 const aboutMegaItems: MegaItem[] = buildMegaItems(aboutNav?.children ?? [], (c) => {
-  if (c.href.endsWith('#team')) return aboutPhotos.team
   if (c.href.endsWith('#certifications')) return aboutPhotos.isoCertificate
   return undefined
 })

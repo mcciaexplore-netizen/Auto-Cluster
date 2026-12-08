@@ -226,7 +226,7 @@ export const equipment: Equipment[] = [
     make: 'MAZAK',
     machineType: 'Vertical machining centre',
     summary:
-      'Three-plus-one axis vertical machining with a rotary attachment and a 20-tool automatic tool changer.',
+      'Three-plus-one axis vertical machining with a rotary attachment and a 24-tool automatic tool changer.',
     specs: [
       {
         label: 'Make',

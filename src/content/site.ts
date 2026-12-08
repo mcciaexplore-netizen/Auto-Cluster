@@ -172,7 +172,6 @@ export const mainNav: NavItem[] = [
       { label: 'Overview', href: '/about#overview' },
       { label: 'Certifications', href: '/about#certifications' },
       { label: 'Vision & Mission', href: '/about#vision-mission' },
-      { label: 'Our Team', href: '/about#team' },
       { label: 'Board of Directors', href: '/about/board-of-directors' },
       { label: "Who's Who", href: '/about/whos-who' },
       { label: 'Our Achievements', href: '/about/achievements' },
@@ -232,11 +231,19 @@ export const promoters = [
   },
 ]
 
-/** The masthead logo. Self-hosted for the same reason as the promoters. */
+/** The masthead logo. Self-hosted for the same reason as the promoters.
+ *
+ * Carries a small "®" near the mark's top-right corner, matching ACDRI's own
+ * official branding (confirmed against the corner watermark in their
+ * promotional video, which has it; the plain word-mark used elsewhere in
+ * that same video doesn't) — the website's own logo file didn't, per the
+ * client's "ACDRI – Trademark Logo" note. Added in Arial Bold rather than
+ * sourced from a vector master, since none was supplied; dimensions grew
+ * slightly (224x118 → 236x124) for the extra canvas room that needed. */
 export const logo = {
   src: '/logos/logo-new-w.png',
-  width: 224,
-  height: 118,
+  width: 236,
+  height: 124,
 }
 
 /**
@@ -278,6 +285,15 @@ export const credentials = [
     fy: 'FY 2025-26',
   },
   {
+    key: 'Skill Development Training Beneficiary, FY 2025-26',
+    shortLabel: 'Skill Dev. Beneficiaries',
+    value: '364',
+    note: 'Individuals trained and skilled, final count for the closed year',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2025-26',
+  },
+  {
     key: 'Customers Served, FY 2026-27',
     shortLabel: 'Customers Served',
     value: '533+',
@@ -291,6 +307,15 @@ export const credentials = [
     shortLabel: 'Projects Completed',
     value: '1974+',
     note: 'Engineering, testing and development projects so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2026-27',
+  },
+  {
+    key: 'Skill Development Training Beneficiary, FY 2026-27',
+    shortLabel: 'Skill Dev. Beneficiaries',
+    value: '439+',
+    note: 'Individuals trained and skilled so far this year, still counting',
     source: 'Provided by ACDRI',
     countUp: true,
     fy: 'FY 2026-27',

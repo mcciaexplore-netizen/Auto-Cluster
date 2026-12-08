@@ -146,7 +146,8 @@ function PersonRow({ person, photo }: { person: OrgPerson; photo?: ImageRef }) {
   )
 }
 
-function PersonList({ people, photos }: { people: OrgPerson[]; photos: Record<string, ImageRef> }) {
+/** Exported for reuse by any other "who's on this team" list (e.g. a single facility page's "Meet the team" section) that wants the same row styling without the full searchable directory around it. */
+export function PersonList({ people, photos = {} }: { people: OrgPerson[]; photos?: Record<string, ImageRef> }) {
   return (
     <ul className="list-none m-0 p-0 divide-y divide-rule rounded-md border border-rule bg-white px-5 py-2">
       {people.map((person) => (

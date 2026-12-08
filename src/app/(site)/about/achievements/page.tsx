@@ -1,59 +1,79 @@
 import type { Metadata } from 'next'
-import { PageHero, Section } from '@/components/ui/Section'
+import { PageHero, Section, Stat } from '@/components/ui/Section'
+import { credentials } from '@/content/site'
 import { testimonials } from '@/content/testimonials'
 import { TestimonialSlider } from '@/components/blocks/TestimonialSlider'
-import { CountUp } from '@/components/motion/CountUp'
-
-/** Moved here from the homepage — same subject as this page's own name,
- * and showing it twice on the site meant the same four numbers appeared
- * twice. Verbatim figures, unchanged. */
-const impactStats = [
-  { value: '5,000+', label: 'Industries & MSMEs Served', desc: 'Businesses supported through our facilities and services' },
-  { value: '600+', label: 'Projects Completed', desc: 'Engineering, testing and development projects' },
-  { value: '1,476+', label: 'Training Participants', desc: 'Individuals trained and skilled' },
-  { value: '18+', label: 'Years of Excellence', desc: 'Supporting industrial development' },
-]
+import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
   title: 'Achievements: ACDRI',
   description:
-    'Feedback from the companies, institutes and exhibitors who have used Auto Cluster’s services.',
+    '18+ years of industrial growth, innovation and skill development at Auto Cluster — real, audited figures by financial year.',
 }
 
 /**
- * The old site's own "Our Achievements" page (/announcement/our-achievements/)
- * 404s and never had published content — confirmed against its sitemap,
- * which lists no such page. Until ACDRI supplies real awards/milestones,
- * this page carries the one piece of content that was already filling this
- * slot on the About page: customer testimonials.
+ * Reuses the same `credentials` (content/site.ts) the homepage's "Our Impact
+ * & Achievements" block draws from — this page used to carry its own
+ * hardcoded, stale totals (5,000+/600+/1,476+/18+) that no longer matched
+ * the homepage's real FY-split figures (CQ: client-flagged mismatch between
+ * Home and this page). One data source now, so the two pages can't drift
+ * apart again.
  */
 export default function AchievementsPage() {
   return (
     <>
       <PageHero
         eyebrow="About the institute"
-        title="Achievements"
-        subtitle="Feedback from the companies, institutes and exhibitors who have used our services."
+        title="18+ Years of Impact & Achievements"
+        subtitle="Driving Industrial Growth, Innovation & Skill Development"
         compact
       />
 
       <Section tone="white">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
-          {impactStats.map((stat) => (
-            <li key={stat.label} className="border border-rule rounded-md bg-paper-2 p-6">
-              <CountUp
-                value={stat.value}
-                className="font-display font-semibold text-[33px] leading-none text-brand-600 tabular-nums block"
-              />
-              <span className="block mt-2 font-display font-semibold text-[17px] text-ink-900">
-                {stat.label}
+        <p className="max-w-[66ch] text-ink-700">
+          With over 18 years of dedicated service, Auto Cluster has been contributing to
+          industrial growth, technological advancement and workforce development by supporting
+          industries, delivering projects and empowering individuals through skill development
+          initiatives.
+        </p>
+
+        <div className="mt-10 max-w-[66ch]">
+          <h2>Our Impact at a Glance</h2>
+        </div>
+
+        <Reveal stagger className="mt-6 grid gap-5 grid-cols-1 lg:grid-cols-2">
+          {(['FY 2025-26', 'FY 2026-27'] as const).map((fy) => (
+            <div key={fy} className="border border-rule rounded-md bg-paper-2 p-6 lg:p-8">
+              <span className="inline-block font-mono text-[16px] font-semibold tracking-[0.1em] uppercase text-white bg-brand-600 rounded-full px-4 py-1.5">
+                {fy}
+                {fy === 'FY 2026-27' && ' (Ongoing)'}
               </span>
-              <p className="mt-1.5 text-[14.5px] text-ink-600 m-0">{stat.desc}</p>
-            </li>
+              <div className="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-5">
+                {credentials
+                  .filter((c) => c.fy === fy)
+                  .map((c) => (
+                    <Stat
+                      key={c.key}
+                      label={c.shortLabel ?? c.key}
+                      value={c.value}
+                      note={c.note}
+                      count={c.countUp}
+                    />
+                  ))}
+              </div>
+            </div>
           ))}
-        </ul>
-        <div className="max-w-[66ch] mt-8">
-          <h2>Creating Measurable Impact. Strengthening Industry.</h2>
+        </Reveal>
+
+        {/* Lifetime totals, not tied to either financial year. */}
+        <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
+          {credentials
+            .filter((c) => !c.fy)
+            .map((c) => (
+              <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+              </div>
+            ))}
         </div>
       </Section>
 

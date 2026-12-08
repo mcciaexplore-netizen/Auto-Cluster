@@ -84,8 +84,8 @@ export default async function ServicesPage({
           {facilities.map((f) => {
             const machines = f.category ? getEquipmentByCategory(f.category) : []
             const counts = [
-              ...(machines.length ? [{ label: 'Machines', value: String(machines.length) }] : []),
-              ...(f.tests ? [{ label: 'Test methods', value: String(f.tests.length) }] : []),
+              ...(machines.length ? [{ label: 'Machines', value: `${machines.length}+` }] : []),
+              ...(f.tests ? [{ label: 'Test methods', value: `${f.tests.length}+` }] : []),
             ]
             const data = counts.length > 0 ? counts : (f.highlights ?? [])
             return (

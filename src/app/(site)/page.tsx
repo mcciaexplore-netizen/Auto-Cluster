@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
-import { ratesForVenue } from '@/content/rates'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
@@ -93,9 +92,6 @@ export default function HomePage() {
 
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
-                <ButtonLink href="/services#equipment" variant="secondary">
-                  Browse {equipment.length}+ Equipments
-                </ButtonLink>
               </div>
             </Reveal>
 
@@ -123,7 +119,17 @@ export default function HomePage() {
                 below, slicing its caption text off at the fold. Capping the
                 video's own width keeps its height in check regardless of
                 screen width, which is what actually drives the hero band's
-                total height short enough to fit one screen again. */}
+                total height short enough to fit one screen again.
+
+                `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
+                re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
+                source file opened on a static white title card (the
+                "AUTO CLUSTER" logo alone on a blank background) before the
+                building footage started, which is what read as "blank
+                space around the video" on autoplay/loop — not a CSS or
+                aspect-ratio issue, since the box already matched the
+                source's own ratio exactly. The file now starts directly on
+                full-bleed footage. */}
             <Reveal className="relative w-full lg:max-w-[600px] aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
               <video
                 src="/videos/hero.mp4"
@@ -244,13 +250,16 @@ export default function HomePage() {
             </p>
           </div>
           {/* One card per financial year (content/site.ts's `fy` field),
-              each stacking that year's own Customers/Projects figures —
-              replaces the old single 3-column grid of all six figures. */}
+              each stacking that year's own Customers/Projects/Skill Dev.
+              figures — replaces the old single 3-column grid of all six
+              figures. */}
           <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-2">
             {(['FY 2025-26', 'FY 2026-27'] as const).map((fy) => (
               <div key={fy} className="border border-rule rounded-md bg-paper-2 p-6 lg:p-8">
-                <p className="label m-0">{fy}</p>
-                <div className="mt-5 grid grid-cols-2 gap-5">
+                <span className="inline-block font-mono text-[16px] font-semibold tracking-[0.1em] uppercase text-white bg-brand-600 rounded-full px-4 py-1.5">
+                  {fy}
+                </span>
+                <div className="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-5">
                   {credentials
                     .filter((c) => c.fy === fy)
                     .map((c) => (
@@ -300,14 +309,15 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Same per-hall card used on the full /hall-booking listing — photo,
-            included facilities, pricing and a Book Now action — rather than
-            the smaller generic ServiceCard, so the homepage teaser already
-            shows what a hall costs instead of just linking out to find out. */}
+        {/* Same per-hall card used on the full /hall-booking listing —
+            photo, included facilities and a Book Now action — rather than
+            the smaller generic ServiceCard. No rate table on the card: that
+            was removed on request, pricing now lives only on the rate card
+            page, reached via the "Cost" link on the About page. */}
         <Reveal as="ul" stagger className="mt-8 flex flex-col gap-7 list-none m-0 p-0">
           {venues.map((v) => (
             <li key={v.slug}>
-              <HallListingCard venue={v} photo={venuePhotos[v.slug]} rates={ratesForVenue(v.slug)} />
+              <HallListingCard venue={v} photo={venuePhotos[v.slug]} />
             </li>
           ))}
         </Reveal>
@@ -316,10 +326,6 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Product Development Journey                                       */}
       {/* ---------------------------------------------------------------- */}
-      {/* The "Our Impact & Achievements" stat block that used to open this
-          section moved to /about/achievements — it's the same subject as
-          that page's own name, and duplicating it on the homepage too just
-          meant the same four numbers appeared twice on the site. */}
       <Section>
         <div className="max-w-[66ch]">
           <span className="label">A Complete Product Development Journey</span>

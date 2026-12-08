@@ -4,7 +4,6 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ButtonLink } from '@/components/ui/Button'
-import { formatRupees, type HallRateLine } from '@/content/rates'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 import type { ImageRef, RoomType, Venue } from '@/lib/types'
@@ -12,7 +11,6 @@ import type { ImageRef, RoomType, Venue } from '@/lib/types'
 export interface HallListingItem {
   venue: Venue
   photo?: ImageRef
-  rates: HallRateLine[]
 }
 
 const ALL = 'All' as const
@@ -30,9 +28,13 @@ function roomTypesPresent(items: HallListingItem[]): (RoomType | typeof ALL)[] {
 
 /**
  * The Hall Booking listing — modelled on MCCIA's own hall-booking page
- * (stacked cards, a room-type filter, a per-hall rate table), with ACDRI's
- * existing live-calendar + online-payment flow kept as the "Book" action
- * rather than MCCIA's enquiry-only redirect.
+ * (stacked cards, a room-type filter), with ACDRI's existing live-calendar +
+ * online-payment flow kept as the "Book" action rather than MCCIA's
+ * enquiry-only redirect. Each card's own rate table was removed on request —
+ * pricing now lives only on the rate card page (/hall-booking/k4x92pzq),
+ * reached via the "Cost" link on the About page's "Why Choose Auto Cluster?"
+ * card, the same link-a-word-not-a-table convention equipment.ts's
+ * `rateCardHrefFor` already uses.
  */
 export function HallListing({ items }: { items: HallListingItem[] }) {
   const roomTypes = roomTypesPresent(items)
@@ -247,59 +249,7 @@ function HeadlineIcon({ label, className }: { label: string; className?: string 
   )
 }
 
-/** Every tier label that appears across a venue's rate lines, in first-seen order — the rate table's shared column set. */
-function rateColumns(rates: HallRateLine[]): string[] {
-  const seen: string[] = []
-  for (const line of rates) {
-    for (const t of line.tiers) {
-      if (!seen.includes(t.label)) seen.push(t.label)
-    }
-  }
-  return seen
-}
-
-function RateTable({ rates }: { rates: HallRateLine[] }) {
-  const columns = rateColumns(rates)
-
-  return (
-    <div className="overflow-x-auto rounded-md border border-rule">
-      <table className="w-full min-w-[420px] border-collapse text-[14px]">
-        <thead>
-          <tr className="bg-paper-2">
-            <th className="text-left font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500 px-4 py-2.5">
-              Rental
-            </th>
-            {columns.map((c) => (
-              <th
-                key={c}
-                className="text-right font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500 px-4 py-2.5 whitespace-nowrap"
-              >
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rates.map((line) => (
-            <tr key={line.facility} className="border-t border-rule">
-              <td className="px-4 py-2.5 font-semibold text-ink-900 whitespace-nowrap">{line.facility}</td>
-              {columns.map((c) => {
-                const tier = line.tiers.find((t) => t.label === c)
-                return (
-                  <td key={c} className="px-4 py-2.5 text-right tabular-nums font-semibold text-brand-700 whitespace-nowrap">
-                    {tier ? formatRupees(tier.rate) : '—'}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-export function HallListingCard({ venue, photo, rates }: HallListingItem) {
+export function HallListingCard({ venue, photo }: HallListingItem) {
   const headline = pickHeadline(venue)
   const includedTags = venue.includedFacilityTags ?? []
 
@@ -382,18 +332,6 @@ export function HallListingCard({ venue, photo, rates }: HallListingItem) {
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {rates.length > 0 && (
-            <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
-                <h4 className="m-0 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-700">
-                  Facilities on additional payment
-                </h4>
-                <span className="text-[13px] text-ink-500">GST additional</span>
-              </div>
-              <RateTable rates={rates} />
             </div>
           )}
 

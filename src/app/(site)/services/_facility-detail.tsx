@@ -3,6 +3,7 @@ import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
+import { teamForFacility } from '@/content/orgChart'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
@@ -10,6 +11,7 @@ import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
 import { NablScopeSearch } from '@/components/services/NablScopeSearch'
+import { PersonList } from '@/components/people/PeopleDirectory'
 import { cn } from '@/lib/cn'
 import styles from './service.module.css'
 
@@ -19,6 +21,10 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
   const rateCardHref = facility.category ? rateCardHrefFor(facility.category) : undefined
   const enhanced = Boolean(facility.category)
   const photos = facilityPhotos[facility.slug] ?? []
+  // Sourced from content/orgChart.ts — the same Who's Who data as
+  // /about/whos-who — rather than this page's own name-only roster, so
+  // every member here carries a real designation, email and phone.
+  const team = teamForFacility(facility.slug)
   const standards = [
     ...new Set([
       ...machines.flatMap((m) => m.standards),
@@ -271,6 +277,18 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               </li>
             ))}
           </ul>
+        </Section>
+      )}
+
+      {team.length > 0 && (
+        <Section tone="white">
+          <h2 className="text-[23px]">Meet the Team</h2>
+          <p className="mt-3 text-ink-700 max-w-[66ch]">
+            The people behind {facility.name}, with their direct email and phone number.
+          </p>
+          <div className="mt-6 max-w-[42rem]">
+            <PersonList people={team} />
+          </div>
         </Section>
       )}
 

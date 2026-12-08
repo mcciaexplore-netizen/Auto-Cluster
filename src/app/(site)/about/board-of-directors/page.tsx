@@ -10,53 +10,58 @@ export const metadata: Metadata = {
     'The governing board of the Auto Cluster Development and Research Institute, Chinchwad, Pune.',
 }
 
-// Roster, order and designations as supplied directly by ACDRI — one role
-// line each, in the order given.
+// Roster, order and designations per ACDRI's own BOD org chart ("19. BOD —
+// PLEASE FOLLOW BELOW SEQUENCE WITH IMAGES") — supersedes the prior
+// alphabetical-ish ordering and shorter per-seat role lines, every seat now
+// carrying its own "Director - ACDRI" line alongside its outside role(s).
 //
 // `slug` doubles as the key into `boardPhotos` (content/images.ts) — all ten
-// now have a confirmed photo there; Rokade's and Goel's were both supplied
-// directly rather than sourced from the live site, whose only candidate
-// photos for those two seats are of each seat's *previous* office-holder —
-// see the note in images.ts.
+// have a confirmed photo there; Rokade's photo was flagged "please check &
+// confirm" on the same chart — reviewed and corrected (cropped two source
+// artifacts out of it) rather than replaced, since it's confirmed to be him.
 const board = [
   {
     slug: 'vijay-suryawanshi',
     name: 'Dr. Vijay Suryawanshi (IAS)',
-    role: ['(Chairman) Commissioner - PCMC'],
+    role: ['Chairman - ACDRI', 'Commissioner – PCMC'],
   },
   {
-    slug: 'prashant-girbane',
-    name: 'Mr. Prashant Girbane',
-    role: ['Director General, MCCIA'],
+    slug: 'manoj-lonkar',
+    name: 'Mr. Manoj Lonkar',
+    role: ['Director - ACDRI', 'Joint Commissioner, PCMC'],
   },
   {
     slug: 'arvind-goel',
     name: 'Mr. Arvind Goel',
-    role: ['President of MCCIA'],
+    role: ['Director - ACDRI', 'President - MCCIA', 'Chairman, Tata AutoComp Systems Ltd.'],
   },
-  { slug: 'manoj-lonkar', name: 'Mr. Manoj Lonkar', role: ['Joint. Commissioner - PCMC'] },
+  {
+    slug: 'prashant-girbane',
+    name: 'Mr. Prashant Girbane',
+    role: ['Director - ACDRI', 'Director General - MCCIA'],
+  },
+  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: ['Director - ACDRI', 'Director - ARAI'] },
+  {
+    slug: 'sandeep-rokade',
+    name: 'Mr. Sandeep Rokade',
+    role: ['Director - ACDRI', 'Joint Director of Industries, Pune Region'],
+  },
   {
     slug: 'deepak-karandikar',
     name: 'Mr. Deepak Karandikar',
-    role: ['Representative of MCCIA'],
+    role: ['Director - ACDRI', 'Representative of MCCIA'],
+  },
+  {
+    slug: 'sunil-bhirud',
+    name: 'Prof. Sunil Bhirud',
+    role: ['Director - ACDRI', 'Director - COEP, Pune'],
   },
   {
     slug: 'ak-jindal',
     name: 'Dr. A. K. Jindal',
     role: ['Director - ACDRI', 'Advisory, Tata AutoComp Systems'],
   },
-  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: ['Managing Director, Auto Cluster'] },
-  {
-    slug: 'sandeep-rokade',
-    name: 'Mr. Sandeep Rokade',
-    role: ['Present Joint Director of Industries (Pune Region)'],
-  },
-  { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: ['Director - ACDRI', 'Director - ARAI'] },
-  {
-    slug: 'sunil-bhirud',
-    name: 'Prof. Sunil Bhirud',
-    role: ['Director - COEP'],
-  },
+  { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: ['Managing Director - ACDRI'] },
 ]
 
 export default function BoardOfDirectorsPage() {

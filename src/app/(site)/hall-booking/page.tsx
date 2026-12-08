@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { guidelinesDocument, venues } from '@/content/venues'
-import { ratesForVenue } from '@/content/rates'
 import { exhibitionBanner, venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
@@ -16,16 +15,18 @@ export const metadata: Metadata = {
 const listingItems: HallListingItem[] = venues.map((venue) => ({
   venue,
   photo: venuePhotos[venue.slug],
-  rates: ratesForVenue(venue.slug),
 }))
 
 /**
  * The Hall Booking hub — restructured on request to match MCCIA's own
  * hall-booking page (mcciapune.com/hallbookings/hall-landing-page/): a
  * room-type filter above a stack of per-hall cards, each carrying its own
- * capacity, included facilities and rate table. ACDRI's existing live
- * calendar + Razorpay payment flow is kept as the "Book" action rather than
- * MCCIA's enquiry-only redirect — see each card's own "Book" button.
+ * capacity and included facilities. The per-card rate table was removed on
+ * request — pricing now lives only on the rate card page
+ * (/hall-booking/k4x92pzq), reached via the "Cost" link on the About page.
+ * ACDRI's existing live calendar + Razorpay payment flow is kept as the
+ * "Book" action rather than MCCIA's enquiry-only redirect — see each card's
+ * own "Book" button.
  */
 export default function VenuesPage() {
   return (

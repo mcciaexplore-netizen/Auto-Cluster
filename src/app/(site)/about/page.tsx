@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { site } from '@/content/site'
 import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
-import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
@@ -55,7 +55,9 @@ export default function AboutPage() {
             certificate is the one 300×199 scan the source library has —
             legible enough to show the issuing body and our name on it and
             not enough to read the scope, so it sits at a readable thumbnail
-            size rather than blown up to match the badges. */}
+            size rather than blown up to match the badges. Sized up from the
+            original w-12/w-20 per the client's "make the logos more
+            prominent" feedback. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
             <Image
@@ -63,7 +65,7 @@ export default function AboutPage() {
               alt=""
               width={badges.nabl.width}
               height={badges.nabl.height}
-              className="w-12 h-12 shrink-0"
+              className="w-16 h-16 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Laboratory accreditation</span>
@@ -82,7 +84,7 @@ export default function AboutPage() {
               alt=""
               width={badges.iso9001.width}
               height={badges.iso9001.height}
-              className="w-12 h-12 shrink-0"
+              className="w-16 h-16 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Quality management</span>
@@ -103,7 +105,7 @@ export default function AboutPage() {
                 alt=""
                 width={aboutPhotos.isoCertificate.width}
                 height={aboutPhotos.isoCertificate.height}
-                className="w-20 h-auto rounded-sm border border-rule bg-white"
+                className="w-28 h-auto rounded-sm border border-rule bg-white"
               />
             </div>
             <div className="min-w-0">
@@ -119,8 +121,8 @@ export default function AboutPage() {
           </li>
         </ul>
 
-        <div className="mt-6">
-          <ButtonLink href="/services/nabl-scope" variant="secondary" size="sm">
+        <div className="mt-8 flex justify-center">
+          <ButtonLink href="/services/nabl-scope" variant="secondary">
             View our NABL scope
           </ButtonLink>
         </div>
@@ -160,28 +162,6 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </Section>
-
-      <Section id="team" tone="white">
-        <h2>Our Team</h2>
-        <Prose
-          className="mt-5"
-          paragraphs={[
-            'Our team is committed to providing services that meet national and international standards to client requirements. They are qualified, professional and skilled, and current with industry trends.',
-            'Department heads: Ms. Kiran Gojre (Design Centre, Rapid Prototyping, Prototype Production Facility), Mr. Prathamesh Phansekar (Environmental, Rubber & Polymer and EV Testing Labs), and Mr. Amol Joshi (Administration, Incubation Centre, Skill Development). The full department contact directory is on the Who’s Who page.',
-          ]}
-        />
-        {/* The whole staff in one frame — individual faces aren't
-            captioned, but the three department heads above are now named
-            per RESPONSIBLE PERSONS DATA.pdf (CQ-11 is otherwise unchanged:
-            no other team member has a published designation). The
-            individual facility teams appear on their own pages. */}
-        <Figure
-          className="mt-8"
-          image={aboutPhotos.team}
-          sizes="100vw"
-          caption="The Auto Cluster team at Chinchwad."
-        />
       </Section>
 
       <Section id="facilities-services" tone="white">
@@ -261,7 +241,19 @@ export default function AboutPage() {
               desc: 'Access to experienced professionals and specialized technical resources.',
             },
             {
-              title: 'Competitive & Cost-Effective Solutions',
+              title: (
+                <>
+                  Competitive &amp;{' '}
+                  {/* Hall rates used to be shown inline on the Hall Booking
+                      section itself; moved to the rate card page on request,
+                      reached from here instead — same link-a-word convention
+                      equipment.ts's rateCardHrefFor already uses elsewhere. */}
+                  <Link href="/hall-booking/k4x92pzq#halls" className="underline underline-offset-2 hover:text-brand-600">
+                    Cost
+                  </Link>
+                  -Effective Solutions
+                </>
+              ),
               desc: 'Affordable access to advanced industrial infrastructure and technical services.',
             },
             {
@@ -289,7 +281,7 @@ export default function AboutPage() {
               desc: 'Developing industry-ready talent and nurturing entrepreneurship.',
             },
           ].map((pillar, idx) => (
-            <li key={pillar.title} className="border border-rule rounded-md bg-white p-5">
+            <li key={idx} className="border border-rule rounded-md bg-white p-5">
               <span className="font-mono text-[13px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
