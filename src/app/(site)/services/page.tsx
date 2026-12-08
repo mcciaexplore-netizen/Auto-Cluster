@@ -114,7 +114,7 @@ export default async function ServicesPage({
           <nav aria-label="Filter equipment by category">
             <ul className="flex flex-wrap gap-2 list-none m-0 p-0">
               <li>
-                <FilterChip href="/services" active={!active}>
+                <FilterChip href="/services#equipment" active={!active}>
                   All {equipment.length}
                 </FilterChip>
               </li>
@@ -124,7 +124,7 @@ export default async function ServicesPage({
                 ).length
                 return (
                   <li key={c.id}>
-                    <FilterChip href={`/services?category=${c.id}`} active={active === c.id}>
+                    <FilterChip href={`/services?category=${c.id}#equipment`} active={active === c.id}>
                       {c.label} {count}
                     </FilterChip>
                   </li>

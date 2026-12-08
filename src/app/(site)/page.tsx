@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
 import { venues } from '@/content/venues'
+import { ratesForVenue } from '@/content/rates'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
 import { ServiceCard } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
+import { HallListingCard } from '@/components/HallListing'
 import styles from './home.module.css'
 
 /**
@@ -298,27 +300,14 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Exactly 5 venues, always — a fixed lg:grid-cols-5 (same as the
-            Services grid above) rather than card-grid's auto-fit, so every
-            card is the same size regardless of whether it has a photo. */}
-        <Reveal
-          as="ul"
-          stagger
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
-        >
+        {/* Same per-hall card used on the full /hall-booking listing — photo,
+            included facilities, pricing and a Book Now action — rather than
+            the smaller generic ServiceCard, so the homepage teaser already
+            shows what a hall costs instead of just linking out to find out. */}
+        <Reveal as="ul" stagger className="mt-8 flex flex-col gap-7 list-none m-0 p-0">
           {venues.map((v) => (
             <li key={v.slug}>
-              <ServiceCard
-                href={`/hall-booking/${v.slug}`}
-                title={v.name}
-                description={v.summary}
-                image={venuePhotos[v.slug]}
-                data={v.highlights
-                  .filter((h) => h.value)
-                  .slice(0, 2)
-                  .map((h) => ({ label: h.label, value: h.value as string }))}
-                cta="View hall"
-              />
+              <HallListingCard venue={v} photo={venuePhotos[v.slug]} rates={ratesForVenue(v.slug)} />
             </li>
           ))}
         </Reveal>

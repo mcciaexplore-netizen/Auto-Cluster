@@ -52,7 +52,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               </ButtonLink>
             )}
             {machines.length > 0 && (
-              <ButtonLink href={`/services?category=${facility.category}`} variant="secondary">
+              <ButtonLink href={`/services?category=${facility.category}#equipment`} variant="secondary">
                 {/* A small grid glyph, so this reads as "browse a filtered list"
                     rather than as a second call-to-action competing with "Send
                     an enquiry" right next to it. */}
