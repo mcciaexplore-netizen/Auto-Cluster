@@ -5,7 +5,8 @@ import { BuildNote } from '@/components/blocks/BuildNote'
 import { Section } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
 import { expoTypes } from '@/content/venues'
-import { expoTile } from '@/content/images'
+import { expoTile, puneExpo2026Logo } from '@/content/images'
+import type { ImageRef } from '@/lib/types'
 
 /**
  * No general upcoming-exhibition schedule exists anywhere else in the
@@ -15,11 +16,12 @@ import { expoTile } from '@/content/images'
  * Premises itself — kept as real data rather than the "none scheduled yet"
  * placeholder below.
  */
-const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string }[] = [
+const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string; poster?: ImageRef }[] = [
   {
     name: 'Pune Expo 2026',
     dateLabel: '22–24 Dec 2026',
     organiser: 'MCCIA Engineering Innovation Exhibition — 15th edition, Auto Cluster Premises, Chinchwad, Pune',
+    poster: puneExpo2026Logo,
   },
 ]
 
@@ -45,11 +47,22 @@ export default function EventsPage() {
             {upcomingExhibitions.map((e) => (
               <li
                 key={e.name}
-                className="flex flex-col gap-1 border border-rule rounded-md bg-paper-2 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                className="flex flex-col gap-4 border border-rule rounded-md bg-paper-2 p-5 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div>
-                  <span className="block font-display font-semibold text-[17px] text-ink-900">{e.name}</span>
-                  {e.organiser && <span className="block mt-1 text-[14px] text-ink-600">{e.organiser}</span>}
+                <div className="flex items-center gap-4">
+                  {e.poster && (
+                    <Image
+                      src={e.poster.src}
+                      alt={e.poster.alt}
+                      width={e.poster.width}
+                      height={e.poster.height}
+                      className="h-16 w-auto shrink-0 rounded-sm bg-white object-contain p-1 ring-1 ring-rule"
+                    />
+                  )}
+                  <div>
+                    <span className="block font-display font-semibold text-[17px] text-ink-900">{e.name}</span>
+                    {e.organiser && <span className="block mt-1 text-[14px] text-ink-600">{e.organiser}</span>}
+                  </div>
                 </div>
                 <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-brand-600 shrink-0">
                   {e.dateLabel}

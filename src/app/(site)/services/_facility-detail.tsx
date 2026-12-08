@@ -292,9 +292,13 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               row fills the width instead of leaving it blank next to one
               narrow column. */}
           {team.length > 1 ? (
+            // `sm` avatars here, not the list's own `md` default — a large
+            // team (PPF's is ten) in a grid of one-person cards means ten
+            // avatars on screen at once, where the default size reads as
+            // needlessly heavy repeated ten times over.
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((person) => (
-                <PersonList key={person.name} people={[person]} />
+                <PersonList key={person.name} people={[person]} avatarSize="sm" />
               ))}
             </div>
           ) : (
