@@ -23,7 +23,7 @@ export default async function CareersPage() {
 
       {openings.length > 0 && (
         <Section tone="white">
-          <h2>Current openings</h2>
+          <h2>Current Openings</h2>
           <p className="mt-4 text-ink-700">
             Enter the role title exactly as listed here in the application form below.
           </p>
@@ -52,7 +52,7 @@ export default async function CareersPage() {
       )}
 
       <Section tone="white">
-        <h2>What you'd be part of</h2>
+        <h2>What You'd Be Part Of</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           <li>
             <h3 className="text-[18px] mb-1.5">NABL-accredited testing labs</h3>
@@ -102,7 +102,7 @@ export default async function CareersPage() {
       </Section>
 
       <Section tone="white">
-        <h2 className="text-[23px]">After you apply</h2>
+        <h2 className="text-[23px]">After You Apply</h2>
         <ol className="mt-5 grid gap-5 sm:grid-cols-3 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-5">
             <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-brand-600">

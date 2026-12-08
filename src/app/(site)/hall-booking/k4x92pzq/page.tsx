@@ -46,7 +46,7 @@ export default function RateCardPage() {
       />
 
       <Section>
-        <h2 className="sr-only">Operations by department</h2>
+        <h2 className="sr-only">Operations by Department</h2>
         <RateCardSearch groups={rateGroups} />
       </Section>
 
@@ -65,7 +65,7 @@ export default function RateCardPage() {
       </Section>
 
       <Section>
-        <h2 className="text-[23px]">Hall, auditorium, training hall and meeting room rates</h2>
+        <h2 className="text-[23px]">Hall, Auditorium, Training Hall and Meeting Room Rates</h2>
         <p className="mt-3 text-[15px] text-ink-500">
           {`Applicable ${new Date(hallRatesPeriod.from).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} – ${new Date(hallRatesPeriod.to).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. GST additional on all rates below.`}
         </p>

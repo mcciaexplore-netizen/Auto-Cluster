@@ -78,7 +78,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.intro.length > 0 && (
         <Section tone="white">
-          <h2>About our {facility.name.toLowerCase()}</h2>
+          <h2>About Our {facility.name}</h2>
           {enhanced ? (
             <div className={cn('mt-5', styles.aboutCopy)}>
               {/* Preserve the section's original height while widening visible copy. */}
@@ -108,7 +108,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.capabilities && facility.capabilities.length > 0 && (
         <Section>
-          <h2 className="text-[23px]">Our {facility.name.toLowerCase()} capabilities</h2>
+          <h2 className="text-[23px]">Our {facility.name} Capabilities</h2>
           <p className={cn('mt-4 text-ink-700', facility.slug === 'environmental-testing' && 'max-w-none')}>
             Auto Cluster Development and Research Institute Pune is equipped with the
             following chamber types.
@@ -196,7 +196,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.tests && facility.tests.length > 0 && (
         <Section tone="white">
-          <h2>Tests conducted at Auto Cluster</h2>
+          <h2>Tests Conducted at Auto Cluster</h2>
           <p className="mt-4 text-ink-700">
             {facility.tests.reduce((n, t) => n + t.body.length, 0)} tests across{' '}
             {facility.tests.length} categories, each with the applicable standard where it is
@@ -212,7 +212,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       {standards.length > 0 && (
         <Section>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2>Standards we test to</h2>
+            <h2>Standards We Test To</h2>
             <p className="text-[14.5px] text-ink-500 m-0 max-w-none">
               {standards.length} {standards.length === 1 ? 'standard' : 'standards'} on record
               {facility.isAccredited && (
@@ -242,7 +242,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.industries.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[23px]">Industries we serve</h2>
+          <h2 className="text-[23px]">Industries We Serve</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0'}>
             {facility.industries.map((i) => (
               <li key={i} className="relative pl-6 text-ink-700 text-[16px]">
@@ -259,7 +259,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.projects && facility.projects.length > 0 && (
         <Section>
-          <h2 className="text-[23px]">Special projects undertaken</h2>
+          <h2 className="text-[23px]">Special Projects Undertaken</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 flex flex-col gap-3 list-none m-0 p-0'}>
             {facility.projects.map((p) => (
               <li key={p} className="relative pl-6 text-ink-700 text-[16px] max-w-[66ch]">
@@ -275,7 +275,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       )}
 
       <Section tone="accent">
-        <h2 className="text-[25px]">Talk to the {facility.name} team</h2>
+        <h2 className="text-[25px]">Talk to the {facility.name} Team</h2>
         <p className="mt-3 text-ink-700">
           Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (

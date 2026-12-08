@@ -276,7 +276,7 @@ export function EnquiryForm({
     >
       {!lockedServiceId && !categoryPicker && service.kind === 'venue' ? (
         <div className="border border-rule rounded-md bg-white p-6 flex flex-col gap-4">
-          <h3 className="text-[19px] m-0">Venue hire has its own booking flow</h3>
+          <h3 className="text-[19px] m-0">Venue Hire Has Its Own Booking Flow</h3>
           <p className="text-ink-700 m-0">
             Tell us the venue, your dates and the type of event on the booking page: it checks
             availability and starts the request directly.

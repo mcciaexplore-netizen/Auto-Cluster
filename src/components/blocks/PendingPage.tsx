@@ -39,7 +39,7 @@ export function PendingPage({
       {children}
 
       <Section>
-        <h2 className="text-[23px]">In the meantime</h2>
+        <h2 className="text-[23px]">In the Meantime</h2>
         <p className="mt-4 text-ink-700">
           Call us on{' '}
           <a href={site.phone.href} className="text-brand-800">

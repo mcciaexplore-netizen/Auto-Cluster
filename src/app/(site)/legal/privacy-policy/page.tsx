@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">What we collect</h2>
+        <h2 className="mt-10">What We Collect</h2>
         <Prose
           className="mt-4"
           wide
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">How we use your information</h2>
+        <h2 className="mt-10">How We Use Your Information</h2>
         <Prose
           className="mt-4"
           wide
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">Who we share it with</h2>
+        <h2 className="mt-10">Who We Share It With</h2>
         <Prose
           className="mt-4"
           wide
@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">How long we keep it</h2>
+        <h2 className="mt-10">How Long We Keep It</h2>
         <Prose
           className="mt-4"
           wide
@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">Your rights</h2>
+        <h2 className="mt-10">Your Rights</h2>
         <Prose
           className="mt-4"
           wide
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">Changes to this policy</h2>
+        <h2 className="mt-10">Changes to This Policy</h2>
         <Prose
           className="mt-4"
           wide
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">Contact us</h2>
+        <h2 className="mt-10">Contact Us</h2>
         <Prose
           className="mt-4"
           wide

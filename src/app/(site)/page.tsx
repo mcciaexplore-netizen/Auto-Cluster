@@ -235,26 +235,45 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
-          {/* 3 columns, matching `credentials`' own order (content/site.ts):
-              that array is arranged specifically for this layout — each
-              column holds one metric's two years stacked (Customers above
-              Customers, Projects above Projects), Training and Years
-              sharing the third — rather than row-major over the figures as
-              ACDRI supplied them, which split each FY pair diagonally
-              across the row break instead of stacking it. */}
           <div className="max-w-[66ch]">
             <h2>Our Impact &amp; Achievements</h2>
             <p className="mt-4 text-ink-700">
               Real, audited figures across our two most recent financial years.
             </p>
           </div>
-          <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {credentials.map((c) => (
-              <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
-                <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+          {/* One card per financial year (content/site.ts's `fy` field),
+              each stacking that year's own Customers/Projects figures —
+              replaces the old single 3-column grid of all six figures. */}
+          <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-2">
+            {(['FY 2025-26', 'FY 2026-27'] as const).map((fy) => (
+              <div key={fy} className="border border-rule rounded-md bg-paper-2 p-6 lg:p-8">
+                <p className="label m-0">{fy}</p>
+                <div className="mt-5 grid grid-cols-2 gap-5">
+                  {credentials
+                    .filter((c) => c.fy === fy)
+                    .map((c) => (
+                      <Stat
+                        key={c.key}
+                        label={c.shortLabel ?? c.key}
+                        value={c.value}
+                        note={c.note}
+                        count={c.countUp}
+                      />
+                    ))}
+                </div>
               </div>
             ))}
           </Reveal>
+          {/* Lifetime totals, not tied to either financial year. */}
+          <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
+            {credentials
+              .filter((c) => !c.fy)
+              .map((c) => (
+                <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                  <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+                </div>
+              ))}
+          </div>
         </Container>
       </div>
 

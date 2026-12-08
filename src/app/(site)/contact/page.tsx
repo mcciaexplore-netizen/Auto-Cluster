@@ -52,7 +52,7 @@ export default async function ContactPage({
       />
 
       <Section tone="white">
-        <h2>Send an enquiry</h2>
+        <h2>Send an Enquiry</h2>
         <p className="mt-4 text-ink-700">
           One form for every department. We store your enquiry, route it to the right team
           and send you an acknowledgement.
@@ -80,7 +80,7 @@ export default async function ContactPage({
       </Section>
 
       <Section compact>
-        <h2>Address and contact</h2>
+        <h2>Address and Contact</h2>
 
         {/* One text style throughout — 16px, the body sans — rather than
             the address, the phone (previously font-mono) and the emails
@@ -161,7 +161,7 @@ export default async function ContactPage({
       </Section>
 
       <Section tone="white">
-        <h2 className="text-[23px]">Who handles what</h2>
+        <h2 className="text-[23px]">Who Handles What</h2>
         {/* flex-wrap, not tile-grid: 7 departments don't divide evenly into
             tile-grid's fixed column count, which left the trailing row's
             empty tracks as a wide blank gap. grow fills a short row; centre

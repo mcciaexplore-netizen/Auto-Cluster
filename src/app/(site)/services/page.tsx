@@ -51,7 +51,7 @@ export default async function ServicesPage({
       <Section tone="glow">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2>All services</h2>
+            <h2>All Services</h2>
             <p className="mt-2 text-[15.5px] text-ink-500 m-0">
               {facilities.length} core services and {equipment.length} machines
             </p>

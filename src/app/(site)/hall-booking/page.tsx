@@ -39,7 +39,7 @@ export default function VenuesPage() {
       <Section>
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <h2 className="text-[23px]">All halls</h2>
+            <h2 className="text-[23px]">All Halls</h2>
             <p className="mt-2 text-[15px] text-ink-500 max-w-[60ch]">
               Every booking is subject to our Guidelines, which every organiser agrees to before
               confirming a hall.

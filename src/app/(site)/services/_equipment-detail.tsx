@@ -94,7 +94,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
 
             {item.standards.length > 0 && (
               <div>
-                <h2 className="text-[25px]">Test standards</h2>
+                <h2 className="text-[25px]">Test Standards</h2>
                 <div className="mt-4">
                   <StandardList standards={item.standards} />
                 </div>
@@ -105,7 +105,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
       )}
 
       <Section tone="accent" compact>
-        <h2 className="text-[27px]">Enquire about the {item.name}</h2>
+        <h2 className="text-[27px]">Enquire About the {item.name}</h2>
         <p className="mt-3 text-[17px] text-ink-700 sm:whitespace-nowrap">
           Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (

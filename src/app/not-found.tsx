@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <main className="min-h-[70vh] flex items-center bg-paper-2">
       <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)] py-20">
-        <h1 className="max-w-[16ch]">We could not find that page.</h1>
+        <h1 className="max-w-[16ch]">We Could Not Find That Page.</h1>
         <p className="font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-4 max-w-none">
           Error 404
         </p>

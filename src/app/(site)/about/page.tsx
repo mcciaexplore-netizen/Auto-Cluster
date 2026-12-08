@@ -41,7 +41,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="certifications">
-        <h2>Our certifications</h2>
+        <h2>Our Certifications</h2>
         <Prose
           className="mt-5"
           paragraphs={[
@@ -127,7 +127,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="vision-mission" tone="white">
-        <h2>Vision, mission and quality policy</h2>
+        <h2>Vision, Mission and Quality Policy</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-3">
           <div>
             <h3 className="text-solid label mb-3">Vision</h3>
@@ -163,7 +163,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="team" tone="white">
-        <h2>Our team</h2>
+        <h2>Our Team</h2>
         <Prose
           className="mt-5"
           paragraphs={[
@@ -185,7 +185,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="facilities-services" tone="white">
-        <h2>Our integrated facilities &amp; services</h2>
+        <h2>Our Integrated Facilities &amp; Services</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           From initial concept to final product validation, Auto Cluster offers a wide range of
           facilities and services designed to support the complete product development and
@@ -214,7 +214,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="industries">
-        <h2>Industries we serve</h2>
+        <h2>Industries We Serve</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           Our infrastructure and technical capabilities support a wide range of industrial sectors,
           helping MSMEs address their product development, testing, quality and technology
@@ -245,7 +245,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="why-choose" tone="white">
-        <h2>Why choose Auto Cluster?</h2>
+        <h2>Why Choose Auto Cluster?</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           We combine infrastructure, technical knowledge and industry-oriented support to help
           customers achieve their business and engineering objectives.
@@ -306,7 +306,7 @@ export default function AboutPage() {
           this card just signposts them from here instead of repeating
           their content in-page. */}
       <Section tone="white">
-        <h2>More about ACDRI</h2>
+        <h2>More About ACDRI</h2>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-6">
             <span className="block font-display font-semibold text-[19px] text-ink-900">
