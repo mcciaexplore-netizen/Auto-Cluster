@@ -71,7 +71,6 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
     return sections.filter((s) => active === 'all' || s.id === active).filter((s) => s.people.length > 0)
   }, [sections, active])
 
-  const totalShown = visible.reduce((sum, s) => sum + s.people.length, 0)
 
   return (
     <div>
@@ -211,10 +210,6 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
               ])}
             </tbody>
           </table>
-          <p className="border-t border-rule bg-paper-2 px-5 py-2 text-[12.5px] text-ink-500">
-            Showing {totalShown} {totalShown === 1 ? 'person' : 'people'}
-            {active !== 'all' ? ' matching the current filter' : ''}.
-          </p>
         </div>
       )}
     </div>
