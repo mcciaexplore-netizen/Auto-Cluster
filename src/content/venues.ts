@@ -216,6 +216,76 @@ export const venues: Venue[] = [
     includedFacilityTags: ['Podium', 'Projector', 'Mic / PA System', 'Air Conditioning'],
     paidFacilityTags: [],
   },
+
+  {
+    slug: 'meeting-room-1',
+    name: 'Meeting Room 1',
+    navLabel: 'Meeting Room 1',
+    h1: 'Meeting Room 1 in Pune',
+    h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-person meeting room with centralized AC, a screen and a whiteboard, for client meetings and small group discussions.',
+    intro: [
+      'Meeting Room 1 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC, a screen and a whiteboard.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
+      {
+        label: 'Floor area',
+        flag: {
+          kind: 'missing',
+          note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
+        },
+      },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Centralized AC' },
+      { label: 'Screen and whiteboard' },
+    ],
+    capacity: 10,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Screen', 'Whiteboard'],
+    paidFacilityTags: [],
+  },
+
+  {
+    slug: 'meeting-room-2',
+    name: 'Meeting Room 2',
+    navLabel: 'Meeting Room 2',
+    h1: 'Meeting Room 2 in Pune',
+    h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-person meeting room with centralized AC, a screen and a whiteboard, for client meetings and small group discussions.',
+    intro: [
+      'Meeting Room 2 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC, a screen and a whiteboard.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
+      {
+        label: 'Floor area',
+        flag: {
+          kind: 'missing',
+          note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
+        },
+      },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Centralized AC' },
+      { label: 'Screen and whiteboard' },
+    ],
+    capacity: 10,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Screen', 'Whiteboard'],
+    paidFacilityTags: [],
+  },
 ]
 
 export function getVenue(slug: string): Venue | undefined {

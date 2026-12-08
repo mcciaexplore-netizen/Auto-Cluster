@@ -458,6 +458,30 @@ export const facilities: Facility[] = [
       'Startups',
       'Other Engineering Industries',
     ],
+    capabilities: [
+      'Reverse engineering (3D scanning and modelling)',
+      'Design engineering using Siemens NX CAD software',
+      'FEA simulation',
+      'CFD simulation',
+      'Electromagnetic simulation',
+      'Multiphysics simulation',
+      'Manufacturing simulation',
+      'Virtual commissioning',
+      'Design automation / customisation',
+    ],
+    sections: [
+      {
+        title: 'Specialised services',
+        items: [
+          'Thermal simulation (heat sinks, LEDs, PCBs, enclosures) using Ansys Icepak / Fluent',
+          'Signal and power integrity analysis for high-speed boards (Ansys SIwave)',
+          'Structural and drop-test simulations for enclosures, connectors and assemblies',
+          'Electromagnetic analysis (EMI/EMC) for devices operating in noisy environments',
+          'Design optimisation and prototyping support using validated CAE workflows',
+          'HPC servers, Siemens NX licences, Ansys licences and expert engineers — on demand',
+        ],
+      },
+    ],
     highlights: [
       { label: 'Platforms', value: 'NX · Ansys' },
       { label: 'Industries', value: '7' },
@@ -478,8 +502,40 @@ export const facilities: Facility[] = [
       'Our Basic and Advance Welding Training Centres cover ARC, MIG and TIG welding on industry-standard Fronius and Fanuc equipment, from manual technique through to simulator-based and robotic welding.',
     ],
     industries: [],
+    capabilities: [
+      'CAD design training',
+      '3D printing training',
+      'Advance welding training centre',
+      'Technical training',
+      'Soft skills',
+      'Finance-related training',
+      'Compliance / governance-related training',
+      'Corporate skills training',
+      'Industrial safety training',
+    ],
+    sections: [
+      {
+        title: 'Achievements',
+        items: [
+          '393 welding beneficiaries skilled and upskilled to date',
+          '90+ training courses, technical and soft skills',
+          '25+ mentors from different domains',
+          'Customised training programmes designed around industry requirements',
+        ],
+      },
+      {
+        title: 'Who should attend',
+        items: [
+          'Graduate, undergraduate and postgraduate students',
+          'Supervisors, managers and managing directors',
+          'Freshers and experienced persons from all domains',
+        ],
+      },
+    ],
     highlights: [
-      { label: 'Participants trained', value: '1,476+' },
+      // Previously "1,476+" — ACDRI's own equipment & services data sheet gives "1,467+
+      // beneficiaries trained across all domains in last 3 years" for this exact figure.
+      { label: 'Participants trained', value: '1,467+' },
       { label: 'Students visited', value: '1,000+' },
     ],
   },
@@ -498,6 +554,12 @@ export const facilities: Facility[] = [
       'The 18-month, sector-agnostic programme has graduated 95 start-ups to date, with 15 still active, 345 jobs created and ₹33.5 crore in combined start-up revenue, backed by 22 mentors.',
     ],
     industries: ['Manufacturing', 'Automobile', 'Product-based start-ups'],
+    // ACDRI's own equipment & services data sheet gives "85 alumni startups and 15 live
+    // startups" for this centre — the live count (15) matches, but its graduated count (85)
+    // doesn't match the 95 below. Kept at 95 since that figure is corroborated twice in this
+    // record (here and in the "Startup Incubation Dashboard" section) alongside jobs-created,
+    // revenue and mentor counts the data sheet doesn't carry at all — flagging rather than
+    // overwriting a single-line brochure figure against a more granular internal dashboard.
     highlights: [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },

@@ -4,7 +4,6 @@ import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
-import { facilityTeamTitles } from '@/content/orgChart'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
 import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
@@ -272,31 +271,6 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               </li>
             ))}
           </ul>
-        </Section>
-      )}
-
-      {facility.team && facility.team.length > 0 && (
-        <Section tone="white">
-          <h2 className="text-[23px]">Meet the team</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0">
-            {facility.team.map((name) => {
-              const title = facilityTeamTitles[name]
-              return (
-                <li key={name} className="border-b border-rule pb-3">
-                  <span className="block text-[16px] font-semibold text-ink-900">{name}</span>
-                  <span className="block font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mt-1">
-                    {title ?? 'Designation pending'}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-          {facility.team.some((name) => !facilityTeamTitles[name]) && (
-            <BuildNote question="CQ-11">
-              A few team members here carry no job title in the org chart ACDRI supplied.
-              Their designations have been requested.
-            </BuildNote>
-          )}
         </Section>
       )}
 

@@ -146,6 +146,16 @@ export const mainNav: NavItem[] = [
         href: '/hall-booking/training-seminar-hall',
         description: 'Seminar halls and a CAD/CAM training centre',
       },
+      {
+        label: 'Meeting Room 1',
+        href: '/hall-booking/meeting-room-1',
+        description: '10 seats, centralized AC, screen and whiteboard',
+      },
+      {
+        label: 'Meeting Room 2',
+        href: '/hall-booking/meeting-room-2',
+        description: '10 seats, centralized AC, screen and whiteboard',
+      },
       { label: 'Book a hall', href: '/hall-booking/book' },
     ],
   },

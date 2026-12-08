@@ -17,10 +17,10 @@ export interface PeopleCategory {
   /** Filter-chip label and section eyebrow. */
   label: string
   heading: string
-  /** The department head(s) this category anchors on — shown as a highlighted card above the roster. */
+  /** The department head(s) this category anchors on — listed first, above the roster. */
   heads?: OrgPerson[]
   groups: PeopleGroup[]
-  /** The Leadership category only: rendered as a featured MD card + a medium tier instead of head-anchor + compact rows. */
+  /** The Leadership category only: its one group has no `dept` tag, so it renders as a plain roster with no section label above it. */
   featured?: boolean
 }
 
@@ -40,39 +40,7 @@ function filterCategory(category: PeopleCategory, query: string): PeopleCategory
   return { ...category, heads, groups }
 }
 
-/** Role + (for rank-and-file rows) the small department tag it belongs to, separated from the name so rank reads as a distinct visual layer rather than more name-coloured text. */
-function RoleTag({ title, dept, className }: { title: string; dept?: string; className?: string }) {
-  return (
-    // A plain inline span, not `inline-flex`: flex items default to
-    // `min-width: auto`, which refuses to shrink the long department names
-    // below their single-line width — the tag just overflowed its card
-    // instead of wrapping. Plain inline content wraps normally at the
-    // card's own width.
-    <span
-      className={cn('block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500', className)}
-    >
-      {title}
-      {dept && <span className="text-ink-400"> · {dept}</span>}
-    </span>
-  )
-}
-
-/** Phone/email, hidden until the card is hovered or focused — so the roster reads as names first, with contact detail one interaction away rather than printed on every row. */
-function ContactReveal({ person }: { person: OrgPerson }) {
-  if (!person.email && !person.phone) return null
-  return (
-    <div className="mt-2 flex flex-col gap-0.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-      {person.phone && (
-        <a href={`tel:${person.phone}`} className="text-[13px] text-ink-500 hover:text-brand-600 no-underline">
-          {person.phone}
-        </a>
-      )}
-    </div>
-  )
-}
-
-function PersonName({ person, size }: { person: OrgPerson; size: 'sm' | 'md' | 'lg' }) {
-  const sizes = { sm: 'text-[15px]', md: 'text-[17px]', lg: 'text-[21px]' }
+function PersonName({ person }: { person: OrgPerson }) {
   const name = stripHonorific(person.name)
   // font-display, no font-semibold: this read as noticeably heavier/bolder
   // than the footer's own links, which carry no weight class at all (plain
@@ -81,65 +49,110 @@ function PersonName({ person, size }: { person: OrgPerson; size: 'sm' | 'md' | '
   return person.email ? (
     <a
       href={`mailto:${person.email}`}
-      className={cn('font-display leading-snug text-ink-900 no-underline hover:text-brand-600 hover:underline underline-offset-2', sizes[size])}
+      className="font-display text-[16px] leading-snug text-ink-900 no-underline hover:text-brand-600 hover:underline underline-offset-2"
     >
       {name}
     </a>
   ) : (
-    <span className={cn('font-display leading-snug text-ink-900', sizes[size])}>{name}</span>
+    <span className="font-display text-[16px] leading-snug text-ink-900">{name}</span>
   )
 }
 
-/** A compact roster row — technicians and executives, who don't need a full card to be legible. */
-function PersonRow({ person, dept }: { person: OrgPerson; dept?: string }) {
+function PhoneIcon() {
   return (
-    <li className="group flex items-start gap-3 rounded-md border border-rule bg-white p-3 focus-within:ring-2 focus-within:ring-brand-400">
-      <Avatar name={person.name} size="sm" />
-      <div className="min-w-0">
-        <PersonName person={person} size="sm" />
-        <div className="mt-0.5">
-          <RoleTag title={person.title} dept={dept} />
-        </div>
-        <ContactReveal person={person} />
+    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
+      <path
+        d="M4 3h3l1.5 4-2 1.5a9 9 0 0 0 4.5 4.5l1.5-2 4 1.5v3a1 1 0 0 1-1 1A14 14 0 0 1 3 4a1 1 0 0 1 1-1Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
+      <rect x="3" y="5" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+      <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function BuildingIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
+      <path
+        d="M4 17V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v13M12 17v-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6M2 17h16M6.5 6h2M6.5 9h2M6.5 12h2"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+/** Marks a group of rows below it as belonging to one department/office — the
+ * same "building icon + small caps label" device the reference design (MSME's
+ * own "our team" page) uses to group its roster without a card per section. */
+function SectionLabel({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-2 text-ink-400">
+      <BuildingIcon />
+      <span className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em]">{label}</span>
+    </div>
+  )
+}
+
+/** One row — a label/value layout (avatar in place of the reference's plain
+ * text label column, since this roster keeps an avatar per person; name,
+ * title and contact lines in the value column) rather than a bordered card.
+ * No address line: this data has none, and none is added. */
+function PersonRow({ person, photo }: { person: OrgPerson; photo?: ImageRef }) {
+  return (
+    <li className="group/row -mx-5 flex gap-4 rounded-md px-5 py-5 transition-colors hover:bg-paper-2">
+      <Avatar name={person.name} photo={photo} size="md" />
+      <div className="min-w-0 flex-1">
+        <PersonName person={person} />
+        <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
+          {person.title}
+        </span>
+        {(person.phone || person.email) && (
+          <div className="mt-2 flex flex-col gap-1">
+            {person.phone && (
+              <a
+                href={`tel:${person.phone}`}
+                className="flex items-center gap-2 text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
+              >
+                <PhoneIcon />
+                {person.phone}
+              </a>
+            )}
+            {person.email && (
+              <a
+                href={`mailto:${person.email}`}
+                className="flex items-center gap-2 text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
+              >
+                <MailIcon />
+                {person.email}
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </li>
   )
 }
 
-/** A department head or senior-leadership card — larger, and set apart with a tinted ground so it reads as the anchor of the group below it. `center` is for a lone head card spanning the full row width, where a left-pinned avatar+name block would otherwise sit oddly far from the card's center. */
-function AnchorCard({
-  person,
-  size = 'md',
-  photo,
-  center,
-}: {
-  person: OrgPerson
-  size?: 'md' | 'lg'
-  photo?: ImageRef
-  center?: boolean
-}) {
+function PersonList({ people, photos }: { people: OrgPerson[]; photos: Record<string, ImageRef> }) {
   return (
-    <div
-      className={cn(
-        'group flex h-full flex-col items-start gap-3 rounded-lg border border-rule bg-paper-2 p-5 focus-within:ring-2 focus-within:ring-brand-400 sm:flex-row sm:items-center',
-        center && 'sm:justify-center',
-      )}
-    >
-      <Avatar name={person.name} photo={photo} size={size === 'lg' ? 'lg' : 'md'} />
-      <div className="min-w-0">
-        <PersonName person={person} size={size === 'lg' ? 'lg' : 'md'} />
-        <div className="mt-1">
-          <RoleTag title={person.title} />
-        </div>
-        <div className="mt-2 flex flex-col gap-0.5">
-          {person.phone && (
-            <a href={`tel:${person.phone}`} className="text-[13.5px] text-ink-500 hover:text-brand-600 no-underline">
-              {person.phone}
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
+    <ul className="list-none m-0 p-0 divide-y divide-rule rounded-md border border-rule bg-white px-5 py-2">
+      {people.map((person) => (
+        <PersonRow key={person.name} person={person} photo={photos[person.name]} />
+      ))}
+    </ul>
   )
 }
 
@@ -202,61 +215,30 @@ export function PeopleDirectory({
         <p className="text-ink-500">No one matches &ldquo;{query}&rdquo;. Try a different name or role.</p>
       )}
 
-      {visible.map((category) =>
-        category.featured ? (
-          <div key={category.id} className="flex flex-col gap-6">
-            <h2 className="font-mono text-[14px] uppercase tracking-[0.1em] text-ink-400">{category.label}</h2>
-            {/* One uniform grid, the MD included at the same AnchorCard size
-                as everyone else — the MD used to get its own wide 1.3fr
-                column (size="lg") next to a separate, narrower 2fr grid for
-                the rest, so that card came out noticeably bigger than the
-                other three instead of reading as one even row. */}
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
-              {category.groups[0]?.members.map((person) => (
-                <li key={person.name}>
-                  <AnchorCard person={person} photo={photos[person.name]} />
-                </li>
-              ))}
-            </ul>
+      {visible.map((category) => (
+        <div key={category.id} className="flex flex-col gap-6 border-t border-rule pt-10 first:border-t-0 first:pt-0">
+          <div>
+            <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-brand-400">{category.label}</p>
+            <h2 className="mt-1 font-display font-semibold text-[25px] text-ink-900">{category.heading}</h2>
           </div>
-        ) : (
-          <div key={category.id} className="flex flex-col gap-6 border-t border-rule pt-10">
-            <div>
-              <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-brand-400">{category.label}</p>
-              <h2 className="mt-1 font-display font-semibold text-[25px] text-ink-900">{category.heading}</h2>
+
+          {category.heads && category.heads.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <SectionLabel label={category.heads.length > 1 ? 'Department heads' : 'Department head'} />
+              <PersonList people={category.heads} photos={photos} />
             </div>
+          )}
 
-            {category.heads && category.heads.length > 0 && (
-              <ul className={cn('grid gap-5 list-none m-0 p-0', category.heads.length > 1 && 'sm:grid-cols-2')}>
-                {category.heads.map((head) => (
-                  // A lone head's card used to stay full-width (the grid has
-                  // nothing to split it against) with just its *content*
-                  // centred inside that width — a wide, short bar with a
-                  // name floating in the middle of a lot of empty card
-                  // background on both sides. mx-auto + max-w-xl shrinks the
-                  // card itself too, so it reads as one compact card sitting
-                  // in the centre of the row instead.
-                  <li key={head.name} className={category.heads!.length === 1 ? 'mx-auto w-full max-w-xl' : undefined}>
-                    <AnchorCard
-                      person={head}
-                      photo={photos[head.name]}
-                      center={category.heads!.length === 1}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {category.groups.some((g) => g.members.length > 0) && (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
-                {category.groups.flatMap((g) =>
-                  g.members.map((person) => <PersonRow key={person.name} person={person} dept={g.dept} />),
-                )}
-              </ul>
-            )}
-          </div>
-        ),
-      )}
+          {category.groups
+            .filter((g) => g.members.length > 0)
+            .map((group) => (
+              <div key={group.dept || '_'} className="flex flex-col gap-3">
+                {group.dept && <SectionLabel label={group.dept} />}
+                <PersonList people={group.members} photos={photos} />
+              </div>
+            ))}
+        </div>
+      ))}
     </div>
   )
 }

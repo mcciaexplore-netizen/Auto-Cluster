@@ -18,9 +18,8 @@ import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
  *   Prototype production      4   (the 3+1-axis VMC's make corrected TAI -> Mazak; a true
  *                                  5-axis Mazak VMC added, previously unpublished)
  *   Rapid prototyping         7
- *   Environmental             7   (Xenon published here, cross-listed to RPL; the data
- *                                  sheet's second "Ultra High-Low" chamber added)
- *   Rubber & polymer         11
+ *   Environmental             6   (the data sheet's second "Ultra High-Low" chamber added)
+ *   Rubber & polymer         11   (Xenon's home category; cross-listed to Environmental)
  *   EV & battery testing      5
  *                            ──
  *                            34
@@ -111,18 +110,6 @@ export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefin
   return categories.find((c) => c.id === categoryId)?.rateCardUrl
 }
 
-
-/** Placeholder for the six chambers that have no specifications at all. */
-const NO_SPECS = (what: string) => [
-  {
-    label: 'Make and model',
-    flag: {
-      kind: 'missing' as const,
-      note: `Requested from ACDRI — no make, model or ${what} appears in any source material.`,
-    },
-  },
-]
-
 export const equipment: Equipment[] = [
   // =========================================================================
   // A. PROTOTYPE PRODUCTION FACILITY — 4
@@ -149,17 +136,20 @@ export const equipment: Equipment[] = [
         },
       },
       {
-        label: 'Max. job size',
+        label: 'Platform size',
         value: '3000 × 2000 × 800 mm',
         flag: {
           kind: 'corrected',
           published: '3 M * 2 M * 0.8 M',
-          note: 'Unit convention normalised to millimetres across the catalogue.',
+          note: 'Unit convention normalised to millimetres across the catalogue. Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
         },
       },
       { label: 'Max. workpiece weight', value: '10,000 kg' },
+      { label: 'Suitable for', value: 'Casting, MS, fixture-making and all machinable engineering parts' },
     ],
     applications: [
+      'Casting machining',
+      'Dies and moulds',
       '2D and 3D profile machining',
       'Boring',
       'Drilling',
@@ -180,13 +170,14 @@ export const equipment: Equipment[] = [
       'Three-axis vertical machining with a 16-tool automatic tool changer, for profile work, boring, drilling and reaming.',
     specs: [
       { label: 'Make', value: 'Hartford' },
+      { label: 'Axis', value: '3 axis' },
       {
-        label: 'Max. job size',
+        label: 'Platform size',
         value: '3000 × 1500 × 650 mm',
         flag: {
           kind: 'corrected',
           published: '3 M * 1.4 M * 0.75 M (old site); 3000mm × 1500mm × 650mm (ACDRI\'s 2026 equipment data sheet)',
-          note: 'Updated to match ACDRI\'s own 2026 equipment data sheet.',
+          note: 'Updated to match ACDRI\'s own 2026 equipment data sheet. Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
         },
       },
       {
@@ -194,8 +185,9 @@ export const equipment: Equipment[] = [
         value: '16-tool ATC',
         flag: { kind: 'corrected', published: '16 Number tool ATC' },
       },
+      { label: 'Suitable for', value: 'Casting, MS, fixture-making and all machinable engineering parts' },
     ],
-    applications: ['2D and 3D profile machining', 'Boring', 'Drilling', 'Reaming'],
+    applications: ['Casting machining', 'Dies and moulds', '2D and 3D profile machining', 'Boring', 'Drilling', 'Reaming'],
     standards: [],
     image: { src: '/images/equipment/three-axis-vmc-hartford.jpg', alt: 'Hartford three-axis vertical machining centre', width: 2400, height: 1600 },
     isAccredited: false,
@@ -217,6 +209,7 @@ export const equipment: Equipment[] = [
       { label: 'Max. workpiece size', value: '⌀850 × 500 mm' },
       { label: 'Max. load', value: '700 kg' },
       { label: 'Tool changer', value: '30-tool ATC' },
+      { label: 'Suitable for', value: 'All types of machinable metals' },
     ],
     applications: ['High-accuracy, high-speed machining of multiple surfaces'],
     standards: [],
@@ -244,11 +237,18 @@ export const equipment: Equipment[] = [
           note: '`Equipment INPUT DATA01.pdf`\'s only 3+1-axis VMC is Mazak — no TAI machine appears anywhere in that document.',
         },
       },
+      { label: 'Axis', value: '3+1 axis' },
       {
-        label: 'Max. job size',
+        label: 'Platform size',
         value: '950 × 410 mm',
-        flag: { kind: 'corrected', published: '1 M * 0.5 M * 0.65 M', note: 'Platform size per the same data sheet.' },
+        flag: {
+          kind: 'corrected',
+          published: '1 M * 0.5 M * 0.65 M',
+          note: 'Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
+        },
       },
+      { label: 'Max. workpiece size', value: '762 × 410 × 510 mm' },
+      { label: 'Max. load', value: '700 kg' },
       {
         label: 'Tool changer',
         value: '24-tool ATC',
@@ -258,8 +258,13 @@ export const equipment: Equipment[] = [
           note: '`Equipment INPUT DATA01.pdf` gives 24 tools for this machine.',
         },
       },
+      { label: 'Suitable for', value: 'All types of machinable metals' },
     ],
-    applications: ['2D and 3D profile machining', 'Boring', 'Drilling', 'Reaming'],
+    // Previously 2D and 3D profile machining, boring, drilling, reaming — ACDRI's equipment
+    // data sheet gives this 3+1-axis Mazak the same application wording as the 5-axis Mazak
+    // above, not the Rambaudi/Hartford profile-machining list this record carried before,
+    // which looks like it was copied from the wrong record.
+    applications: ['High-accuracy, high-speed machining of multiple surfaces'],
     standards: [],
     image: { src: '/images/equipment/three-plus-one-axis-vmc-tai.jpg', alt: 'Mazak VC-Ez 410 IP three-plus-one axis vertical machining centre', width: 1212, height: 807 },
     isAccredited: false,
@@ -281,7 +286,23 @@ export const equipment: Equipment[] = [
       { label: 'Make', value: '3D Systems' },
       { label: 'Model', value: '7000 HD' },
       { label: 'Platform size', value: '380 × 380 × 250 mm' },
-      { label: 'Materials', value: 'Accura Phoenix (SLA), Visijet SL Flex' },
+      {
+        label: 'Materials',
+        value: 'Visijet SL Flex, Accura Phoenix (Translucent)',
+        flag: {
+          kind: 'corrected',
+          published: 'Accura Phoenix (SLA), Visijet SL Flex',
+          note: 'ACDRI\'s equipment data sheet describes the Accura Phoenix resin as "(Translucent)", not "(SLA)" — SLA is this machine\'s process, not a material variant.',
+        },
+      },
+      {
+        label: 'Max. job size',
+        value: 'No size limitation, with split parts',
+      },
+      {
+        label: 'Suitable for',
+        value: 'Aesthetics, fitment and design validation',
+      },
     ],
     applications: [
       'Automotive',
@@ -308,10 +329,16 @@ export const equipment: Equipment[] = [
       { label: 'Model', value: 'P385' },
       {
         label: 'Platform size',
-        value: '320 × 320 × 520 mm',
-        flag: { kind: 'corrected', published: 'Platform : 320 mm * 320 mm * 520 mm' },
+        value: '320 × 320 × 620 mm',
+        flag: {
+          kind: 'corrected',
+          published: 'Platform : 320 mm * 320 mm * 520 mm (this entry\'s own prior figure)',
+          note: "Corrected to 620 mm per ACDRI's own machine data sheet, which lists one combined spec for both the EOS P385 and P396 units — now matching the P396 entry below.",
+        },
       },
-      { label: 'Material', value: 'PA (polyamide)' },
+      { label: 'Material', value: 'PA 2200 (polyamide)' },
+      { label: 'Max. job size', value: 'No size limitation, with split parts' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
     applications: [
       'Engineering functional parts',
@@ -332,30 +359,21 @@ export const equipment: Equipment[] = [
     machineType: 'Vacuum casting',
     summary: 'Silicone-tool vacuum casting for short-run flexible and rigid parts.',
     specs: [
-      { label: 'Make', value: 'KLM', unit: 'GmbH', flag: { kind: 'verify', note: 'ACDRI\'s 2026 equipment data sheet gives "KLM, GmbH" — confirms the make but adds no new detail.' } },
+      { label: 'Make', value: 'KLM', unit: 'GmbH' },
       {
-        label: 'Chamber dimensions',
-        value: '360 × 400 × 460 mm',
+        label: 'Platform size',
+        value: '2 × 1 × 1 m',
         flag: {
-          kind: 'verify',
-          published: '2 M × 1 M × 1 M, per ACDRI\'s 2026 equipment data sheet',
-          note: 'That sheet\'s platform size for this machine is far larger than this record\'s, and its material list (ABS-M30, ABS-M30i, ASA) matches FDM/SLA thermoplastics rather than a vacuum-casting resin — it looks like the sheet\'s vacuum-casting row was mixed up with another machine\'s data. Not applied here pending confirmation.',
+          kind: 'corrected',
+          published: '360 × 400 × 460 mm (this entry\'s own prior figure, as "Chamber dimensions")',
+          note: 'This entry previously flagged ACDRI\'s 2026 equipment data sheet figure (2 M × 1 M × 1 M) as unconfirmed, suspecting it was mixed up with another machine\'s row. Confirmed by the user as correct for this machine.',
         },
       },
-      {
-        label: 'Materials',
-        flag: {
-          kind: 'verify',
-          published: 'Renishaw (Flexible Rubber)50 ~ 90 Shore hardness',
-          note: 'Renishaw is a metrology company, not a casting-resin supplier. Probably Renshape or a similar urethane. Not published until ACDRI confirms — a wrong supplier name is a credibility problem.',
-        },
-      },
-      {
-        label: 'Shore hardness range',
-        value: '50 – 90 Shore',
-      },
+      { label: 'Material', value: 'ABS-M30, ABS-M30i, ASA (Acrylonitrile Styrene Acrylate)' },
+      { label: 'Max. job size', value: '2 × 1 × 1 m' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
-    applications: ['Aerospace', 'Research', 'Medical'],
+    applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Multiple components at low cost'],
     standards: [],
     // Photo shows a visible "NOT IN USE" sign on the unit — crop or reshoot before this
     // goes live; using it as-is until a cleaner shot is available.
@@ -377,6 +395,7 @@ export const equipment: Equipment[] = [
       { label: 'Platform size', value: '320 × 320 × 620 mm' },
       { label: 'Material', value: 'PA 2200 (polyamide)' },
       { label: 'Max. job size', value: 'No size limitation, with split parts' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
     applications: [
       'Engineering functional parts',
@@ -403,6 +422,7 @@ export const equipment: Equipment[] = [
       { label: 'Platform size', value: '124 × 70 × 196 mm' },
       { label: 'Materials', value: 'Pro Black 10, Rubber 65, Rubber 90' },
       { label: 'Max. job size', value: 'No size limitation, with split parts' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
@@ -423,6 +443,7 @@ export const equipment: Equipment[] = [
       { label: 'Platform size', value: '162 × 108 × 370 mm' },
       { label: 'Materials', value: 'Dura 56, ST 45B' },
       { label: 'Max. job size', value: 'No size limitation, with split parts' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
@@ -443,6 +464,7 @@ export const equipment: Equipment[] = [
       { label: 'Platform size', value: '600 × 600 × 450 mm' },
       { label: 'Material', value: 'UTR 9000' },
       { label: 'Max. job size', value: 'No size limitation, with split parts' },
+      { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
@@ -451,20 +473,37 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // C. ENVIRONMENTAL TESTING — 7
+  // C. ENVIRONMENTAL TESTING — 6
   // Every one of these has a title and a photograph and nothing else. This is
   // the most damaging gap in the catalogue: ACDRI markets this service to
   // aeronautical, space and automotive customers, and these are precisely the
   // numbers an engineer needs to know whether their part fits. CQ-50.
+  //
+  // The Xenon Test Chamber is cross-listed into this category but lives under
+  // D. RUBBER & POLYMER TESTING below — confirmed by the user as a Rubber
+  // Polymer Lab (RPL) machine, not an Environmental Testing Lab one.
   // =========================================================================
   {
     slug: 'xenon-test-chamber',
     name: 'Xenon Test Chamber',
-    category: 'environmental',
-    alsoIn: ['rubber-polymer'],
+    category: 'rubber-polymer',
+    alsoIn: ['environmental'],
+    make: 'Q-Lab Corporation',
+    model: 'Xe-3',
+    machineType: 'Xenon-arc weathering chamber',
     summary:
       'Xenon-arc weathering, reproducing the effect of sunlight, moisture, heat and water spray on a sample.',
-    specs: NO_SPECS('chamber size, irradiance range or temperature range'),
+    specs: [
+      { label: 'Make', value: 'Q-Lab Corporation', unit: 'USA' },
+      { label: 'Model', value: 'Xe-3' },
+      { label: 'Light source', value: 'Air-cooled xenon arc lamp' },
+      { label: 'Sample compartment', value: '450 × 700 mm' },
+      { label: 'Irradiance sensors', value: '340 nm, 420 nm, TUV' },
+      {
+        label: 'Suitable for',
+        value: 'Rubber and polymer parts',
+      },
+    ],
     applications: [
       'Rubber and polymer',
       'Paint and coatings',
@@ -475,7 +514,25 @@ export const equipment: Equipment[] = [
       'Textile',
       'Pharmaceuticals',
     ],
-    standards: [],
+    standards: [
+      'ASTM D1248',
+      'ASTM D2565',
+      'ASTM D3424',
+      'ASTM D3451',
+      'ASTM D3794',
+      'ASTM D4101',
+      'ASTM D4303',
+      'ASTM D4459',
+      'ASTM D4798',
+      'ASTM D5010',
+      'ASTM D5071',
+      'ASTM D7869',
+      'ASTM G151',
+      'ASTM G155',
+      'ISO 11341',
+      'ISO 4892-2',
+      'DIN 53387',
+    ],
     image: { src: '/images/equipment/xenon-test-chamber.jpg', alt: 'Xenon arc weathering test chamber', width: 1600, height: 2400 },
     isAccredited: true,
   },
@@ -497,7 +554,9 @@ export const equipment: Equipment[] = [
       { label: 'Temperature range', value: '+5 °C above ambient to +50 °C, ±1 °C' },
       { label: 'Humidity', value: 'Saturated condition' },
       { label: 'Control system', value: 'PPI Humitherm-C' },
+      { label: 'Communication', value: 'Manual' },
       { label: 'Rate of fog collection', value: '0.5 – 2 ml/hour' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Coated metals', 'Fasteners'],
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'ASTM B117', 'ISO 9227'],
@@ -519,6 +578,8 @@ export const equipment: Equipment[] = [
       { label: 'Internal volume', value: '1000 litres' },
       { label: 'Temperature range', value: '+5 °C above ambient to +80 °C, ±1 °C' },
       { label: 'Control system', value: 'PPI Humitherm-C and Eurotherm 3216' },
+      { label: 'Communication', value: 'Manual' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Electronic assemblies', 'Electrical items'],
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0207'],
@@ -541,8 +602,10 @@ export const equipment: Equipment[] = [
     specs: [
       { label: 'Model', value: 'Kasco 77/12/2k5' },
       { label: 'Work space', value: '1000 × 1000 × 1000 mm' },
+      { label: 'Temperature range', value: 'Ambient' },
       { label: 'Water flow rate', value: '24.5 litres/min at 1 kg/cm²' },
       { label: 'Water storage tank', value: '500 × 500 × 450 mm' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Electronic assemblies', 'Electrical items'],
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0203'],
@@ -563,6 +626,9 @@ export const equipment: Equipment[] = [
       { label: 'Temperature range', value: '−65 °C to +150 °C, ±1.5 °C' },
       { label: 'Heat-up / pull-down rate', value: '2 °C/minute average' },
       { label: 'Control system', value: '2604 Eurotherm' },
+      { label: 'Communication', value: 'Manual' },
+      { label: 'Data acquisition system', value: 'Suitable' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
     standards: ['JSS 55555', 'IS 9000', 'IEC 60068-2-14'],
@@ -584,8 +650,11 @@ export const equipment: Equipment[] = [
       { label: 'Internal volume', value: '1000 litres' },
       { label: 'Temperature range', value: '−70 °C to +200 °C, ±0.5 °C' },
       { label: 'Humidity range', value: 'Up to 97% RH, ±3% RH' },
-      { label: 'Heat-up / pull-down rate', value: '5 °C/minute average' },
+      { label: 'Heat-up / pull-down rate', value: '5 °C/minute average, adjustable' },
       { label: 'Control system', value: 'Touch screen LCD' },
+      { label: 'Communication', value: 'Digital' },
+      { label: 'Data acquisition system', value: 'Suitable' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
     standards: [
@@ -618,8 +687,11 @@ export const equipment: Equipment[] = [
       { label: 'Internal volume', value: '1000 litres' },
       { label: 'Temperature range', value: '−70 °C to +180 °C, ±0.5 °C' },
       { label: 'Humidity range', value: 'Up to 97% RH, ±3% RH' },
-      { label: 'Heat-up / pull-down rate', value: '5 °C/minute average' },
+      { label: 'Heat-up / pull-down rate', value: '5 °C/minute average, adjustable' },
       { label: 'Control system', value: 'Touch screen LCD' },
+      { label: 'Communication', value: 'Digital' },
+      { label: 'Data acquisition system', value: 'Suitable' },
+      { label: 'Safety devices', value: 'Emergency stop, alarms, etc.' },
     ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
     standards: [
@@ -638,7 +710,9 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // D. RUBBER & POLYMER TESTING — 11
+  // D. RUBBER & POLYMER TESTING — 11 (includes the Xenon Test Chamber above,
+  // physically kept in the Environmental section with the rest of the
+  // chambers it's grouped with on the data sheet; cross-listed back here)
   // =========================================================================
   {
     slug: 'universal-testing-machine-tinius-olsen',
@@ -693,6 +767,10 @@ export const equipment: Equipment[] = [
         label: 'Environment chamber temperature range',
         value: '−70 to 200 °C',
       },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, soft metal, composite',
+      },
     ],
     applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
     standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
@@ -714,6 +792,10 @@ export const equipment: Equipment[] = [
       { label: 'Make', value: 'UNITECH' },
       { label: 'Load cell capacity', value: '50 kN, 0.5 kN, 0.01 kN' },
       { label: 'Calibration range', value: '2 – 250 mm' },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, soft metal, composite',
+      },
     ],
     applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
     standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
@@ -755,9 +837,13 @@ export const equipment: Equipment[] = [
         },
       },
       { label: 'Atmosphere', value: 'Air, oxygen and nitrogen' },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, composite, resin, powders',
+      },
     ],
     applications: ['Polymer content', 'Filler content', 'Ash content', 'Material identification'],
-    standards: [],
+    standards: ['ASTM D1131', 'ASTM D6370', 'ASTM E794', 'ASTM D3418'],
     image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 2400, height: 1600 },
     isAccredited: true,
   },
@@ -804,9 +890,13 @@ export const equipment: Equipment[] = [
           note: 'Duplicate field in the source record, consolidated. The "Gas phase" figure carried no unit in either the old site or ACDRI\'s own equipment data sheet (CQ-49) — dropped rather than published unexplained.',
         },
       },
+      {
+        label: 'Suitable for',
+        value: 'Rubber and polymer',
+      },
     ],
     applications: ['Ozone cracking resistance', 'Rubber ageing'],
-    standards: ['ASTM D1171', 'ASTM D1149'],
+    standards: ['ASTM D1171', 'ASTM D1149', 'IS 3400 (P-20)', 'ISO 1431-1'],
     image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber', width: 2400, height: 1600 },
     isAccredited: true,
   },
@@ -850,6 +940,10 @@ export const equipment: Equipment[] = [
         },
       },
       { label: 'Control', value: 'Microprocessor controlled' },
+      {
+        label: 'Suitable for material',
+        value: 'Polymer, composite',
+      },
     ],
     applications: ['Impact strength', 'Resilience'],
     standards: ['ISO 180', 'ISO 179', 'ASTM D256', 'ASTM D6110'],
@@ -886,6 +980,10 @@ export const equipment: Equipment[] = [
       { label: 'Irradiance control', value: 'Solar Eye' },
       { label: 'Max. sample capacity', value: '24 specimens' },
       { label: 'Fault recognition', value: 'Alarms' },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, paint, composite',
+      },
     ],
     applications: ['UV weathering', 'Colour and gloss retention'],
     standards: [
@@ -934,15 +1032,31 @@ export const equipment: Equipment[] = [
         },
       },
       { label: 'Measuring range', value: '± 40 mW' },
-      { label: 'Resolution', value: '1 mW' },
+      {
+        label: 'Resolution',
+        value: '± 1 mg',
+        flag: {
+          kind: 'verify',
+          published: 'Resolution: ±1 Mg (ACDRI\'s equipment data sheet); shown here previously as "1 mW" with no source',
+          note: 'A mass resolution is an unusual figure for a DSC (a heat-flow instrument, hence its mW measuring range above) — this may be a mistyped power unit rather than a mass. No machine-specific datasheet confirms either reading.',
+        },
+      },
       {
         label: 'Atmosphere',
         value: 'Air, inert gas (N₂)',
         flag: { kind: 'corrected', published: 'Air, Insert Gas (N2)' },
       },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, composite, resin, powders',
+      },
     ],
     applications: ['Melting point', 'Crystallisation', 'Degradation'],
-    standards: ['ASTM E928', 'ASTM D1525', 'ASTM D648'],
+    // Previously ASTM E928/D1525/D648 — D1525 (Vicat softening point) and D648 (heat
+    // deflection temperature) are standards for the HDT & VICAT Tester this catalogue's
+    // own header note says was removed from the site, not for a DSC. ACDRI's equipment
+    // data sheet gives this exact machine (Shimadzu DSC 60) the standards below instead.
+    standards: ['ASTM E794', 'ASTM D3418', 'ASTM E2160'],
     // Same thermal-analysis bench photo as the TGA above (DSC 60 sits on the same bench,
     // no separate close-up exists yet) — swap for a dedicated shot if one is taken later.
     image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Thermal analysis bench including the Shimadzu DSC 60 differential scanning calorimeter', width: 2400, height: 1600 },
@@ -980,9 +1094,17 @@ export const equipment: Equipment[] = [
           note: 'Published without the "– 01 No" count carried by the other three libraries.',
         },
       },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, composite, resin, powders',
+      },
     ],
-    applications: ['Polymer identification', 'Unknown material identification'],
-    standards: ['ASTM E1252'],
+    applications: ['Polymer identification', 'Reverse engineering', 'Material identification'],
+    // ACDRI's own equipment data sheet also lists "ASTM D1252" alongside D3677 for this
+    // machine. D1252 is "Air Content of Rubber Latex" — unrelated to IR spectroscopy — and
+    // reads like a mis-transcription of the E1252 already listed here (same digits, different
+    // ASTM committee letter), so it isn't duplicated as a separate standard.
+    standards: ['ASTM E1252', 'ASTM D3677'],
     image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer and gravimetric analyzer bench', width: 2400, height: 1600 },
     isAccredited: true,
   },
@@ -999,6 +1121,10 @@ export const equipment: Equipment[] = [
       { label: 'Model', value: 'i-therm AI-7981' },
       { label: 'Calibration range', value: 'Ambient to 1000 °C' },
       { label: 'Heat load', value: '3500 W, 230 VAC, 1-phase, 50 Hz' },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber, polymer, composite',
+      },
     ],
     applications: ['Filler content (%)', 'Ash content (%)', 'Material identification'],
     standards: ['ASTM D297', 'IS 3400', 'ASTM D5630', 'ISO 3451', 'ISO 1172'],
@@ -1015,6 +1141,10 @@ export const equipment: Equipment[] = [
     specs: [
       { label: 'Make', value: 'BYK-Gardner', unit: 'Germany' },
       { label: 'Calibration range', value: '0 to 100' },
+      {
+        label: 'Suitable for material',
+        value: 'Polymer, any painted or coated part',
+      },
     ],
     applications: ['Delta E value', 'Lab colour value'],
     standards: [],
@@ -1031,6 +1161,10 @@ export const equipment: Equipment[] = [
     specs: [
       { label: 'Make', value: 'BYK-Gardner', unit: 'Germany' },
       { label: 'Calibration range', value: '20°, 60°, 85°' },
+      {
+        label: 'Suitable for material',
+        value: 'Rubber and polymer',
+      },
     ],
     applications: ['Gloss measurement'],
     standards: [],
@@ -1061,6 +1195,7 @@ export const equipment: Equipment[] = [
         value:
           'Pressure, angle potentiometer, level force, linear potentiometer, IMU, static accelerometer, GPS, isolated voltage/current',
       },
+      { label: 'Suitable for', value: 'EV two-wheelers' },
     ],
     applications: [
       'Vehicle speed',
@@ -1150,6 +1285,10 @@ export const equipment: Equipment[] = [
       { label: 'Drop height', value: '1 m' },
       { label: 'Immersion tank', value: '1.3 × 1.3 × 1.2 m' },
       { label: 'Max. weight', value: '250 kg' },
+      {
+        label: 'Suitable for',
+        value: 'EV battery logistics boxes, water drums, barrels, Li-ion battery, Li-ion cell, Li-ion battery container, automotive components',
+      },
     ],
     applications: ['IPX7 ingress test', 'Drop test'],
     standards: ['IEC 62133', 'IS 16046', 'UN 38.3', 'AIS 156', 'AIS 038', 'IEC 60068-2'],
@@ -1172,6 +1311,10 @@ export const equipment: Equipment[] = [
       { label: 'Temperature range', value: '−70 to +200 °C' },
       { label: 'Humidity range', value: '10% to 95% RH' },
       { label: 'Accuracy', value: '±0.5 °C / ±3% RH' },
+      {
+        label: 'Suitable for',
+        value: 'Environmental testing of automotive parts, electronics and electrical testing, cells and battery pack testing (charging and discharging)',
+      },
     ],
     applications: ['Thermal cycle', 'Thermal shock', 'Damp heat', 'Cold test'],
     standards: [

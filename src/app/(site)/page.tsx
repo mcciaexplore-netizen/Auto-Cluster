@@ -92,7 +92,7 @@ export default function HomePage() {
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
                 <ButtonLink href="/services#equipment" variant="secondary">
-                  Browse {equipment.length} machines
+                  Browse {equipment.length}+ Equipments
                 </ButtonLink>
               </div>
             </Reveal>
