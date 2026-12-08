@@ -81,6 +81,13 @@ function fieldLines(enquiry: EnquiryRecord): string[] {
     applicantType: 'Applicant type',
     position: 'Applying for',
     education: 'Education / qualification',
+    startupCategory: 'Startup category',
+    sector: 'Sector',
+    stage: 'Stage of startup',
+    problemStatement: 'Problem statement',
+    solution: 'Solution',
+    registrationStatus: 'Registration status',
+    companyDetail: 'Startup / company detail',
   }
   const display = (key: string, value: string | boolean) =>
     key === 'applicantType'
@@ -124,6 +131,9 @@ export async function sendDepartmentNotification(enquiry: EnquiryRecord): Promis
         : '',
       enquiry.resumeFileToken
         ? `\nRésumé:     ${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/api/files/${enquiry.resumeFileToken}`
+        : '',
+      enquiry.pptFileToken
+        ? `\nPitch deck: ${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/api/files/${enquiry.pptFileToken}`
         : '',
       '',
       enquiry.message,

@@ -196,6 +196,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -236,8 +237,8 @@
       var(--heading-from) 0%,
       var(--heading-to) 100%
     );
-    background-clip: text;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 
     /* Descender guard. `background-clip: text` paints the gradient only

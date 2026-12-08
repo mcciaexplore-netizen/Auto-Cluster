@@ -119,7 +119,6 @@ export interface Facility {
   highlights?: { label: string; value: string }[]
   tests?: TestMethod[]
   projects?: string[]
-  team?: string[]
   /** Structured sections for programme-style facilities (e.g. Incubation Centre). */
   sections?: {
     title: string
@@ -144,8 +143,8 @@ export interface TestMethod {
  * Kept as a union of the two existing record shapes, tagged with `kind`,
  * rather than a new flattened type — `facilities.ts`/`equipment.ts` stay the
  * single source of truth for their own fields, so this costs nothing to keep
- * in sync and nothing is lost from either (team/tests/projects on the
- * facility side, specs/standards/rate on the equipment side).
+ * in sync and nothing is lost from either (tests/projects on the facility
+ * side, specs/standards/rate on the equipment side).
  */
 export type CatalogItem = (Facility & { kind: 'facility' }) | (Equipment & { kind: 'equipment' })
 
@@ -186,4 +185,5 @@ export type EnquiryDepartment =
   | 'venue'
   | 'training'
   | 'careers'
+  | 'incubation'
   | 'general'

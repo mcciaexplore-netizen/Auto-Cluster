@@ -1,10 +1,54 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { site } from '@/content/site'
 import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
-import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
+
+function EyeIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  )
+}
+
+function TargetIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="1.25" fill="currentColor" />
+    </svg>
+  )
+}
+
+function ShieldCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 3.5 19 6v5.5c0 5-3 8-7 9-4-1-7-4-7-9V6l7-2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9 12 2 2 4-4.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 export const metadata: Metadata = {
   title: 'About ACDRI: Government-Promoted Automotive Cluster Institute in Pune',
@@ -41,7 +85,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="certifications">
-        <h2>Our certifications</h2>
+        <h2>Our Certifications</h2>
         <Prose
           className="mt-5"
           paragraphs={[
@@ -55,7 +99,9 @@ export default function AboutPage() {
             certificate is the one 300×199 scan the source library has —
             legible enough to show the issuing body and our name on it and
             not enough to read the scope, so it sits at a readable thumbnail
-            size rather than blown up to match the badges. */}
+            size rather than blown up to match the badges. Sized up twice now
+            from the original w-12/w-20, per the client's repeated "make the
+            logos more prominent" feedback — currently w-24/w-40. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
             <Image
@@ -63,7 +109,7 @@ export default function AboutPage() {
               alt=""
               width={badges.nabl.width}
               height={badges.nabl.height}
-              className="w-12 h-12 shrink-0"
+              className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Laboratory accreditation</span>
@@ -82,7 +128,7 @@ export default function AboutPage() {
               alt=""
               width={badges.iso9001.width}
               height={badges.iso9001.height}
-              className="w-12 h-12 shrink-0"
+              className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Quality management</span>
@@ -103,7 +149,7 @@ export default function AboutPage() {
                 alt=""
                 width={aboutPhotos.isoCertificate.width}
                 height={aboutPhotos.isoCertificate.height}
-                className="w-20 h-auto rounded-sm border border-rule bg-white"
+                className="w-40 h-auto rounded-sm border border-rule bg-white"
               />
             </div>
             <div className="min-w-0">
@@ -119,73 +165,60 @@ export default function AboutPage() {
           </li>
         </ul>
 
-        <div className="mt-6">
-          <ButtonLink href="/services/nabl-scope" variant="secondary" size="sm">
+        <div className="mt-8 flex justify-center">
+          <ButtonLink href="/services/nabl-scope" variant="secondary" size="lg">
             View our NABL scope
           </ButtonLink>
         </div>
       </Section>
 
       <Section id="vision-mission" tone="white">
-        <h2>Vision, mission and quality policy</h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-3">
-          <div>
-            <h3 className="text-solid label mb-3">Vision</h3>
-            <p className="text-ink-700">
-              Auto Cluster Development and Research Institute, Chinchwad represents a centre
-              of excellence for component development support to nearby MSMEs, a
-              state-of-the-art exhibition centre for showcasing products and services, and a
-              knowledge hub providing training programmes and skill development initiatives.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-solid label mb-3">Mission</h3>
-            <p className="text-ink-700">
-              ACDRI exists to promote innovation and collective learning in product design
-              and development for local industry, by providing appropriate and focused
-              support. We assist in improving confidence, competence and reliability through
-              well-designed training programmes for employees and students, assist in
-              technology transfer and the adoption of new technologies, and facilitate
-              information sharing and continuous quality improvement.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-solid label mb-3">Quality policy</h3>
-            <p className="text-ink-700">
-              We commit to providing MSMEs and the automotive and engineering industries
-              with prototype development, testing, skill development, training and
-              exhibition centre services that meet applicable requirements with consistent
-              quality, confidentiality and reliability, achieved by working as a team, using
-              best practices, and continually improving for our customers' satisfaction.
-            </p>
-          </div>
+        <h2>Vision, Mission and Quality Policy</h2>
+        {/* Bordered cards (the same border-rule/bg-paper-2 treatment as the
+            certifications and facilities lists above) rather than three bare
+            text columns — without a divider between them the three ran
+            together, and "Quality policy" being visibly the longest column
+            with nothing to explain why read as uneven. A small icon per card
+            replaces the plain mono label as the visual anchor. */}
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              label: 'Vision',
+              icon: EyeIcon,
+              body: "Auto Cluster Development and Research Institute, Chinchwad represents a centre of excellence for component development support to nearby MSMEs, a state-of-the-art exhibition centre for showcasing products and services, and a knowledge hub providing training programmes and skill development initiatives.",
+            },
+            {
+              label: 'Mission',
+              icon: TargetIcon,
+              body: 'ACDRI exists to promote innovation and collective learning in product design and development for local industry, by providing appropriate and focused support. We assist in improving confidence, competence and reliability through well-designed training programmes for employees and students, assist in technology transfer and the adoption of new technologies, and facilitate information sharing and continuous quality improvement.',
+            },
+            {
+              label: 'Quality policy',
+              icon: ShieldCheckIcon,
+              body: "We commit to providing MSMEs and the automotive and engineering industries with prototype development, testing, skill development, training and exhibition centre services that meet applicable requirements with consistent quality, confidentiality and reliability, achieved by working as a team, using best practices, and continually improving for our customers' satisfaction.",
+            },
+          ].map(({ label, icon: Icon, body }) => (
+            // flex + h-full: the grid already stretches these three cards to
+            // equal height (the tallest paragraph, Mission's, sets it), but
+            // top-aligning all three left the shorter Vision/Quality-policy
+            // paragraphs stranded above a dead gap at the bottom. Centring
+            // the paragraph in the remaining space (icon + label stay
+            // pinned at the top) splits that leftover room evenly instead.
+            <div key={label} className="h-full flex flex-col border border-rule rounded-md bg-paper-2 p-6">
+              <span className="inline-flex items-center justify-center size-10 rounded-full bg-brand-50 text-brand-600">
+                <Icon className="size-5" />
+              </span>
+              <h3 className="text-solid label mt-4 mb-3">{label}</h3>
+              <div className="flex-1 flex items-center">
+                <p className="text-ink-700">{body}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
-      <Section id="team" tone="white">
-        <h2>Our team</h2>
-        <Prose
-          className="mt-5"
-          paragraphs={[
-            'Our team is committed to providing services that meet national and international standards to client requirements. They are qualified, professional and skilled, and current with industry trends.',
-            'Department heads: Ms. Kiran Gojre (Design Centre, Rapid Prototyping, Prototype Production Facility), Mr. Prathamesh Phansekar (Environmental, Rubber & Polymer and EV Testing Labs), and Mr. Amol Joshi (Administration, Incubation Centre, Skill Development). The full department contact directory is on the Who’s Who page.',
-          ]}
-        />
-        {/* The whole staff in one frame — individual faces aren't
-            captioned, but the three department heads above are now named
-            per RESPONSIBLE PERSONS DATA.pdf (CQ-11 is otherwise unchanged:
-            no other team member has a published designation). The
-            individual facility teams appear on their own pages. */}
-        <Figure
-          className="mt-8"
-          image={aboutPhotos.team}
-          sizes="100vw"
-          caption="The Auto Cluster team at Chinchwad."
-        />
-      </Section>
-
       <Section id="facilities-services" tone="white">
-        <h2>Our integrated facilities &amp; services</h2>
+        <h2>Our Integrated Facilities &amp; Services</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           From initial concept to final product validation, Auto Cluster offers a wide range of
           facilities and services designed to support the complete product development and
@@ -214,7 +247,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="industries">
-        <h2>Industries we serve</h2>
+        <h2>Industries We Serve</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           Our infrastructure and technical capabilities support a wide range of industrial sectors,
           helping MSMEs address their product development, testing, quality and technology
@@ -245,7 +278,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="why-choose" tone="white">
-        <h2>Why choose Auto Cluster?</h2>
+        <h2>Why Choose Auto Cluster?</h2>
         <p className="mt-4 text-ink-700 max-w-[66ch]">
           We combine infrastructure, technical knowledge and industry-oriented support to help
           customers achieve their business and engineering objectives.
@@ -261,7 +294,19 @@ export default function AboutPage() {
               desc: 'Access to experienced professionals and specialized technical resources.',
             },
             {
-              title: 'Competitive & Cost-Effective Solutions',
+              title: (
+                <>
+                  Competitive &amp;{' '}
+                  {/* Hall rates used to be shown inline on the Hall Booking
+                      section itself; moved to the rate card page on request,
+                      reached from here instead — same link-a-word convention
+                      equipment.ts's rateCardHrefFor already uses elsewhere. */}
+                  <Link href="/hall-booking/k4x92pzq#halls" className="hover:text-brand-600">
+                    Cost
+                  </Link>
+                  -Effective Solutions
+                </>
+              ),
               desc: 'Affordable access to advanced industrial infrastructure and technical services.',
             },
             {
@@ -289,7 +334,7 @@ export default function AboutPage() {
               desc: 'Developing industry-ready talent and nurturing entrepreneurship.',
             },
           ].map((pillar, idx) => (
-            <li key={pillar.title} className="border border-rule rounded-md bg-white p-5">
+            <li key={idx} className="border border-rule rounded-md bg-white p-5">
               <span className="font-mono text-[13px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
@@ -306,7 +351,7 @@ export default function AboutPage() {
           this card just signposts them from here instead of repeating
           their content in-page. */}
       <Section tone="white">
-        <h2>More about ACDRI</h2>
+        <h2>More About ACDRI</h2>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-6">
             <span className="block font-display font-semibold text-[19px] text-ink-900">

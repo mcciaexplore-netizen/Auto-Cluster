@@ -57,7 +57,7 @@ export default async function BookVenuePage({
 
       <Section tone="white">
         <div className={PAGE_WIDTH}>
-          <h2 className="text-[23px]">Halls available</h2>
+          <h2 className="text-[23px]">Halls Available</h2>
           <ul className="mt-5 card-grid gap-4 list-none m-0 p-0">
             {venues.map((v) => (
               <li key={v.slug}>

@@ -216,6 +216,76 @@ export const venues: Venue[] = [
     includedFacilityTags: ['Podium', 'Projector', 'Mic / PA System', 'Air Conditioning'],
     paidFacilityTags: [],
   },
+
+  {
+    slug: 'meeting-room-1',
+    name: 'Meeting Room 1',
+    navLabel: 'Meeting Room 1',
+    h1: 'Meeting Room 1 in Pune',
+    h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-person meeting room with centralized AC, a screen and a whiteboard, for client meetings and small group discussions.',
+    intro: [
+      'Meeting Room 1 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC, a screen and a whiteboard.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
+      {
+        label: 'Floor area',
+        flag: {
+          kind: 'missing',
+          note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
+        },
+      },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Centralized AC' },
+      { label: 'Screen and whiteboard' },
+    ],
+    capacity: 10,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Screen', 'Whiteboard'],
+    paidFacilityTags: [],
+  },
+
+  {
+    slug: 'meeting-room-2',
+    name: 'Meeting Room 2',
+    navLabel: 'Meeting Room 2',
+    h1: 'Meeting Room 2 in Pune',
+    h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
+    bookable: true,
+    roomType: 'Meeting Room',
+    summary: 'A 10-person meeting room with centralized AC, a screen and a whiteboard, for client meetings and small group discussions.',
+    intro: [
+      'Meeting Room 2 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC, a screen and a whiteboard.',
+    ],
+    specs: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
+      {
+        label: 'Floor area',
+        flag: {
+          kind: 'missing',
+          note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
+        },
+      },
+    ],
+    highlights: [
+      { label: 'Capacity', value: '10' },
+      { label: 'Centralized AC' },
+      { label: 'Screen and whiteboard' },
+    ],
+    capacity: 10,
+    address: campusAddress,
+    workingHours: defaultWorkingHours,
+    includedFacilityTags: ['Air Conditioning', 'Screen', 'Whiteboard'],
+    paidFacilityTags: [],
+  },
 ]
 
 export function getVenue(slug: string): Venue | undefined {
@@ -231,4 +301,22 @@ export function getVenue(slug: string): Venue | undefined {
  */
 export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standard' {
   return roomType === 'Exhibition Hall' ? 'exhibition' : 'standard'
+}
+
+/**
+ * The one headline figure for a venue card (capacity, or total area).
+ *
+ * Most venues have exactly one highlight with a value (capacity, area) and
+ * the rest are plain facility bullets — picking "the first highlight with a
+ * value" works for those. Exhibition Centre breaks that: it has three area
+ * figures (Hall A, Hall B, Open display area) as highlights, none of which
+ * is "the" headline, so it uses its own `specs` "Total" figure instead and
+ * keeps all three areas in the facility chips below rather than losing two
+ * of them to whichever happened to be first in the array.
+ */
+export function pickHeadline(venue: Venue): { label: string; value: string } | undefined {
+  const totalSpec = venue.specs.find((s) => s.label === 'Total' && s.value)
+  if (totalSpec) return { label: 'Total area', value: totalSpec.value as string }
+  const highlight = venue.highlights.find((h) => h.value)
+  return highlight ? { label: highlight.label, value: highlight.value as string } : undefined
 }

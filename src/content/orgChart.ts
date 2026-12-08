@@ -201,42 +201,33 @@ export const branches: OrgBranch[] = [
 ]
 
 /**
- * Job titles for the facility-page "Meet the team" rosters (`facilities.ts`
- * `team` arrays), keyed by the exact name string as it appears there — those
- * arrays carry the live site's own name spellings (e.g. "Pramod dhade",
- * "Shambhji Khetmali"), which don't always match this org chart's spelling
- * of the same person (e.g. "Mr. Pramod Dhade", "Mr. Sambhaji Khetmalis") or
- * the 2024 chart it was drawn from.
- *
- * Only names resolved with confidence are listed here. A roster name left
- * out (e.g. "Gajanan Wadkar", "Pritam Patil", "Priyanka Pawar", "Rohit
- * Raserao", "Digvijay Jagtap") doesn't appear in the org chart at all, so it
- * keeps the honest "Designation pending" fallback rather than a guess.
+ * Which org-chart department (and, where one exists, which head) backs each
+ * public facility page's (facilities.ts `slug`) "Meet the team" section.
+ * Supersedes that page's own `team` field — a plain name list that only
+ * ever carried a designation, resolved by matching the live site's own name
+ * spellings (e.g. "Pramod dhade", "Shambhji Khetmali") against this org
+ * chart's (e.g. "Mr. Pramod Dhade", "Mr. Sambhaji Khetmalis"), a mapping
+ * that broke for any name not resolved with confidence (e.g. "Gajanan
+ * Wadkar") — with this org chart's own name + title + email + phone for
+ * every member, keyed by department instead.
  */
-export const facilityTeamTitles: Record<string, string> = {
-  'Amit Desai': leadership[0].title,
-  'Kiran Gojare': 'Manager, Head of RPT / PPF / Design',
-  'Sagar Shemane': 'Asst. Manager',
-  'Pramod dhade': 'Technician',
-  'Parag Patil': 'Jr. Technician',
-  'Shivanand Kokulwar': 'Technician',
-  'Suresh Dalavi': 'Asst. Manager',
-  'Sandeep Mohite': 'Technician',
-  'Shambhji Khetmali': 'Technician',
-  'Raj Shenvi': 'Assistant Manager',
-  'Abhilash Dhamanskar': 'Technician',
-  'Mohit Kakade': 'Technician',
-  'Popat Kaitke': 'Jr. Technician',
-  'Prabhakar Bansod': 'Technician',
-  'Abhijit Shinde': 'Asst. Manager',
-  'Prathamesh Phansekar': 'Sr. Manager, Head of RPL / ENV / EV',
-  'Prashant Patil': 'Technician',
-  'Jayesh Wagh': 'Technician',
-  'Geetali Deshpande': 'Sr. Technician',
-  'Supriya Sattigeri': 'Sr. Technician',
-  'Vrushali Thete': 'Jr. Technician',
-  'Swapnil Adagale': 'Technician',
-  'Awadhoot Mahadik': 'Jr. Technician',
+const facilityDepartments: Record<string, { head?: OrgPerson; dept: string }> = {
+  'prototype-production-facility': { head: branches[0].heads![1], dept: 'Prototype Production Facility (PPF)' },
+  'rapid-prototyping': { head: branches[0].heads![1], dept: 'Rapid Prototyping (RPT)' },
+  'design-centre': { head: branches[0].heads![1], dept: 'Design Centre' },
+  'environmental-testing': { head: branches[0].heads![0], dept: 'Environmental Testing Lab (ENV)' },
+  'rubber-polymer-testing': { head: branches[0].heads![0], dept: 'Rubber & Polymer Lab (RPL)' },
+  'battery-cell-testing-lab': { head: branches[0].heads![0], dept: 'EV: Battery & Cell Testing Lab' },
+  'skill-development': { dept: 'Skill Development' },
+  'incubation-centre': { dept: 'Incubation Centre' },
+}
+
+/** The head (if this department has one) followed by its team, for one facility page's "Meet the team" section. */
+export function teamForFacility(slug: string): OrgPerson[] {
+  const entry = facilityDepartments[slug]
+  if (!entry) return []
+  const members = branches.flatMap((b) => b.teams).find((t) => t.dept === entry.dept)?.members ?? []
+  return entry.head ? [entry.head, ...members] : members
 }
 
 /**
@@ -249,7 +240,7 @@ export const facilityTeamTitles: Record<string, string> = {
  * `general` to the AGM's own business mailbox.
  */
 export const departmentContacts: Record<
-  'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'general',
+  'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'incubation' | 'general',
   OrgPerson
 > = {
   testing: branches[0].heads![0],
@@ -258,5 +249,6 @@ export const departmentContacts: Record<
   venue: branches[0].teams.find((t) => t.dept === 'BDCO: Business Development & Commercial Operations')!.members[0],
   training: branches[2].teams.find((t) => t.dept === 'Skill Development')!.members[0],
   careers: leadership[2],
+  incubation: branches[2].teams.find((t) => t.dept === 'Incubation Centre')!.members[0],
   general: leadership[0],
 }

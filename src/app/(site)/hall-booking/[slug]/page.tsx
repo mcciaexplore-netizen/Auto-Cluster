@@ -86,7 +86,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
 
       {venue.slug === 'exhibition-centre' && (
         <Section tone="white">
-          <h2 className="text-[23px]">Photo gallery</h2>
+          <h2 className="text-[23px]">Photo Gallery</h2>
           <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
             {exhibitionGallery.map((img) => (
               <li key={img.src}>
@@ -98,7 +98,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       )}
 
       <Section tone="accent">
-        <h2 className="text-[25px]">Request a booking</h2>
+        <h2 className="text-[25px]">Request a Booking</h2>
         <p className="mt-3 text-ink-700">
           Send us your dates and requirements. We confirm availability and cost by return.
         </p>

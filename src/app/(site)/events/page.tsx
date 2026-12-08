@@ -1,9 +1,27 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { PendingPage } from '@/components/blocks/PendingPage'
+import { BuildNote } from '@/components/blocks/BuildNote'
 import { Section } from '@/components/ui/Section'
+import { ButtonLink } from '@/components/ui/Button'
 import { expoTypes } from '@/content/venues'
 import { expoTile } from '@/content/images'
+
+/**
+ * No general upcoming-exhibition schedule exists anywhere else in the
+ * codebase or from ACDRI yet (CQ-55, same gap as the rest of this page).
+ * Pune Expo 2026 (15th edition, MCCIA Engineering Innovation Exhibition) is
+ * the one listing supplied directly by the client, at the Auto Cluster
+ * Premises itself — kept as real data rather than the "none scheduled yet"
+ * placeholder below.
+ */
+const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string }[] = [
+  {
+    name: 'Pune Expo 2026',
+    dateLabel: '22–24 Dec 2026',
+    organiser: 'MCCIA Engineering Innovation Exhibition — 15th edition, Auto Cluster Premises, Chinchwad, Pune',
+  },
+]
 
 export const metadata: Metadata = {
   title: 'Events: Past and Upcoming Exhibitions',
@@ -21,7 +39,45 @@ export default function EventsPage() {
       question="CQ-55"
     >
       <Section tone="white">
-        <h2>Types of exhibition</h2>
+        <h2>Upcoming Exhibitions</h2>
+        {upcomingExhibitions.length > 0 ? (
+          <ul className="mt-6 flex flex-col gap-4 list-none m-0 p-0">
+            {upcomingExhibitions.map((e) => (
+              <li
+                key={e.name}
+                className="flex flex-col gap-1 border border-rule rounded-md bg-paper-2 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+              >
+                <div>
+                  <span className="block font-display font-semibold text-[17px] text-ink-900">{e.name}</span>
+                  {e.organiser && <span className="block mt-1 text-[14px] text-ink-600">{e.organiser}</span>}
+                </div>
+                <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-brand-600 shrink-0">
+                  {e.dateLabel}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-6 border border-rule rounded-md bg-paper-2 p-6">
+            <p className="text-ink-700 m-0">
+              No exhibitions are currently scheduled. Check back soon, or get in touch to enquire
+              about hosting your own exhibition at the Exhibition Centre.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/contact" variant="secondary">
+                Enquire about hosting
+              </ButtonLink>
+            </div>
+            <BuildNote question="CQ-55">
+              No upcoming exhibition schedule has been supplied by ACDRI yet — dates, names and
+              organisers for this section have been requested.
+            </BuildNote>
+          </div>
+        )}
+      </Section>
+
+      <Section tone="white">
+        <h2>Types of Exhibition</h2>
         <p className="mt-4 text-ink-700">
           All {expoTypes.length} categories are bookable at the Exhibition Centre. Pick one to
           start a request with it pre-selected.

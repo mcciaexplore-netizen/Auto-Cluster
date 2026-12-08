@@ -45,22 +45,6 @@ export const facilities: Facility[] = [
       'Machining of critical, high-finish metal dies',
       'Fixturing to MSME requirements',
     ],
-    // "Pramod dhade" (lowercase) and "Shambhji" (not "Shambhaji") are exactly
-    // how the current live page spells both names — resolves CQ-10's
-    // "dhade" vs "Dhade" question with the primary source itself, even
-    // though the lowercase surname reads like a typo on ACDRI's own site.
-    team: [
-      'Amit Desai',
-      'Kiran Gojare',
-      'Sagar Shemane',
-      'Pramod dhade',
-      'Parag Patil',
-      'Shivanand Kokulwar',
-      'Suresh Dalavi',
-      'Sandeep Mohite',
-      'Shambhji Khetmali',
-      'Gajanan Wadkar',
-    ],
   },
 
   {
@@ -89,23 +73,6 @@ export const facilities: Facility[] = [
     // Reframed from "Recently our team completed…" — this is 2020 work.
     projects: [
       'COVID-19 response, 2020: prototype development for medical instruments including oximeters and temperature guns, face shields, masks and hands-free door openers, supporting R&D operations for medical equipment manufacturers',
-    ],
-    // Resolves CQ-09 — fetched the current live page directly rather than
-    // relying on a cached copy. The live roster today is this ten-person
-    // list (an eleventh name, "Mohit kakade", was a duplicate of "Mohit
-    // Kakade" with inconsistent capitalisation — not a separate person),
-    // not the six previously published here.
-    team: [
-      'Amit Desai',
-      'Kiran Gojare',
-      'Raj Shenvi',
-      'Yogesh Apune',
-      'Pritam Patil',
-      'Abhilash Dhamanskar',
-      'Mohit Kakade',
-      'Priyanka Pawar',
-      'Popat Kaitke',
-      'Prabhakar Bansod',
     ],
   },
 
@@ -220,13 +187,6 @@ export const facilities: Facility[] = [
           'Sustained thermal exposure at designated conditions to assess thermal ageing of automotive, electrical and other components.',
         ],
       },
-    ],
-    team: [
-      'Amit Desai',
-      'Abhijit Shinde',
-      'Prathamesh Phansekar',
-      'Prashant Patil',
-      'Jayesh Wagh',
     ],
   },
 
@@ -359,17 +319,6 @@ export const facilities: Facility[] = [
         ],
       },
     ],
-    team: [
-      'Amit Desai',
-      'Prathamesh Phansekar',
-      'Geetali Deshpande',
-      'Supriya Sattigeri',
-      'Rohit Raserao',
-      'Vrushali Thete',
-      'Swapnil Adagale',
-      'Awadhoot Mahadik',
-      'Digvijay Jagtap',
-    ],
   },
 
   {
@@ -458,6 +407,82 @@ export const facilities: Facility[] = [
       'Startups',
       'Other Engineering Industries',
     ],
+    capabilities: [
+      'Reverse engineering (3D scanning and modelling)',
+      'Design engineering using Siemens NX CAD software',
+      'FEA simulation',
+      'CFD simulation',
+      'Electromagnetic simulation',
+      'Multiphysics simulation',
+      'Manufacturing simulation',
+      'Virtual commissioning',
+      'Design automation / customisation',
+    ],
+    sections: [
+      {
+        title: 'Specialised services',
+        items: [
+          'Thermal simulation (heat sinks, LEDs, PCBs, enclosures) using Ansys Icepak / Fluent',
+          'Signal and power integrity analysis for high-speed boards (Ansys SIwave)',
+          'Structural and drop-test simulations for enclosures, connectors and assemblies',
+          'Electromagnetic analysis (EMI/EMC) for devices operating in noisy environments',
+          'Design optimisation and prototyping support using validated CAE workflows',
+          'HPC servers, Siemens NX licences, Ansys licences and expert engineers — on demand',
+        ],
+      },
+      {
+        title: 'Product design service',
+        items: [
+          'Component and subsystem design and development',
+          'Product modification and improvements',
+          'Benchmarking and concept development',
+          'Value engineering (cost reduction / optimisation)',
+          'Reverse engineering and re-engineering',
+          'Simulation-driven design and development',
+          'CAD modelling and detailing',
+        ],
+      },
+      {
+        title: 'FEA — structural analysis capabilities',
+        items: [
+          'Linear static',
+          'Nonlinear static (geometric, material and contact non-linearities)',
+          'Frequency response',
+          'Transient response',
+          'Spectrum analysis',
+          'PSD analysis and earthquake simulation (random vibration)',
+          'Drop and impact analysis',
+          'Heat transfer and coupled thermal analysis',
+        ],
+      },
+      {
+        title: 'CFD analysis capabilities',
+        items: [
+          'Incompressible and compressible flow simulation',
+          'Steady-state analysis',
+          'Transient analysis',
+          'Wind-load extraction for structural FEA',
+          'Conjugate heat transfer analysis',
+          'Porous media analysis',
+          'Multiple rotating flow modelling',
+          'Moving mesh simulation (dynamic motion)',
+          'Multiphase flow simulation',
+          'Particle flow simulations (DEM)',
+        ],
+      },
+      {
+        title: 'Electromagnetics analysis capabilities',
+        items: [
+          'Antenna design',
+          'Antenna placement studies',
+          'RF co-site interference studies',
+          'Radar cross-section studies',
+          'Signal and power integrity studies for PCBs',
+          'Motor design and optimisation',
+          'Power electronics',
+        ],
+      },
+    ],
     highlights: [
       { label: 'Platforms', value: 'NX · Ansys' },
       { label: 'Industries', value: '7' },
@@ -478,8 +503,40 @@ export const facilities: Facility[] = [
       'Our Basic and Advance Welding Training Centres cover ARC, MIG and TIG welding on industry-standard Fronius and Fanuc equipment, from manual technique through to simulator-based and robotic welding.',
     ],
     industries: [],
+    capabilities: [
+      'CAD design training',
+      '3D printing training',
+      'Advance welding training centre',
+      'Technical training',
+      'Soft skills',
+      'Finance-related training',
+      'Compliance / governance-related training',
+      'Corporate skills training',
+      'Industrial safety training',
+    ],
+    sections: [
+      {
+        title: 'Achievements',
+        items: [
+          '393 welding beneficiaries skilled and upskilled to date',
+          '90+ training courses, technical and soft skills',
+          '25+ mentors from different domains',
+          'Customised training programmes designed around industry requirements',
+        ],
+      },
+      {
+        title: 'Who should attend',
+        items: [
+          'Graduate, undergraduate and postgraduate students',
+          'Supervisors, managers and managing directors',
+          'Freshers and experienced persons from all domains',
+        ],
+      },
+    ],
     highlights: [
-      { label: 'Participants trained', value: '1,476+' },
+      // Previously "1,476+" — ACDRI's own equipment & services data sheet gives "1,467+
+      // beneficiaries trained across all domains in last 3 years" for this exact figure.
+      { label: 'Participants trained', value: '1,467+' },
       { label: 'Students visited', value: '1,000+' },
     ],
   },
@@ -498,11 +555,20 @@ export const facilities: Facility[] = [
       'The 18-month, sector-agnostic programme has graduated 95 start-ups to date, with 15 still active, 345 jobs created and ₹33.5 crore in combined start-up revenue, backed by 22 mentors.',
     ],
     industries: ['Manufacturing', 'Automobile', 'Product-based start-ups'],
+    // ACDRI's own equipment & services data sheet gives "85 alumni startups and 15 live
+    // startups" for this centre — the live count (15) matches, but its graduated count (85)
+    // doesn't match the 95 below. Kept at 95 since that figure is corroborated twice in this
+    // record (here and in the "Startup Incubation Dashboard" section) alongside jobs-created,
+    // revenue and mentor counts the data sheet doesn't carry at all — flagging rather than
+    // overwriting a single-line brochure figure against a more granular internal dashboard.
     highlights: [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },
     ],
-    registerUrl: 'https://forms.gle/wgJuWJWG39fM2f836',
+    // Was the external Google Form (forms.gle/wgJuWJWG39fM2f836) — now the
+    // site's own registration form (src/components/EnquiryForm.tsx's
+    // 'incubation' kind), pre-selected via ?service=.
+    registerUrl: '/contact?service=incubation-centre',
     sections: [
       {
         title: 'Steps to Incubate',
@@ -512,14 +578,6 @@ export const facilities: Facility[] = [
           '2. Internal Screening',
           '3. Jury Round Evaluation',
           '4. Selected get incubation',
-        ],
-      },
-      {
-        title: 'Fee Structure (After Selection)',
-        items: [
-          'Registration fees: ₹5,000',
-          'Monthly rent: ₹3,000',
-          "Security Deposit: ₹6,000 (2 months' rent)",
         ],
       },
       {

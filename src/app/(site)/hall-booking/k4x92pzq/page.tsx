@@ -30,7 +30,9 @@ const rateGroups = departments
  * Deliberately not at a "rate-card"/"cost"-named URL, and `noindex`ed above —
  * the user's own instruction was to keep this page out of search results for
  * those terms. Linked to only from within the site (VenueSummaryCard,
- * equipment.ts's rateCardHrefFor); not in sitemap.ts for the same reason.
+ * equipment.ts's rateCardHrefFor, and the "Cost" word on the About page's
+ * "Why Choose Auto Cluster?" card, which points at this page's own `#halls`
+ * section); not in sitemap.ts for the same reason.
  *
  * Published figures, from the signed "Core Operation Rate On Web" sheet
  * (effective 16 Oct 2026) — not an "Enquire" placeholder. See src/content/rates.ts
@@ -46,7 +48,7 @@ export default function RateCardPage() {
       />
 
       <Section>
-        <h2 className="sr-only">Operations by department</h2>
+        <h2 className="sr-only">Operations by Department</h2>
         <RateCardSearch groups={rateGroups} />
       </Section>
 
@@ -64,8 +66,8 @@ export default function RateCardPage() {
         </ol>
       </Section>
 
-      <Section>
-        <h2 className="text-[23px]">Hall, auditorium, training hall and meeting room rates</h2>
+      <Section id="halls">
+        <h2 className="text-[23px]">Hall, Auditorium, Training Hall and Meeting Room Rates</h2>
         <p className="mt-3 text-[15px] text-ink-500">
           {`Applicable ${new Date(hallRatesPeriod.from).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} – ${new Date(hallRatesPeriod.to).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. GST additional on all rates below.`}
         </p>

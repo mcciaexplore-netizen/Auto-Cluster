@@ -11,6 +11,7 @@ import {
   companyTypeLabels,
   cadFileFormats,
   gstinSchema,
+  startupStages,
 } from '@/lib/validation'
 import { services, getService, CATEGORY_TO_SERVICE } from '@/content/services'
 import { categories as equipmentCategories } from '@/content/equipment'
@@ -132,7 +133,10 @@ export function EnquiryForm({
 
   const service = getService(serviceId) ?? services[0]
   const formKind =
-    service.kind === 'manufacturing' || service.kind === 'testing' || service.kind === 'careers'
+    service.kind === 'manufacturing' ||
+    service.kind === 'testing' ||
+    service.kind === 'careers' ||
+    service.kind === 'incubation'
       ? service.kind
       : 'general'
 
@@ -195,6 +199,12 @@ export function EnquiryForm({
       // for carries the same job in the notification email's subject line.
       if (!data.subject) payload.subject = data.position
     }
+    if (formKind === 'incubation') {
+      payload.pptFileToken = upload.status === 'done' ? upload.token : ''
+      // No separate subject field is shown for incubation — the startup's
+      // own name (already collected as `company`) carries the same job.
+      if (!data.subject) payload.subject = data.company
+    }
 
     const parsed = enquirySchema.safeParse(payload)
     if (!parsed.success) {
@@ -240,7 +250,7 @@ export function EnquiryForm({
     return (
       <div role="status" className="border border-success rounded-md bg-white p-6 flex flex-col gap-3">
         <h3 className="text-solid text-success text-[21px] m-0">
-          {formKind === 'careers' ? 'Application sent' : 'Enquiry sent'}
+          {formKind === 'careers' ? 'Application sent' : formKind === 'incubation' ? 'Registration sent' : 'Enquiry sent'}
         </h3>
         {referenceCode && (
           <p className="m-0">
@@ -252,7 +262,9 @@ export function EnquiryForm({
         <p className="text-ink-700 m-0">
           {formKind === 'careers'
             ? 'We have sent an acknowledgement to your email address. Our HR team reviews every application and will reach out if there is a fit.'
-            : 'We have sent an acknowledgement to your email address, and the right team will reply.'}{' '}
+            : formKind === 'incubation'
+              ? 'We have sent an acknowledgement to your email address. The Incubation Centre team reviews every registration — internal screening, then a jury round — and will be in touch.'
+              : 'We have sent an acknowledgement to your email address, and the right team will reply.'}{' '}
           If it is urgent, call{' '}
           <a href="tel:+912066333700" className="text-brand-800">
             +91 20 6633 3700
@@ -276,7 +288,7 @@ export function EnquiryForm({
     >
       {!lockedServiceId && !categoryPicker && service.kind === 'venue' ? (
         <div className="border border-rule rounded-md bg-white p-6 flex flex-col gap-4">
-          <h3 className="text-[19px] m-0">Venue hire has its own booking flow</h3>
+          <h3 className="text-[19px] m-0">Venue Hire Has Its Own Booking Flow</h3>
           <p className="text-ink-700 m-0">
             Tell us the venue, your dates and the type of event on the booking page: it checks
             availability and starts the request directly.
@@ -301,15 +313,27 @@ export function EnquiryForm({
           )}
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="name" label="Your name" error={errors.name} required>
+            <Field
+              id="name"
+              label={formKind === 'incubation' ? 'Startup founder name' : 'Your name'}
+              error={errors.name}
+              required
+            >
               <input id="name" name="name" type="text" autoComplete="name" className={inputCls(errors.name)} />
             </Field>
 
             <Field
               id="company"
-              label={formKind === 'careers' ? 'College / current employer' : 'Company'}
+              label={
+                formKind === 'careers'
+                  ? 'College / current employer'
+                  : formKind === 'incubation'
+                    ? 'Startup organisation name'
+                    : 'Company'
+              }
               error={errors.company}
-              hint="Optional"
+              required={formKind === 'incubation'}
+              hint={formKind === 'incubation' ? undefined : 'Optional'}
             >
               <input
                 ref={companyInputRef}
@@ -321,8 +345,14 @@ export function EnquiryForm({
               />
             </Field>
 
-            {(formKind === 'manufacturing' || formKind === 'testing') && (
-              <Field id="companyAddress" label="Address" error={errors.companyAddress} hint="Optional">
+            {(formKind === 'manufacturing' || formKind === 'testing' || formKind === 'incubation') && (
+              <Field
+                id="companyAddress"
+                label="Address"
+                error={errors.companyAddress}
+                required={formKind === 'incubation'}
+                hint={formKind === 'incubation' ? undefined : 'Optional'}
+              >
                 <input
                   ref={companyAddressRef}
                   id="companyAddress"
@@ -334,15 +364,25 @@ export function EnquiryForm({
               </Field>
             )}
 
-            <Field id="email" label="Email" error={errors.email} required>
+            <Field
+              id="email"
+              label={formKind === 'incubation' ? "Founder's email (one, if more than one founder)" : 'Email'}
+              error={errors.email}
+              required
+            >
               <input id="email" name="email" type="email" autoComplete="email" className={inputCls(errors.email)} />
             </Field>
 
-            <Field id="phone" label="Phone" error={errors.phone} required>
+            <Field
+              id="phone"
+              label={formKind === 'incubation' ? 'Contact number of founder' : 'Phone'}
+              error={errors.phone}
+              required
+            >
               <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputCls(errors.phone)} />
             </Field>
 
-            {formKind !== 'careers' && (
+            {formKind !== 'careers' && formKind !== 'incubation' && (
               <>
                 <Field
                   id="gstin"
@@ -383,7 +423,7 @@ export function EnquiryForm({
             )}
           </div>
 
-          {formKind !== 'careers' && (
+          {formKind !== 'careers' && formKind !== 'incubation' && (
             <Field id="subject" label="Subject" error={errors.subject} hint="Optional">
               <input id="subject" name="subject" type="text" defaultValue={defaultSubject} className={inputCls(errors.subject)} />
             </Field>
@@ -540,6 +580,85 @@ export function EnquiryForm({
             </div>
           )}
 
+          {formKind === 'incubation' && (
+            <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
+              <Field
+                id="startupCategory"
+                label="Startup category"
+                error={errors.startupCategory}
+                hint="e.g. Product, Manufacturing, Service"
+                required
+              >
+                <input id="startupCategory" name="startupCategory" type="text" className={inputCls(errors.startupCategory)} />
+              </Field>
+              <Field
+                id="sector"
+                label="Sector"
+                error={errors.sector}
+                hint="e.g. IT, Agriculture, Automobile, Healthtech, Food"
+                required
+              >
+                <input id="sector" name="sector" type="text" className={inputCls(errors.sector)} />
+              </Field>
+              <Field id="stage" label="Stage of startup" error={errors.stage} required>
+                <select id="stage" name="stage" defaultValue="" className={inputCls(errors.stage)}>
+                  <option value="" disabled>
+                    Choose one
+                  </option>
+                  {startupStages.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field
+                id="registrationStatus"
+                label="Registration status"
+                error={errors.registrationStatus}
+                hint='If registered, the date — otherwise "NA"'
+                required
+              >
+                <input id="registrationStatus" name="registrationStatus" type="text" className={inputCls(errors.registrationStatus)} />
+              </Field>
+              <Field
+                id="problemStatement"
+                label="Problem statement"
+                error={errors.problemStatement}
+                required
+                className="sm:col-span-2"
+              >
+                <textarea id="problemStatement" name="problemStatement" rows={3} className={inputCls(errors.problemStatement)} />
+              </Field>
+              <Field
+                id="solution"
+                label="Solution your startup provides"
+                error={errors.solution}
+                required
+                className="sm:col-span-2"
+              >
+                <textarea id="solution" name="solution" rows={3} className={inputCls(errors.solution)} />
+              </Field>
+              <Field
+                id="companyDetail"
+                label="Startup / company detail"
+                error={errors.companyDetail}
+                hint="Any one or two: Udyam Aadhaar no., company PAN, incorporation certificate no., GST certificate no. Optional."
+                className="sm:col-span-2"
+              >
+                <input id="companyDetail" name="companyDetail" type="text" className={inputCls(errors.companyDetail)} />
+              </Field>
+              <FileField
+                id="pptFileToken"
+                label="Pitch deck"
+                hint="PDF or PowerPoint, up to 25MB. Optional."
+                upload={upload}
+                onChange={onFileChange}
+                className="sm:col-span-2"
+              />
+            </div>
+          )}
+
           {formKind === 'careers' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
               <Field id="applicantType" label="You are" error={errors.applicantType} required>
@@ -592,12 +711,20 @@ export function EnquiryForm({
 
           <Field
             id="message"
-            label={formKind === 'careers' ? 'Cover letter' : 'What do you need?'}
+            label={
+              formKind === 'careers'
+                ? 'Cover letter'
+                : formKind === 'incubation'
+                  ? 'What kind of assistance and support are you looking to receive from the Incubation Centre?'
+                  : 'What do you need?'
+            }
             error={errors.message}
             hint={
               formKind === 'careers'
                 ? "Why you'd be a good fit, your availability, and a portfolio or LinkedIn link if you have one."
-                : "Anything above doesn't cover: deadline, budget, or context that helps us answer quickly."
+                : formKind === 'incubation'
+                  ? undefined
+                  : "Anything above doesn't cover: deadline, budget, or context that helps us answer quickly."
             }
             required
           >
@@ -633,7 +760,9 @@ export function EnquiryForm({
                 ? 'Sending…'
                 : formKind === 'careers'
                   ? 'Submit application'
-                  : 'Send enquiry'}
+                  : formKind === 'incubation'
+                    ? 'Submit registration'
+                    : 'Send enquiry'}
             </Button>
           </div>
         </form>

@@ -175,7 +175,7 @@ export const hallRates: HallRateLine[] = [
   {
     facility: 'Meeting room 2',
     capacity: '10',
-    features: 'AC system, whiteboard',
+    features: 'AC system, screen, whiteboard',
     tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 3300 }, { label: '8 hours', rate: 5200 }],
   },
 ]

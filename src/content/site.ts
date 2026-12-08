@@ -113,7 +113,6 @@ export const mainNav: NavItem[] = [
         description: 'NABL-accredited EV cell, module and battery pack testing',
       },
       { label: 'Design Centre', href: '/services/design-centre' },
-      { label: 'Skill Development', href: '/services/skill-development' },
       { label: 'Incubation Centre', href: '/services/incubation-centre' },
       {
         label: 'NABL Scope',
@@ -146,6 +145,16 @@ export const mainNav: NavItem[] = [
         href: '/hall-booking/training-seminar-hall',
         description: 'Seminar halls and a CAD/CAM training centre',
       },
+      {
+        label: 'Meeting Room 1',
+        href: '/hall-booking/meeting-room-1',
+        description: '10 seats, centralized AC, screen and whiteboard',
+      },
+      {
+        label: 'Meeting Room 2',
+        href: '/hall-booking/meeting-room-2',
+        description: '10 seats, centralized AC, screen and whiteboard',
+      },
       { label: 'Book a hall', href: '/hall-booking/book' },
     ],
   },
@@ -162,7 +171,6 @@ export const mainNav: NavItem[] = [
       { label: 'Overview', href: '/about#overview' },
       { label: 'Certifications', href: '/about#certifications' },
       { label: 'Vision & Mission', href: '/about#vision-mission' },
-      { label: 'Our Team', href: '/about#team' },
       { label: 'Board of Directors', href: '/about/board-of-directors' },
       { label: "Who's Who", href: '/about/whos-who' },
       { label: 'Our Achievements', href: '/about/achievements' },
@@ -222,11 +230,18 @@ export const promoters = [
   },
 ]
 
-/** The masthead logo. Self-hosted for the same reason as the promoters. */
+/** The masthead logo. Self-hosted for the same reason as the promoters.
+ *
+ * A higher-resolution master supplied directly by the client ("use this
+ * logo everywhere"), replacing the earlier Arial-Bold "®" composite — this
+ * one carries no trademark mark, matching the file as supplied. Served at
+ * its real pixel size (453x239) rather than the old 236x124 so the masthead
+ * stays crisp on high-DPI displays; Header/Footer still render it at a
+ * fixed CSS height with `w-auto`. */
 export const logo = {
   src: '/logos/logo-new-w.png',
-  width: 224,
-  height: 118,
+  width: 453,
+  height: 239,
 }
 
 /**
@@ -241,47 +256,72 @@ export const logo = {
  * single lifetime total: FY 2025-26 is closed (a constant, final count),
  * FY 2026-27 is the current year and still accumulating (shown with a "+").
  */
-// Ordered for a 3-column grid (see page.tsx), not just listed as the figures
-// came in: each column holds one metric's two years stacked (Customers
-// 25-26 above 26-27, Projects 25-26 above 26-27), with the two one-off
-// figures sharing the third column — row 1 reads as "the closed year", row
-// 2 as "this year so far, plus the two lifetime totals". A plain row-major
-// 3-up grid over the original order (Customers, Projects, Customers,
-// Projects, Training, Years) split each FY pair diagonally across the row
-// break instead.
+// `fy` groups the two per-year figures into their own card on the homepage
+// (see page.tsx) — one card for the closed FY 2025-26, one for the running
+// FY 2026-27. Training Participants and Years of Excellence are lifetime
+// totals, not tied to either year, so they carry no `fy` and render outside
+// the two FY cards instead.
 export const credentials = [
   {
     key: 'Customers Served, FY 2025-26',
+    // Shown inside the FY 2025-26 card, whose own header already names the
+    // year, so the in-card label drops the "FY 2025-26" suffix `key` carries.
+    shortLabel: 'Customers Served',
     value: '811',
     note: 'Industries and MSMEs supported, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
+    fy: 'FY 2025-26',
   },
   {
     key: 'Projects Completed, FY 2025-26',
+    shortLabel: 'Projects Completed',
     value: '2898',
     note: 'Engineering, testing and development projects, final count for the closed year',
     source: 'Provided by ACDRI',
     countUp: true,
+    fy: 'FY 2025-26',
+  },
+  {
+    key: 'Skill Development Training Beneficiary, FY 2025-26',
+    shortLabel: 'Skill Dev. Beneficiaries',
+    value: '364',
+    note: 'Individuals trained and skilled, final count for the closed year',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2025-26',
+  },
+  {
+    key: 'Customers Served, FY 2026-27',
+    shortLabel: 'Customers Served',
+    value: '533+',
+    note: 'Industries and MSMEs supported so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2026-27',
+  },
+  {
+    key: 'Projects Completed, FY 2026-27',
+    shortLabel: 'Projects Completed',
+    value: '1974+',
+    note: 'Engineering, testing and development projects so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2026-27',
+  },
+  {
+    key: 'Skill Development Training Beneficiary, FY 2026-27',
+    shortLabel: 'Skill Dev. Beneficiaries',
+    value: '439+',
+    note: 'Individuals trained and skilled so far this year, still counting',
+    source: 'Provided by ACDRI',
+    countUp: true,
+    fy: 'FY 2026-27',
   },
   {
     key: 'Training Participants',
     value: '1476+',
     note: 'Individuals trained and skilled',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
-  {
-    key: 'Customers Served, FY 2026-27',
-    value: '533+',
-    note: 'Industries and MSMEs supported so far this year, still counting',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
-  {
-    key: 'Projects Completed, FY 2026-27',
-    value: '1974+',
-    note: 'Engineering, testing and development projects so far this year, still counting',
     source: 'Provided by ACDRI',
     countUp: true,
   },

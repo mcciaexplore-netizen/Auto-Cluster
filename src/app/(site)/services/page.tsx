@@ -51,7 +51,7 @@ export default async function ServicesPage({
       <Section tone="glow">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2>All services</h2>
+            <h2>All Services</h2>
             <p className="mt-2 text-[15.5px] text-ink-500 m-0">
               {facilities.length} core services and {equipment.length} machines
             </p>
@@ -84,8 +84,8 @@ export default async function ServicesPage({
           {facilities.map((f) => {
             const machines = f.category ? getEquipmentByCategory(f.category) : []
             const counts = [
-              ...(machines.length ? [{ label: 'Machines', value: String(machines.length) }] : []),
-              ...(f.tests ? [{ label: 'Test methods', value: String(f.tests.length) }] : []),
+              ...(machines.length ? [{ label: 'Machines', value: `${machines.length}+` }] : []),
+              ...(f.tests ? [{ label: 'Test methods', value: `${f.tests.length}+` }] : []),
             ]
             const data = counts.length > 0 ? counts : (f.highlights ?? [])
             return (
@@ -114,7 +114,7 @@ export default async function ServicesPage({
           <nav aria-label="Filter equipment by category">
             <ul className="flex flex-wrap gap-2 list-none m-0 p-0">
               <li>
-                <FilterChip href="/services" active={!active}>
+                <FilterChip href="/services#equipment" active={!active}>
                   All {equipment.length}
                 </FilterChip>
               </li>
@@ -124,7 +124,7 @@ export default async function ServicesPage({
                 ).length
                 return (
                   <li key={c.id}>
-                    <FilterChip href={`/services?category=${c.id}`} active={active === c.id}>
+                    <FilterChip href={`/services?category=${c.id}#equipment`} active={active === c.id}>
                       {c.label} {count}
                     </FilterChip>
                   </li>

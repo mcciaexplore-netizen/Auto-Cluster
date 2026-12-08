@@ -3,14 +3,15 @@ import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
+import { teamForFacility } from '@/content/orgChart'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
-import { facilityTeamTitles } from '@/content/orgChart'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
 import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
 import { NablScopeSearch } from '@/components/services/NablScopeSearch'
+import { PersonList } from '@/components/people/PeopleDirectory'
 import { cn } from '@/lib/cn'
 import styles from './service.module.css'
 
@@ -20,6 +21,10 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
   const rateCardHref = facility.category ? rateCardHrefFor(facility.category) : undefined
   const enhanced = Boolean(facility.category)
   const photos = facilityPhotos[facility.slug] ?? []
+  // Sourced from content/orgChart.ts — the same Who's Who data as
+  // /about/whos-who — rather than this page's own name-only roster, so
+  // every member here carries a real designation, email and phone.
+  const team = teamForFacility(facility.slug)
   const standards = [
     ...new Set([
       ...machines.flatMap((m) => m.standards),
@@ -48,12 +53,12 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
             {facility.registerUrl && (
-              <ButtonLink href={facility.registerUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+              <ButtonLink href={facility.registerUrl} variant="secondary">
                 Register here
               </ButtonLink>
             )}
             {machines.length > 0 && (
-              <ButtonLink href={`/services?category=${facility.category}`} variant="secondary">
+              <ButtonLink href={`/services?category=${facility.category}#equipment`} variant="secondary">
                 {/* A small grid glyph, so this reads as "browse a filtered list"
                     rather than as a second call-to-action competing with "Send
                     an enquiry" right next to it. */}
@@ -79,7 +84,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.intro.length > 0 && (
         <Section tone="white">
-          <h2>About our {facility.name.toLowerCase()}</h2>
+          <h2>About Our {facility.name}</h2>
           {enhanced ? (
             <div className={cn('mt-5', styles.aboutCopy)}>
               {/* Preserve the section's original height while widening visible copy. */}
@@ -109,7 +114,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.capabilities && facility.capabilities.length > 0 && (
         <Section>
-          <h2 className="text-[23px]">Our {facility.name.toLowerCase()} capabilities</h2>
+          <h2 className="text-[23px]">Our {facility.name} Capabilities</h2>
           <p className={cn('mt-4 text-ink-700', facility.slug === 'environmental-testing' && 'max-w-none')}>
             Auto Cluster Development and Research Institute Pune is equipped with the
             following chamber types.
@@ -197,7 +202,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.tests && facility.tests.length > 0 && (
         <Section tone="white">
-          <h2>Tests conducted at Auto Cluster</h2>
+          <h2>Tests Conducted at Auto Cluster</h2>
           <p className="mt-4 text-ink-700">
             {facility.tests.reduce((n, t) => n + t.body.length, 0)} tests across{' '}
             {facility.tests.length} categories, each with the applicable standard where it is
@@ -213,7 +218,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       {standards.length > 0 && (
         <Section>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2>Standards we test to</h2>
+            <h2>Standards We Test To</h2>
             <p className="text-[14.5px] text-ink-500 m-0 max-w-none">
               {standards.length} {standards.length === 1 ? 'standard' : 'standards'} on record
               {facility.isAccredited && (
@@ -243,7 +248,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.industries.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[23px]">Industries we serve</h2>
+          <h2 className="text-[23px]">Industries We Serve</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0'}>
             {facility.industries.map((i) => (
               <li key={i} className="relative pl-6 text-ink-700 text-[16px]">
@@ -260,7 +265,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.projects && facility.projects.length > 0 && (
         <Section>
-          <h2 className="text-[23px]">Special projects undertaken</h2>
+          <h2 className="text-[23px]">Special Projects Undertaken</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 flex flex-col gap-3 list-none m-0 p-0'}>
             {facility.projects.map((p) => (
               <li key={p} className="relative pl-6 text-ink-700 text-[16px] max-w-[66ch]">
@@ -275,33 +280,33 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
-      {facility.team && facility.team.length > 0 && (
+      {team.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[23px]">Meet the team</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0">
-            {facility.team.map((name) => {
-              const title = facilityTeamTitles[name]
-              return (
-                <li key={name} className="border-b border-rule pb-3">
-                  <span className="block text-[16px] font-semibold text-ink-900">{name}</span>
-                  <span className="block font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mt-1">
-                    {title ?? 'Designation pending'}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-          {facility.team.some((name) => !facilityTeamTitles[name]) && (
-            <BuildNote question="CQ-11">
-              A few team members here carry no job title in the org chart ACDRI supplied.
-              Their designations have been requested.
-            </BuildNote>
+          <h2 className="text-[23px]">Meet the Team</h2>
+          <p className="mt-3 text-ink-700 max-w-[66ch]">
+            The people behind {facility.name}, with their direct email and phone number.
+          </p>
+          {/* One team is one person for several facilities — a single-column
+              list has nowhere to go but a narrow, left-aligned card on a
+              full-width section. Two or more side by side instead, so the
+              row fills the width instead of leaving it blank next to one
+              narrow column. */}
+          {team.length > 1 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {team.map((person) => (
+                <PersonList key={person.name} people={[person]} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 max-w-[42rem]">
+              <PersonList people={team} />
+            </div>
           )}
         </Section>
       )}
 
       <Section tone="accent">
-        <h2 className="text-[25px]">Talk to the {facility.name} team</h2>
+        <h2 className="text-[25px]">Talk to the {facility.name} Team</h2>
         <p className="mt-3 text-ink-700">
           Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (

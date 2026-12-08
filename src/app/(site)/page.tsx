@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { credentials, promoters, site } from '@/content/site'
 import { primaryFacilities } from '@/content/facilities'
-import { venues } from '@/content/venues'
+import { pickHeadline, venues } from '@/content/venues'
 import { categories, equipment, getEquipmentByCategory } from '@/content/equipment'
 import { ctaBadges, facilityPhotos, serviceTiles, venuePhotos } from '@/content/images'
 import { Container, Section, Stat } from '@/components/ui/Section'
@@ -46,7 +46,7 @@ export default function HomePage() {
           browsers, so a sliver of Services can't still peek through on
           some screens even when the maths above is otherwise exact. */}
       <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6.25rem)]`}>
-        <Container className="w-full py-6 lg:py-8">
+        <Container className="w-full py-5 lg:py-7">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `lg` there isn't
               room for both side by side, so it stacks — copy first, image
@@ -91,9 +91,6 @@ export default function HomePage() {
 
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
-                <ButtonLink href="/services#equipment" variant="secondary">
-                  Browse {equipment.length} machines
-                </ButtonLink>
               </div>
             </Reveal>
 
@@ -111,8 +108,28 @@ export default function HomePage() {
                 no relation to the video's own — forced `object-cover` to
                 crop whichever edge didn't fit. Matching the box to the
                 video's real ratio instead means the whole frame always
-                fits with no crop, at any viewport width. */}
-            <Reveal className="relative w-full aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
+                fits with no crop, at any viewport width.
+
+                `lg:max-w-[600px]`: with `--page-max: none` this column has
+                no outer cap, so on a wide desktop screen the video (still
+                full column width below that) grew tall enough — combined
+                with the recent site-wide +1px type bump — to push the
+                "Promoted by" row's bottom past the viewport-height floor
+                below, slicing its caption text off at the fold. Capping the
+                video's own width keeps its height in check regardless of
+                screen width, which is what actually drives the hero band's
+                total height short enough to fit one screen again.
+
+                `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
+                re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
+                source file opened on a static white title card (the
+                "AUTO CLUSTER" logo alone on a blank background) before the
+                building footage started, which is what read as "blank
+                space around the video" on autoplay/loop — not a CSS or
+                aspect-ratio issue, since the box already matched the
+                source's own ratio exactly. The file now starts directly on
+                full-bleed footage. */}
+            <Reveal className="relative w-full lg:max-w-[600px] aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -129,7 +146,7 @@ export default function HomePage() {
         {/* Promoted by — kept inside the hero band itself (same wrapper)
             rather than a separate section below it, so it shows right
             under the hero row instead of trailing after a gap. */}
-        <Container className="w-full pt-8 pb-10 lg:pt-10 lg:pb-14">
+        <Container className="w-full pt-6 pb-8 lg:pt-8 lg:pb-10">
           <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
             Promoted &amp; supported by
           </p>
@@ -225,20 +242,48 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
-          {/* 3 columns, matching `credentials`' own order (content/site.ts):
-              that array is arranged specifically for this layout — each
-              column holds one metric's two years stacked (Customers above
-              Customers, Projects above Projects), Training and Years
-              sharing the third — rather than row-major over the figures as
-              ACDRI supplied them, which split each FY pair diagonally
-              across the row break instead of stacking it. */}
-          <Reveal stagger className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {credentials.map((c) => (
-              <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
-                <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+          <div className="max-w-[66ch]">
+            <h2>Our Impact &amp; Achievements</h2>
+            <p className="mt-4 text-ink-700">
+              Real, audited figures across our two most recent financial years.
+            </p>
+          </div>
+          {/* One card per financial year (content/site.ts's `fy` field),
+              each stacking that year's own Customers/Projects/Skill Dev.
+              figures — replaces the old single 3-column grid of all six
+              figures. */}
+          <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-2">
+            {(['FY 2025-26', 'FY 2026-27'] as const).map((fy) => (
+              <div key={fy} className="border border-rule rounded-md bg-paper-2 p-6 lg:p-8">
+                <span className="inline-block font-mono text-[16px] font-semibold tracking-[0.1em] uppercase text-white bg-brand-600 rounded-full px-4 py-1.5">
+                  {fy}
+                </span>
+                <div className="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-5">
+                  {credentials
+                    .filter((c) => c.fy === fy)
+                    .map((c) => (
+                      <Stat
+                        key={c.key}
+                        label={c.shortLabel ?? c.key}
+                        value={c.value}
+                        note={c.note}
+                        count={c.countUp}
+                      />
+                    ))}
+                </div>
               </div>
             ))}
           </Reveal>
+          {/* Lifetime totals, not tied to either financial year. */}
+          <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
+            {credentials
+              .filter((c) => !c.fy)
+              .map((c) => (
+                <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                  <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+                </div>
+              ))}
+          </div>
         </Container>
       </div>
 
@@ -246,43 +291,54 @@ export default function HomePage() {
       {/* Hall Booking                                                      */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="white" compact>
-        <h2>Auto Cluster Hall Booking</h2>
-        <p className="mt-4 text-ink-700">
-          Creating infrastructural support to promote innovation and collective learning.
-          Our halls are designed to meet international standards, and have hosted more
-          than 100 industrial exhibitions over the last ten years.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2>Auto Cluster Hall Booking</h2>
+            <p className="mt-4 text-ink-700 max-w-[66ch]">
+              Creating infrastructural support to promote innovation and collective learning.
+              Our halls are designed to meet international standards, and have hosted more
+              than 100 industrial exhibitions over the last ten years.
+            </p>
+          </div>
+          <Link
+            href="/hall-booking"
+            className="shrink-0 text-[15px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+          >
+            View all halls →
+          </Link>
+        </div>
 
+        {/* Same ServiceCard and fixed 5-column grid as the Services section
+            above, rather than the bigger HallListingCard the full
+            /hall-booking listing uses — all 5 venues fit this row exactly,
+            same as the 5 facilities above it. */}
         <Reveal
           as="ul"
           stagger
-          className="mt-8 card-grid gap-5 list-none m-0 p-0"
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
         >
-          {venues.map((v) => (
-            <li key={v.slug}>
-              <ServiceCard
-                href={`/hall-booking/${v.slug}`}
-                title={v.name}
-                description={v.summary}
-                image={venuePhotos[v.slug]}
-                data={v.highlights
-                  .filter((h) => h.value)
-                  .slice(0, 2)
-                  .map((h) => ({ label: h.label, value: h.value as string }))}
-                cta="View hall"
-              />
-            </li>
-          ))}
+          {venues.map((v) => {
+            const headline = pickHeadline(v)
+            return (
+              <li key={v.slug}>
+                <ServiceCard
+                  href={`/hall-booking/${v.slug}`}
+                  title={v.name}
+                  description={v.summary}
+                  eyebrow={v.roomType}
+                  image={venuePhotos[v.slug]}
+                  data={headline ? [{ label: headline.label, value: headline.value }] : []}
+                  cta="View details"
+                />
+              </li>
+            )
+          })}
         </Reveal>
       </Section>
 
       {/* ---------------------------------------------------------------- */}
       {/* Product Development Journey                                       */}
       {/* ---------------------------------------------------------------- */}
-      {/* The "Our Impact & Achievements" stat block that used to open this
-          section moved to /about/achievements — it's the same subject as
-          that page's own name, and duplicating it on the homepage too just
-          meant the same four numbers appeared twice on the site. */}
       <Section>
         <div className="max-w-[66ch]">
           <span className="label">A Complete Product Development Journey</span>
