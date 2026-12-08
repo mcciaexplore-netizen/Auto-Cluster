@@ -147,45 +147,15 @@ export const facilityHeroImages: Partial<Record<string, ImageRef>> = {
 /**
  * Facility figures, keyed by facility slug.
  *
- * The team photographs are the only recent, full-resolution assets in the
- * library — shot on the same morning against the entrance canopy, which is
- * why they sit together well. They carry no `needsPhotography`.
- *
- * Nobody is named. Designations do not exist for any team member on the
- * current site (CQ-11) and naming a face without one would invent a caption.
+ * The Prototype Production, Rapid Prototyping and Environmental Testing
+ * facilities have no photo of their own — their earlier entries here were
+ * team/group photographs, removed on request.
  */
 export const facilityPhotos: Record<string, ImageRef[]> = {
-  'prototype-production-facility': [
-    {
-      src: '/images/facilities/prototype-production-team.jpeg',
-      alt: 'The Prototype Production team, eleven people, outside the Auto Cluster entrance',
-      width: 936,
-      height: 1280,
-    },
-  ],
-  'rapid-prototyping': [
-    {
-      src: '/images/facilities/rapid-prototyping-team.jpeg',
-      alt: 'The Rapid Prototyping team, ten people, outside the Auto Cluster entrance',
-      width: 1600,
-      height: 1505,
-    },
-  ],
-  'environmental-testing': [
-    {
-      src: '/images/facilities/environmental-testing-team.jpeg',
-      alt: 'The Environmental Testing team, five people, outside the Auto Cluster entrance',
-      width: 1181,
-      height: 1126,
-    },
-  ],
+  'prototype-production-facility': [],
+  'rapid-prototyping': [],
+  'environmental-testing': [],
   'rubber-polymer-testing': [
-    {
-      src: '/images/facilities/rubber-polymer-team.jpeg',
-      alt: 'The Rubber and Polymer Testing team, ten people, outside the Auto Cluster entrance',
-      width: 1600,
-      height: 1455,
-    },
     {
       // Filed in the source library as an infographic; it is a photograph of
       // an FIE UNITER 9450 test frame on the laboratory floor. The frame is
@@ -276,16 +246,20 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
 /**
  * The services mega-menu's own imagery — these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id. Design Centre, Skill Development, Incubation Centre and NABL
- * Scope have no `serviceTiles` entry and so no mega-menu image — they don't
- * render in the panel at all (see `servicesMegaItems`'s own filter in
- * Header.tsx).
+ * category id, plus Design Centre and Incubation Centre's own facility
+ * photos so both render in the panel too. Skill Development and NABL Scope
+ * still have no photo of their own and so still don't render in the panel
+ * (see `servicesMegaItems`'s own filter in Header.tsx).
  */
-export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = Object.fromEntries(
-  equipmentCategories
-    .filter((c) => serviceTiles[c.id])
-    .map((c) => [c.facility, serviceTiles[c.id]!]),
-)
+export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
+  ...Object.fromEntries(
+    equipmentCategories
+      .filter((c) => serviceTiles[c.id])
+      .map((c) => [c.facility, serviceTiles[c.id]!]),
+  ),
+  'design-centre': facilityPhotos['design-centre']?.[0],
+  'incubation-centre': facilityPhotos['incubation-centre']?.[0],
+}
 
 /* ------------------------------------------------------------------------ */
 /* Home                                                                      */

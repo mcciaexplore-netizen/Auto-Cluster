@@ -281,17 +281,30 @@ export default function HomePage() {
       {/* Hall Booking                                                      */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="white" compact>
-        <h2>Auto Cluster Hall Booking</h2>
-        <p className="mt-4 text-ink-700">
-          Creating infrastructural support to promote innovation and collective learning.
-          Our halls are designed to meet international standards, and have hosted more
-          than 100 industrial exhibitions over the last ten years.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2>Auto Cluster Hall Booking</h2>
+            <p className="mt-4 text-ink-700 max-w-[66ch]">
+              Creating infrastructural support to promote innovation and collective learning.
+              Our halls are designed to meet international standards, and have hosted more
+              than 100 industrial exhibitions over the last ten years.
+            </p>
+          </div>
+          <Link
+            href="/hall-booking"
+            className="shrink-0 text-[15px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
+          >
+            View all halls →
+          </Link>
+        </div>
 
+        {/* Exactly 5 venues, always — a fixed lg:grid-cols-5 (same as the
+            Services grid above) rather than card-grid's auto-fit, so every
+            card is the same size regardless of whether it has a photo. */}
         <Reveal
           as="ul"
           stagger
-          className="mt-8 card-grid gap-5 list-none m-0 p-0"
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
         >
           {venues.map((v) => (
             <li key={v.slug}>
