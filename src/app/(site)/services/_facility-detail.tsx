@@ -3,7 +3,7 @@ import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
-import { teamForFacility } from '@/content/orgChart'
+import { facilitySeniorContact, teamForFacility } from '@/content/orgChart'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { CardImage, Figure } from '@/components/ui/Figure'
@@ -25,6 +25,11 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
   // /about/whos-who — rather than this page's own name-only roster, so
   // every member here carries a real designation, email and phone.
   const team = teamForFacility(facility.slug)
+  // Same borrowed-contact fallback /about/whos-who's table applies per
+  // department, so a team member with no direct line of their own (mostly
+  // technicians) shows "their head's phone/email, via <head>" here too,
+  // instead of going blank the way this section used to.
+  const teamFallbackContact = facilitySeniorContact(facility.slug)
   const standards = [
     ...new Set([
       ...machines.flatMap((m) => m.standards),
@@ -292,14 +297,23 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               row fills the width instead of leaving it blank next to one
               narrow column. */}
           {team.length > 1 ? (
+            // `sm` avatars here, not the list's own `md` default — a large
+            // team (PPF's is ten) in a grid of one-person cards means ten
+            // avatars on screen at once, where the default size reads as
+            // needlessly heavy repeated ten times over.
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((person) => (
-                <PersonList key={person.name} people={[person]} />
+                <PersonList
+                  key={person.name}
+                  people={[person]}
+                  avatarSize="sm"
+                  fallbackContact={teamFallbackContact}
+                />
               ))}
             </div>
           ) : (
             <div className="mt-6 max-w-[42rem]">
-              <PersonList people={team} />
+              <PersonList people={team} fallbackContact={teamFallbackContact} />
             </div>
           )}
         </Section>

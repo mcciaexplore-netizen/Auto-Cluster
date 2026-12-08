@@ -174,13 +174,14 @@ export default function AboutPage() {
 
       <Section id="vision-mission" tone="white">
         <h2>Vision, Mission and Quality Policy</h2>
-        {/* Bordered cards (the same border-rule/bg-paper-2 treatment as the
-            certifications and facilities lists above) rather than three bare
-            text columns — without a divider between them the three ran
-            together, and "Quality policy" being visibly the longest column
-            with nothing to explain why read as uneven. A small icon per card
-            replaces the plain mono label as the visual anchor. */}
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        {/* Three equal-height cards on a light-blue icon badge, a heading
+            with its own small accent rule, and the body centred in the
+            leftover space below — the same top-aligned-icon/heading,
+            centred-paragraph trick as before, now on a visually heavier
+            card (16px radius, soft two-layer shadow, hover lift) so the
+            section reads as a deliberate feature rather than three bare
+            text columns. */}
+        <div className="mt-6 grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {[
             {
               label: 'Vision',
@@ -202,13 +203,19 @@ export default function AboutPage() {
             // equal height (the tallest paragraph, Mission's, sets it), but
             // top-aligning all three left the shorter Vision/Quality-policy
             // paragraphs stranded above a dead gap at the bottom. Centring
-            // the paragraph in the remaining space (icon + label stay
+            // the paragraph in the remaining space (icon + heading stay
             // pinned at the top) splits that leftover room evenly instead.
-            <div key={label} className="h-full flex flex-col border border-rule rounded-md bg-paper-2 p-6">
-              <span className="inline-flex items-center justify-center size-10 rounded-full bg-brand-50 text-brand-600">
-                <Icon className="size-5" />
+            <div
+              key={label}
+              className="h-full flex flex-col rounded-[16px] border border-rule bg-white p-7 sm:p-8 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[var(--shadow-hover)] motion-reduce:hover:translate-y-0"
+            >
+              <span className="inline-flex items-center justify-center size-12 rounded-2xl bg-brand-50 text-brand-600">
+                <Icon className="size-6" />
               </span>
-              <h3 className="text-solid label mt-4 mb-3">{label}</h3>
+              <h3 className="font-display font-semibold text-[19px] text-ink-900 mt-5 mb-0">
+                {label}
+              </h3>
+              <span className="block w-10 h-[3px] rounded-full bg-brand-600 mt-3 mb-4" aria-hidden="true" />
               <div className="flex-1 flex items-center">
                 <p className="text-ink-700">{body}</p>
               </div>

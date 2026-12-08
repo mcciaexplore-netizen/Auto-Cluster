@@ -339,6 +339,14 @@ export const exhibitionBanner: ImageRef = {
   height: 600,
 }
 
+/** The event's own logo mark, supplied with the Pune Expo 2026 flyer — see events/page.tsx's upcomingExhibitions. */
+export const puneExpo2026Logo: ImageRef = {
+  src: '/images/events/pune-expo-2026-logo.png',
+  alt: 'Pune Expo 2026 logo',
+  width: 294,
+  height: 172,
+}
+
 export const exhibitionGallery: ImageRef[] = [
   {
     src: '/images/venues/exhibition-gallery-1.jpg',

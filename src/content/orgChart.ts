@@ -230,6 +230,26 @@ export function teamForFacility(slug: string): OrgPerson[] {
   return entry.head ? [entry.head, ...members] : members
 }
 
+/** HR & Admin's own manager — the fallback contact for Skill Development and
+ * Incubation Centre, the two `facilityDepartments` entries with no head of
+ * their own (same reasoning as /about/whos-who's `seniorContact` for those
+ * two table sections). */
+const amolJoshi = leadership.find((p) => p.name === 'Mr. Amol Joshi')!
+
+/**
+ * The contact to fall back to for anyone in this facility's team who has no
+ * direct phone or email of their own — the department head where one
+ * exists, otherwise `amolJoshi`. Mirrors /about/whos-who's own
+ * `seniorContact` per department, so a team member missing their own line
+ * shows the same borrowed contact on both pages instead of going blank on
+ * one and "via" the right person on the other.
+ */
+export function facilitySeniorContact(slug: string): OrgPerson | undefined {
+  const entry = facilityDepartments[slug]
+  if (!entry) return undefined
+  return entry.head ?? amolJoshi
+}
+
 /**
  * Named contact per public-facing department, for the Contact page's "Who
  * handles what" list. Mapped from this same org chart — each entry is the
