@@ -8,12 +8,20 @@ import { expoTypes } from '@/content/venues'
 import { expoTile } from '@/content/images'
 
 /**
- * No upcoming-exhibition schedule exists anywhere in the codebase or from
- * ACDRI yet (CQ-55, same gap as the rest of this page) — kept as an empty
- * array rather than inventing dates, so the section below renders its
- * honest "none scheduled yet" state until real listings are supplied.
+ * No general upcoming-exhibition schedule exists anywhere else in the
+ * codebase or from ACDRI yet (CQ-55, same gap as the rest of this page).
+ * Pune Expo 2026 (15th edition, MCCIA Engineering Innovation Exhibition) is
+ * the one listing supplied directly by the client, at the Auto Cluster
+ * Premises itself — kept as real data rather than the "none scheduled yet"
+ * placeholder below.
  */
-const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string }[] = []
+const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string }[] = [
+  {
+    name: 'Pune Expo 2026',
+    dateLabel: '22–24 Dec 2026',
+    organiser: 'MCCIA Engineering Innovation Exhibition — 15th edition, Auto Cluster Premises, Chinchwad, Pune',
+  },
+]
 
 export const metadata: Metadata = {
   title: 'Events: Past and Upcoming Exhibitions',

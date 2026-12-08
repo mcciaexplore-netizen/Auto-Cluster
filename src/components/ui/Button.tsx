@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
 // `ghost-on-dark` is gone with the dark grounds it existed for — the site
 // is white throughout now, so `secondary` is the outline button everywhere.
 type Variant = 'primary' | 'secondary' | 'ghost'
-type Size = 'sm' | 'md'
+type Size = 'sm' | 'md' | 'lg'
 
 // Colour and transform only — no box-shadow in the transition list, for the
 // same repaint reason as LinkCard. Buttons keep a static resting elevation.
@@ -46,6 +46,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: 'text-sm px-6 py-2.5',
   md: 'text-[16px] px-8 py-3.5',
+  lg: 'text-[18px] px-10 py-4.5',
 }
 
 interface Common {

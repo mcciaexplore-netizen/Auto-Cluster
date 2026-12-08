@@ -106,10 +106,18 @@ function FacilityIcon({ label, className }: { label: string; className?: string 
     )
   }
   if (l.includes('air condition') || l.includes('a/c') || l === 'ac') {
+    // A conventional snowflake — three crossing axes, each tip branching
+    // into a small V — rather than the circled-asterisk this replaced,
+    // which read as a flower/star at a glance instead of "AC".
     return (
       <svg {...common}>
-        <path d="M12 3v18M4.5 6.5l15 11M19.5 6.5l-15 11" {...stroke} />
-        <circle cx="12" cy="12" r="9" {...stroke} />
+        <path
+          d="M12 2.5v19M3.5 7.25l17 9.5M20.5 7.25l-17 9.5
+             M12 2.5l-2 2.2M12 2.5l2 2.2M12 21.5l-2-2.2M12 21.5l2-2.2
+             M3.5 7.25l.3-2.9M3.5 7.25l2.85-.65M20.5 7.25l-.3-2.9M20.5 7.25l-2.85-.65
+             M3.5 16.75l.3 2.9M3.5 16.75l2.85.65M20.5 16.75l-.3 2.9M20.5 16.75l-2.85.65"
+          {...stroke}
+        />
       </svg>
     )
   }
@@ -307,10 +315,10 @@ export function HallListingCard({ venue, photo }: HallListingItem) {
               <h4 className="m-0 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-700">
                 Included facilities
               </h4>
-              <div className="mt-3.5 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-4 flex flex-wrap gap-x-7 gap-y-4">
                 {includedTags.map((tag) => (
-                  <div key={tag} className="flex flex-col items-center gap-1.5 w-[4.5rem] text-center">
-                    <FacilityIcon label={tag} className="size-6 shrink-0 text-ink-700" />
+                  <div key={tag} className="flex flex-col items-center gap-2 w-20 text-center">
+                    <FacilityIcon label={tag} className="size-9 shrink-0 text-brand-700" />
                     <span className="text-[12px] leading-tight text-ink-600">{tag}</span>
                   </div>
                 ))}

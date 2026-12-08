@@ -110,10 +110,20 @@ function SectionLabel({ label }: { label: string }) {
  * text label column, since this roster keeps an avatar per person; name,
  * title and contact lines in the value column) rather than a bordered card.
  * No address line: this data has none, and none is added. */
-function PersonRow({ person, photo }: { person: OrgPerson; photo?: ImageRef }) {
+function PersonRow({
+  person,
+  photo,
+  avatarSize = 'md',
+}: {
+  person: OrgPerson
+  photo?: ImageRef
+  /** 'lg' for a node that needs to read as the top of a hierarchy — the
+      Managing Director's tree card on /about/whos-who. */
+  avatarSize?: 'sm' | 'md' | 'lg'
+}) {
   return (
     <li className="group/row -mx-5 flex gap-4 rounded-md px-5 py-5 transition-colors hover:bg-paper-2">
-      <Avatar name={person.name} photo={photo} size="md" />
+      <Avatar name={person.name} photo={photo} size={avatarSize} />
       <div className="min-w-0 flex-1">
         <PersonName person={person} />
         <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
@@ -131,12 +141,16 @@ function PersonRow({ person, photo }: { person: OrgPerson; photo?: ImageRef }) {
               </a>
             )}
             {person.email && (
+              // break-all: an email has no spaces to wrap at, so the default
+              // overflow-wrap left it overflowing (and visually clipped by
+              // a neighbouring card) in a fixed-width tree node instead of
+              // wrapping to a second line.
               <a
                 href={`mailto:${person.email}`}
                 className="flex items-center gap-2 text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
               >
                 <MailIcon />
-                {person.email}
+                <span className="break-all">{person.email}</span>
               </a>
             )}
           </div>
@@ -147,11 +161,29 @@ function PersonRow({ person, photo }: { person: OrgPerson; photo?: ImageRef }) {
 }
 
 /** Exported for reuse by any other "who's on this team" list (e.g. a single facility page's "Meet the team" section) that wants the same row styling without the full searchable directory around it. */
-export function PersonList({ people, photos = {} }: { people: OrgPerson[]; photos?: Record<string, ImageRef> }) {
+export function PersonList({
+  people,
+  photos = {},
+  avatarSize,
+  className,
+}: {
+  people: OrgPerson[]
+  photos?: Record<string, ImageRef>
+  avatarSize?: 'sm' | 'md' | 'lg'
+  /** Extra classes on the `<ul>` card itself — e.g. a thicker border for a
+      tree node on /about/whos-who, where the card needs to read as a
+      standalone box rather than one row among many. */
+  className?: string
+}) {
   return (
-    <ul className="list-none m-0 p-0 divide-y divide-rule rounded-md border border-rule bg-white px-5 py-2">
+    <ul
+      className={cn(
+        'list-none m-0 p-0 divide-y divide-rule rounded-md border border-rule bg-white px-5 py-2',
+        className,
+      )}
+    >
       {people.map((person) => (
-        <PersonRow key={person.name} person={person} photo={photos[person.name]} />
+        <PersonRow key={person.name} person={person} photo={photos[person.name]} avatarSize={avatarSize} />
       ))}
     </ul>
   )

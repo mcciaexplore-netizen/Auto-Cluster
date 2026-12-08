@@ -6,6 +6,50 @@ import { aboutPhotos, badges } from '@/content/images'
 import { PageHero, Prose, Section } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
 
+function EyeIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  )
+}
+
+function TargetIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="1.25" fill="currentColor" />
+    </svg>
+  )
+}
+
+function ShieldCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 3.5 19 6v5.5c0 5-3 8-7 9-4-1-7-4-7-9V6l7-2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9 12 2 2 4-4.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export const metadata: Metadata = {
   title: 'About ACDRI: Government-Promoted Automotive Cluster Institute in Pune',
   description:
@@ -55,9 +99,9 @@ export default function AboutPage() {
             certificate is the one 300×199 scan the source library has —
             legible enough to show the issuing body and our name on it and
             not enough to read the scope, so it sits at a readable thumbnail
-            size rather than blown up to match the badges. Sized up from the
-            original w-12/w-20 per the client's "make the logos more
-            prominent" feedback. */}
+            size rather than blown up to match the badges. Sized up twice now
+            from the original w-12/w-20, per the client's repeated "make the
+            logos more prominent" feedback — currently w-24/w-40. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
             <Image
@@ -65,7 +109,7 @@ export default function AboutPage() {
               alt=""
               width={badges.nabl.width}
               height={badges.nabl.height}
-              className="w-16 h-16 shrink-0"
+              className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Laboratory accreditation</span>
@@ -84,7 +128,7 @@ export default function AboutPage() {
               alt=""
               width={badges.iso9001.width}
               height={badges.iso9001.height}
-              className="w-16 h-16 shrink-0"
+              className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
               <span className="label block">Quality management</span>
@@ -105,7 +149,7 @@ export default function AboutPage() {
                 alt=""
                 width={aboutPhotos.isoCertificate.width}
                 height={aboutPhotos.isoCertificate.height}
-                className="w-28 h-auto rounded-sm border border-rule bg-white"
+                className="w-40 h-auto rounded-sm border border-rule bg-white"
               />
             </div>
             <div className="min-w-0">
@@ -122,7 +166,7 @@ export default function AboutPage() {
         </ul>
 
         <div className="mt-8 flex justify-center">
-          <ButtonLink href="/services/nabl-scope" variant="secondary">
+          <ButtonLink href="/services/nabl-scope" variant="secondary" size="lg">
             View our NABL scope
           </ButtonLink>
         </div>
@@ -130,37 +174,46 @@ export default function AboutPage() {
 
       <Section id="vision-mission" tone="white">
         <h2>Vision, Mission and Quality Policy</h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-3">
-          <div>
-            <h3 className="text-solid label mb-3">Vision</h3>
-            <p className="text-ink-700">
-              Auto Cluster Development and Research Institute, Chinchwad represents a centre
-              of excellence for component development support to nearby MSMEs, a
-              state-of-the-art exhibition centre for showcasing products and services, and a
-              knowledge hub providing training programmes and skill development initiatives.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-solid label mb-3">Mission</h3>
-            <p className="text-ink-700">
-              ACDRI exists to promote innovation and collective learning in product design
-              and development for local industry, by providing appropriate and focused
-              support. We assist in improving confidence, competence and reliability through
-              well-designed training programmes for employees and students, assist in
-              technology transfer and the adoption of new technologies, and facilitate
-              information sharing and continuous quality improvement.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-solid label mb-3">Quality policy</h3>
-            <p className="text-ink-700">
-              We commit to providing MSMEs and the automotive and engineering industries
-              with prototype development, testing, skill development, training and
-              exhibition centre services that meet applicable requirements with consistent
-              quality, confidentiality and reliability, achieved by working as a team, using
-              best practices, and continually improving for our customers' satisfaction.
-            </p>
-          </div>
+        {/* Bordered cards (the same border-rule/bg-paper-2 treatment as the
+            certifications and facilities lists above) rather than three bare
+            text columns — without a divider between them the three ran
+            together, and "Quality policy" being visibly the longest column
+            with nothing to explain why read as uneven. A small icon per card
+            replaces the plain mono label as the visual anchor. */}
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              label: 'Vision',
+              icon: EyeIcon,
+              body: "Auto Cluster Development and Research Institute, Chinchwad represents a centre of excellence for component development support to nearby MSMEs, a state-of-the-art exhibition centre for showcasing products and services, and a knowledge hub providing training programmes and skill development initiatives.",
+            },
+            {
+              label: 'Mission',
+              icon: TargetIcon,
+              body: 'ACDRI exists to promote innovation and collective learning in product design and development for local industry, by providing appropriate and focused support. We assist in improving confidence, competence and reliability through well-designed training programmes for employees and students, assist in technology transfer and the adoption of new technologies, and facilitate information sharing and continuous quality improvement.',
+            },
+            {
+              label: 'Quality policy',
+              icon: ShieldCheckIcon,
+              body: "We commit to providing MSMEs and the automotive and engineering industries with prototype development, testing, skill development, training and exhibition centre services that meet applicable requirements with consistent quality, confidentiality and reliability, achieved by working as a team, using best practices, and continually improving for our customers' satisfaction.",
+            },
+          ].map(({ label, icon: Icon, body }) => (
+            // flex + h-full: the grid already stretches these three cards to
+            // equal height (the tallest paragraph, Mission's, sets it), but
+            // top-aligning all three left the shorter Vision/Quality-policy
+            // paragraphs stranded above a dead gap at the bottom. Centring
+            // the paragraph in the remaining space (icon + label stay
+            // pinned at the top) splits that leftover room evenly instead.
+            <div key={label} className="h-full flex flex-col border border-rule rounded-md bg-paper-2 p-6">
+              <span className="inline-flex items-center justify-center size-10 rounded-full bg-brand-50 text-brand-600">
+                <Icon className="size-5" />
+              </span>
+              <h3 className="text-solid label mt-4 mb-3">{label}</h3>
+              <div className="flex-1 flex items-center">
+                <p className="text-ink-700">{body}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -248,7 +301,7 @@ export default function AboutPage() {
                       section itself; moved to the rate card page on request,
                       reached from here instead — same link-a-word convention
                       equipment.ts's rateCardHrefFor already uses elsewhere. */}
-                  <Link href="/hall-booking/k4x92pzq#halls" className="underline underline-offset-2 hover:text-brand-600">
+                  <Link href="/hall-booking/k4x92pzq#halls" className="hover:text-brand-600">
                     Cost
                   </Link>
                   -Effective Solutions
