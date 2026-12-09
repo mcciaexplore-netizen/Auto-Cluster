@@ -44,7 +44,7 @@ export default async function ServicesPage({
     <>
       <PageHero
         eyebrow="Services"
-        title="Infrastructure MSMEs cannot justify buying alone"
+        title="Infrastructure MSMEs Cannot Justify Buying Alone"
         subtitle="Testing, machining and prototyping under one roof in Chinchwad, with NABL ISO/IEC 17025:2017 accreditation on the laboratories, plus the full equipment catalogue, machine by machine."
       />
 

@@ -61,7 +61,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About the institute"
-        title="Auto Cluster: pioneering in providing infrastructure support"
+        title="Auto Cluster: Pioneering in Providing Infrastructure Support"
         subtitle="Solutions that promote innovation and collective learning."
       />
 

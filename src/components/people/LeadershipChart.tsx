@@ -105,7 +105,7 @@ export function LeadershipChart({
       <div className="relative w-full max-w-[96rem]">
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 bg-brand-400"
+          className="hidden lg:block absolute top-0 left-[calc(16.666%-1.667rem)] right-[calc(16.666%-1.667rem)] h-1 bg-brand-400"
         />
         <div className="grid grid-cols-1 gap-10 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
           {leadership.map((person) => (

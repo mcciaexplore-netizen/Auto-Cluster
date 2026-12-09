@@ -69,7 +69,7 @@ export default function BoardOfDirectorsPage() {
     <>
       <PageHero
         eyebrow="About the institute"
-        title="Board of directors"
+        title="Board of Directors"
         subtitle="The governing board overseeing ACDRI, drawn from government, industry and academia."
       />
 

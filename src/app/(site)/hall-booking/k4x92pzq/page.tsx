@@ -43,7 +43,7 @@ export default function RateCardPage() {
     <>
       <PageHero
         eyebrow="Rates"
-        title="Rate card"
+        title="Rate Card"
         subtitle={`Published rates, effective ${new Date(rateCardEffectiveFrom).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. MSME and OEM / Tier 1-2 pricing shown below; MCCIA members receive a further discount.`}
       />
 

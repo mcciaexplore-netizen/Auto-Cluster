@@ -211,6 +211,24 @@
     overflow-x: hidden;
   }
 
+  /* Site-wide justified body copy, on request. A plain default, not a
+     utility class on every <p> — any component that already sets its own
+     alignment (`text-center`, `text-left`, nav links, buttons, badges)
+     keeps that instead: Tailwind's utilities layer always wins over this
+     base-layer rule regardless of source order, so nothing had to change
+     at every call site. `hyphens: auto` lets the browser break long words
+     across the line break it's now justifying against, which is what
+     keeps justified text from stretching into visible "rivers" of
+     whitespace on narrow columns (card copy, mobile widths) — the classic
+     failure mode of justify without it. A single-line <p> (most tags,
+     labels, one-line captions) is unaffected either way: justify only
+     acts on the space *within* a wrapped line, and a one-line paragraph
+     has no line break to justify against. */
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
   /* One h1 per page, strict h1 -> h2 -> h3. The current site marks up
      machine names as h1 repeatedly; these defaults make the correct
      hierarchy the path of least resistance. */

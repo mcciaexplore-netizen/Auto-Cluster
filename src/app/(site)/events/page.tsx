@@ -58,7 +58,7 @@ export default function EventsPage() {
   return (
     <PendingPage
       eyebrow="Events"
-      title="Exhibitions and events"
+      title="Exhibitions and Events"
       subtitle="More than 100 industrial exhibitions have been held here over the last ten years, by organisers including the Machine Tools Association and the Auto Components Manufacturers Association."
       reason="No event archive exists on the current site: a significant untapped asset. Past exhibition records, dates and photography have been requested from ACDRI."
       question="CQ-55"

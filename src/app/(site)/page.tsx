@@ -48,33 +48,34 @@ export default function HomePage() {
       <div className={`${styles.home} bg-white flex flex-col justify-center min-h-[calc(100svh-6.25rem)]`}>
         <Container className="w-full py-5 lg:py-7">
           {/* Two columns on request: copy on the left, the collage on the
-              right, rather than one centred column. Below `lg` there isn't
+              right, rather than one centred column. Below `md` there isn't
               room for both side by side, so it stacks — copy first, image
               second, same reading order as the two-column version, and
-              `lg:h-full` drops out so the stack just flows at its own
+              `md:h-full` drops out so the stack just flows at its own
               height the way any other stacked section does.
 
-              Column 1 is `auto`, not a fixed fraction: the copy is already
-              capped by its own `max-w-[22ch]`/`max-w-[46ch]`, so a fixed
-              `3fr` share only matters once the container is wider than
-              that cap — and since `--page-max` is `none` (this Container
-              runs edge-to-edge on wide viewports), `3fr` of the full window
-              width blows way past the copy's own cap, leaving a dead gap
-              of empty track between the copy and the image. `auto` sizes
-              the column to its (capped) content instead, so the image
-              column starts right after the text at any viewport width. */}
-          <div className="grid lg:grid-cols-[auto_1fr] gap-12 xl:gap-16 lg:h-full">
+              `md:grid-cols-[45%_55%]` / `lg:grid-cols-[48%_52%]`, not
+              `auto 1fr`: a content-sized ("auto") first column left a wide,
+              variable dead gap between the copy's own wrapped width and the
+              video whenever the column ended up wider than the text itself.
+              A fixed percentage split keeps that gap to just the column
+              gap below, at any viewport width, and tablet gets its own
+              slightly text-heavier split since the halved column is
+              tighter there than on a full desktop width. */}
+          <div className="grid gap-8 md:grid-cols-[45%_55%] md:items-center md:gap-6 md:h-full lg:grid-cols-[48%_52%] lg:gap-[24px]">
             <Reveal
               stagger
-              className="flex flex-col items-start text-left lg:h-full lg:justify-center"
+              className="flex flex-col items-start text-left md:h-full md:justify-center"
             >
               {/* The base h1 rule sizes against the full viewport (5.1vw), but
-                  from `lg` this heading sits in a column only half that
-                  width — at common laptop widths (~1024-1500px) that mismatch
+                  from `md` this heading sits in a column only about half that
+                  width — at tablet and common laptop widths that mismatch
                   wrapped it across 4-5 short lines instead of 2-3, pushing
-                  the CTA below the fold. Below `lg` the column is full width
-                  again, so the base clamp is kept there. */}
-              <h1 className="max-w-[22ch] lg:text-[clamp(35px,3.0vw,61px)]">
+                  the CTA below the fold. Below `md` the column is full width
+                  again, so the base clamp is kept there. `lg` gets a second,
+                  slightly larger step since that column has a bit more room
+                  than tablet's. */}
+              <h1 className="max-w-[22ch] md:text-[clamp(28px,4vw,48px)] lg:text-[clamp(35px,3.0vw,61px)]">
                 Engineering Innovation. Enabling Excellence.
               </h1>
 
@@ -82,6 +83,16 @@ export default function HomePage() {
                 Your Partner in Engineering, Technology, Testing &amp; Skill Development
               </p>
 
+              {/* `max-w-[48ch]`, not `max-w-none`: the grid's text column is
+                  sized by `auto` (max-content of whatever it contains), and
+                  this paragraph is much longer running text than the h1 or
+                  the short tagline above it — removing its cap let the
+                  column try to grow to this paragraph's full *unwrapped*
+                  width, starving the video's `1fr` column down to nothing.
+                  The two blocks' left edges already line up (same flex
+                  column, no indent); only their wrapped *line width*
+                  differs, which a readable body-text measure like 48ch is
+                  meant to do against a short all-caps tagline. */}
               <p className="mt-3 text-[clamp(17px,1.2vw,20px)] leading-relaxed text-ink-700 max-w-[48ch]">
                 Auto Cluster Development &amp; Research Institute (ACDRI) is a comprehensive
                 industrial support centre empowering industries, MSMEs, OEMs, Startups and
@@ -110,15 +121,25 @@ export default function HomePage() {
                 video's real ratio instead means the whole frame always
                 fits with no crop, at any viewport width.
 
+                `w-[min(100%,calc(46vh*16/9))]` from `md` up, not a fixed
                 `lg:max-w-[600px]`: with `--page-max: none` this column has
                 no outer cap, so on a wide desktop screen the video (still
-                full column width below that) grew tall enough — combined
+                full column width otherwise) grew tall enough — combined
                 with the recent site-wide +1px type bump — to push the
                 "Promoted by" row's bottom past the viewport-height floor
-                below, slicing its caption text off at the fold. Capping the
-                video's own width keeps its height in check regardless of
-                screen width, which is what actually drives the hero band's
-                total height short enough to fit one screen again.
+                below, slicing its caption text off at the fold. A flat
+                width cap stopped that, but also stopped the video from ever
+                growing past 600px wide on a larger screen. `min(100%, 46vh
+                worth of width at a 16:9 ratio)` keeps the same "never push
+                the fold" guarantee — the height-derived half of the min()
+                scales with the actual window, not a fixed pixel figure —
+                while still letting the video grow wider on a taller window
+                than it could before. This has to stay a definite width
+                (not `w-auto` capped by `max-h`): the box's only child is
+                `absolute`-positioned, so it contributes nothing to the
+                box's own size — an auto width with no content to size
+                from collapses to 0, which is what made the video disappear
+                in that version of this fix.
 
                 `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
                 re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
@@ -129,7 +150,7 @@ export default function HomePage() {
                 aspect-ratio issue, since the box already matched the
                 source's own ratio exactly. The file now starts directly on
                 full-bleed footage. */}
-            <Reveal className="relative w-full lg:max-w-[600px] aspect-video bg-white rounded-2xl overflow-hidden lg:self-center">
+            <Reveal className="relative w-full md:w-[min(100%,calc(46vh*16/9))] aspect-video bg-white rounded-2xl overflow-hidden md:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
