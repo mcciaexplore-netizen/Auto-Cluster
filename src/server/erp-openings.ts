@@ -17,7 +17,8 @@ export async function listActiveOpenings(): Promise<JobOpening[]> {
     return r.openings
   } catch (e) {
     if (typeof (e as { digest?: unknown } | null)?.digest === 'string') throw e
-    console.error('[careers] openings could not be read from the ERP', e)
+    // A quiet server line (not console.error, which the browser would show as an error); the page shows no list.
+    process.stdout.write(`[careers] openings not shown: the ERP answered ${(e as { status?: number })?.status ?? 'nothing'}\n`)
     return []
   }
 }

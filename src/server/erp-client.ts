@@ -101,6 +101,17 @@ async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip:
   return json
 }
 
+/**
+ * One quiet line in the server log when the ERP can't be reached (it's expected now and then,
+ * and the visitor already sees a plain message). Written straight to the server's output, not
+ * console.error, so it isn't replayed in the visitor's browser as an error.
+ */
+function logUnreachable(method: string, path: string, e: unknown) {
+  const err = e as { name?: string; message?: string; cause?: { code?: string } }
+  const why = err?.cause?.code ?? (err?.name === 'TimeoutError' ? 'timed out' : err?.message ?? 'unknown')
+  process.stdout.write(`[erp] ${method} ${path}: could not reach the ERP (${why})\n`)
+}
+
 const isNextSignal = (e: unknown) => typeof (e as { digest?: unknown } | null)?.digest === 'string'
 
 /** One signed call to the ERP. Throws ErpError with a message a visitor can read. */
@@ -120,12 +131,12 @@ export async function erp<T = Record<string, unknown>>(method: 'GET' | 'POST', p
         return (await once(method, path, opts, ip)) as T
       } catch (e2) {
         if (e2 instanceof ErpError) throw e2
-        console.error(`[erp] ${method} ${path} failed twice`, e2)
+        logUnreachable(method, path, e2)
         throw new ErpError(503, ERP_DOWN)
       }
     }
     if (e instanceof ErpError) throw e
-    console.error(`[erp] ${method} ${path} failed`, e)
+    logUnreachable(method, path, e)
     throw new ErpError(503, ERP_DOWN)
   }
 }

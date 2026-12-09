@@ -78,7 +78,7 @@ export function CustomerDetailsFieldsets({
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
         <legend className="text-[14px] font-semibold px-1">Billing address</legend>
         <label className={labelClass}>
-          GSTIN <span className="font-normal text-ink-400">(optional — fills in company details once valid)</span>
+          <span>GSTIN <span className="text-[12px] font-normal text-ink-400">(optional — fills in company details once valid)</span></span>
           <input
             value={gstin}
             onChange={(e) => onGstinChange(e.target.value.toUpperCase())}
@@ -95,7 +95,7 @@ export function CustomerDetailsFieldsets({
           <FieldError message={errors['company.gstin']} />
         </label>
         <label className={labelClass}>
-          Company / organiser name <span className="text-error">*</span>
+          <span>Company / organiser name <span className="text-error" aria-hidden="true">*</span></span>
           <input
             value={companyName}
             onChange={(e) => onCompanyNameChange(e.target.value)}
@@ -138,7 +138,7 @@ export function CustomerDetailsFieldsets({
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
         <legend className="text-[14px] font-semibold px-1">Contact details</legend>
         <label className={labelClass}>
-          Your name <span className="text-error">*</span>
+          <span>Your name <span className="text-error" aria-hidden="true">*</span></span>
           <input
             value={contactName}
             onChange={(e) => onContactNameChange(e.target.value)}
@@ -149,7 +149,7 @@ export function CustomerDetailsFieldsets({
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelClass}>
-            Email <span className="text-error">*</span>
+            <span>Email <span className="text-error" aria-hidden="true">*</span></span>
             <input
               type="email"
               value={email}
@@ -160,7 +160,7 @@ export function CustomerDetailsFieldsets({
             <FieldError message={errors['contact.email']} />
           </label>
           <label className={labelClass}>
-            Phone <span className="text-error">*</span>
+            <span>Phone <span className="text-error" aria-hidden="true">*</span></span>
             <input
               value={phone}
               onChange={(e) => onPhoneChange(e.target.value)}
@@ -175,7 +175,7 @@ export function CustomerDetailsFieldsets({
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
         <legend className="text-[14px] font-semibold px-1">Event details</legend>
         <label className={labelClass}>
-          Event name / nature of exhibition <span className="text-error">*</span>
+          <span>Event name / nature of exhibition <span className="text-error" aria-hidden="true">*</span></span>
           <input
             value={eventName}
             onChange={(e) => onEventNameChange(e.target.value)}
@@ -185,7 +185,7 @@ export function CustomerDetailsFieldsets({
           <FieldError message={errors['event.name']} />
         </label>
         <label className={labelClass}>
-          Short description of proposed programme <span className="font-normal text-ink-400">(optional)</span>
+          <span>Short description of proposed programme <span className="text-[12px] font-normal text-ink-400">(optional)</span></span>
           <textarea
             value={programmeDescription}
             onChange={(e) => onProgrammeDescriptionChange(e.target.value)}
