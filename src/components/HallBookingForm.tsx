@@ -508,43 +508,41 @@ export function HallBookingForm({
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
           {step === 'dates' && (
             <>
-              {EXHIBITION_HALL_SLUGS.has(hallSlug) && (
-                <div className="flex flex-col gap-2">
-                  <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                    Hall configuration
-                  </span>
-                  <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Hall configuration">
-                    {EXHIBITION_HALL_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.slug}
-                        type="button"
-                        role="radio"
-                        aria-checked={hallSlug === opt.slug}
-                        onClick={() => setHallSlug(opt.slug)}
-                        className={cn(
-                          'rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors cursor-pointer',
-                          hallSlug === opt.slug
-                            ? 'border-brand-600 bg-brand-600 text-white'
-                            : 'border-rule bg-white text-ink-700 hover:border-brand-400',
-                        )}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {/* Hall A/Hall B have no photo of their own in `venuePhotos` -
                   they're configurations of the Exhibition Centre, not a
                   separately photographed venue (see EXHIBITION_HALL_OPTIONS
                   above), so all three configurations show that same photo
                   rather than the card silently losing its image for two
-                  of them. */}
+                  of them. The selector itself now renders inside the card
+                  (its `selector` prop), beside the room-type eyebrow,
+                  rather than as its own block above it. */}
               {info && (
                 <VenueSummaryCard
                   info={info}
                   photo={EXHIBITION_HALL_SLUGS.has(hallSlug) ? venuePhotos['exhibition-centre'] : venuePhotos[hallSlug]}
+                  selector={
+                    EXHIBITION_HALL_SLUGS.has(hallSlug) && (
+                      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Hall configuration">
+                        {EXHIBITION_HALL_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.slug}
+                            type="button"
+                            role="radio"
+                            aria-checked={hallSlug === opt.slug}
+                            onClick={() => setHallSlug(opt.slug)}
+                            className={cn(
+                              'rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer',
+                              hallSlug === opt.slug
+                                ? 'border-brand-600 bg-brand-600 text-white'
+                                : 'border-rule bg-white text-ink-700 hover:border-brand-400',
+                            )}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    )
+                  }
                 />
               )}
 

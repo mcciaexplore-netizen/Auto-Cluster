@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import type { HallRateLine } from '@/content/rates'
 import type { ImageRef } from '@/lib/types'
 
@@ -89,8 +90,19 @@ function iconFor(facility: string) {
   return <CheckIcon />
 }
 
-/** The venue card above the calendar - real data only, from the same `hallInfo` the old flat card used. */
-export function VenueSummaryCard({ info, photo }: { info: VenueSummaryInfo; photo?: ImageRef }) {
+/** The venue card above the calendar - real data only, from the same
+ * `hallInfo` the old flat card used. `selector`, if given, renders right
+ * beside the room-type eyebrow - the Hall A/B/A+B configuration picker, on
+ * request, rather than sitting in its own separate block above the card. */
+export function VenueSummaryCard({
+  info,
+  photo,
+  selector,
+}: {
+  info: VenueSummaryInfo
+  photo?: ImageRef
+  selector?: ReactNode
+}) {
   return (
     <div className="overflow-hidden rounded-2xl border border-rule bg-white shadow-[var(--shadow-card)]">
       {photo && (
@@ -99,7 +111,10 @@ export function VenueSummaryCard({ info, photo }: { info: VenueSummaryInfo; phot
         </div>
       )}
       <div className="p-5">
-        <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-brand-600">{info.roomType}</span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-brand-600">{info.roomType}</span>
+          {selector}
+        </div>
         <p className="mt-1.5 text-[15px] text-ink-700">{info.summary}</p>
 
         {info.facilities.length > 0 && (
@@ -107,9 +122,9 @@ export function VenueSummaryCard({ info, photo }: { info: VenueSummaryInfo; phot
             {info.facilities.map((f) => (
               <span
                 key={f}
-                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-ink-700 border border-rule rounded-full px-3 py-1"
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-brand-700 bg-brand-50 border border-rule rounded-full px-3 py-1.5"
               >
-                {iconFor(f)}
+                <span className="text-brand-600">{iconFor(f)}</span>
                 {f}
               </span>
             ))}
