@@ -101,18 +101,18 @@ export function LeadershipChart({
       <div className="w-fit max-w-full">
         <LeadershipCard person={managingDirector} photo={managingDirectorPhoto} top />
       </div>
-      <div aria-hidden="true" className="h-10 w-1 rounded-full bg-brand-400" />
+      <div aria-hidden="true" className="h-10 w-1 bg-brand-400" />
       <div className="relative w-full max-w-[96rem]">
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 rounded-full bg-brand-400"
+          className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 bg-brand-400"
         />
         <div className="grid grid-cols-1 gap-10 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
           {leadership.map((person) => (
             <div key={person.name} className="relative h-full">
               <div
                 aria-hidden="true"
-                className="hidden lg:block absolute -top-8 left-1/2 h-8 w-1 -translate-x-1/2 rounded-full bg-brand-400"
+                className="hidden lg:block absolute -top-8 left-1/2 h-9 w-1 -translate-x-1/2 bg-brand-400"
               />
               <LeadershipCard person={person} />
             </div>
