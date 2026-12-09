@@ -64,7 +64,9 @@ async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip:
   if (!c) throw new ErpError(503, ERP_DOWN)
   const fullPath = `/api/public/v1${path}`
   const raw = opts.body === undefined ? '' : JSON.stringify(opts.body)
-  const idempotencyKey = opts.create ? (opts.idempotencyKey ?? randomUUID().replace(/-/g, '')) : ''
+  // Creates keep one request key across a retry (one record). Every other call gets a fresh one, so two
+  // identical reads in the same second are signed differently (the ERP refuses a signature it has seen).
+  const idempotencyKey = opts.create ? (opts.idempotencyKey ?? randomUUID().replace(/-/g, '')) : randomUUID().replace(/-/g, '')
   const h: Record<string, string> = signedHeaders(c.keyId, c.secret, {
     method,
     path: fullPath,

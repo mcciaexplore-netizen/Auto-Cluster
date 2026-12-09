@@ -58,6 +58,13 @@ describe('ERP client', () => {
     expect(k2).toBe(k1)
   })
 
+  it('two identical reads in the same second are signed differently (the ERP refuses a repeated signature)', async () => {
+    fetchMock.mockResolvedValue(json(200, { halls: [] }))
+    await Promise.all([erp('GET', '/halls'), erp('GET', '/halls')])
+    const [a, b] = fetchMock.mock.calls.map((c) => c[1].headers['x-erp-signature'])
+    expect(a).not.toBe(b)
+  })
+
   it("a plain POST isn't retried; the ERP's own message reaches the visitor", async () => {
     fetchMock.mockResolvedValueOnce(json(409, { error: 'These dates were just taken.' }))
     const e = await erp('POST', '/hall-bookings/ABC123/verify', { body: {} }).catch((x) => x)
