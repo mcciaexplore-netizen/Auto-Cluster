@@ -42,20 +42,26 @@ const tableSections: DirectorySection[] = [
     id: 'rpt',
     title: 'Rapid Prototyping (RPT)',
     shortLabel: 'RPT',
-    seniorContact: kiranGojare,
+    // The team's own Assistant Manager (its first member), not the
+    // department head - the fallback contact for anyone here with no
+    // direct line of their own, on request.
+    seniorContact: teamOf('Rapid Prototyping (RPT)').members[0],
     people: [amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
   },
   {
     id: 'ppf',
     title: 'Prototype Production Facility (PPF)',
     shortLabel: 'PPF',
-    seniorContact: kiranGojare,
+    seniorContact: teamOf('Prototype Production Facility (PPF)').members[0],
     people: [amitDesai, kiranGojare, ...teamOf('Prototype Production Facility (PPF)').members],
   },
   {
     id: 'design',
     title: 'Design Centre',
     shortLabel: 'Design',
+    // Kept as the department head, not this team's own (only) member: she
+    // has no phone number of her own, so the head's is the only reason
+    // her row shows one at all - switching would silently drop it.
     seniorContact: kiranGojare,
     people: [amitDesai, kiranGojare, ...teamOf('Design Centre').members],
   },
@@ -63,76 +69,79 @@ const tableSections: DirectorySection[] = [
     id: 'rpl',
     title: 'Rubber & Polymer Lab (RPL)',
     shortLabel: 'RPL',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('Rubber & Polymer Lab (RPL)').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('Rubber & Polymer Lab (RPL)').members],
   },
   {
     id: 'env',
     title: 'Environmental Testing Lab (ENV)',
     shortLabel: 'ENV',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('Environmental Testing Lab (ENV)').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('Environmental Testing Lab (ENV)').members],
   },
   {
     id: 'ev',
     title: 'EV: Battery & Cell Testing Lab',
     shortLabel: 'EV',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('EV: Battery & Cell Testing Lab').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('EV: Battery & Cell Testing Lab').members],
   },
   {
     id: 'purchase-store-maintenance',
     title: 'Purchase / Store / Maintenance',
     shortLabel: 'Purchase',
-    seniorContact: amitDesai,
+    seniorContact: teamOf('Purchase / Store / Maintenance').members[0],
     people: [amitDesai, ...teamOf('Purchase / Store / Maintenance').members],
   },
   {
     id: 'bdco',
     title: 'BDCO: Business Development & Commercial Operations',
     shortLabel: 'BDCO',
-    seniorContact: amitDesai,
+    seniorContact: teamOf('BDCO: Business Development & Commercial Operations').members[0],
     people: [amitDesai, ...teamOf('BDCO: Business Development & Commercial Operations').members],
   },
   {
     id: 'it',
     title: 'IT',
     shortLabel: 'IT',
-    seniorContact: eaknathBobade,
+    seniorContact: teamOf('IT').members[0],
     people: [eaknathBobade, ...teamOf('IT').members],
   },
   {
     id: 'accounts',
     title: 'Accounts',
     shortLabel: 'Accounts',
-    seniorContact: eaknathBobade,
+    seniorContact: teamOf('Accounts').members[0],
     people: [eaknathBobade, ...teamOf('Accounts').members],
   },
   {
     id: 'hr',
     title: 'HR',
     shortLabel: 'HR',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('HR').members[0],
     people: [amolJoshi, ...teamOf('HR').members],
   },
   {
     id: 'admin',
     title: 'Administration',
     shortLabel: 'Admin',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('Administration').members[0],
     people: [amolJoshi, ...teamOf('Administration').members],
   },
   {
     id: 'skill-development',
     title: 'Skill Development',
     shortLabel: 'Skill Dev',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('Skill Development').members[0],
     people: [amolJoshi, ...teamOf('Skill Development').members],
   },
   {
     id: 'incubation',
     title: 'Incubation Centre',
     shortLabel: 'Incubation',
+    // Kept as the department head, not this team's own (only) member, for
+    // the same reason as Design Centre above: she has no phone number of
+    // her own.
     seniorContact: amolJoshi,
     people: [amolJoshi, ...teamOf('Incubation Centre').members],
   },

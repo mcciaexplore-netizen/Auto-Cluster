@@ -115,6 +115,11 @@ export const mainNav: NavItem[] = [
       { label: 'Design Centre', href: '/services/design-centre' },
       { label: 'Incubation Centre', href: '/services/incubation-centre' },
       {
+        label: 'Skill Development',
+        href: '/services/skill-development',
+        description: 'Training programmes for industry employees and students',
+      },
+      {
         label: 'NABL Scope',
         href: '/services/nabl-scope',
         description: 'Our accredited scope of testing',

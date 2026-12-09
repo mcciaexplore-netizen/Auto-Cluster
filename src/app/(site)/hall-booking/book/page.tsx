@@ -7,8 +7,10 @@ import { PageHero, Section } from '@/components/ui/Section'
 import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
 import { listHalls } from '@/server/halls'
 
-/** Local to this page only - the rest of the site runs edge-to-edge via the global `--page-max: none`. */
-const PAGE_WIDTH = 'max-w-[1360px] mx-auto w-full'
+/** Widened from a local `max-w-[1360px]` cap, on request, to match the rest
+ * of the site's own edge-to-edge convention (`--page-max: none`) instead of
+ * this one page alone staying narrower. */
+const PAGE_WIDTH = 'w-full'
 
 const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
   venues
@@ -24,6 +26,23 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
       } satisfies HallBookingInfo,
     ]),
 )
+
+/** Hall A and Hall B: two more bookable configurations of the Exhibition
+ * Centre's own floor space (see `exhibitionHallConflicts`,
+ * content/venues.ts), not separate `Venue` entries - so they're added here
+ * by hand rather than falling out of the `venues` loop above, reusing
+ * Exhibition Centre's own summary/facilities text and roomType/hallType,
+ * with only `rates` differing (each against its own rate-card row). */
+const exhibitionCentre = venues.find((v) => v.slug === 'exhibition-centre')!
+for (const slug of ['exhibition-hall-a', 'exhibition-hall-b']) {
+  hallInfo[slug] = {
+    roomType: exhibitionCentre.roomType,
+    hallType: hallTypeFor(exhibitionCentre.roomType),
+    summary: exhibitionCentre.summary,
+    facilities: exhibitionCentre.highlights.map((h) => (h.value ? `${h.label}: ${h.value}` : h.label)),
+    rates: ratesForVenue(slug),
+  }
+}
 
 export const metadata: Metadata = {
   title: 'Hall Booking: Exhibition Centre, Auditorium, Training Hall',

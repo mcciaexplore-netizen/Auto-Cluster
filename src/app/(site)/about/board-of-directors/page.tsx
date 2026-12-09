@@ -64,7 +64,56 @@ const board = [
   { slug: 'shrikrishna-gadgil', name: 'Mr. Shrikrishna Gadgil', role: ['Managing Director, ACDRI'] },
 ]
 
+/** One box - a photo, then name and every role line, centred. Same box for
+ * all three rows; only the row's own column count differs.
+ *
+ * `object-contain`, not `object-cover`: a round `object-cover` frame crops
+ * in tight on the face, reading as over-zoomed against the reference's
+ * plain, roomier portraits - `contain` shows the whole supplied photo
+ * instead, "zoomed out" relative to that crop, at the cost of a little
+ * flat background showing at the frame's own corners/edges for a photo
+ * whose own crop isn't already a perfect circle. */
+function BoardBox({ member }: { member: (typeof board)[number] }) {
+  const photo = boardPhotos[member.slug]
+  return (
+    <li className="flex min-h-full flex-col items-center justify-center gap-3 rounded-lg border border-rule bg-white px-5 py-5 text-center">
+      <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2 ring-1 ring-rule">
+        {photo ? (
+          <Image
+            src={photo.src}
+            alt={`Portrait of ${member.name}`}
+            fill
+            sizes="80px"
+            className="object-contain"
+          />
+        ) : (
+          <span
+            className="flex h-full w-full items-center justify-center font-display text-[20px] font-semibold text-ink-400"
+            aria-label={`${member.name} (no photo on file)`}
+          >
+            {initials(member.name)}
+          </span>
+        )}
+      </div>
+      <span className="font-display text-[16px] font-semibold leading-snug text-ink-900">{member.name}</span>
+      <span className="flex flex-col text-[14px] leading-snug text-ink-600">
+        {member.role.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </span>
+    </li>
+  )
+}
+
 export default function BoardOfDirectorsPage() {
+  // Three tiers, per ACDRI's own BOD chart: the Chairman alone, then the
+  // four other seats carrying an outside Director-level role, then the
+  // five seats below them - not one flat grid, so the hierarchy reads at
+  // a glance the way the org chart itself shows it.
+  const [chairman, ...rest] = board
+  const secondRow = rest.slice(0, 4)
+  const thirdRow = rest.slice(4)
+
   return (
     <>
       <PageHero
@@ -74,41 +123,23 @@ export default function BoardOfDirectorsPage() {
       />
 
       <Section tone="white">
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 list-none m-0 p-0">
-          {board.map((member) => {
-            const photo = boardPhotos[member.slug]
-            return (
-              <li key={member.slug} className="flex flex-col items-start text-left">
-                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-sm bg-paper-2 ring-1 ring-rule">
-                  {photo ? (
-                    <Image
-                      src={photo.src}
-                      alt={`Portrait of ${member.name}`}
-                      fill
-                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <span
-                      className="flex h-full w-full items-center justify-center font-display text-[29px] font-semibold text-ink-400"
-                      aria-label={`${member.name} (no photo on file)`}
-                    >
-                      {initials(member.name)}
-                    </span>
-                  )}
-                </div>
-                <span className="mt-3 block font-display font-semibold text-[16px] leading-snug text-brand-600">
-                  {member.name}
-                </span>
-                <span className="mt-1 flex flex-col text-[14px] leading-snug text-ink-500">
-                  {member.role.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="flex flex-col items-center gap-10">
+          <ul className="grid w-full max-w-[420px] grid-cols-1 list-none m-0 p-0">
+            <BoardBox member={chairman} />
+          </ul>
+
+          <ul className="grid w-full grid-cols-2 gap-5 sm:grid-cols-4 list-none m-0 p-0">
+            {secondRow.map((member) => (
+              <BoardBox key={member.slug} member={member} />
+            ))}
+          </ul>
+
+          <ul className="grid w-full grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5 list-none m-0 p-0">
+            {thirdRow.map((member) => (
+              <BoardBox key={member.slug} member={member} />
+            ))}
+          </ul>
+        </div>
       </Section>
     </>
   )

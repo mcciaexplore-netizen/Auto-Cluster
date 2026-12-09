@@ -156,7 +156,7 @@ export const branches: OrgBranch[] = [
         dept: 'Accounts',
         members: [
           { name: 'Mr. Rajesh Javir', title: 'Asst. Manager', email: 'accounts@autoclusterpune.org', phone: '8669637002' },
-          { name: 'Mr. Aditya Masare', title: 'Executive', email: 'accounts1@autoclusterpune.org', phone: '9145001383' },
+          { name: 'Mr. Aditya Masare', title: 'Executive', email: 'accounts2@autoclusterpune.org', phone: '9145001383' },
         ],
       },
       {

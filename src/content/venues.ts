@@ -8,6 +8,29 @@ const campusAddress = [...site.address.lines, `${site.address.city} ${site.addre
 const defaultWorkingHours = { start: '08:00', end: '20:00' }
 
 /**
+ * Exhibition Centre's Hall A, Hall B and the combined Hall A+B are three
+ * separately bookable *configurations* of the same physical floor space,
+ * not three different venues - there is no `Venue` entry for Hall A or
+ * Hall B here, so neither gets its own `/hall-booking` listing card or
+ * detail page; they only exist as extra `Hall` records (src/server/halls.ts)
+ * a customer picks between inside the booking form once Exhibition Centre
+ * is selected.
+ *
+ * Booking any one of a key's own slug blocks every slug in its value list,
+ * for the same date(s), since they occupy overlapping floor space - Hall A
+ * and Hall B don't conflict with *each other* (different halls), but either
+ * one conflicts with the combined Hall A+B, and vice versa. Read by
+ * src/server/pencil-bookings.ts and src/server/slots.ts wherever a date's
+ * availability is decided, so this is the single place that relationship is
+ * defined.
+ */
+export const exhibitionHallConflicts: Record<string, string[]> = {
+  'exhibition-hall-a': ['exhibition-centre'],
+  'exhibition-hall-b': ['exhibition-centre'],
+  'exhibition-centre': ['exhibition-hall-a', 'exhibition-hall-b'],
+}
+
+/**
  * The guidelines/rules PDF every organiser agrees to when booking any hall -
  * one shared document, not per-venue (CQ-55). Self-hosted from /public since
  * it's a static asset, same as the logos.

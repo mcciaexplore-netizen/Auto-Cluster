@@ -30,12 +30,12 @@ const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
 /* Only the children with a real photograph of their own (facilityMegaPhotos):
-   the five equipment facilities, plus Design Centre and Incubation Centre.
-   Skill Development, NABL Scope and the trailing "Equipment catalogue" link
+   the five equipment facilities, plus Design Centre, Incubation Centre and
+   Skill Development. NABL Scope and the trailing "Equipment catalogue" link
    have no photograph and so no mega-menu image; keeping them out of this
    list rather than showing them with no image (or the previous item's) is
    what keeps the panel the same compact height as every other mega menu.
-   All nine children still show on /services itself, via "View all
+   All ten children still show on /services itself, via "View all
    services" below. */
 const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
   facilityMegaPhotos[slugFromHref(c.href)],
@@ -464,10 +464,11 @@ function MobileNavItem({
  * item that has one; each section supplies its own `items`, built above
  * from whatever imagery actually exists for it.
  *
- * A child with no image (Facilities' Skill Development and NABL Scope,
- * for instance) still highlights on hover via plain CSS - but `activeImage`
- * only updates when the hovered child actually has one, so the panel keeps
- * showing the last real image instead of going blank.
+ * A child with no image (Hall Booking's Meeting Room 1/2, for instance -
+ * unlike servicesMegaItems, venuesMegaItems isn't filtered down to only
+ * the photographed children) still highlights on hover via plain CSS -
+ * but `activeImage` only updates when the hovered child actually has one,
+ * so the panel keeps showing the last real image instead of going blank.
  */
 function NavMegaMenu({
   items,

@@ -29,7 +29,7 @@ import {
   type Booking,
   type BookingPayment,
 } from './bookings'
-import type { Hall } from './halls'
+import { getConflictingHallIds, type Hall } from './halls'
 
 /**
  * Pencil bookings - tentative holds (pay later / pay a deposit) that can be
@@ -132,7 +132,15 @@ function conflictRoleFor(date: string, eventStartDate: string, eventEndDate: str
   return 'exhibition'
 }
 
-/** Powers the frontend's 3-state availability check (Available / Tentatively held / Booked), plus which specific date(s) are the problem and whether each is the prep day, an exhibition day, or the dismantling day. */
+/**
+ * Powers the frontend's 3-state availability check (Available / Tentatively
+ * held / Booked), plus which specific date(s) are the problem and whether
+ * each is the prep day, an exhibition day, or the dismantling day. Also
+ * checks every hall that conflicts with this one (Hall A / Hall B / the
+ * combined Hall A+B overlap in floor space - see `exhibitionHallConflicts`
+ * in content/venues.ts), since a sibling's booked date makes this hall
+ * unavailable too, even though its own `slots` row never says so.
+ */
 export async function checkRangeAvailability(
   hall: Hall,
   eventStartDate: string,
@@ -145,8 +153,10 @@ export async function checkRangeAvailability(
 }> {
   const { blockedStartDate, blockedEndDate } = blockedRangeFor(hall, eventStartDate, eventEndDate)
   const dates = datesInRange(blockedStartDate, blockedEndDate)
+  const conflictingHallIds = await getConflictingHallIds(hall)
+  const relevantHallIds = new Set([hall.id, ...conflictingHallIds])
   const slots = await findAll<Slot>(SLOTS_COLLECTION)
-  const relevant = slots.filter((s) => s.hallId === hall.id && dates.includes(s.date))
+  const relevant = slots.filter((s) => relevantHallIds.has(s.hallId) && dates.includes(s.date))
 
   let status: RangeAvailabilityStatus = 'available'
   const conflicts: { date: string; role: ConflictRole }[] = []
@@ -201,11 +211,23 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
   const { blockedStartDate, blockedEndDate } = blockedRangeFor(hall, input.eventStartDate, input.eventEndDate)
   const dates = datesInRange(blockedStartDate, blockedEndDate)
   const bookingId = randomUUID()
+  const conflictingHallIds = await getConflictingHallIds(hall)
 
   const held = await transaction<Slot, boolean>(SLOTS_COLLECTION, (records) => {
     for (const date of dates) {
       const existing = records.find((s) => s.hallId === hall.id && s.date === date)
       if (existing && existing.status !== 'available') return { records, result: false }
+      // A sibling hall (Hall A/B/A+B overlap in floor space) with a
+      // non-available slot on this date blocks this hold too - including a
+      // sibling's `pencilled` slot even if it has since expired, since
+      // that pencil could still be renewed/paid for mid-checkout here;
+      // erring toward blocking rather than a race that double-sells the
+      // same floor space.
+      for (const conflictId of conflictingHallIds) {
+        if (records.some((s) => s.hallId === conflictId && s.date === date && s.status !== 'available')) {
+          return { records, result: false }
+        }
+      }
     }
     const now = new Date().toISOString()
     let next = records.slice()
@@ -361,6 +383,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
   const { blockedStartDate, blockedEndDate } = blockedRangeFor(hall, input.eventStartDate, input.eventEndDate)
   const dates = datesInRange(blockedStartDate, blockedEndDate)
   const bookingId = randomUUID()
+  const conflictingHallIds = await getConflictingHallIds(hall)
 
   const held = await transaction<Slot, boolean>(SLOTS_COLLECTION, (records) => {
     for (const date of dates) {
@@ -370,6 +393,14 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
       }
       if (existing && existing.status === 'held' && existing.bookingId !== null) {
         return { records, result: false }
+      }
+      // A sibling hall (Hall A/B/A+B overlap in floor space) that's
+      // booked, blocked, held or still has an active pencil on this date
+      // blocks this hold too - see createPencilBooking's own version of
+      // this check just above for why pencil expiry isn't re-verified here.
+      for (const conflictId of conflictingHallIds) {
+        const siblingSlot = records.find((s) => s.hallId === conflictId && s.date === date)
+        if (siblingSlot && siblingSlot.status !== 'available') return { records, result: false }
       }
     }
     const now = new Date().toISOString()

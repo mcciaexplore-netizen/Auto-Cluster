@@ -105,8 +105,15 @@ export default function HomePage() {
                 solutions.
               </p>
 
+              {/* `equipment.length`, not a hardcoded count: the same figure
+                  the /services catalogue itself shows ("All {equipment
+                  .length}"), so this never drifts out of sync with the
+                  real number of machines as entries are added or removed. */}
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
+                <ButtonLink href="/services#equipment" variant="secondary">
+                  Browse {equipment.length}+ Services
+                </ButtonLink>
               </div>
             </Reveal>
 

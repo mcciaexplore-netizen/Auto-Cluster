@@ -1,4 +1,4 @@
-import { venues, hallTypeFor } from '@/content/venues'
+import { venues, hallTypeFor, exhibitionHallConflicts } from '@/content/venues'
 import { hallRates, venueRateConfig, type HallRateLine } from '@/content/rates'
 import { findAll, findOne, insert, update, type Stamped } from './store'
 import { logAudit } from './audit'
@@ -130,6 +130,37 @@ async function seedIfEmpty(): Promise<Hall[]> {
       }),
     )
   }
+
+  // Hall A and Hall B: two more bookable configurations of the Exhibition
+  // Centre's own floor space, not separate `Venue` entries (see
+  // `exhibitionHallConflicts` in content/venues.ts for why) - seeded
+  // directly here instead of from the `venues` loop above, each against
+  // its own `hallRates` row via `venueRateConfig`.
+  for (const [slug, name] of [
+    ['exhibition-hall-a', 'Exhibition Centre — Hall A'],
+    ['exhibition-hall-b', 'Exhibition Centre — Hall B'],
+  ] as const) {
+    if (existingSlugs.has(slug)) continue
+    const config = venueRateConfig[slug]
+    const { setupDayPrice, eventDayPrice } = config?.setupEventFacility
+      ? setupEventRatesFromRateCard(config.setupEventFacility)
+      : { setupDayPrice: null, eventDayPrice: null }
+    const area = hallRates.find((h) => h.facility === config?.setupEventFacility)?.area ?? ''
+    seeded.push(
+      await insert<Hall>(COLLECTION, {
+        slug,
+        name,
+        capacity: area,
+        pricingMode: 'day',
+        basePricePerDay: null,
+        hourlyTiers: [],
+        hallType: 'exhibition',
+        setupDayPrice,
+        eventDayPrice,
+        active: true,
+      }),
+    )
+  }
   return seeded
 }
 
@@ -145,6 +176,20 @@ export async function getHallBySlug(slug: string): Promise<Hall | undefined> {
 export async function getHall(id: string): Promise<Hall | undefined> {
   const all = await listHalls()
   return all.find((h) => h.id === id)
+}
+
+/**
+ * The ids of every `Hall` that occupies the same floor space as `hall` -
+ * `exhibitionHallConflicts` (content/venues.ts) keyed by slug, resolved to
+ * real `Hall` ids here so the slot/availability logic can compare against
+ * `Slot.hallId` directly. Empty for every hall with no entry there (every
+ * non-Exhibition-Centre hall, today).
+ */
+export async function getConflictingHallIds(hall: Hall): Promise<string[]> {
+  const siblingSlugs = exhibitionHallConflicts[hall.slug]
+  if (!siblingSlugs || siblingSlugs.length === 0) return []
+  const all = await listHalls()
+  return all.filter((h) => siblingSlugs.includes(h.slug)).map((h) => h.id)
 }
 
 /** Staff-set price; a day-priced hall with no price yet cannot be booked (checked in the order API). */

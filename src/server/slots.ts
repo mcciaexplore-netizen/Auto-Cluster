@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { findAll, transaction, type Stamped } from './store'
 import { logAudit } from './audit'
 import type { StaffUser } from './roles'
-import type { Hall } from './halls'
+import { getConflictingHallIds, type Hall } from './halls'
 
 /**
  * Per-date exceptions on top of a hall's default-open calendar. A date with
@@ -54,10 +54,24 @@ function daysInMonth(month: string): string[] {
   return Array.from({ length: last }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`)
 }
 
-/** Merges a hall's default-open calendar with its stored exceptions for one month. */
+/**
+ * Merges a hall's default-open calendar with its stored exceptions for one
+ * month. For Exhibition Centre's Hall A / Hall B / Hall A+B, a sibling
+ * hall's exception on a date counts as this hall's own too (same physical
+ * space) - so the calendar shows Hall A as unavailable the moment Hall A+B
+ * has that date, without waiting for a booking attempt to be rejected.
+ * `hall`'s own exception wins if both it and a sibling have one, since a
+ * conflicting pair should only arise from a bug elsewhere, not normal use.
+ */
 export async function getMonthAvailability(hall: Hall, month: string): Promise<DayAvailability[]> {
+  const conflictingHallIds = await getConflictingHallIds(hall)
+  const relevantHallIds = new Set([hall.id, ...conflictingHallIds])
   const all = await findAll<Slot>(COLLECTION)
-  const byDate = new Map(all.filter((s) => s.hallId === hall.id).map((s) => [s.date, s]))
+  const relevant = all.filter((s) => relevantHallIds.has(s.hallId))
+  const byDate = new Map<string, Slot>()
+  for (const slot of relevant) {
+    if (slot.hallId === hall.id || !byDate.has(slot.date)) byDate.set(slot.date, slot)
+  }
 
   return daysInMonth(month).map((date) => {
     const exception = byDate.get(date)
@@ -65,7 +79,7 @@ export async function getMonthAvailability(hall: Hall, month: string): Promise<D
       return {
         date,
         status: exception.status,
-        price: exception.priceOverride ?? hall.basePricePerDay,
+        price: exception.hallId === hall.id ? (exception.priceOverride ?? hall.basePricePerDay) : null,
       }
     }
     return { date, status: 'available', price: hall.basePricePerDay }

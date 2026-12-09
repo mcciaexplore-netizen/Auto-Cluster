@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Script from 'next/script'
 import { Button } from '@/components/ui/Button'
+import { cn } from '@/lib/cn'
 import { gstinSchema } from '@/lib/validation'
 import { guidelinesDocument } from '@/content/venues'
 import { formatRupees, type HallRateLine } from '@/content/rates'
@@ -113,6 +114,19 @@ function minutesToHHMM(mins: number): string {
   const m = (mins % 60).toString().padStart(2, '0')
   return `${h}:${m}`
 }
+
+/** Hall A, Hall B and the combined Hall A+B are three configurations of
+ * the Exhibition Centre's own floor space (see `exhibitionHallConflicts`,
+ * content/venues.ts) - switching between them just re-points `hallSlug` at
+ * a different seeded `Hall`, which the existing availability/pricing
+ * effects below already react to on their own; no separate fetch logic
+ * needed for this selector itself. */
+const EXHIBITION_HALL_OPTIONS = [
+  { slug: 'exhibition-hall-a', label: 'Hall A' },
+  { slug: 'exhibition-hall-b', label: 'Hall B' },
+  { slug: 'exhibition-centre', label: 'Hall A + B' },
+] as const
+const EXHIBITION_HALL_SLUGS = new Set<string>(EXHIBITION_HALL_OPTIONS.map((o) => o.slug))
 
 function startTimeOptions(durationHours: number): string[] {
   const options: string[] = []
@@ -494,7 +508,45 @@ export function HallBookingForm({
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
           {step === 'dates' && (
             <>
-              {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
+              {EXHIBITION_HALL_SLUGS.has(hallSlug) && (
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-500">
+                    Hall configuration
+                  </span>
+                  <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Hall configuration">
+                    {EXHIBITION_HALL_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.slug}
+                        type="button"
+                        role="radio"
+                        aria-checked={hallSlug === opt.slug}
+                        onClick={() => setHallSlug(opt.slug)}
+                        className={cn(
+                          'rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors cursor-pointer',
+                          hallSlug === opt.slug
+                            ? 'border-brand-600 bg-brand-600 text-white'
+                            : 'border-rule bg-white text-ink-700 hover:border-brand-400',
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Hall A/Hall B have no photo of their own in `venuePhotos` -
+                  they're configurations of the Exhibition Centre, not a
+                  separately photographed venue (see EXHIBITION_HALL_OPTIONS
+                  above), so all three configurations show that same photo
+                  rather than the card silently losing its image for two
+                  of them. */}
+              {info && (
+                <VenueSummaryCard
+                  info={info}
+                  photo={EXHIBITION_HALL_SLUGS.has(hallSlug) ? venuePhotos['exhibition-centre'] : venuePhotos[hallSlug]}
+                />
+              )}
 
               <BookingCalendar
                 month={month}
@@ -650,7 +702,7 @@ export function HallBookingForm({
         <div className="lg:sticky lg:top-24">
           <BookingSummarySidebar
             venueName={hallName}
-            hallConfigLabel={info?.roomType}
+            hallConfigLabel={EXHIBITION_HALL_SLUGS.has(hallSlug) ? hallName : info?.roomType}
             bookingType={datesChosen ? (paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
             eventStartDate={eventStartDate}
             eventEndDate={eventEndDate}
