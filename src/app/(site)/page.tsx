@@ -117,30 +117,30 @@ export default function HomePage() {
                 keeps it going without a pause/replay control, since there's
                 no audio track to miss.
 
-                `aspect-video` on every breakpoint (not `lg:aspect-auto
-                lg:h-full`, which stretched the box to the text column's
-                height): the source file is a fixed 1600x900 (16:9), so
-                sizing the box to the text column's height - a ratio with
-                no relation to the video's own - forced `object-cover` to
-                crop whichever edge didn't fit. Matching the box to the
-                video's real ratio instead means the whole frame always
-                fits with no crop, at any viewport width.
-
-                The height-based size cap this used to have at every
-                viewport (`min(100%, calc(Xvh * 16/9))`, Xvh tried as 46,
-                then 52, then 42 across three rounds of feedback) is now
-                `styles.heroVideoCap` instead (home.module.css): on
-                request, it only applies in a narrow band around one exact
-                viewport, 1917x868, rather than at every screen height via
-                plain vh units. Everywhere else the video is just
-                `w-full`, filling its grid column outright with no extra
-                cap - so on a very tall window the video can again grow
-                tall enough to push the "Promoted by" strip below the
-                fold, the thing the vh cap used to guard against
-                universally. That trade is deliberate here, not a
-                regression: it was asked for specifically after the vh
-                cap's one-size-fits-every-height behavior kept being too
-                strict for some screens and too generous for others.
+                No `aspect-video` any more, and `w-full` unconditionally
+                (not a width cap derived from height): aspect-video ties
+                the box's height to its width at a fixed 16:9, so the only
+                way to stop the video growing taller on a wide column was
+                to also stop it growing *wider* - capping width by height
+                (`min(100%, calc(Xvh*16/9))`, tried at several Xvh values)
+                kept the box safely short, but on a wide 55% column that
+                cap was often narrower than the column itself, leaving the
+                unused space on the video's right that this was built to
+                fix. Decoupling width from height instead - width always
+                100% of the column, height fixed independently at
+                `md:h-[42vh]` below - lets the video actually fill the
+                column at any viewport width, with the vh figure alone
+                still doing the same job the old cap did (keeping the
+                hero row plus the "Promoted by" strip under the viewport
+                at common window heights), instead of also throttling
+                width as a side effect. `object-contain`, not `object-
+                cover`, on the `<video>` itself: a box that's no longer
+                locked to 16:9 doesn't exactly match the source's own
+                ratio any more, so one of cropping (`cover`) or
+                letterboxing (`contain`) is now unavoidable whenever the
+                column's actual width/height ratio isn't 16:9 - `contain`
+                was chosen on request, to keep the full frame always
+                visible over filling the box edge-to-edge.
 
                 `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
                 re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
@@ -151,7 +151,7 @@ export default function HomePage() {
                 aspect-ratio issue, since the box already matched the
                 source's own ratio exactly. The file now starts directly on
                 full-bleed footage. */}
-            <Reveal className={`relative w-full aspect-video bg-white rounded-2xl overflow-hidden md:self-center ${styles.heroVideoCap}`}>
+            <Reveal className="relative w-full aspect-video md:aspect-auto md:h-[42vh] bg-white rounded-3xl overflow-hidden md:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -159,7 +159,7 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-contain"
               />
             </Reveal>
           </div>
@@ -180,10 +180,18 @@ export default function HomePage() {
             </p>
             <hr className="h-px flex-1 shrink border-none bg-rule" />
           </div>
+          {/* `repeat(auto-fit, minmax(220px, 1fr))`, not a fixed
+              `sm:grid-cols-2 lg:grid-cols-4`: the browser works out how
+              many 220px-plus columns actually fit the row at any width
+              and stretches them evenly to fill it, rather than this list
+              only ever having the two column counts the old breakpoints
+              named - the four cards still land one-per-column on a
+              normal desktop width since four 220px+ columns already fill
+              it, with no explicit `lg:` rule saying so. */}
           <Reveal
             as="ul"
             stagger
-            className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 list-none m-0 p-0"
+            className="grid auto-rows-fr gap-4 grid-cols-[repeat(auto-fit,minmax(220px,1fr))] list-none m-0 p-0"
           >
             {promoters.map((p) => (
               <li key={p.caption} className="min-w-0 h-full">
