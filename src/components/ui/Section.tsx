@@ -46,6 +46,7 @@ export function Section({
   tone = 'paper',
   border = true,
   compact = false,
+  reveal = true,
 }: {
   children: ReactNode
   className?: string
@@ -63,6 +64,8 @@ export function Section({
   border?: boolean
   /** Roughly half the standard vertical rhythm — for a section that should sit close to its neighbour instead of at the site's usual pacing. */
   compact?: boolean
+  /** Set false for working content (forms, calendars) that must show at once, without the scroll-in animation. */
+  reveal?: boolean
 }) {
   const backgrounds = {
     paper: 'bg-paper',
@@ -80,7 +83,7 @@ export function Section({
   return (
     <section id={id} className={cn(backgrounds[tone], border && borders[tone], className)}>
       <Container className={compact ? 'py-8 md:py-10 xl:py-12' : 'py-14 md:py-20 xl:py-24'}>
-        <Reveal className="min-w-0">{children}</Reveal>
+        {reveal ? <Reveal className="min-w-0">{children}</Reveal> : <div className="min-w-0">{children}</div>}
       </Container>
     </section>
   )

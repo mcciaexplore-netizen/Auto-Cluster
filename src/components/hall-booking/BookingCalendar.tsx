@@ -147,12 +147,10 @@ export function BookingCalendar({
   const rangeDatesChosen =
     pricingMode === 'day' && Boolean(rangeStart && rangeEnd) && rangeCheck?.status !== 'booked' && !checkingRange
 
-  // Hidden by default (day-priced halls only — hourly halls still need a
-  // duration/start-time chosen right after the date, so their grid stays
-  // open throughout, unchanged): starts collapsed showing empty Start/End
-  // Date fields, opens on a field click, and collapses again once both
-  // dates are picked and actually bookable.
-  const [open, setOpen] = useState(false)
+  // Day-priced halls: the grid shows straight away, folds into the Start/End
+  // Date fields once both dates are picked and actually bookable, and opens
+  // again on a field click. (Hourly halls keep the grid open throughout.)
+  const [open, setOpen] = useState(true)
   useEffect(() => {
     if (rangeDatesChosen) setOpen(false)
   }, [rangeDatesChosen])

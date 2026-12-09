@@ -122,6 +122,8 @@ function startTimeOptions(durationHours: number): string[] {
   return options
 }
 
+const AVAIL_DOWN = 'We could not load the free dates just now. Please try again in a minute, or call +91 20 6633 3700.'
+
 export function HallBookingForm({
   halls,
   hallInfo,
@@ -145,6 +147,7 @@ export function HallBookingForm({
   const [tierHours, setTierHours] = useState<number | ''>('')
   const [startTime, setStartTime] = useState('')
   const [loadingDays, setLoadingDays] = useState(false)
+  const [availError, setAvailError] = useState('')
 
   // Hourly halls pick one date; day-priced halls pick a range (start, then end).
   const [date, setDate] = useState('')
@@ -200,12 +203,18 @@ export function HallBookingForm({
     setDailySchedule([])
     setBookingKind('confirmed')
     setPaymentChoice('full')
+    setAvailError('')
     fetch(`/api/hall-booking/availability?hall=${hallSlug}&month=${month}`)
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.message || AVAIL_DOWN)
         setDays(data.days ?? [])
         setPricingMode(data.hall?.pricingMode ?? 'day')
         setHourlyTiers(data.hall?.hourlyTiers ?? [])
+      })
+      .catch((e: Error) => {
+        setDays([])
+        setAvailError(e.message && e.message !== 'Failed to fetch' ? e.message : AVAIL_DOWN)
       })
       .finally(() => setLoadingDays(false))
   }, [hallSlug, month])
@@ -505,6 +514,12 @@ export function HallBookingForm({
       <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
           {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
+
+          {availError && (
+            <p role="alert" className="rounded-md border border-warning/40 bg-warning/10 p-4 text-[14px] text-ink-900 m-0">
+              {availError}
+            </p>
+          )}
 
           <BookingCalendar
             month={month}

@@ -46,8 +46,10 @@ export default async function BookVenuePage({
 }) {
   const { venue, expo } = await searchParams
   // Halls (and which are open for online booking) come from the ERP; if it can't be reached, the form says so.
+  let erpDown = false
   const halls = await listHalls().catch((e: { digest?: unknown }) => {
     if (typeof e?.digest === 'string') throw e
+    erpDown = true
     return []
   })
 
@@ -59,7 +61,7 @@ export default async function BookVenuePage({
         subtitle="Select your preferred dates, review your venue pricing and complete your booking securely online."
       />
 
-      <Section tone="white">
+      <Section tone="white" reveal={false}>
         <div className={PAGE_WIDTH}>
           <h2 className="text-[22px]">Halls available</h2>
           <ul className="mt-5 card-grid gap-4 list-none m-0 p-0">
@@ -85,17 +87,26 @@ export default async function BookVenuePage({
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section tone="white" reveal={false}>
         <div className={PAGE_WIDTH}>
           <div>
-            <HallBookingForm
-              key={venue}
-              halls={halls.map((h) => ({ slug: h.slug, name: h.name }))}
-              hallInfo={hallInfo}
-              venuePhotos={venuePhotos}
-              initialHallSlug={venue}
-              initialExpoType={expo}
-            />
+            {(erpDown || halls.length === 0) && (
+              <p role="alert" className="mb-6 rounded-md border border-warning/40 bg-warning/10 p-4 text-[14px] text-ink-900">
+                {erpDown
+                  ? 'Online booking is not available just now: we could not reach our booking system. Please try again in a few minutes, or call +91 20 6633 3700 to book.'
+                  : 'No halls are open for online booking at the moment. Please call +91 20 6633 3700 to book.'}
+              </p>
+            )}
+            {halls.length > 0 && (
+              <HallBookingForm
+                key={venue}
+                halls={halls.map((h) => ({ slug: h.slug, name: h.name }))}
+                hallInfo={hallInfo}
+                venuePhotos={venuePhotos}
+                initialHallSlug={venue}
+                initialExpoType={expo}
+              />
+            )}
             <p className="mt-6 text-[13.5px] text-ink-500">
               Negotiating an MSME, MCCIA-member or multi-day rate instead?{' '}
               <Link href={`/contact?department=venue`} className="text-brand-800 underline underline-offset-2">
