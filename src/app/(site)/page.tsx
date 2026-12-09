@@ -126,29 +126,21 @@ export default function HomePage() {
                 video's real ratio instead means the whole frame always
                 fits with no crop, at any viewport width.
 
-                `w-[min(100%,calc(52vh*16/9))]` from `md` up, not a fixed
-                `lg:max-w-[600px]`: with `--page-max: none` this column has
-                no outer cap, so on a wide desktop screen the video (still
-                full column width otherwise) grew tall enough - combined
-                with the recent site-wide +1px type bump - to push the
-                "Promoted by" row's bottom past the viewport-height floor
-                below, slicing its caption text off at the fold. A flat
-                width cap stopped that, but also stopped the video from ever
-                growing past 600px wide on a larger screen. `min(100%, Xvh
-                worth of width at a 16:9 ratio)` keeps the same "never push
-                the fold" guarantee - the height-derived half of the min()
-                scales with the actual window, not a fixed pixel figure -
-                while still letting the video grow wider on a taller window
-                than it could before. `52vh`, up from `46vh`: on request,
-                a noticeably bigger video without touching the hero's own
-                `min-h` - this is still the same conservative, height-tied
-                cap, just a bigger fraction of it, not a fixed pixel bump
-                that would ignore window height altogether. This has to
-                stay a definite width (not `w-auto` capped by `max-h`): the
-                box's only child is `absolute`-positioned, so it
-                contributes nothing to the box's own size - an auto width
-                with no content to size from collapses to 0, which is what
-                made the video disappear in that version of this fix.
+                The height-based size cap this used to have at every
+                viewport (`min(100%, calc(Xvh * 16/9))`, Xvh tried as 46,
+                then 52, then 42 across three rounds of feedback) is now
+                `styles.heroVideoCap` instead (home.module.css): on
+                request, it only applies in a narrow band around one exact
+                viewport, 1917x868, rather than at every screen height via
+                plain vh units. Everywhere else the video is just
+                `w-full`, filling its grid column outright with no extra
+                cap - so on a very tall window the video can again grow
+                tall enough to push the "Promoted by" strip below the
+                fold, the thing the vh cap used to guard against
+                universally. That trade is deliberate here, not a
+                regression: it was asked for specifically after the vh
+                cap's one-size-fits-every-height behavior kept being too
+                strict for some screens and too generous for others.
 
                 `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
                 re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
@@ -159,7 +151,7 @@ export default function HomePage() {
                 aspect-ratio issue, since the box already matched the
                 source's own ratio exactly. The file now starts directly on
                 full-bleed footage. */}
-            <Reveal className="relative w-full md:w-[min(100%,calc(52vh*16/9))] aspect-video bg-white rounded-2xl overflow-hidden md:self-center">
+            <Reveal className={`relative w-full aspect-video bg-white rounded-2xl overflow-hidden md:self-center ${styles.heroVideoCap}`}>
               <video
                 src="/videos/hero.mp4"
                 autoPlay
