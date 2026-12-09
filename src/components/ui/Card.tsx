@@ -5,7 +5,7 @@ import type { ImageRef } from '@/lib/types'
 import { CardImage } from './Figure'
 
 /**
- * A card is a surface: soft radius, a resting elevation. No border — on
+ * A card is a surface: soft radius, a resting elevation. No border - on
  * request, the shadow alone now does the job of separating the card from
  * the page it sits on.
  */
@@ -34,9 +34,9 @@ export function Card({
 /**
  * A whole-card link. The hover state lifts the card off the page.
  *
- * Bordered, on request — a visible edge rather than the shadow alone doing
+ * Bordered, on request - a visible edge rather than the shadow alone doing
  * the job of separating the card from the page. The lift animates
- * `transform` and an overlay's `opacity` only — both run on the compositor.
+ * `transform` and an overlay's `opacity` only - both run on the compositor.
  * Animating `box-shadow` directly repaints the card and its surroundings
  * every frame, which is visible as jank on the 30-card equipment grid, so
  * the hover shadow lives on a stacked pseudo-element that just fades in.
@@ -77,8 +77,8 @@ export function LinkCard({
 /**
  * The facility / service card.
  *
- * Carries what a buyer scans for — how many instruments, which test methods
- * — so the card does qualifying work rather than deferring it.
+ * Carries what a buyer scans for - how many instruments, which test methods
+ * - so the card does qualifying work rather than deferring it.
  */
 export function ServiceCard({
   href,
@@ -93,13 +93,13 @@ export function ServiceCard({
   href: string
   title: string
   description: string
-  /** Small label chip above the title — the category this card belongs to. */
+  /** Small label chip above the title - the category this card belongs to. */
   eyebrow?: string
   badge?: string
   data?: { label: string; value: string }[]
   /**
-   * The facility or venue itself. Decorative by construction — the title sits
-   * immediately beneath it — so the alt is dropped rather than read out as a
+   * The facility or venue itself. Decorative by construction - the title sits
+   * immediately beneath it - so the alt is dropped rather than read out as a
    * duplicate of the heading a screen reader is about to reach anyway.
    */
   image?: ImageRef
@@ -107,7 +107,7 @@ export function ServiceCard({
 }) {
   return (
     <LinkCard href={href} className="h-full">
-      {/* LinkCard's own radius is `rounded-md` — CardImage's default bleed
+      {/* LinkCard's own radius is `rounded-md` - CardImage's default bleed
           curves at `rounded-t-lg` instead, a size up, which left a sliver of
           the card's background showing through at both top corners where
           the image's tighter curve pulled in ahead of the border's. Matched

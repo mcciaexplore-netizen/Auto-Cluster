@@ -12,7 +12,7 @@ export const site = {
   tagline: 'Enabling research, development and prototyping for India’s MSMEs.',
 
   // `||`, not `??`: an env var set to an empty string on the host still
-  // isn't a usable URL, and `??` only falls back on null/undefined — an
+  // isn't a usable URL, and `??` only falls back on null/undefined - an
   // empty `NEXT_PUBLIC_SITE_URL` passed `??`'s fallback straight through to
   // `new URL(site.url)` in layout.tsx, which threw `ERR_INVALID_URL` and
   // failed the entire build (every page collects root metadata).
@@ -25,12 +25,12 @@ export const site = {
   },
 
   /**
-   * Resolved CONTENT_QUESTIONS.md CQ-07 — ACDRI's own "Website Data" document
+   * Resolved CONTENT_QUESTIONS.md CQ-07 - ACDRI's own "Website Data" document
    * states the purpose of each address directly: marketing@/marketing2@ are
    * the general contact-page addresses; customersupport@ is where every
    * other department's enquiry form should land; admin2@ is specifically for
    * exhibition, auditorium and training-hall *bookings* (the venue-hire
-   * service — see EMAIL_TO_VENUE in .env.example). Department routing lives
+   * service - see EMAIL_TO_VENUE in .env.example). Department routing lives
    * in src/server/routing.ts.
    */
   email: {
@@ -48,15 +48,15 @@ export const site = {
     region: 'Maharashtra',
     country: 'India',
     /**
-     * The verified Google Business listing, not a geocoded address string —
+     * The verified Google Business listing, not a geocoded address string -
      * resolved from the share link to its lat/lng so the embed points at
      * the actual plotted pin rather than whatever a plain-text address
      * search happens to guess.
      */
     mapsShareUrl: 'https://maps.app.goo.gl/5866wKibj3HxcfcMA',
-    // `lat,lng(Label)` — not a bare coordinate (didn't reliably plot a
+    // `lat,lng(Label)` - not a bare coordinate (didn't reliably plot a
     // marker at every rendered size the responsive embed box ends up at)
-    // and not a name search either (matched a nearby hotel instead of us —
+    // and not a name search either (matched a nearby hotel instead of us -
     // real risk with a common-word name like "Auto Cluster" this close to
     // other businesses). This pins the exact verified coordinate from the
     // share link, which can't resolve to the wrong place, while still
@@ -77,7 +77,7 @@ export const site = {
 /**
  * Main navigation.
  *
- * Every href resolves. The `Href` type makes `#` a compile error — seven items
+ * Every href resolves. The `Href` type makes `#` a compile error - seven items
  * are dead links on the current site (Facilities, Services, Design Centre,
  * Infrastructure Support, Knowledge Centre, Timeline, Careers), three of which
  * point at pages that already exist and are simply unlinked.
@@ -187,12 +187,12 @@ export const legalNav: NavItem[] = [
 
 /**
  * "Promoted and Supported by". Alt text is written from the caption, not from
- * the filename — the source assets are named `Govt-og-india.png` (sic),
+ * the filename - the source assets are named `Govt-og-india.png` (sic),
  * `logo-mh.png`, `mccia`.
  *
  * Self-hosted from /public/logos. These were previously hot-linked from the
  * live WordPress install, which cost four cross-origin round-trips to a slow
- * host on every page render — the footer is global. Originals were also 2–4x
+ * host on every page render - the footer is global. Originals were also 2–4x
  * their display size; they are stored at 2x and served as AVIF/WebP.
  */
 export const promoters = [
@@ -233,7 +233,7 @@ export const promoters = [
 /** The masthead logo. Self-hosted for the same reason as the promoters.
  *
  * A higher-resolution master supplied directly by the client ("use this
- * logo everywhere"), replacing the earlier Arial-Bold "®" composite — this
+ * logo everywhere"), replacing the earlier Arial-Bold "®" composite - this
  * one carries no trademark mark, matching the file as supplied. Served at
  * its real pixel size (453x239) rather than the old 236x124 so the masthead
  * stays crisp on high-DPI displays; Header/Footer still render it at a
@@ -247,7 +247,7 @@ export const logo = {
 /**
  * Statistics with a verifiable source, and only those.
  *
- * Resolved CONTENT_QUESTIONS.md CQ-57 / CQ-70 — these four figures were
+ * Resolved CONTENT_QUESTIONS.md CQ-57 / CQ-70 - these four figures were
  * supplied by ACDRI directly (superseding an earlier, slightly different
  * set from a draft marketing brief).
  *
@@ -257,7 +257,7 @@ export const logo = {
  * FY 2026-27 is the current year and still accumulating (shown with a "+").
  */
 // `fy` groups the two per-year figures into their own card on the homepage
-// (see page.tsx) — one card for the closed FY 2025-26, one for the running
+// (see page.tsx) - one card for the closed FY 2025-26, one for the running
 // FY 2026-27. Training Participants and Years of Excellence are lifetime
 // totals, not tied to either year, so they carry no `fy` and render outside
 // the two FY cards instead.

@@ -31,11 +31,11 @@ const amolJoshi = leadership.find((p) => p.name === 'Mr. Amol Joshi')!
 
 /** Every department at ACDRI, broken out on its own rather than grouped
  * under its branch, in the order asked for. `id` also backs the filter
- * chips in FullTeamDirectory; `shortLabel` is that chip's own text — the
+ * chips in FullTeamDirectory; `shortLabel` is that chip's own text - the
  * same abbreviation used elsewhere on the site (e.g. the facility pages)
  * rather than the full `title`. `seniorContact` is that department's own
  * senior manager/head (the same person already listed first in `people`)
- * — the fallback phone/email for anyone in the section who has no direct
+ * - the fallback phone/email for anyone in the section who has no direct
  * line of their own, rather than fabricating one. */
 const tableSections: DirectorySection[] = [
   {
@@ -159,7 +159,7 @@ export default function WhosWhoPage() {
         </div>
       </PageHero>
 
-      {/* The Leadership Team org chart only — the Managing Director and the
+      {/* The Leadership Team org chart only - the Managing Director and the
           three people who report to them directly. No technicians, no
           assistants, no general staff, and no further level beneath them:
           that full roster is the separate "Full Team Directory" section
@@ -175,7 +175,7 @@ export default function WhosWhoPage() {
       </Section>
 
       {/* The searchable, department-filterable directory covering everyone
-          on this page — a client component (filter/search need state); see
+          on this page - a client component (filter/search need state); see
           its own file for the rest of the design reasoning. */}
       <Section tone="white">
         <FullTeamDirectory sections={tableSections} />

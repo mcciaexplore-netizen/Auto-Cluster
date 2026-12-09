@@ -5,7 +5,7 @@ import { legalNav, logo, mainNav, site } from '@/content/site'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/cn'
 
-/** The top-level site sections — same 6 entries the desktop header bar shows (mainNav.slice(0,6)), Contact excluded since it's in its own column. */
+/** The top-level site sections - same 6 entries the desktop header bar shows (mainNav.slice(0,6)), Contact excluded since it's in its own column. */
 const exploreNav = mainNav.slice(0, 6)
 
 const quickLinks = [
@@ -64,7 +64,7 @@ function ArrowIcon({ className }: { className?: string }) {
   )
 }
 
-/** A compact accreditation badge — a small check mark plus the certification label. */
+/** A compact accreditation badge - a small check mark plus the certification label. */
 function CertBadge({ label }: { label: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3.5 py-1.5 font-mono text-[13.5px] tracking-[0.05em] text-brand-700">
@@ -76,7 +76,7 @@ function CertBadge({ label }: { label: string }) {
   )
 }
 
-/** A nav column heading — small, uppercase, deep-teal label with restrained tracking. */
+/** A nav column heading - small, uppercase, deep-teal label with restrained tracking. */
 function ColumnHeading({ children }: { children: ReactNode }) {
   return (
     <h2 className="text-solid font-mono text-[15px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3">
@@ -104,7 +104,7 @@ function FooterLink({ href, children, arrow }: { href: string; children: ReactNo
   )
 }
 
-/** A small pill-style CTA for "Get directions" / "Send an enquiry" — lighter than a full Button, but still a clear call to action. */
+/** A small pill-style CTA for "Get directions" / "Send an enquiry" - lighter than a full Button, but still a clear call to action. */
 function FooterCta({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   const className =
     'inline-flex items-center gap-2.5 rounded-full border border-rule-strong/50 bg-white px-4 py-2 ' +
@@ -134,8 +134,8 @@ function FooterCta({ href, children, external }: { href: string; children: React
 /**
  * Site footer.
  *
- * A CTA strip ("Planning an event…") sits above the four-column body —
- * Brand, Explore, Quick links, Contact — followed by a legal/copyright bar.
+ * A CTA strip ("Planning an event…") sits above the four-column body -
+ * Brand, Explore, Quick links, Contact - followed by a legal/copyright bar.
  * All existing links, contact destinations and certifications are unchanged;
  * only the presentation (hierarchy, icons, hover states) is new.
  */
@@ -147,7 +147,7 @@ export function Footer() {
     <footer className="bg-paper-2 border-t border-rule text-ink-700">
       {/* py-5/lg:py-6, not the old py-5.5/lg:py-6.5: every text size in this
           footer went up a notch on request, without changing the footer's
-          overall height — trimming a little padding and a few of the
+          overall height - trimming a little padding and a few of the
           internal gaps below is what pays for the extra line-height. */}
       <Container className="py-5 lg:py-6">
         <div className="grid gap-x-5.5 gap-y-5.5 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">

@@ -1,7 +1,7 @@
 import { append, findAll, type Stamped } from './store'
 
 /**
- * The immutable audit log — "on every status change, payment record,
+ * The immutable audit log - "on every status change, payment record,
  * certificate action, role change" per the foundation requirement.
  *
  * Immutable by construction: this module exports `logAudit` (append) and
@@ -31,7 +31,7 @@ export type AuditAction =
 
 export interface AuditEntry extends Stamped {
   action: AuditAction
-  /** Null for a system/unauthenticated event — a public enquiry submission. */
+  /** Null for a system/unauthenticated event - a public enquiry submission. */
   actorId: string | null
   actorEmail: string | null
   actorRole: string | null

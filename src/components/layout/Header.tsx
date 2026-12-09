@@ -13,7 +13,7 @@ import type { ImageRef, NavItem } from '@/lib/types'
 
 type MegaItem = { label: string; href: string; image?: ImageRef }
 
-/** The slug at the end of a href — `/facilities/design-centre` → `design-centre`. */
+/** The slug at the end of a href - `/facilities/design-centre` → `design-centre`. */
 function slugFromHref(href: string): string {
   return href.split('/').filter(Boolean).pop() ?? ''
 }
@@ -41,7 +41,7 @@ const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? []
   facilityMegaPhotos[slugFromHref(c.href)],
 ).filter((item) => item.image)
 
-/* Every bookable space, not filtered down to only the photographed ones —
+/* Every bookable space, not filtered down to only the photographed ones -
    unlike servicesMegaItems. Meeting Room 1/2 and Open Space have no
    photograph yet and render without one, same as "Book a hall" always has. */
 const venuesMegaItems: MegaItem[] = buildMegaItems(venuesNav?.children ?? [], (c) =>
@@ -62,7 +62,7 @@ const megaMenus: Record<string, { items: MegaItem[]; viewAllLabel: string }> = {
 }
 
 /** `/services` matches `/services` and `/services/anything`, but `/` only
- *  matches the home page itself — otherwise every route would count as a
+ *  matches the home page itself - otherwise every route would count as a
  *  match for it. */
 function isNavItemActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/'
@@ -73,7 +73,7 @@ function isNavItemActive(pathname: string, href: string): boolean {
  * Sticky dark header with a two-level mega nav on desktop and a full-screen
  * drawer on mobile.
  *
- * Every item resolves — the `Href` type makes `#` a compile error. Seven
+ * Every item resolves - the `Href` type makes `#` a compile error. Seven
  * navigation items are dead links on the current site.
  */
 export function Header() {
@@ -86,7 +86,7 @@ export function Header() {
   const navRef = useRef<HTMLElement>(null)
 
   // A heavier shadow once the page has scrolled past the header's own
-  // height — the same "is the bar now floating over content" cue MCCIA's
+  // height - the same "is the bar now floating over content" cue MCCIA's
   // navbar gives, so this header reads the same way while scrolling.
   useEffect(() => {
     function onScroll() {
@@ -99,7 +99,7 @@ export function Header() {
 
   // Closing a mega menu waits 120ms after the pointer leaves it, so moving
   // the mouse diagonally from the link down into the panel below doesn't
-  // flash it shut mid-crossing — the same hover-out delay MCCIA's menus use.
+  // flash it shut mid-crossing - the same hover-out delay MCCIA's menus use.
   function openMegaMenu(href: string) {
     if (closeTimer.current) clearTimeout(closeTimer.current)
     setOpenMenu(href)
@@ -130,7 +130,7 @@ export function Header() {
       )}
     >
       {/* A mega-menu panel is a fixed 640px, and whichever direction it opens
-          it ends up overlapping real page content — the hero video, in
+          it ends up overlapping real page content - the hero video, in
           particular, is busy and brightly lit, and a plain white panel
           sitting on top of it with no transition between the two reads as
           misplaced rather than as a menu that's deliberately in focus. Dimming
@@ -141,11 +141,11 @@ export function Header() {
       )}
 
       {/* relative z-50: the backdrop above is `fixed inset-0`, which covers the
-          whole viewport — this header's own bar included, not just the page
+          whole viewport - this header's own bar included, not just the page
           content behind it. Without an explicit z-index here, the nav's links,
           logo and Enquire button (all z-index:auto) painted *underneath* the
           backdrop's explicit z-40 the moment a menu opened, even though they
-          sit later in the DOM — auto doesn't out-stack an explicit value. That
+          sit later in the DOM - auto doesn't out-stack an explicit value. That
           silently ate every click and hover on the rest of the nav while any
           dropdown was open. z-50 here lifts this whole block above it again. */}
       <Container
@@ -159,7 +159,7 @@ export function Header() {
               first thing painted. Hot-linking it from the WordPress install
               put a cross-origin round-trip on that critical path.
 
-              Sized by height, not width (h-14 = 56px) — leaves more vertical
+              Sized by height, not width (h-14 = 56px) - leaves more vertical
               space for page content above the fold than a full-width logo
               would, while still giving the bar enough presence to not read
               as a cramped utility strip. Shrinks one step (h-12) once
@@ -181,23 +181,23 @@ export function Header() {
             content-sized cluster: the Container runs edge-to-edge on wide
             viewports (`--page-max: none`), so the nav now stretches to
             fill the whole band between the logo and the Enquire button,
-            with its links spread evenly across that space — logo pinned
+            with its links spread evenly across that space - logo pinned
             left, button pinned right, nav owning everything between.
             `max-w-[900px]` on the nav itself stops that spread from growing
-            without bound on an ultra-wide monitor — past 900px the six
+            without bound on an ultra-wide monitor - past 900px the six
             links would otherwise sit so far apart that the bar stops
             reading as one nav.
 
             `justify-center`, not `justify-end`: with `-end`, every pixel of
-            slack between the logo and that 900px cap landed on the left —
+            slack between the logo and that 900px cap landed on the left -
             a lopsided gap between the logo and SERVICES, with CONTACT
             crowding the Enquire button on the right. Centered, the same
             slack splits evenly on both sides instead.
 
             `gap-6`/`text-[15px]` at `lg`, stepping up to `gap-10`/`text-[17px]`
             only at `xl` (1280px): the six links at full size need roughly
-            1090px of room — logo, Enquire button and Container padding
-            included — which is more than the 1024px viewport that first
+            1090px of room - logo, Enquire button and Container padding
+            included - which is more than the 1024px viewport that first
             turns this nav on. Without this, 1024–1279px (common laptop and
             iPad-Pro-landscape widths) is exactly where it would overflow. */}
         <nav aria-label="Main" className="hidden lg:flex lg:flex-1 lg:justify-center" ref={navRef}>
@@ -223,7 +223,7 @@ export function Header() {
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       // px-2 -mx-2: room for the open-state tint below without
-                      // nudging where each link actually sits in the row — the
+                      // nudging where each link actually sits in the row - the
                       // negative margin cancels the padding back out spacing-wise.
                       'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[15px] xl:text-[17px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
                       active
@@ -237,7 +237,7 @@ export function Header() {
                   >
                     {item.label}
                     {mega && (
-                      // An SVG, not the "▾" glyph it replaces — a text character
+                      // An SVG, not the "▾" glyph it replaces - a text character
                       // for an icon renders at a different weight and baseline on
                       // every OS/browser font, never quite centred against the
                       // label next to it. `stroke="currentColor"` picks up the
@@ -267,7 +267,7 @@ export function Header() {
                   {/* Only the active item's panel is ever mounted, so two
                       adjacent 640px-wide panels can never paint over each
                       other mid-transition when the pointer moves quickly
-                      between nav items — the previous CSS-only
+                      between nav items - the previous CSS-only
                       group-hover/group-focus-within toggle left both
                       visible during their 150ms opacity fade. */}
                   {mega && openMenu === item.href && (
@@ -277,7 +277,7 @@ export function Header() {
                       viewAllLabel={mega.viewAllLabel}
                       onClose={() => setOpenMenu(null)}
                       // ABOUT sits at the right-hand end of the nav row, and the
-                      // panel is a fixed 640px wide — anchored to its trigger's
+                      // panel is a fixed 640px wide - anchored to its trigger's
                       // left edge like the others, it ran off the right edge of
                       // the viewport. Anchoring it to the trigger's right edge
                       // instead keeps it fully on-screen.
@@ -297,7 +297,7 @@ export function Header() {
           >
             |
           </span>
-          {/* sm, not the default md — md's 46px-tall pill sat a couple of
+          {/* sm, not the default md - md's 46px-tall pill sat a couple of
               pixels taller than the 44px logo/toggle row around it. */}
           <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
             Enquire
@@ -417,7 +417,7 @@ function MobileNavItem({
               {expanded ? `Collapse ${item.label}` : `Expand ${item.label}`}
             </span>
             {/* The same chevron as the desktop dropdowns above, not a separate
-                "›" glyph — one icon style across the whole header instead of
+                "›" glyph - one icon style across the whole header instead of
                 two. Sits rotated -90° (pointing right, a closed disclosure
                 triangle) and turns to point down, matching the desktop
                 chevron's own rest state, once expanded. */}
@@ -459,13 +459,13 @@ function MobileNavItem({
 }
 
 /**
- * A navbar item's mega-menu dropdown — every child on the left, the hovered
+ * A navbar item's mega-menu dropdown - every child on the left, the hovered
  * (or focused) one's illustration on the right. Shared by every top-level
  * item that has one; each section supplies its own `items`, built above
  * from whatever imagery actually exists for it.
  *
  * A child with no image (Facilities' Skill Development and NABL Scope,
- * for instance) still highlights on hover via plain CSS — but `activeImage`
+ * for instance) still highlights on hover via plain CSS - but `activeImage`
  * only updates when the hovered child actually has one, so the panel keeps
  * showing the last real image instead of going blank.
  */
@@ -486,7 +486,7 @@ function NavMegaMenu({
   const firstWithImage = items.find((i) => i.image) ?? items[0]
   const [activeImage, setActiveImage] = useState(firstWithImage.image)
 
-  // Only the photo pane is React state — which item "looks hovered" is left
+  // Only the photo pane is React state - which item "looks hovered" is left
   // entirely to Tailwind's :hover/:focus-visible pseudo-classes below, which
   // track the real cursor/focus directly. An earlier version also drove the
   // highlight from this same state (set on mouseenter), and the two could

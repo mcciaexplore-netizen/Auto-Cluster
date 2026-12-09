@@ -1,5 +1,5 @@
 /**
- * "Dr. Vijay Suryawanshi (IAS)" → "VS" — for a placeholder photo tile when no
+ * "Dr. Vijay Suryawanshi (IAS)" → "VS" - for a placeholder photo tile when no
  * portrait exists. Shared by the board-of-directors and who's-who pages.
  */
 export function initials(name: string): string {
@@ -11,7 +11,7 @@ export function initials(name: string): string {
     .join('')
 }
 
-/** "Mr. Shrikrishna Gadgil" → "Shrikrishna Gadgil" — for display contexts (the who's-who directory) that read better as name-first, with the honorific dropped rather than just de-emphasised. */
+/** "Mr. Shrikrishna Gadgil" → "Shrikrishna Gadgil" - for display contexts (the who's-who directory) that read better as name-first, with the honorific dropped rather than just de-emphasised. */
 export function stripHonorific(name: string): string {
   return name.replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.|Prof\.)\s*/, '')
 }

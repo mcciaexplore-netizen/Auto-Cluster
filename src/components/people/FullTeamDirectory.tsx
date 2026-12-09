@@ -9,7 +9,7 @@ import type { OrgPerson } from '@/content/orgChart'
  * The "Full Team Directory" section on /about/whos-who: one searchable,
  * department-filterable table covering every person on the page, grouped by
  * department. A client component (filtering/search need state) embedded in
- * that otherwise-server page — see its own `'use client'` boundary.
+ * that otherwise-server page - see its own `'use client'` boundary.
  */
 
 export interface DirectorySection {
@@ -17,7 +17,7 @@ export interface DirectorySection {
   title: string
   shortLabel: string
   people: OrgPerson[]
-  /** That department's own senior manager/head — the fallback phone/email
+  /** That department's own senior manager/head - the fallback phone/email
    * for anyone in it with no direct line of their own, not a department
    * label used by this component directly. */
   seniorContact: OrgPerson
@@ -79,7 +79,7 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
         Every name on this page, grouped by department: designation, phone and email.
       </p>
 
-      {/* Department filter chips only now — the search box that used to sit
+      {/* Department filter chips only now - the search box that used to sit
           beside them was removed on request. */}
       <div className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
         {[{ id: 'all', shortLabel: 'All' }, ...sections.map((s) => ({ id: s.id, shortLabel: s.shortLabel }))].map(
@@ -136,7 +136,7 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
             </thead>
             <tbody>
               {visible.flatMap((section) => [
-                // Only when "All" is active — once a single department chip
+                // Only when "All" is active - once a single department chip
                 // is picked, its name is already the active chip, so a
                 // second in-table repeat of the same label is redundant.
                 active === 'all' && (
@@ -151,8 +151,8 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
                 ),
                 ...section.people.map((person, idx) => {
                   // No direct line of their own (mostly technicians/jr.
-                  // technicians, per the org chart) — route through the
-                  // department's own senior contact instead of a bare "—",
+                  // technicians, per the org chart) - route through the
+                  // department's own senior contact instead of a bare "-",
                   // labelled so it reads as "reach them via," not as a
                   // number invented for this person.
                   const phone = person.phone ?? section.seniorContact.phone
@@ -201,7 +201,7 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
                             )}
                           </div>
                         ) : (
-                          <span className="text-ink-400">—</span>
+                          <span className="text-ink-400">-</span>
                         )}
                       </td>
                     </tr>

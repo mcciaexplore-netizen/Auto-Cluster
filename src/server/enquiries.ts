@@ -9,8 +9,8 @@ import type { StaffUser } from './roles'
 
 /**
  * Module 1 (Enquiry form), tied together: validated input in, a persisted,
- * routed, reference-numbered record out. Everything downstream — the API
- * route, the staff console, the follow-up cron — reads and writes through
+ * routed, reference-numbered record out. Everything downstream - the API
+ * route, the staff console, the follow-up cron - reads and writes through
  * this module rather than touching `store.ts` directly, so the shape of an
  * enquiry has exactly one definition.
  */
@@ -44,7 +44,7 @@ export interface EnquiryRecord extends Stamped {
   subject: string
   message: string
   consentAt: string
-  /** Kind-specific fields (partName/material/… or sampleDescription/…), untyped here — src/content/services.ts + validation.ts own the real shape. */
+  /** Kind-specific fields (partName/material/… or sampleDescription/…), untyped here - src/content/services.ts + validation.ts own the real shape. */
   fields: Record<string, string | boolean>
   cadFileToken: string | null
   resumeFileToken: string | null
@@ -156,7 +156,7 @@ export async function createEnquiry(
     actorRole: null,
     targetCollection: COLLECTION,
     targetId: record.id,
-    summary: `Enquiry ${referenceCode} received (${service.label})${needsReview ? ' — no routing mapped, sent to fallback' : ''}.`,
+    summary: `Enquiry ${referenceCode} received (${service.label})${needsReview ? ' - no routing mapped, sent to fallback' : ''}.`,
   })
 
   return record
@@ -166,7 +166,7 @@ export async function getEnquiry(id: string): Promise<EnquiryRecord | undefined>
   return findById<EnquiryRecord>(COLLECTION, id)
 }
 
-/** HOD accounts only see their own department's enquiries — enforced here, not just in the UI. */
+/** HOD accounts only see their own department's enquiries - enforced here, not just in the UI. */
 export async function listEnquiries(scope: { department: EnquiryDepartment | null }): Promise<EnquiryRecord[]> {
   const all = await findAll<EnquiryRecord>(COLLECTION)
   const scoped = scope.department ? all.filter((e) => e.department === scope.department) : all
@@ -196,7 +196,7 @@ export async function updateEnquiryStatus(
   return updated
 }
 
-/** New, untouched, and past their 48-hour window — the cron route's worklist. */
+/** New, untouched, and past their 48-hour window - the cron route's worklist. */
 export async function enquiriesDueForFollowUp(): Promise<EnquiryRecord[]> {
   const all = await findAll<EnquiryRecord>(COLLECTION)
   const now = Date.now()

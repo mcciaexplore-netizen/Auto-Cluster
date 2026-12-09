@@ -4,7 +4,7 @@
  * Source: ACDRI's own "ORG Chart.xlsx" (Sheet1, drawn as a shape-based chart
  * rather than a cell grid). Reporting lines below are taken only from that
  * sheet's own connector lines and department-alias mailboxes (e.g.
- * `rplhod@`, `rpthod@` identify the two cross-department heads) — never
+ * `rplhod@`, `rpthod@` identify the two cross-department heads) - never
  * inferred from shape position alone, so a few departments (BDCO, Purchase /
  * Store / Maintenance) are listed without a named head where the sheet
  * itself doesn't draw one.
@@ -24,7 +24,7 @@ export interface OrgTeam {
 
 export interface OrgBranch {
   branch: string
-  /** The leadership member this branch reports to, by name — see `leadership`. */
+  /** The leadership member this branch reports to, by name - see `leadership`. */
   reportsTo: string
   heads?: OrgPerson[]
   teams: OrgTeam[]
@@ -203,12 +203,12 @@ export const branches: OrgBranch[] = [
 /**
  * Which org-chart department (and, where one exists, which head) backs each
  * public facility page's (facilities.ts `slug`) "Meet the team" section.
- * Supersedes that page's own `team` field — a plain name list that only
+ * Supersedes that page's own `team` field - a plain name list that only
  * ever carried a designation, resolved by matching the live site's own name
  * spellings (e.g. "Pramod dhade", "Shambhji Khetmali") against this org
  * chart's (e.g. "Mr. Pramod Dhade", "Mr. Sambhaji Khetmalis"), a mapping
  * that broke for any name not resolved with confidence (e.g. "Gajanan
- * Wadkar") — with this org chart's own name + title + email + phone for
+ * Wadkar") - with this org chart's own name + title + email + phone for
  * every member, keyed by department instead.
  */
 const facilityDepartments: Record<string, { head?: OrgPerson; dept: string }> = {
@@ -230,7 +230,7 @@ export function teamForFacility(slug: string): OrgPerson[] {
   return entry.head ? [entry.head, ...members] : members
 }
 
-/** HR & Admin's own manager — the fallback contact for Skill Development and
+/** HR & Admin's own manager - the fallback contact for Skill Development and
  * Incubation Centre, the two `facilityDepartments` entries with no head of
  * their own (same reasoning as /about/whos-who's `seniorContact` for those
  * two table sections). */
@@ -238,7 +238,7 @@ const amolJoshi = leadership.find((p) => p.name === 'Mr. Amol Joshi')!
 
 /**
  * The contact to fall back to for anyone in this facility's team who has no
- * direct phone or email of their own — the department head where one
+ * direct phone or email of their own - the department head where one
  * exists, otherwise `amolJoshi`. Mirrors /about/whos-who's own
  * `seniorContact` per department, so a team member missing their own line
  * shows the same borrowed contact on both pages instead of going blank on
@@ -252,7 +252,7 @@ export function facilitySeniorContact(slug: string): OrgPerson | undefined {
 
 /**
  * Named contact per public-facing department, for the Contact page's "Who
- * handles what" list. Mapped from this same org chart — each entry is the
+ * handles what" list. Mapped from this same org chart - each entry is the
  * person who actually owns that department's mailbox, not a guess:
  * `testing`/`ev` to the RPL/ENV/EV head, `prototyping` to the RPT/PPF/Design
  * head, `venue` to BDCO (the commercial-operations team that handles hall

@@ -18,12 +18,12 @@ export const metadata: Metadata = {
 }
 
 /**
- * /services — the merged Facilities + Equipment hub.
+ * /services - the merged Facilities + Equipment hub.
  *
  * Formerly two routes (`/facilities`, `/equipment`): the facility-level
  * grid below is unchanged from the old `/facilities` hub, and the
  * machine catalogue below it is unchanged from the old `/equipment`
- * catalogue (same category filter chips, same `?category=` convention) —
+ * catalogue (same category filter chips, same `?category=` convention) -
  * merged onto one URL under one nav item.
  */
 export default async function ServicesPage({
@@ -105,7 +105,7 @@ export default async function ServicesPage({
         </ul>
       </Section>
 
-      {/* Filters are links, not JS — the catalogue works with scripting off.
+      {/* Filters are links, not JS - the catalogue works with scripting off.
           `id="equipment"` is the anchor nav's "Equipment catalogue" link
           (`/services#equipment`) jumps to, from both the mega menu and the
           footer. */}
@@ -139,7 +139,7 @@ export default async function ServicesPage({
         <h2 className="sr-only">Equipment</h2>
 
         {/* flex-wrap, not card-grid: the catalogue's count varies by filter
-            and rarely divides evenly into a full row — `card-grid`'s auto-fit
+            and rarely divides evenly into a full row - `card-grid`'s auto-fit
             columns are fixed for the whole grid, so a short last row left
             empty column tracks behind it. `grow` lets a short row's cards
             widen to fill it, and `justify-center` centres whatever growth

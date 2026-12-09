@@ -16,7 +16,7 @@ import styles from './home.module.css'
  *
  * The hero answers "what is this place" in one line and routes three
  * different visitors in one glance. The credential strip carries only figures
- * ACDRI can evidence — all six are now real, ACDRI-supplied counts (CQ-57
+ * ACDRI can evidence - all six are now real, ACDRI-supplied counts (CQ-57
  * resolved; it used to document these as `1 +` placeholders).
  */
 
@@ -30,18 +30,18 @@ export default function HomePage() {
           `justify-between`, so on any viewport taller than the hero's own
           content it pushed the promoted-by strip all the way down to fill
           that floor, leaving a dead gap between the hero row and the strip.
-          That was removed in favour of flowing at natural height — but the
+          That was removed in favour of flowing at natural height - but the
           Services section below then started bleeding into view on first
           load on most laptop/desktop screens, which is its own problem: the
           "fold" should be the end of the hero, not partway through it.
-          `justify-center` is the fix for both at once — the floor keeps
+          `justify-center` is the fix for both at once - the floor keeps
           Services off-screen until the hero is scrolled past, and centering
           the content within it (instead of `-between`) splits any leftover
           space evenly above and below the block as a whole, rather than
           punching it specifically between the hero row and the strip.
           `6.25rem`, not the old `4.5rem`: the header's own height changed
           since that figure was set (now `py-5` plus a `h-14` logo = 6rem
-          exactly) — the extra quarter-rem on top of that exact figure is
+          exactly) - the extra quarter-rem on top of that exact figure is
           slack for sub-pixel rendering/scrollbar-width variance across
           browsers, so a sliver of Services can't still peek through on
           some screens even when the maths above is otherwise exact. */}
@@ -49,27 +49,32 @@ export default function HomePage() {
         <Container className="w-full py-5 lg:py-7">
           {/* Two columns on request: copy on the left, the collage on the
               right, rather than one centred column. Below `md` there isn't
-              room for both side by side, so it stacks — copy first, image
+              room for both side by side, so it stacks - copy first, image
               second, same reading order as the two-column version, and
               `md:h-full` drops out so the stack just flows at its own
               height the way any other stacked section does.
 
-              `md:grid-cols-[45%_55%]` / `lg:grid-cols-[48%_52%]`, not
-              `auto 1fr`: a content-sized ("auto") first column left a wide,
-              variable dead gap between the copy's own wrapped width and the
-              video whenever the column ended up wider than the text itself.
-              A fixed percentage split keeps that gap to just the column
-              gap below, at any viewport width, and tablet gets its own
-              slightly text-heavier split since the halved column is
-              tighter there than on a full desktop width. */}
-          <div className="grid gap-8 md:grid-cols-[45%_55%] md:items-center md:gap-6 md:h-full lg:grid-cols-[48%_52%] lg:gap-[24px]">
+              `grid-cols-[45%_55%]` from `md` up (one split, not a
+              narrower desktop step), not `auto 1fr`: a content-sized
+              ("auto") first column left a wide, variable dead gap between
+              the copy's own wrapped width and the video whenever the
+              column ended up wider than the text itself. A fixed
+              percentage split keeps that gap to just the column gap
+              below, at any viewport width — and giving the video the
+              larger 55% share (not a narrower 52%) on desktop too is what
+              lets it actually grow bigger there, rather than being
+              capped back down once the screen gets wide enough for a
+              desktop-specific split to kick in. `gap-5` (20px), down from
+              the previous 24px, frees a little more of that space for the
+              video itself. */}
+          <div className="grid gap-8 md:grid-cols-[45%_55%] md:items-center md:gap-5 md:h-full lg:gap-5">
             <Reveal
               stagger
               className="flex flex-col items-start text-left md:h-full md:justify-center"
             >
               {/* The base h1 rule sizes against the full viewport (5.1vw), but
                   from `md` this heading sits in a column only about half that
-                  width — at tablet and common laptop widths that mismatch
+                  width - at tablet and common laptop widths that mismatch
                   wrapped it across 4-5 short lines instead of 2-3, pushing
                   the CTA below the fold. Below `md` the column is full width
                   again, so the base clamp is kept there. `lg` gets a second,
@@ -86,7 +91,7 @@ export default function HomePage() {
               {/* `max-w-[48ch]`, not `max-w-none`: the grid's text column is
                   sized by `auto` (max-content of whatever it contains), and
                   this paragraph is much longer running text than the h1 or
-                  the short tagline above it — removing its cap let the
+                  the short tagline above it - removing its cap let the
                   column try to grow to this paragraph's full *unwrapped*
                   width, starving the video's `1fr` column down to nothing.
                   The two blocks' left edges already line up (same flex
@@ -115,42 +120,46 @@ export default function HomePage() {
                 `aspect-video` on every breakpoint (not `lg:aspect-auto
                 lg:h-full`, which stretched the box to the text column's
                 height): the source file is a fixed 1600x900 (16:9), so
-                sizing the box to the text column's height — a ratio with
-                no relation to the video's own — forced `object-cover` to
+                sizing the box to the text column's height - a ratio with
+                no relation to the video's own - forced `object-cover` to
                 crop whichever edge didn't fit. Matching the box to the
                 video's real ratio instead means the whole frame always
                 fits with no crop, at any viewport width.
 
-                `w-[min(100%,calc(46vh*16/9))]` from `md` up, not a fixed
+                `w-[min(100%,calc(52vh*16/9))]` from `md` up, not a fixed
                 `lg:max-w-[600px]`: with `--page-max: none` this column has
                 no outer cap, so on a wide desktop screen the video (still
-                full column width otherwise) grew tall enough — combined
-                with the recent site-wide +1px type bump — to push the
+                full column width otherwise) grew tall enough - combined
+                with the recent site-wide +1px type bump - to push the
                 "Promoted by" row's bottom past the viewport-height floor
                 below, slicing its caption text off at the fold. A flat
                 width cap stopped that, but also stopped the video from ever
-                growing past 600px wide on a larger screen. `min(100%, 46vh
+                growing past 600px wide on a larger screen. `min(100%, Xvh
                 worth of width at a 16:9 ratio)` keeps the same "never push
-                the fold" guarantee — the height-derived half of the min()
-                scales with the actual window, not a fixed pixel figure —
+                the fold" guarantee - the height-derived half of the min()
+                scales with the actual window, not a fixed pixel figure -
                 while still letting the video grow wider on a taller window
-                than it could before. This has to stay a definite width
-                (not `w-auto` capped by `max-h`): the box's only child is
-                `absolute`-positioned, so it contributes nothing to the
-                box's own size — an auto width with no content to size
-                from collapses to 0, which is what made the video disappear
-                in that version of this fix.
+                than it could before. `52vh`, up from `46vh`: on request,
+                a noticeably bigger video without touching the hero's own
+                `min-h` - this is still the same conservative, height-tied
+                cap, just a bigger fraction of it, not a fixed pixel bump
+                that would ignore window height altogether. This has to
+                stay a definite width (not `w-auto` capped by `max-h`): the
+                box's only child is `absolute`-positioned, so it
+                contributes nothing to the box's own size - an auto width
+                with no content to size from collapses to 0, which is what
+                made the video disappear in that version of this fix.
 
                 `hero.mp4` itself was trimmed (ffmpeg, same 1600x900/16:9,
                 re-encoded libx264 ~1.4Mbps) to cut its first ~4s: the
                 source file opened on a static white title card (the
                 "AUTO CLUSTER" logo alone on a blank background) before the
                 building footage started, which is what read as "blank
-                space around the video" on autoplay/loop — not a CSS or
+                space around the video" on autoplay/loop - not a CSS or
                 aspect-ratio issue, since the box already matched the
                 source's own ratio exactly. The file now starts directly on
                 full-bleed footage. */}
-            <Reveal className="relative w-full md:w-[min(100%,calc(46vh*16/9))] aspect-video bg-white rounded-2xl overflow-hidden md:self-center">
+            <Reveal className="relative w-full md:w-[min(100%,calc(52vh*16/9))] aspect-video bg-white rounded-2xl overflow-hidden md:self-center">
               <video
                 src="/videos/hero.mp4"
                 autoPlay
@@ -158,19 +167,27 @@ export default function HomePage() {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-contain"
+                className="absolute inset-0 w-full h-full object-cover"
               />
             </Reveal>
           </div>
         </Container>
 
-        {/* Promoted by — kept inside the hero band itself (same wrapper)
+        {/* Promoted by - kept inside the hero band itself (same wrapper)
             rather than a separate section below it, so it shows right
             under the hero row instead of trailing after a gap. */}
         <Container className="w-full pt-6 pb-8 lg:pt-8 lg:pb-10">
-          <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 mb-4 max-w-none">
-            Promoted &amp; supported by
-          </p>
+          {/* "...with a thin horizontal divider extending alongside it" -
+              the label stays a fixed-width flex item and an `hr` fills the
+              rest of the row, rather than a `::after` on the <p> itself,
+              so it reads as one continuous rule beside the text at any
+              viewport width without a fixed magic-number offset. */}
+          <div className="mb-4 flex items-center gap-4">
+            <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 m-0 max-w-none shrink-0">
+              Promoted &amp; supported by
+            </p>
+            <hr className="h-px flex-1 shrink border-none bg-rule" />
+          </div>
           <Reveal
             as="ul"
             stagger
@@ -182,7 +199,7 @@ export default function HomePage() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-lg border border-rule p-4.5 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
+                  className="group flex h-full min-w-0 flex-col items-center gap-3 rounded-2xl border border-rule bg-white p-4.5 text-center no-underline transition-all duration-300 hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5"
                 >
                   <Image
                     src={p.src}
@@ -224,7 +241,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Exactly 5 facilities, always — a fixed lg:grid-cols-5 rather than
+        {/* Exactly 5 facilities, always - a fixed lg:grid-cols-5 rather than
             card-grid's auto-fit, which wrapped onto a new row once more than
             5 facilities carried a `category` (the "View all" link above
             covers the rest instead of growing this grid). */}
@@ -271,7 +288,7 @@ export default function HomePage() {
           </div>
           {/* One card per financial year (content/site.ts's `fy` field),
               each stacking that year's own Customers/Projects/Skill Dev.
-              figures — replaces the old single 3-column grid of all six
+              figures - replaces the old single 3-column grid of all six
               figures. */}
           <Reveal stagger className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-2">
             {(['FY 2025-26', 'FY 2026-27'] as const).map((fy) => (
@@ -331,7 +348,7 @@ export default function HomePage() {
 
         {/* Same ServiceCard and fixed 5-column grid as the Services section
             above, rather than the bigger HallListingCard the full
-            /hall-booking listing uses — all 5 venues fit this row exactly,
+            /hall-booking listing uses - all 5 venues fit this row exactly,
             same as the 5 facilities above it. */}
         <Reveal
           as="ul"
@@ -406,7 +423,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* NABL/ISO badge collage — decorative reinforcement of the two
+          {/* NABL/ISO badge collage - decorative reinforcement of the two
               accreditation lines already in the copy elsewhere on the site,
               so it carries an empty alt via `Reveal`'s wrapper rather than
               repeating the marks' meaning a screen reader has already heard.

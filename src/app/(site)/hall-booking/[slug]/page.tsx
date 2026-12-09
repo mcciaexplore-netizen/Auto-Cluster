@@ -80,7 +80,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
         </div>
       </Section>
 
-      {/* Types of exhibition moved to /events — browsing expo categories is
+      {/* Types of exhibition moved to /events - browsing expo categories is
           an events-page concern, not this venue page's. The section still
           books through this same venue's flow (see events/page.tsx). */}
 

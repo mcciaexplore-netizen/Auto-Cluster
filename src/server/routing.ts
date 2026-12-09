@@ -7,7 +7,7 @@ import { transaction, type Stamped } from './store'
  * per service, seeded once from env vars so existing deployment config
  * keeps working the first time this runs.
  *
- * Keyed by service id, not by `service.department` — CONTENT_QUESTIONS.md's
+ * Keyed by service id, not by `service.department` - CONTENT_QUESTIONS.md's
  * CQ-07 originally resolved every core department to a shared
  * customersupport@ inbox, but ACDRI's own `RESPONSIBLE PERSONS DATA` sheet
  * gives a direct address per real department (RPT, PPF, ENV, RPL, Skill),

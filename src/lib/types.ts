@@ -10,7 +10,7 @@
  * A link target that is guaranteed to resolve.
  *
  * The current site has `href="#"` on seven navigation items. This type makes
- * that a compile error rather than a QA finding — see docs/audit §7.
+ * that a compile error rather than a QA finding - see docs/audit §7.
  */
 export type Href =
   | `/${string}`
@@ -30,7 +30,7 @@ export interface NavItem {
  *
  * The source material contains real technical errors (`1100 M` of crosshead
  * travel, `6000C` for 600 °C). We correct them and show the trail rather than
- * amending silently — see DESIGN_DIRECTION.md §4.
+ * amending silently - see DESIGN_DIRECTION.md §4.
  */
 export type SpecFlag =
   | { kind: 'corrected'; published: string; note?: string }
@@ -105,7 +105,7 @@ export interface Facility {
   summary: string
   intro: string[]
   /**
-   * The facility's own "equipped with these chamber/machine types" list —
+   * The facility's own "equipped with these chamber/machine types" list -
    * present in the source for every manufacturing/testing facility, but
    * only populated here where it is a clean, correctable list rather than
    * a paragraph with an unresolved accuracy problem (docs/audit §
@@ -141,7 +141,7 @@ export interface TestMethod {
  * The merged Facilities + Equipment catalogue (`/services`).
  *
  * Kept as a union of the two existing record shapes, tagged with `kind`,
- * rather than a new flattened type — `facilities.ts`/`equipment.ts` stay the
+ * rather than a new flattened type - `facilities.ts`/`equipment.ts` stay the
  * single source of truth for their own fields, so this costs nothing to keep
  * in sync and nothing is lost from either (tests/projects on the facility
  * side, specs/standards/rate on the equipment side).
@@ -164,17 +164,17 @@ export interface Venue {
   bookable: boolean
   roomType: RoomType
   expoTypes?: string[]
-  /** A real headcount figure only — left unset where nothing but a floor area is published (see specs' `missing` flags). */
+  /** A real headcount figure only - left unset where nothing but a floor area is published (see specs' `missing` flags). */
   capacity?: number
   /** Single-line postal address shown on the booking page's location row. */
   address?: string
   /** 24-hour HH:mm. Defaults to 08:00–20:00 (src/server/bookings.ts's BUSINESS_HOURS_*) when unset. */
   workingHours?: { start: string; end: string }
-  /** A true equirectangular photograph for the Pannellum 360° viewer — unset until ACDRI supplies one; the viewer falls back to a flat photo rather than stretching one that isn't equirectangular. */
+  /** A true equirectangular photograph for the Pannellum 360° viewer - unset until ACDRI supplies one; the viewer falls back to a flat photo rather than stretching one that isn't equirectangular. */
   panorama360?: ImageRef
   /** Short tag + icon tiles for "Included facilities" (Podium, Projector, WiFi, ...). */
   includedFacilityTags?: string[]
-  /** "Facilities on additional payment" — can be empty; no fabricated prices where none are published. */
+  /** "Facilities on additional payment" - can be empty; no fabricated prices where none are published. */
   paidFacilityTags?: { label: string; price?: number }[]
 }
 

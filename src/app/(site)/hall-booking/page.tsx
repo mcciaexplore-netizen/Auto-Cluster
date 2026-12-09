@@ -18,14 +18,14 @@ const listingItems: HallListingItem[] = venues.map((venue) => ({
 }))
 
 /**
- * The Hall Booking hub — restructured on request to match MCCIA's own
+ * The Hall Booking hub - restructured on request to match MCCIA's own
  * hall-booking page (mcciapune.com/hallbookings/hall-landing-page/): a
  * room-type filter above a stack of per-hall cards, each carrying its own
  * capacity and included facilities. The per-card rate table was removed on
- * request — pricing now lives only on the rate card page
+ * request - pricing now lives only on the rate card page
  * (/hall-booking/k4x92pzq), reached via the "Cost" link on the About page.
  * ACDRI's existing live calendar + Razorpay payment flow is kept as the
- * "Book" action rather than MCCIA's enquiry-only redirect — see each card's
+ * "Book" action rather than MCCIA's enquiry-only redirect - see each card's
  * own "Book" button.
  */
 export default function VenuesPage() {

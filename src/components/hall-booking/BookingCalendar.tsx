@@ -27,7 +27,7 @@ export interface HourlyTier {
 // Monday-first, matching the reference calendar's convention.
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
-/** `new Date('YYYY-MM-DDT00:00:00').getDay()` remapped to Monday-first (0=Mon…6=Sun) — pure display math, no API shape change. */
+/** `new Date('YYYY-MM-DDT00:00:00').getDay()` remapped to Monday-first (0=Mon…6=Sun) - pure display math, no API shape change. */
 function weekdayOf(dateStr: string): number {
   return (new Date(`${dateStr}T00:00:00`).getDay() + 6) % 7
 }
@@ -36,7 +36,7 @@ function todayISODate(): string {
   return new Date().toISOString().slice(0, 10)
 }
 
-/** "14:00" → "02:00 PM" — display only, same 24h value is still what's submitted. */
+/** "14:00" → "02:00 PM" - display only, same 24h value is still what's submitted. */
 export function to12Hour(time: string): string {
   const [h, m] = time.split(':').map(Number)
   const period = h >= 12 ? 'PM' : 'AM'
@@ -44,14 +44,14 @@ export function to12Hour(time: string): string {
   return `${String(hour12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`
 }
 
-/** `startTime + tierHours`, wrapped to HH:mm — pure display math from already-known inputs. */
+/** `startTime + tierHours`, wrapped to HH:mm - pure display math from already-known inputs. */
 export function addHours(time: string, hours: number): string {
   const [h, m] = time.split(':').map(Number)
   const total = (h * 60 + m + hours * 60) % (24 * 60)
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
 }
 
-/** A collapsed Start/End Date field — a button, not a real date input, since clicking it reopens this same component's own calendar grid rather than a native picker. */
+/** A collapsed Start/End Date field - a button, not a real date input, since clicking it reopens this same component's own calendar grid rather than a native picker. */
 function DateField({ label, value, onClick }: { label: string; value: string; onClick: () => void }) {
   return (
     <button
@@ -67,7 +67,7 @@ function DateField({ label, value, onClick }: { label: string; value: string; on
   )
 }
 
-/** Every date from `start` to `end` inclusive — the event's own days, not setup/teardown. */
+/** Every date from `start` to `end` inclusive - the event's own days, not setup/teardown. */
 function datesInRangeInclusive(start: string, end: string): string[] {
   const out: string[] = []
   let cur = new Date(`${start}T00:00:00`)
@@ -80,11 +80,11 @@ function datesInRangeInclusive(start: string, end: string): string[] {
 }
 
 /**
- * The date picker — weekday-aligned month grid, legend, and the
+ * The date picker - weekday-aligned month grid, legend, and the
  * selected-range readout. Purely presentational: every piece of selection
  * state and the day-click/month-nav handlers belong to the parent
  * (`HallBookingForm`), which also owns `rangeCheck`'s own availability
- * re-check — this component only renders what it's given.
+ * re-check - this component only renders what it's given.
  */
 export function BookingCalendar({
   month,
@@ -141,13 +141,13 @@ export function BookingCalendar({
   onSelectStartTime: (time: string) => void
 }) {
   const leadingBlanks = days.length > 0 ? weekdayOf(days[0].date) : 0
-  // Only auto-collapse once the picked range is actually bookable — a
+  // Only auto-collapse once the picked range is actually bookable - a
   // conflicting range stays open so its per-date conflict list (below) is
   // visible rather than hidden behind the collapsed field view.
   const rangeDatesChosen =
     pricingMode === 'day' && Boolean(rangeStart && rangeEnd) && rangeCheck?.status !== 'booked' && !checkingRange
 
-  // Hidden by default (day-priced halls only — hourly halls still need a
+  // Hidden by default (day-priced halls only - hourly halls still need a
   // duration/start-time chosen right after the date, so their grid stays
   // open throughout, unchanged): starts collapsed showing empty Start/End
   // Date fields, opens on a field click, and collapses again once both
@@ -252,7 +252,7 @@ export function BookingCalendar({
                     : (rangeStart && d.date === rangeStart) ||
                       (rangeEnd && d.date === rangeEnd) ||
                       (rangeStart !== '' && rangeEnd !== '' && d.date > rangeStart && d.date < rangeEnd)
-                // Prep/dismantling days — exhibition halls only, derived from
+                // Prep/dismantling days - exhibition halls only, derived from
                 // the already-computed blocked range vs. the user's own picked
                 // range, never a separate selection.
                 const isPrepOrDismantling =

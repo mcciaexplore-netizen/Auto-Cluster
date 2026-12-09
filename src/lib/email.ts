@@ -4,7 +4,7 @@ import type { EnquiryRecord } from '@/server/enquiries'
 import type { Booking } from '@/server/bookings'
 
 /**
- * Delivery only. Routing lives in src/server/routing.ts now — the
+ * Delivery only. Routing lives in src/server/routing.ts now - the
  * staff-editable table that replaced this file's old hardcoded `ROUTES`
  * object (CONTENT_QUESTIONS.md CQ-07: the current site shows three
  * addresses, marketing@, marketing2@, info@, with no stated purpose for any
@@ -24,12 +24,12 @@ interface Message {
 
 async function deliver(message: Message): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY
-  // `||`, not `??` — see content/site.ts's `url` for why an empty env var
+  // `||`, not `??` - see content/site.ts's `url` for why an empty env var
   // shouldn't pass straight through a nullish-coalescing fallback.
   const from = process.env.EMAIL_FROM || 'Auto Cluster <no-reply@autoclusterpune.org>'
 
   if (!apiKey) {
-    console.log('[email] RESEND_API_KEY not set — logging instead of sending.', message)
+    console.log('[email] RESEND_API_KEY not set - logging instead of sending.', message)
     return
   }
 
@@ -109,21 +109,21 @@ export async function sendDepartmentNotification(enquiry: EnquiryRecord): Promis
   await deliver({
     to: enquiry.routedTo,
     replyTo: enquiry.email,
-    subject: `Enquiry ${enquiry.referenceCode} — ${service?.label ?? departmentLabels[enquiry.department]}${
-      enquiry.subject ? ` — ${enquiry.subject}` : ''
+    subject: `Enquiry ${enquiry.referenceCode} - ${service?.label ?? departmentLabels[enquiry.department]}${
+      enquiry.subject ? ` - ${enquiry.subject}` : ''
     }`,
     text: [
       `Reference:  ${enquiry.referenceCode}`,
       `Service:    ${service?.label ?? enquiry.department}`,
       `Name:       ${enquiry.name}`,
-      `Company:    ${enquiry.company || '—'}${enquiry.companyType ? ` (${enquiry.companyType})` : ''}`,
+      `Company:    ${enquiry.company || '-'}${enquiry.companyType ? ` (${enquiry.companyType})` : ''}`,
       enquiry.companyAddress ? `Address:    ${enquiry.companyAddress}` : '',
       enquiry.gstin ? `GSTIN:      ${enquiry.gstin}` : '',
       `Email:      ${enquiry.email}`,
       `Phone:      ${enquiry.phone}`,
-      `Subject:    ${enquiry.subject || '—'}`,
+      `Subject:    ${enquiry.subject || '-'}`,
       enquiry.needsRoutingReview
-        ? '\n[No routing mapped for this service — sent to the fallback inbox. Add a mapping in Staff > Settings > Routing.]'
+        ? '\n[No routing mapped for this service - sent to the fallback inbox. Add a mapping in Staff > Settings > Routing.]'
         : '',
       ...fieldLines(enquiry),
       enquiry.cadFileToken
@@ -193,7 +193,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
           deliver({
             to: envVenue,
             replyTo: booking.contact.email,
-            subject: `Hall booking paid — ${booking.referenceCode}`,
+            subject: `Hall booking paid - ${booking.referenceCode}`,
             text: [
               `Reference: ${booking.referenceCode}`,
               `Hall:      ${booking.hallSlug}`,
@@ -301,12 +301,12 @@ export async function sendBalanceReminder(booking: Booking): Promise<void> {
   })
 }
 
-/** "Automatic follow-up nudge if an enquiry sits untouched for 48 hours" — sent to the team that owns it, not the enquirer. */
+/** "Automatic follow-up nudge if an enquiry sits untouched for 48 hours" - sent to the team that owns it, not the enquirer. */
 export async function sendFollowUpNudge(enquiry: EnquiryRecord): Promise<void> {
   const service = getService(enquiry.serviceId)
   await deliver({
     to: enquiry.routedTo,
-    subject: `Reminder — ${enquiry.referenceCode} has had no update in 48 hours`,
+    subject: `Reminder - ${enquiry.referenceCode} has had no update in 48 hours`,
     text: [
       `Enquiry ${enquiry.referenceCode} (${service?.label ?? enquiry.department}) from ${enquiry.name} is still "new" 48 hours after it arrived.`,
       '',

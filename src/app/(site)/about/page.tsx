@@ -96,12 +96,12 @@ export default function AboutPage() {
             row of logos at the foot of the page, which is where they were and
             where they said nothing. All three are decorative: the
             accreditation is spelled out in text on the same card. The
-            certificate is the one 300×199 scan the source library has —
+            certificate is the one 300×199 scan the source library has -
             legible enough to show the issuing body and our name on it and
             not enough to read the scope, so it sits at a readable thumbnail
             size rather than blown up to match the badges. Sized up twice now
             from the original w-12/w-20, per the client's repeated "make the
-            logos more prominent" feedback — currently w-24/w-40. */}
+            logos more prominent" feedback - currently w-24/w-40. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
             <Image
@@ -176,7 +176,7 @@ export default function AboutPage() {
         <h2>Vision, Mission and Quality Policy</h2>
         {/* Three equal-height cards on a light-blue icon badge, a heading
             with its own small accent rule, and the body centred in the
-            leftover space below — the same top-aligned-icon/heading,
+            leftover space below - the same top-aligned-icon/heading,
             centred-paragraph trick as before, now on a visually heavier
             card (16px radius, soft two-layer shadow, hover lift) so the
             section reads as a deliberate feature rather than three bare
@@ -306,7 +306,7 @@ export default function AboutPage() {
                   Competitive &amp;{' '}
                   {/* Hall rates used to be shown inline on the Hall Booking
                       section itself; moved to the rate card page on request,
-                      reached from here instead — same link-a-word convention
+                      reached from here instead - same link-a-word convention
                       equipment.ts's rateCardHrefFor already uses elsewhere. */}
                   <Link href="/hall-booking/k4x92pzq#halls" className="hover:text-brand-600">
                     Cost
@@ -354,7 +354,7 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      {/* Board of directors and Achievements each moved to their own page —
+      {/* Board of directors and Achievements each moved to their own page -
           this card just signposts them from here instead of repeating
           their content in-page. */}
       <Section tone="white">

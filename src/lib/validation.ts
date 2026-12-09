@@ -8,7 +8,7 @@ import { z } from 'zod'
  * non-functional "Our Machines Form" instances, and the dead "Request a Quote"
  * modal.
  *
- * One shape per service `kind` — manufacturing and testing services collect
+ * One shape per service `kind` - manufacturing and testing services collect
  * different fields, per the requirement list. `venue` and `training` are not
  * representable here: those services hand off to their own flow before a
  * form is ever submitted (see EnquiryForm and src/content/services.ts), so
@@ -51,11 +51,11 @@ const base = {
   company: z.string().trim().max(160).optional().or(z.literal('')),
 
   /** "2. Address" on ACDRI's own 3D Printing and Prototype Production
-   * service request forms. Optional here — not every enquiry is a firm
+   * service request forms. Optional here - not every enquiry is a firm
    * order yet. */
   companyAddress: z.string().trim().max(300).optional().or(z.literal('')),
 
-  /** From ACDRI's own service/sample-submission request forms — optional, not every enquirer is GST-registered. */
+  /** From ACDRI's own service/sample-submission request forms - optional, not every enquirer is GST-registered. */
   gstin: z
     .string()
     .trim()
@@ -63,7 +63,7 @@ const base = {
     .regex(/^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/, 'Enter a valid 15-character GSTIN.')
     .optional()
     .or(z.literal('')),
-  // `.optional()` alone only accepts `undefined` — a <select> always submits
+  // `.optional()` alone only accepts `undefined` - a <select> always submits
   // a value, so the "Not specified" option's '' must be accepted too.
   companyType: z.enum(companyTypes).optional().or(z.literal('')),
 
@@ -106,7 +106,7 @@ const base = {
   /**
    * `Date.now()` captured when the form mounted, echoed back on submit. A
    * submission that arrives less than a couple of seconds after the form
-   * rendered was not typed by a person — checked in the route handler, not
+   * rendered was not typed by a person - checked in the route handler, not
    * here, since the threshold is a timing policy rather than a shape rule.
    * Not a real bot challenge (no hCaptcha/Turnstile site key is configured
    * yet); it catches the fastest, dumbest bots and nothing more.
@@ -124,13 +124,13 @@ const manufacturingSchema = z.object({
   quantity: z.string().trim().min(1, 'Enter a quantity.').max(50),
   tolerance: z.string().trim().max(100).optional().or(z.literal('')),
   deliveryDate: z.string().trim().min(1, 'Enter the delivery date you need.'),
-  /** From the 3D Printing and Prototype Production service request forms — which technology/process checkboxes were ticked, joined as text. */
+  /** From the 3D Printing and Prototype Production service request forms - which technology/process checkboxes were ticked, joined as text. */
   processRequested: z.string().trim().max(300).optional().or(z.literal('')),
   /** "Approx. Size (mm)" on both service request forms. */
   approxSize: z.string().trim().max(100).optional().or(z.literal('')),
   /** "Colour / Finish / Special Requirement" (3D Printing) and "Special Requirement" (PPF). */
   specialRequirement: z.string().trim().max(300).optional().or(z.literal('')),
-  /** "CMM Report Required: Yes / No" — Prototype Production service request form only. */
+  /** "CMM Report Required: Yes / No" - Prototype Production service request form only. */
   cmmReportRequired: z.boolean().default(false),
   cadFileFormat: z.enum(cadFileFormats).optional().or(z.literal('')),
   /** Token from a prior POST /api/upload, if a drawing was attached. */
@@ -179,7 +179,7 @@ const careersSchema = z.object({
   }),
   position: z.string().trim().min(2, 'Enter the role you are applying for.').max(200),
   education: z.string().trim().max(200).optional().or(z.literal('')),
-  /** Token from a prior POST /api/upload. Required — a job application without a résumé isn't one. */
+  /** Token from a prior POST /api/upload. Required - a job application without a résumé isn't one. */
   resumeFileToken: z.string().min(1, 'Attach your résumé.'),
 })
 
@@ -195,16 +195,16 @@ export const startupStages = [
 const incubationSchema = z.object({
   ...base,
   kind: z.literal('incubation'),
-  /** "Startup category (e.g. Product, Manufacturing, Service, etc.)" — free text on the source form, not a fixed list. */
+  /** "Startup category (e.g. Product, Manufacturing, Service, etc.)" - free text on the source form, not a fixed list. */
   startupCategory: z.string().trim().min(1, 'Enter the startup category.').max(200),
-  /** "Sector of Startups (e.g. IT, Agriculture, Automobile, Healthtech, Food etc.)" — same reasoning. */
+  /** "Sector of Startups (e.g. IT, Agriculture, Automobile, Healthtech, Food etc.)" - same reasoning. */
   sector: z.string().trim().min(1, 'Enter the sector.').max(200),
   stage: z.enum(startupStages, { message: 'Choose the stage of your startup.' }),
   problemStatement: z.string().trim().min(1, 'Describe the problem your startup addresses.').max(2000),
   solution: z.string().trim().min(1, 'Describe your solution.').max(2000),
-  /** "If you are registered? Then mention date of registration else NA." Kept free text — a real date wouldn't accept "NA". */
+  /** "If you are registered? Then mention date of registration else NA." Kept free text - a real date wouldn't accept "NA". */
   registrationStatus: z.string().trim().min(1, 'Enter your registration date, or "NA".').max(200),
-  /** "Startup / Company Detail": Udyam Aadhaar no., company PAN, incorporation certificate no. or GST certificate no. — any one or two, so optional. */
+  /** "Startup / Company Detail": Udyam Aadhaar no., company PAN, incorporation certificate no. or GST certificate no. - any one or two, so optional. */
   companyDetail: z.string().trim().max(500).optional().or(z.literal('')),
   /** Token from a prior POST /api/upload. Optional, per the source form ("Attach your PPT" has no required asterisk). */
   pptFileToken: z.string().optional().or(z.literal('')),
@@ -221,7 +221,7 @@ export const enquirySchema = z.discriminatedUnion('kind', [
 export type EnquiryInput = z.infer<typeof enquirySchema>
 
 /**
- * Hall booking order request — one hall, one whole-day date, the company and
+ * Hall booking order request - one hall, one whole-day date, the company and
  * contact details the confirmation/invoice needs. A GSTIN is optional (not
  * every hirer is GST-registered) but validated to the standard 15-character
  * format when given, since it is also the lookup key for company autofill.
@@ -241,7 +241,7 @@ export const hallBookingSchema = z.object({
     .string()
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a date.'),
-  /** Required for hourly-priced halls (auditorium, training hall, meeting rooms) — ignored for day-priced halls. */
+  /** Required for hourly-priced halls (auditorium, training hall, meeting rooms) - ignored for day-priced halls. */
   tierHours: z.number().int().positive().optional(),
   startTime: z
     .string()
@@ -278,7 +278,7 @@ export const hallBookingSchema = z.object({
 export type HallBookingInput = z.infer<typeof hallBookingSchema>
 
 /**
- * Pencil-booking's unified creation schema — covers both day-priced halls
+ * Pencil-booking's unified creation schema - covers both day-priced halls
  * (a real eventStartDate/eventEndDate range) and hourly-priced halls (where
  * eventStartDate === eventEndDate and tierHours/startTime are also required).
  * Reuses the same company/contact/event shapes as `hallBookingSchema`.
@@ -294,7 +294,7 @@ export const pencilBookingSchema = z.object({
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose an end date.'),
   paymentChoice: z.enum(['later', 'part', 'full']),
-  /** Rupees. Only read for `paymentChoice: 'part'` — clamped server-side to the 50% minimum, never trusted outright. */
+  /** Rupees. Only read for `paymentChoice: 'part'` - clamped server-side to the 50% minimum, never trusted outright. */
   depositAmount: z.number().positive().optional(),
   tierHours: z.number().int().positive().optional(),
   startTime: z
@@ -325,7 +325,7 @@ export const pencilBookingSchema = z.object({
     name: z.string().trim().min(2, 'Enter the event name or nature of the exhibition.').max(200),
     description: z.string().trim().max(1000).optional().or(z.literal('')),
   }),
-  /** Descriptive only — the organiser's planned hours per day for a multi-day event. Never used for pricing or availability. */
+  /** Descriptive only - the organiser's planned hours per day for a multi-day event. Never used for pricing or availability. */
   dailySchedule: z
     .array(
       z.object({
@@ -346,7 +346,7 @@ export const pencilBalanceSchema = z.object({
 /**
  * Field-keyed errors, shaped for inline rendering next to each input. The
  * key is the issue's full dot-joined path (e.g. "company.gstin"), not just
- * its first segment — for a flat schema (one path segment) this is
+ * its first segment - for a flat schema (one path segment) this is
  * identical to before; for a nested one (company/contact/event objects, as
  * in `pencilBookingSchema`) it's what lets the UI highlight the actual
  * failing sub-field instead of collapsing every nested error onto one

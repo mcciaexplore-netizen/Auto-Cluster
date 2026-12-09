@@ -11,7 +11,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
  * Three rules were applied when the library was installed, and they are worth
  * keeping when new assets arrive:
  *
- * 1. **Nothing generic ships.** The source library contained licensed stock —
+ * 1. **Nothing generic ships.** The source library contained licensed stock -
  *    a western startup team standing at a whiteboard captioned as our
  *    Incubation Centre, a conference audience captioned as Life at Auto
  *    Cluster, a laptop-and-coffee flatlay for the Knowledge Centre. None of it
@@ -21,7 +21,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
  *    VMC is a Rambaudi and neither machine is in the catalogue, so both were
  *    dropped rather than shown as ours.
  * 3. **Low-resolution 2020-era assets carry `needsPhotography`.** They render
- *    with a visible flag instead of being upscaled — see `Figure`.
+ *    with a visible flag instead of being upscaled - see `Figure`.
  *
  * Filenames in the source library are unreliable and were checked against the
  * pixels: two files named `*-Infographic.*` are machine photographs, and one
@@ -37,7 +37,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
 /**
  * One establishing photograph per venue, keyed by venue slug.
  *
- * 590×440 originals — large enough for a card or a page figure, not for a
+ * 590×440 originals - large enough for a card or a page figure, not for a
  * full-bleed hero, which is why no venue hero uses one.
  */
 export const venuePhotos: Record<string, ImageRef> = {
@@ -65,7 +65,7 @@ export const venuePhotos: Record<string, ImageRef> = {
  * Category art for the twelve expo types on the Exhibition Centre page.
  *
  * These are stock illustrations of each *category*, not photographs of this
- * venue — a dental surgery stands for the Dental Expo. They are decorative:
+ * venue - a dental surgery stands for the Dental Expo. They are decorative:
  * the category name sits beside every one of them as text, so each carries an
  * empty alt and adds nothing for a screen reader to repeat.
  *
@@ -91,7 +91,7 @@ export const expoTiles: Record<ExpoType, ImageRef> = {
 }
 
 /**
- * `Venue.expoTypes` is a plain `string[]` — `Venue` lives in lib/types, which
+ * `Venue.expoTypes` is a plain `string[]` - `Venue` lives in lib/types, which
  * cannot import `ExpoType` from this side without a cycle. So the lookup is a
  * function that widens the key and hands back `undefined` for a category with
  * no tile, rather than an index that would not compile at the call site.
@@ -105,11 +105,11 @@ export function expoTile(name: string): ImageRef | undefined {
 /* ------------------------------------------------------------------------ */
 
 /**
- * A facility page's hero photo — opt-in (PageHero's `image` prop).
+ * A facility page's hero photo - opt-in (PageHero's `image` prop).
  *
  * Real shop-floor and laboratory photographs, not the isometric machine
  * illustrations `equipment.ts`'s `categories` still carry for the mega-menu
- * card — a hero is the first full-bleed image on the page, at a size where
+ * card - a hero is the first full-bleed image on the page, at a size where
  * a stock-looking render reads as placeholder art rather than this specific
  * facility. PageHero's box is a landscape `aspect-[3/2]` with
  * `object-contain`, hence the landscape crop on all four. Facilities with
@@ -148,7 +148,7 @@ export const facilityHeroImages: Partial<Record<string, ImageRef>> = {
  * Facility figures, keyed by facility slug.
  *
  * The Prototype Production, Rapid Prototyping and Environmental Testing
- * facilities have no photo of their own — their earlier entries here were
+ * facilities have no photo of their own - their earlier entries here were
  * team/group photographs, removed on request.
  */
 export const facilityPhotos: Record<string, ImageRef[]> = {
@@ -184,7 +184,7 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
     },
   ],
   // Supplied directly, low-resolution (a phone photo and a cropped slide
-  // screenshot respectively) — resolves CQ-69's "no photography at all" gap
+  // screenshot respectively) - resolves CQ-69's "no photography at all" gap
   // for Battery/EV, and gives Skill Development its first photo.
   'battery-cell-testing-lab': [
     {
@@ -244,7 +244,7 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
 }
 
 /**
- * The services mega-menu's own imagery — these same real shop-floor and
+ * The services mega-menu's own imagery - these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
  * category id, plus Design Centre and Incubation Centre's own facility
  * photos so both render in the panel too. Skill Development was removed
@@ -270,7 +270,7 @@ export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
 /**
  * The hero's collage: a CNC machining close-up, a robotic welding arm, a
  * shop floor of machining centres, the institute's building exterior, and
- * precision gears and machine parts — faceted into a gear-shaped mark that
+ * precision gears and machine parts - faceted into a gear-shaped mark that
  * ties the image itself to the manufacturing it depicts.
  *
  * Pre-faceted with a flat white background (no alpha channel), which sits
@@ -284,7 +284,7 @@ export const heroCollage: ImageRef = {
 }
 
 /**
- * The closing CTA's badge collage — NABL accreditation, ISO 9001:2015 and
+ * The closing CTA's badge collage - NABL accreditation, ISO 9001:2015 and
  * ISO/IEC 17025 shown together rather than as the small individual marks
  * used on /about, since this is the section asking a visitor to act on
  * that trust rather than explaining it.
@@ -339,7 +339,7 @@ export const exhibitionBanner: ImageRef = {
   height: 600,
 }
 
-/** The event's own logo mark, supplied with the Pune Expo 2026 flyer — see events/page.tsx's upcomingExhibitions. */
+/** The event's own logo mark, supplied with the Pune Expo 2026 flyer - see events/page.tsx's upcomingExhibitions. */
 export const puneExpo2026Logo: ImageRef = {
   src: '/images/events/pune-expo-2026-logo.png',
   alt: 'Pune Expo 2026 logo',
@@ -380,7 +380,7 @@ export const exhibitionGallery: ImageRef[] = [
  *
  * **Deliberately not wired into the page.** CQ-08 records that the live site
  * pairs at least one photograph with the wrong name, and these filenames come
- * from that same source — so the mapping below is exactly the thing under
+ * from that same source - so the mapping below is exactly the thing under
  * doubt. The files are installed and ready; publish them once ACDRI has
  * confirmed each pairing, and delete this note when they do.
  */
@@ -400,14 +400,14 @@ export const boardPortraits: Record<string, ImageRef> = {
  * keying by name the first time).
  *
  * Eight of the ten current directors are wired in here because the live
- * site's photo can be matched to the same real person with confidence —
+ * site's photo can be matched to the same real person with confidence -
  * either the filename names them directly (Girbane, Gadgil, Jindal, Bhirud)
  * or the photo sits alone against that one heading with no other candidate
  * (Suryawanshi, Lonkar, Karandikar), and Mathai's is a spelling fix
  * ("Regi" → "Reji"), not a different person.
  *
  * `sandeep-rokade`'s photo was supplied directly, the same way as
- * `arvind-goel`'s below — not sourced from the live site's "S. G. Rajput"
+ * `arvind-goel`'s below - not sourced from the live site's "S. G. Rajput"
  * entry, which is a real photo of the *previous* holder of that rotating
  * government/chamber seat, not of Rokade.
  *
@@ -473,7 +473,7 @@ export const boardPhotos: Partial<Record<string, ImageRef>> = {
   'sandeep-rokade': {
     src: '/images/about/board/sandeep-rokade.jpg',
     alt: 'Mr. Sandeep Rokade',
-    // Cropped from the original 800x800 to 640x800 (4:5) — trimmed the
+    // Cropped from the original 800x800 to 640x800 (4:5) - trimmed the
     // white padding strip along its bottom edge and the thin dark line
     // along its top edge, both artifacts of the source image rather than
     // part of the photo.

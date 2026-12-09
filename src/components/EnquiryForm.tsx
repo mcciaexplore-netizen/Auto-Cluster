@@ -29,7 +29,7 @@ const SERVICE_ICON = Object.fromEntries(
   ]),
 )
 
-/** From ACDRI's own 3D Printing and Prototype Production service request forms — which checkboxes show for each manufacturing service. */
+/** From ACDRI's own 3D Printing and Prototype Production service request forms - which checkboxes show for each manufacturing service. */
 const PROCESS_OPTIONS: Record<string, string[]> = {
   'rapid-prototyping': ['SLA', 'SLS', 'DLP', 'Vacuum Casting', 'Plastic block machining', 'Scanning / modelling'],
   'prototype-production': [
@@ -50,19 +50,19 @@ type UploadState =
   | { status: 'error'; name: string; message: string }
 
 /**
- * The one enquiry form — now the services list beside it too. Picking a
+ * The one enquiry form - now the services list beside it too. Picking a
  * service both narrows which fields show (manufacturing vs testing vs plain
  * message, per the requirement list) and sets which team the enquiry is
  * routed to (src/content/services.ts -> src/server/routing.ts). Venue hire
  * hands off to its own booking page rather than collecting fields here a
  * second time.
  *
- * `lockedServiceId` is for pages that already know the service — /hall-booking/book
+ * `lockedServiceId` is for pages that already know the service - /hall-booking/book
  * embeds this with the picker hidden, exactly as it did before this form grew
  * one.
  *
- * `categoryPicker` is for pages that arrive already scoped to one machine —
- * /contact?machine=… — where the full nine-option sidebar (venue hire,
+ * `categoryPicker` is for pages that arrive already scoped to one machine -
+ * /contact?machine=… - where the full nine-option sidebar (venue hire,
  * careers…) makes no sense next to a specific machine's enquiry.
  * It swaps the sidebar for one inline `<select>` of just the five equipment
  * categories, defaulted to the machine's own category but changeable.
@@ -191,17 +191,17 @@ export function EnquiryForm({
       payload.cadFileToken = upload.token
     }
     if (formKind === 'careers') {
-      // Always a string, even unset — resumeFileToken is required, and a
+      // Always a string, even unset - resumeFileToken is required, and a
       // bare `z.string()` fails type validation on `undefined` with zod's
       // generic "Required" rather than the field's own min-length message.
       payload.resumeFileToken = upload.status === 'done' ? upload.token : ''
-      // No separate subject field is shown for careers — the role applied
+      // No separate subject field is shown for careers - the role applied
       // for carries the same job in the notification email's subject line.
       if (!data.subject) payload.subject = data.position
     }
     if (formKind === 'incubation') {
       payload.pptFileToken = upload.status === 'done' ? upload.token : ''
-      // No separate subject field is shown for incubation — the startup's
+      // No separate subject field is shown for incubation - the startup's
       // own name (already collected as `company`) carries the same job.
       if (!data.subject) payload.subject = data.company
     }
@@ -263,7 +263,7 @@ export function EnquiryForm({
           {formKind === 'careers'
             ? 'We have sent an acknowledgement to your email address. Our HR team reviews every application and will reach out if there is a fit.'
             : formKind === 'incubation'
-              ? 'We have sent an acknowledgement to your email address. The Incubation Centre team reviews every registration — internal screening, then a jury round — and will be in touch.'
+              ? 'We have sent an acknowledgement to your email address. The Incubation Centre team reviews every registration (internal screening, then a jury round) and will be in touch.'
               : 'We have sent an acknowledgement to your email address, and the right team will reply.'}{' '}
           If it is urgent, call{' '}
           <a href="tel:+912066333700" className="text-brand-800">
@@ -281,7 +281,7 @@ export function EnquiryForm({
         'grid gap-8',
         // The form column is capped (`minmax(0,640px)`, not `1fr`) so its
         // inputs stay a readable width; the picker takes whatever is left
-        // (`1fr`), so it — not empty page background — is what reaches the
+        // (`1fr`), so it - not empty page background - is what reaches the
         // container's right edge on a wide screen.
         !lockedServiceId && !categoryPicker && 'lg:grid-cols-[minmax(0,640px)_1fr] lg:items-start',
       )}
@@ -616,7 +616,7 @@ export function EnquiryForm({
                 id="registrationStatus"
                 label="Registration status"
                 error={errors.registrationStatus}
-                hint='If registered, the date — otherwise "NA"'
+                hint='If registered, the date, otherwise "NA"'
                 required
               >
                 <input id="registrationStatus" name="registrationStatus" type="text" className={inputCls(errors.registrationStatus)} />
@@ -771,7 +771,7 @@ export function EnquiryForm({
       {!lockedServiceId && !categoryPicker && (
         // The picker's own height no longer competes with the form's for
         // top-of-column blank space the way it did as a fixed-width column
-        // (see the grid template above) — `auto-fill` reflows it into
+        // (see the grid template above) - `auto-fill` reflows it into
         // however many columns the now-flexible width holds, so it stays
         // short and wide instead of tall and narrow. `sticky` still follows
         // the page for whatever height it does end up at.
@@ -854,7 +854,7 @@ function Field({
         {label}
         {required && <span className="text-error"> *</span>}
       </label>
-      {/* Always rendered, even without a hint — a sibling field's "Optional"
+      {/* Always rendered, even without a hint - a sibling field's "Optional"
           line would otherwise push its input down a row while this one's
           stays put, and the two no longer line up across the grid. */}
       <p

@@ -4,12 +4,12 @@ import { initials } from '@/lib/people'
 import type { ImageRef } from '@/lib/types'
 
 /**
- * A person's photo, or an initials tile when none exists — almost always the
+ * A person's photo, or an initials tile when none exists - almost always the
  * latter here (only the Managing Director has a confirmed portrait on file).
  * One flat brand tint for every initials tile rather than a colour per
  * department: the site's palette reserves its only other hues (the logo's
  * indigo/cyan/green) for the brand mark itself ("logo-only. never used for
- * text" — globals.css), so a tasteful multi-colour avatar set would mean
+ * text" - globals.css), so a tasteful multi-colour avatar set would mean
  * inventing tokens outside that system rather than reusing it.
  */
 export function Avatar({

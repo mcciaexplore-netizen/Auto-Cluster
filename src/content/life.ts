@@ -1,5 +1,5 @@
 /**
- * Legal pages still pending. Privacy Policy is no longer one of these — it
+ * Legal pages still pending. Privacy Policy is no longer one of these - it
  * has its own real page at src/app/(site)/legal/privacy-policy/page.tsx,
  * which a static route takes precedence over this dynamic [slug] route for.
  */

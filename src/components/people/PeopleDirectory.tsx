@@ -17,7 +17,7 @@ export interface PeopleCategory {
   /** Filter-chip label and section eyebrow. */
   label: string
   heading: string
-  /** The department head(s) this category anchors on — listed first, above the roster. */
+  /** The department head(s) this category anchors on - listed first, above the roster. */
   heads?: OrgPerson[]
   groups: PeopleGroup[]
   /** The Leadership category only: its one group has no `dept` tag, so it renders as a plain roster with no section label above it. */
@@ -29,7 +29,7 @@ function matches(person: OrgPerson, query: string): boolean {
   return person.name.toLowerCase().includes(q) || person.title.toLowerCase().includes(q)
 }
 
-/** A category after search has narrowed its heads/groups — `null` once nothing in it still matches. */
+/** A category after search has narrowed its heads/groups - `null` once nothing in it still matches. */
 function filterCategory(category: PeopleCategory, query: string): PeopleCategory | null {
   if (!query) return category
   const heads = category.heads?.filter((p) => matches(p, query))
@@ -45,7 +45,7 @@ function PersonName({ person }: { person: OrgPerson }) {
   // font-display, no font-semibold: this read as noticeably heavier/bolder
   // than the footer's own links, which carry no weight class at all (plain
   // 400). Same family (font-display and the footer's default body font are
-  // both DM Sans under the hood — see globals.css), now the same weight too.
+  // both DM Sans under the hood - see globals.css), now the same weight too.
   return person.email ? (
     <a
       href={`mailto:${person.email}`}
@@ -94,7 +94,7 @@ function BuildingIcon() {
   )
 }
 
-/** Marks a group of rows below it as belonging to one department/office — the
+/** Marks a group of rows below it as belonging to one department/office - the
  * same "building icon + small caps label" device the reference design (MSME's
  * own "our team" page) uses to group its roster without a card per section. */
 function SectionLabel({ label }: { label: string }) {
@@ -106,7 +106,7 @@ function SectionLabel({ label }: { label: string }) {
   )
 }
 
-/** One row — a label/value layout (avatar in place of the reference's plain
+/** One row - a label/value layout (avatar in place of the reference's plain
  * text label column, since this roster keeps an avatar per person; name,
  * title and contact lines in the value column) rather than a bordered card.
  * No address line: this data has none, and none is added. */
@@ -118,11 +118,11 @@ function PersonRow({
 }: {
   person: OrgPerson
   photo?: ImageRef
-  /** 'lg' for a node that needs to read as the top of a hierarchy — the
+  /** 'lg' for a node that needs to read as the top of a hierarchy - the
       Managing Director's tree card on /about/whos-who. */
   avatarSize?: 'sm' | 'md' | 'lg'
   /** Who to borrow a phone/email from when `person` has no direct line of
-      their own — e.g. a facility's department head. Same "via" fallback
+      their own - e.g. a facility's department head. Same "via" fallback
       /about/whos-who's table already applies, so a team member who goes
       blank in one place doesn't go blank in the other. */
   fallbackContact?: OrgPerson
@@ -183,11 +183,11 @@ export function PersonList({
   people: OrgPerson[]
   photos?: Record<string, ImageRef>
   avatarSize?: 'sm' | 'md' | 'lg'
-  /** Extra classes on the `<ul>` card itself — e.g. a thicker border for a
+  /** Extra classes on the `<ul>` card itself - e.g. a thicker border for a
       tree node on /about/whos-who, where the card needs to read as a
       standalone box rather than one row among many. */
   className?: string
-  /** Passed through to every row — see `PersonRow`'s own doc. */
+  /** Passed through to every row - see `PersonRow`'s own doc. */
   fallbackContact?: OrgPerson
 }) {
   return (
@@ -215,7 +215,7 @@ export function PeopleDirectory({
   photos = {},
 }: {
   categories: PeopleCategory[]
-  /** Portraits on file, keyed by `OrgPerson.name` exactly as it appears in the category data — almost always empty; only the Managing Director has a confirmed one. */
+  /** Portraits on file, keyed by `OrgPerson.name` exactly as it appears in the category data - almost always empty; only the Managing Director has a confirmed one. */
   photos?: Record<string, ImageRef>
 }) {
   const [query, setQuery] = useState('')

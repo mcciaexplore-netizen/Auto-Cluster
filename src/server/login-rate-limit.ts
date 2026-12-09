@@ -1,12 +1,12 @@
 /**
  * Brute-force protection for staff login. Nothing stopped unlimited password
- * guesses before this — scrypt's cost was the only friction. Locks by email
+ * guesses before this - scrypt's cost was the only friction. Locks by email
  * (stops a targeted attack on one account) and separately by IP (slows a
  * single attacker spraying guesses across many accounts).
  *
  * In-memory, same caveat as the other per-IP limiters in this codebase
  * (src/app/api/enquiry, hall-booking/order): resets on a cold start/new
- * instance. Acceptable here for the same reason — it raises the cost of an
+ * instance. Acceptable here for the same reason - it raises the cost of an
  * attack without needing a persistent store.
  */
 

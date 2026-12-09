@@ -7,14 +7,14 @@ import { resolveLegacy } from '../redirects.mjs'
  * Legacy URL redirects, in a single hop.
  *
  * Next's `redirects()` runs *after* trailing-slash normalisation, so
- * `/about-us/` would 308 to `/about-us` and only then 301 to `/about` — two
+ * `/about-us/` would 308 to `/about-us` and only then 301 to `/about` - two
  * hops on every inbound legacy link, and WordPress emitted trailing slashes
  * everywhere. Handling it here collapses that to one 301.
  */
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
 
-  // 1. Legacy URL — one 301 straight to the destination, slash or no slash.
+  // 1. Legacy URL - one 301 straight to the destination, slash or no slash.
   const destination = resolveLegacy(pathname) as string | null
   if (destination) {
     const url = new URL(destination, request.url)
@@ -31,7 +31,7 @@ export function middleware(request: NextRequest) {
   // 2. Not legacy, but has a trailing slash. `skipTrailingSlashRedirect`
   //    turned off Next's own normalisation, so do it here.
   if (pathname.length > 1 && pathname.endsWith('/')) {
-    // A plain URL, not nextUrl.clone() — NextURL re-applies its own trailing
+    // A plain URL, not nextUrl.clone() - NextURL re-applies its own trailing
     // slash handling on the pathname setter and the redirect loops.
     const url = new URL(request.url)
     url.pathname = pathname.replace(/\/+$/, '')

@@ -7,7 +7,7 @@ import { PageHero, Section } from '@/components/ui/Section'
 import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
 import { listHalls } from '@/server/halls'
 
-/** Local to this page only — the rest of the site runs edge-to-edge via the global `--page-max: none`. */
+/** Local to this page only - the rest of the site runs edge-to-edge via the global `--page-max: none`. */
 const PAGE_WIDTH = 'max-w-[1360px] mx-auto w-full'
 
 const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
 }
 
 /**
- * /hall-booking/book — the unified booking flow.
+ * /hall-booking/book - the unified booking flow.
  *
  * Hall selection happens via the "Halls available" cards above the form
- * (each a link to `?venue=<slug>`), not an in-form control — `key={venue}`
+ * (each a link to `?venue=<slug>`), not an in-form control - `key={venue}`
  * on `HallBookingForm` forces it to remount with the new `initialHallSlug`
  * whenever a different card is clicked.
  */

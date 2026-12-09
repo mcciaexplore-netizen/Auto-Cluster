@@ -27,7 +27,7 @@ const rateGroups = departments
 /**
  * /hall-booking/k4x92pzq
  *
- * Deliberately not at a "rate-card"/"cost"-named URL, and `noindex`ed above —
+ * Deliberately not at a "rate-card"/"cost"-named URL, and `noindex`ed above -
  * the user's own instruction was to keep this page out of search results for
  * those terms. Linked to only from within the site (VenueSummaryCard,
  * equipment.ts's rateCardHrefFor, and the "Cost" word on the About page's
@@ -35,7 +35,7 @@ const rateGroups = departments
  * section); not in sitemap.ts for the same reason.
  *
  * Published figures, from the signed "Core Operation Rate On Web" sheet
- * (effective 16 Oct 2026) — not an "Enquire" placeholder. See src/content/rates.ts
+ * (effective 16 Oct 2026) - not an "Enquire" placeholder. See src/content/rates.ts
  * for provenance.
  */
 export default function RateCardPage() {

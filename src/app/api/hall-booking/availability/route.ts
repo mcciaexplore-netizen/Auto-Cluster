@@ -7,7 +7,7 @@ const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/
 /**
  * GET /api/hall-booking/availability?hall=<slug>&month=YYYY-MM
  *
- * Read-only, unauthenticated — the same information a visitor would see
+ * Read-only, unauthenticated - the same information a visitor would see
  * calling the front desk, surfaced for the booking calendar.
  */
 export async function GET(request: Request) {

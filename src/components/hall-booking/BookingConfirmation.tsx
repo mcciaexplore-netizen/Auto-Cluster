@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ButtonLink } from '@/components/ui/Button'
 import { BookingStatusBadge } from '@/components/hall-booking/BookingStatusBadge'
 
-/** Redesign of the existing success view — same two states (pencil vs confirmed), same data, plus the pencil-specific copy and actions the spec asks for. */
+/** Redesign of the existing success view - same two states (pencil vs confirmed), same data, plus the pencil-specific copy and actions the spec asks for. */
 export function BookingConfirmation({
   referenceCode,
   status,

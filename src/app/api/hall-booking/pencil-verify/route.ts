@@ -13,7 +13,7 @@ const schema = z.object({
 })
 
 /**
- * POST /api/hall-booking/pencil-verify — the pencil-flow equivalent of
+ * POST /api/hall-booking/pencil-verify - the pencil-flow equivalent of
  * /api/hall-booking/verify. `confirmPencilPayment` sends its own
  * confirmation/release notifications, so this route doesn't send a
  * second one.

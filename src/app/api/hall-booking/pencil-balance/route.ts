@@ -5,9 +5,9 @@ import { SlotUnavailableError } from '@/server/bookings'
 import { RazorpayNotConfiguredError } from '@/server/razorpay'
 
 /**
- * POST /api/hall-booking/pencil-balance — opens a Razorpay order for an
+ * POST /api/hall-booking/pencil-balance - opens a Razorpay order for an
  * active pencil's remaining balance. Takes a bookingId (not public/
- * guessable — see src/server/ids.ts) rather than any customer auth, since
+ * guessable - see src/server/ids.ts) rather than any customer auth, since
  * no customer account system exists in this codebase; the "manage booking"
  * page is itself reached only via the booking's own reference-code link.
  */

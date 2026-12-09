@@ -7,7 +7,7 @@ import './globals.css'
  * DM Sans carries every heading and body paragraph; Poppins is scoped to
  * the small kicker/sub-heading line under each page's `<h1>` only (see
  * `font-poppins` in globals.css). Both are fetched once at build time and
- * self-hosted from this origin via `next/font` — no runtime request to
+ * self-hosted from this origin via `next/font` - no runtime request to
  * Google's servers, unlike a plain `<link>` to Google Fonts CSS.
  *
  * JetBrains Mono stays on the system monospace stack below; it was never
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // className before React hydrates, so the server HTML and the client DOM
     // are *meant* to differ here. Without it React logs a mismatch on every
     // page load. It suppresses the warning for this element's attributes
-    // only — children are still diffed normally.
+    // only - children are still diffed normally.
     <html
       lang="en-IN"
       className={fontVariables}
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Marks the document as scripted before first paint, which is what
             gates the scroll-reveal hidden state in globals.css. Without it
-            the rule never matches and every section renders visible — the
+            the rule never matches and every section renders visible - the
             content must not depend on the animation running. Inline and
             synchronous by necessity: deferring it would flash the content. */}
         <script

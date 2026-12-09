@@ -8,12 +8,12 @@ import { Reveal } from '@/components/motion/Reveal'
 export const metadata: Metadata = {
   title: 'Achievements: ACDRI',
   description:
-    '18+ years of industrial growth, innovation and skill development at Auto Cluster — real, audited figures by financial year.',
+    '18+ years of industrial growth, innovation and skill development at Auto Cluster: real, audited figures by financial year.',
 }
 
 /**
  * Reuses the same `credentials` (content/site.ts) the homepage's "Our Impact
- * & Achievements" block draws from — this page used to carry its own
+ * & Achievements" block draws from - this page used to carry its own
  * hardcoded, stale totals (5,000+/600+/1,476+/18+) that no longer matched
  * the homepage's real FY-split figures (CQ: client-flagged mismatch between
  * Home and this page). One data source now, so the two pages can't drift

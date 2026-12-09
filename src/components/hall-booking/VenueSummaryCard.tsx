@@ -10,7 +10,7 @@ export interface VenueSummaryInfo {
   rates: HallRateLine[]
 }
 
-/** The venue card above the calendar — real data only, from the same `hallInfo` the old flat card used. */
+/** The venue card above the calendar - real data only, from the same `hallInfo` the old flat card used. */
 export function VenueSummaryCard({ info, photo }: { info: VenueSummaryInfo; photo?: ImageRef }) {
   return (
     <div className="overflow-hidden rounded-lg border border-rule bg-white shadow-[var(--shadow-card)]">

@@ -7,7 +7,7 @@ const STEPS = [
 ] as const
 
 /**
- * A step is "done" only once `current` has moved past it — never guessed
+ * A step is "done" only once `current` has moved past it - never guessed
  * ahead, so step 3 never shows as complete before `confirmed` is actually
  * set by the parent.
  */

@@ -1,5 +1,5 @@
 /**
- * Customer feedback and achievements — from "CUSTOMER FEEDBACK OR
+ * Customer feedback and achievements - from "CUSTOMER FEEDBACK OR
  * ACHIEVEMENT.pdf", the first verbatim collection of client quotes the site
  * has had. Spans every core department (RPT, PPF, RPL, EV), the Exhibition
  * Centre, and the Incubation Centre.

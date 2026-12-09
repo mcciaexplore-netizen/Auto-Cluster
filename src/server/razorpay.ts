@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import Razorpay from 'razorpay'
 
 /**
- * Thin wrapper around the official Razorpay Node SDK — one place that reads
+ * Thin wrapper around the official Razorpay Node SDK - one place that reads
  * the two key env vars, so every route that needs a client gets the same
  * "not configured" error instead of each one checking `process.env` itself.
  */
@@ -63,7 +63,7 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
 }
 
 /**
- * Refunds one payment — used when a pencil booking is released by someone
+ * Refunds one payment - used when a pencil booking is released by someone
  * else's full payment (src/server/pencil-bookings.ts). `amount` is rupees,
  * not paise; omit it for a full refund of that payment.
  */

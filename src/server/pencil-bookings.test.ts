@@ -6,7 +6,7 @@ import type { Hall } from '@/server/halls'
 import type { Booking } from '@/server/bookings'
 
 // Mocked before any server module imports, so `createBookingOrder`/
-// `createFullPaymentBooking` never make a real Razorpay network call — this
+// `createFullPaymentBooking` never make a real Razorpay network call - this
 // is the same limitation noted elsewhere this session (no sandbox keys in
 // this environment), made moot here by testing the business logic directly.
 const refundPaymentMock = vi.fn(async (_paymentId: string, _amount: number | undefined, _reason: string) => ({
@@ -284,7 +284,7 @@ describe('pencil-bookings', () => {
 
   it('9. a non-exhibition hall booking does NOT block extra days', async () => {
     // Pencil booking is exhibition-only (see the dedicated restriction tests
-    // below), so this now goes through the full-payment path — still the
+    // below), so this now goes through the full-payment path - still the
     // same `blockedRangeFor` the pencil flow uses, so the no-padding
     // assertion is unchanged.
     const { createFullPaymentBooking } = await import('@/server/pencil-bookings')
@@ -343,7 +343,7 @@ describe('pencil-bookings', () => {
     )
 
     // A second exhibition booking starting on the first's post (teardown)
-    // day would itself block 2027-04-12 to 2027-04-14 — overlapping only on
+    // day would itself block 2027-04-12 to 2027-04-14 - overlapping only on
     // the shared post/pre day (04-13), not on any event day.
     await expect(
       createPencilBooking(
@@ -364,7 +364,7 @@ describe('pencil-bookings', () => {
     const hall = exhibitionHall()
 
     // Blocks 2027-06-09 to 2027-06-13 (event 10–12, pre 9, post 13) with a
-    // genuinely booked (full-payment) reservation, not a pencil — a pencil
+    // genuinely booked (full-payment) reservation, not a pencil - a pencil
     // hold is reported as 'pencilled', not 'booked', which this test isn't
     // about.
     await createFullPaymentBooking(
@@ -373,7 +373,7 @@ describe('pencil-bookings', () => {
     )
 
     // A second range whose own preparation day (06-09) lands on the first
-    // booking's event day — the conflict is specifically the second
+    // booking's event day - the conflict is specifically the second
     // booking's *preparation* day, even though what it collides with is an
     // exhibition day on the other booking.
     const result = await checkRangeAvailability(hall, '2027-06-10', '2027-06-11')
@@ -385,7 +385,7 @@ describe('pencil-bookings', () => {
 
   it('hourly halls keep their existing single-date tier pricing', async () => {
     // Hourly halls are never exhibition-type, so pencil booking is no longer
-    // available to them — this now exercises the full-payment path instead,
+    // available to them - this now exercises the full-payment path instead,
     // which still shares the same tier-pricing resolution.
     const { createFullPaymentBooking } = await import('@/server/pencil-bookings')
     const hall = hourlyHall()

@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn'
 
-/** Mirrors the server's `BookingStatus` (src/server/bookings.ts) — no new status values, just a label + colour per existing one. */
+/** Mirrors the server's `BookingStatus` (src/server/bookings.ts) - no new status values, just a label + colour per existing one. */
 const STATUS_STYLE: Record<string, { label: string; className: string }> = {
   pencil: { label: 'Tentative', className: 'bg-warning/15 text-warning border-warning/40' },
   'pending-payment': { label: 'Awaiting payment', className: 'bg-warning/15 text-warning border-warning/40' },

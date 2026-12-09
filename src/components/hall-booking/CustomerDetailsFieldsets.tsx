@@ -6,7 +6,7 @@ const inputClass =
   'border border-rule rounded-md px-3 py-2.5 text-[15px] transition-colors focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
 const labelClass = 'flex flex-col gap-1.5 text-[14px] font-medium text-ink-700'
 
-/** Red border once a server-side field error exists for this key — cleared the moment the server-returned error map itself clears (on the next submit attempt). */
+/** Red border once a server-side field error exists for this key - cleared the moment the server-returned error map itself clears (on the next submit attempt). */
 function fieldInputClass(error?: string) {
   return cn(inputClass, error && 'border-error focus:border-error focus:ring-error')
 }
@@ -21,7 +21,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 /**
- * Billing / Contact / Event — same three field groups the flat form always
+ * Billing / Contact / Event - same three field groups the flat form always
  * had (company.*, contact.*, event.* in the pencilBookingSchema), just
  * grid-arranged. No field added, removed or renamed.
  */
@@ -70,7 +70,7 @@ export function CustomerDetailsFieldsets({
   onEventNameChange: (v: string) => void
   programmeDescription: string
   onProgrammeDescriptionChange: (v: string) => void
-  /** Keyed by the server's dot-joined Zod path, e.g. "company.gstin" — see `fieldErrors()` in lib/validation.ts. */
+  /** Keyed by the server's dot-joined Zod path, e.g. "company.gstin" - see `fieldErrors()` in lib/validation.ts. */
   errors?: Record<string, string>
 }) {
   return (

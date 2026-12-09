@@ -3,7 +3,7 @@ import { releaseExpiredPencils } from '@/server/pencil-bookings'
 import { requireCronSecret } from '@/server/cron-auth'
 
 /**
- * GET /api/cron/pencil-expiry — every 15 minutes (see vercel.json). Expires
+ * GET /api/cron/pencil-expiry - every 15 minutes (see vercel.json). Expires
  * settled pencils past their deadline (refunding anything paid) and
  * releases abandoned deposit/balance/full payment attempts. Same
  * requireCronSecret guard as /api/cron/hall-booking-holds.

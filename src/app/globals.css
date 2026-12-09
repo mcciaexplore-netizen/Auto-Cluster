@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   AUTO CLUSTER — DESIGN TOKENS
+   AUTO CLUSTER - DESIGN TOKENS
    Single source of truth.
 
    The palette was re-cut on request and no longer follows DESIGN_DIRECTION.md
@@ -13,7 +13,7 @@
    measured, not estimated.
 
    If the visual direction changes, this file is the only place that needs
-   to change — no component hard-codes a colour.
+   to change - no component hard-codes a colour.
    ========================================================================== */
 
 @theme {
@@ -23,19 +23,19 @@
      The masthead blue is #00A0E3. It measures 2.94:1 on white, so it
      cannot legally carry text of any size (WCAG 1.4.3 wants 4.5:1 for
      body, 3:1 for large). The text blue therefore holds the logo's exact
-     hue — 198° — and drops lightness until it passes. That is the same
+     hue - 198° - and drops lightness until it passes. That is the same
      move the palette already makes for the brand green below, and it is
      why the site reads as the logo blue while remaining legible.
 
-     The logo artwork itself is untouched — see --color-logo-cyan, which
+     The logo artwork itself is untouched - see --color-logo-cyan, which
      is still the true #00A0E3 and is still never used for text.
 
      Every ratio below was measured against #FFFFFF, not estimated.      */
-  --color-brand-900: #00415c; /* 10.99:1 — AAA. deepest, skip-link       */
-  --color-brand-800: #00567a; /*  8.04:1 — AAA. HEADINGS                 */
-  --color-brand-700: #004f70; /*  8.93:1 — AAA                           */
-  --color-brand-600: #005d85; /*  7.23:1 — AAA. PRIMARY, card titles     */
-  --color-brand-400: #0073a3; /*  5.27:1 — AA.  meta on white            */
+  --color-brand-900: #00415c; /* 10.99:1 - AAA. deepest, skip-link       */
+  --color-brand-800: #00567a; /*  8.04:1 - AAA. HEADINGS                 */
+  --color-brand-700: #004f70; /*  8.93:1 - AAA                           */
+  --color-brand-600: #005d85; /*  7.23:1 - AAA. PRIMARY, card titles     */
+  --color-brand-400: #0073a3; /*  5.27:1 - AA.  meta on white            */
   --color-brand-100: #d5ecf8; /* non-text: tints, selection              */
   --color-brand-50: #eef7fc; /*  non-text: hover grounds                 */
 
@@ -43,19 +43,19 @@
      Brand green #009846 measures 3.76:1 and cannot legally carry white
      text, so the *interactive* green is darkened. The brand original
      survives untouched in the logo (--color-logo-green).                */
-  --color-accent-800: #0b6034; /* active.  7.67:1 — AAA */
-  --color-accent-700: #0f7a43; /* default. 5.41:1 — AA  */
+  --color-accent-800: #0b6034; /* active.  7.67:1 - AAA */
+  --color-accent-700: #0f7a43; /* default. 5.41:1 - AA  */
   --color-accent-300: #4fd98c; /* on dark grounds. 10.46:1 on brand-900 */
 
   /* --- Ink: running text, black ------------------------------------------
-     The blue belongs to the headings. Everything set small — paragraphs,
-     table cells, captions, meta — is neutral black, which is what keeps a
+     The blue belongs to the headings. Everything set small - paragraphs,
+     table cells, captions, meta - is neutral black, which is what keeps a
      page of specifications readable and stops the blue from becoming
      wallpaper. Measured on white.                                       */
-  --color-ink-900: #16161a; /* body text.      17.02:1 — AAA */
-  --color-ink-700: #3a3b42; /* running text.   10.51:1 — AAA */
-  --color-ink-500: #585a63; /* secondary text.  6.48:1 — AA  */
-  --color-ink-400: #6d6f78; /* meta text.       4.51:1 — AA  */
+  --color-ink-900: #16161a; /* body text.      17.02:1 - AAA */
+  --color-ink-700: #3a3b42; /* running text.   10.51:1 - AAA */
+  --color-ink-500: #585a63; /* secondary text.  6.48:1 - AA  */
+  --color-ink-400: #6d6f78; /* meta text.       4.51:1 - AA  */
 
   /* --- Heading gradient --------------------------------------------------
      Display headings run the logo's own two inks into each other: the
@@ -64,19 +64,19 @@
      The bright stop is the binding accessibility constraint, and it is why
      it is #0090CC rather than the logo's own #00A0E3: every heading here
      is large text (>=19px semibold or >=24px), so WCAG 1.4.3 wants 3:1,
-     and the true logo blue measures 2.94:1 — it would fail at the exact
+     and the true logo blue measures 2.94:1 - it would fail at the exact
      end of the gradient. #0090CC measures 3.34:1 against the accent band
      (the worse of the two grounds) and is visually next to it.          */
-  --heading-from: #393185; /* 10.03:1 on the band — the logo's AUTO indigo */
-  --heading-to: #0090cc; /*  3.34:1 on the band — AA large text */
+  --heading-from: #393185; /* 10.03:1 on the band - the logo's AUTO indigo */
+  --heading-to: #0090cc; /*  3.34:1 on the band - AA large text */
   /* h3 and h4 are weight 600, not 700, and run as small as 19px. WCAG's
-     "large text" concession wants 18.66px *bold*, and 600 is semibold —
+     "large text" concession wants 18.66px *bold*, and 600 is semibold -
      so they are treated as normal text and must clear 4.5:1, not 3:1.
      They get a darker terminal stop for that reason alone; the ramp is
      otherwise identical, and at h3/h4 sizes the two are hard to tell
      apart. h1/h2 are 700 weight and never below 26px, so they keep the
      vivid end. */
-  --heading-to-sm: #0076a6; /* 4.73:1 on the band — AA normal */
+  --heading-to-sm: #0076a6; /* 4.73:1 on the band - AA normal */
 
   /* --- Surfaces and rules ------------------------------------------------
      White, as asked. The second surface is not grey but the faintest wash
@@ -85,7 +85,7 @@
      cast under blue text.                                                */
   --color-paper: #ffffff;
   --color-paper-2: #f1f8fc;
-  --color-rule: #cfe6f3; /* decorative hairlines — non-text, unmeasured */
+  --color-rule: #cfe6f3; /* decorative hairlines - non-text, unmeasured */
   /* Input borders carry meaning, so WCAG 1.4.11 wants 3:1 against the
      ground they sit on. Measured against the *band* (#F1F8FC), not white,
      because that is the worse of the two: 3.85:1 there, 4.13:1 on white.
@@ -109,16 +109,16 @@
 
   /* --- Logo-only. Never used for text. -----------------------------------
      Unchanged. These are the actual logo artwork, not theme colours.     */
-  --color-logo-green: #009846; /* 3.76:1 — fails AA, logo artwork only */
+  --color-logo-green: #009846; /* 3.76:1 - fails AA, logo artwork only */
   /* The "AUTO" ink, sampled from public/logos/logo-new-w.png rather than
-     eyeballed — 237px of the wordmark measure exactly #393185. Unlike the
+     eyeballed - 237px of the wordmark measure exactly #393185. Unlike the
      other two logo colours this one is dark enough to use directly: 10.76:1
      on white, and white on it is the same. It is the top of the heading
      gradient and the fill of the primary button. */
   --color-logo-indigo: #393185;
   /* The true masthead blue, and the hue the whole text palette is cut from.
      2.94:1 on white: it cannot carry text at any size. Nothing in the
-     components references it — the readable descendants above do. It stays
+     components references it - the readable descendants above do. It stays
      here as the record of what the brand blue actually is. */
   --color-logo-cyan: #00a0e3;
 
@@ -128,22 +128,22 @@
   --font-display: var(--font-dm-sans), 'Helvetica Neue', Arial, sans-serif;
   --font-body: var(--font-dm-sans), 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
-  /* The sub-heading line under a page's h1 only — see `font-poppins` below. */
+  /* The sub-heading line under a page's h1 only - see `font-poppins` below. */
   --font-heading-sub: var(--font-poppins), 'Helvetica Neue', Arial, sans-serif;
 
   /* --- Radius: soft. Cards and buttons read as surfaces, not rules. ------ */
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 20px; /* cards — see components/ui/Card.tsx */
+  --radius-lg: 20px; /* cards - see components/ui/Card.tsx */
 
   /* --- Shadow: a resting elevation, and a stronger lift on hover. --------
-     Raised on request — the 0.04-opacity resting shadow read as no shadow
+     Raised on request - the 0.04-opacity resting shadow read as no shadow
      at all against the white/near-white bands the cards sit on, so a card
      with a thin edge and no shadow read as a flat rule rather than a
      surface. Hover keeps a clear step up from the (now stronger) rest.
 
      Coloured on request, in the same indigo→cyan pair as the heading and
-     button gradients — `box-shadow` cannot render an actual gradient, so
+     button gradients - `box-shadow` cannot render an actual gradient, so
      this is two shadows layered instead of one: indigo close to the edge,
      cyan further out, which reads as a colour shift rather than a flat
      grey shadow. Same direction as `gradient-edge`'s 120deg ramp. */
@@ -170,7 +170,7 @@
 
        Edge to edge, on request: no ceiling at all, so the shell is the
        viewport at every size including ultrawide. To put a ceiling back,
-       give --page-max a length (1920px was the previous value) — nothing
+       give --page-max a length (1920px was the previous value) - nothing
        else has to change.
 
        The gutter is the narrow margin that keeps type off the bezel rather
@@ -180,7 +180,7 @@
        the content is supposed to be using.
        ------------------------------------------------------------------- */
     --page-max: none;
-    /* Widened again on request — 24px/56px was still reading tight against
+    /* Widened again on request - 24px/56px was still reading tight against
        the window edge. Still a margin, not a layout column: 32px on a
        phone, ~48px at 1710, 72px at the top, so the page stays effectively
        edge-to-edge rather than returning to a centred measure. */
@@ -188,7 +188,7 @@
 
     /* The sticky masthead measures 88px at every breakpoint, so a hero that
        should fill the screen subtracts exactly this. Measured, not guessed
-       — it was 124px until the contact strip moved out of the header and
+       - it was 124px until the contact strip moved out of the header and
        down below the footer, and it is the one number to change if the
        header ever gains or loses a row. */
     --header-h: 88px;
@@ -211,22 +211,50 @@
     overflow-x: hidden;
   }
 
+  /* Hyphenation disabled everywhere, on request: words must stay whole
+     (no browser-inserted "infra-\nstructure" style breaks at a line
+     wrap), even though that's the usual fix for justify's "rivers of
+     whitespace" artifact on narrow columns - traded off deliberately
+     here in favour of never splitting a word. `*` (not just `p`) because
+     the no-split rule applies to every element's text, not only
+     paragraphs. */
+  html,
+  body,
+  * {
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
   /* Site-wide justified body copy, on request. A plain default, not a
-     utility class on every <p> — any component that already sets its own
+     utility class on every <p> - any component that already sets its own
      alignment (`text-center`, `text-left`, nav links, buttons, badges)
      keeps that instead: Tailwind's utilities layer always wins over this
      base-layer rule regardless of source order, so nothing had to change
-     at every call site. `hyphens: auto` lets the browser break long words
-     across the line break it's now justifying against, which is what
-     keeps justified text from stretching into visible "rivers" of
-     whitespace on narrow columns (card copy, mobile widths) — the classic
-     failure mode of justify without it. A single-line <p> (most tags,
+     at every call site. `text-align-last: left` keeps a paragraph's own
+     final line (often just a few words) from being stretched edge-to-edge
+     too, which is the other classic justify artifact - only the lines
+     *before* it benefit from justification. A single-line <p> (most tags,
      labels, one-line captions) is unaffected either way: justify only
      acts on the space *within* a wrapped line, and a one-line paragraph
-     has no line break to justify against. */
+     has no line break to justify against - and no "final line" distinct
+     from its only line. Below 768px (the point this site's own layouts
+     start stacking to a single, narrower column) descriptive paragraphs
+     drop back to plain left alignment: a justified line has fewer words
+     to stretch across at mobile measure, which is exactly where the
+     "rivers of whitespace" failure mode shows up most - and with
+     hyphenation off, there's no mid-word break to relieve it either. */
   p {
     text-align: justify;
-    hyphens: auto;
+    text-align-last: left;
+    line-height: 1.7;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  @media (max-width: 767.98px) {
+    p {
+      text-align: left;
+    }
   }
 
   /* One h1 per page, strict h1 -> h2 -> h3. The current site marks up
@@ -237,8 +265,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    /* Solid fallback. Any browser without background-clip:text — and any
-       heading opting out via `text-solid` — renders this instead. */
+    /* Solid fallback. Any browser without background-clip:text - and any
+       heading opting out via `text-solid` - renders this instead. */
     color: var(--color-brand-800);
 
     /* Top to bottom, so a three-line h1 arrives at the blue on its last
@@ -246,7 +274,7 @@
 
        Vertical rather than diagonal on purpose. A diagonal would sweep
        across the element *box*, and a block-level h2 whose text is short
-       ("Timeline") sits in a box as wide as the container — the visible
+       ("Timeline") sits in a box as wide as the container - the visible
        glyphs would occupy only the first few percent of the ramp and read
        as flat navy. A vertical ramp is bounded by the text's own height,
        so it looks the same whatever the heading's measure. */
@@ -261,7 +289,7 @@
 
     /* Descender guard. `background-clip: text` paints the gradient only
        within the element's own box, and these line-heights are tighter than
-       the font's natural extent — at h1 the tail of a "g" on the last line
+       the font's natural extent - at h1 the tail of a "g" on the last line
        falls 13.6px below the box and is simply not painted, so the letter
        looks sliced off.
 
@@ -269,14 +297,14 @@
        and a line-height of L leaves (L-1)/2 of half-leading below the
        baseline, so the gap is 0.232 - (L-1)/2, rounded up a touch.
 
-       Re-measured when the family changed — DM Sans descends deeper than
+       Re-measured when the family changed - DM Sans descends deeper than
        the Plus Jakarta Sans these were first cut for (0.232 vs 0.221), so
        the old values had gone short and clipped again. If the display face
        ever changes, re-measure: this constant is a property of the font,
        not of the design.
 
        The negative margin cancels the padding, so this changes what gets
-       painted without changing where anything sits — but only where the
+       painted without changing where anything sits - but only where the
        element has no margin utility of its own, since those win. */
     padding-bottom: var(--descender-guard);
     margin-bottom: calc(-1 * var(--descender-guard));
@@ -308,12 +336,12 @@
   }
 
   /* The scale was topping out at 44/32/22/19, which on a 1710px screen read
-     as a document rather than a page — the h1 was barely twice the body.
+     as a document rather than a page - the h1 was barely twice the body.
      Each step now roughly 1.5x the one below it at full size, so the
      hierarchy is legible at a glance instead of by comparison.
 
      Every step keeps its old value as the clamp *minimum*, so nothing gets
-     smaller on a phone — the growth is all at the desktop end. */
+     smaller on a phone - the growth is all at the desktop end. */
   /* `text-wrap: balance` costs an extra layout pass per element and Chrome
      only applies it up to a handful of lines. It matters on the display
      headings, which wrap; it did nothing for the 31 card titles on the
@@ -337,7 +365,7 @@
     font-weight: 700;
     /* Section headings share a measure with the prose beneath them. Without
        this a section reads as one very wide line of title sitting over a
-       66ch paragraph, with the whole right half of the band empty — the
+       66ch paragraph, with the whole right half of the band empty - the
        two never line up as a block.
 
        28ch, measured not guessed: DM Sans has a wide figure, so 28ch at
@@ -374,7 +402,7 @@
     max-width: 66ch;
   }
 
-  /* Every interactive element gets a visible focus ring. Non-negotiable —
+  /* Every interactive element gets a visible focus ring. Non-negotiable -
      the current site has none. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--color-accent-700);
@@ -399,7 +427,7 @@
    ========================================================================== */
 
 @utility label {
-  /* The monospace label. Used wherever a label is a label — spec rows,
+  /* The monospace label. Used wherever a label is a label - spec rows,
      eyebrows, table headers, section rails. */
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -410,7 +438,7 @@
 }
 
 /* The sub-heading line under a page's h1 (see PageHero and its two
-   hand-rolled equivalents, the homepage hero and the 404 page) — the one
+   hand-rolled equivalents, the homepage hero and the 404 page) - the one
    place on the site set in Poppins rather than DM Sans. */
 @utility font-poppins {
   font-family: var(--font-heading-sub);
@@ -437,7 +465,7 @@
 
    The bounds are tuned against the *content* column, not the viewport: the
    section label rail and its gap take ~190px out of the page before a card
-   grid sees any of it. Measured, not derived — see the audit in the commit
+   grid sees any of it. Measured, not derived - see the audit in the commit
    that introduced this.
 
    The `min(100%, …)` wrapper is load-bearing: a bare `minmax(260px, 1fr)`
@@ -453,19 +481,19 @@
   grid-auto-rows: 1fr;
 }
 
-/* The same idea at tile scale — name/role pairs, department chips, short
-   link lists — where a card floor would be far wider than the content. */
+/* The same idea at tile scale - name/role pairs, department chips, short
+   link lists - where a card floor would be far wider than the content. */
 @utility tile-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(13rem, 14vw, 17rem)), 1fr));
 }
 
 /* Ambient background for a section, in the brand's own gradient rather than
-   a flat wash — two soft radial stops, indigo top-left and cyan
+   a flat wash - two soft radial stops, indigo top-left and cyan
    bottom-right, echoing the same 120deg direction as `gradient-edge`. No
    blur filter: the stops themselves fade out slowly enough to read as soft
    light rather than a coloured block, so there is nothing here that needs
-   repainting per frame — it is a static background, painted once. */
+   repainting per frame - it is a static background, painted once. */
 @utility section-glow {
   background:
     radial-gradient(60% 70% at 12% 0%, rgb(57 49 133 / 0.07), transparent 70%),
@@ -474,7 +502,7 @@
 }
 
 /* Opt a heading out of the gradient.
-   Not every h2 on this site is display type — the footer column headings
+   Not every h2 on this site is display type - the footer column headings
    and the contact-page spec labels are marked up as headings for document
    structure but set as small mono labels, and a navy-to-blue ramp across
    11.5px of uppercase mono is illegible mud. Same for status headings
@@ -487,7 +515,7 @@
   background-image: none;
   -webkit-text-fill-color: currentColor;
   /* No gradient to clip, so the descender guard is dead weight. Only the
-     padding is dropped — the negative margin stays, because every heading
+     padding is dropped - the negative margin stays, because every heading
      using this carries its own `m-0`/`mb-*` utility that overrides it, and
      resetting margin here could beat those utilities depending on sort
      order. */
@@ -505,13 +533,13 @@
    `--edge-fill` is what the inside of the shape is; every consumer sets it.
 
    Cards used to have a running version of this (`gradient-edge-run`, an
-   animated conic gradient) — removed on request in favour of a border-free
+   animated conic gradient) - removed on request in favour of a border-free
    card that relies on `--shadow-card`/`--shadow-hover` alone. That was the
    only consumer of `@property --edge-angle` and `@keyframes edge-run`, so
    both went with it; the primary button below never used either.
    ========================================================================== */
 
-/* Static gradient edge — the primary button. */
+/* Static gradient edge - the primary button. */
 @utility gradient-edge {
   border: 1.5px solid transparent;
   background:
@@ -543,7 +571,7 @@
 
      The hidden state is scoped to `html.js`, which an inline script in
      layout.tsx sets before first paint. Without JavaScript the class never
-     lands, the rule never matches, and every section renders visible — the
+     lands, the rule never matches, and every section renders visible - the
      content is never held hostage by the animation.
 
      Only `opacity` and `transform` are animated. Both are compositor
@@ -557,7 +585,7 @@
   :root {
     /* Was 900ms with a 120ms stagger, which meant the twelfth child of a
        section did not finish arriving until 1.32s after it entered view.
-       That is not jank — every frame was on time — but it is a delay, and
+       That is not jank - every frame was on time - but it is a delay, and
        it reads as one. Fast enough now to feel like the content was
        already there. */
     --reveal-duration: 320ms;
@@ -566,7 +594,7 @@
     --reveal-stagger: 35ms;
   }
 
-  /* A block reveal. Stagger groups are excluded — there the children move,
+  /* A block reveal. Stagger groups are excluded - there the children move,
      not the container, and fading both compounds the opacities. */
   .js [data-reveal]:not([data-stagger]):not([data-shown]) {
     opacity: 0;
@@ -585,7 +613,7 @@
      the site; anything past twelve arrives with the twelfth.
 
      Both rules are written against `.js` so the shown rule carries the
-     higher specificity — with `:not([data-shown])` on the children the
+     higher specificity - with `:not([data-shown])` on the children the
      hidden rule would outrank it and nothing would ever appear. */
   .js [data-reveal][data-stagger] > * {
     opacity: 0;
@@ -620,7 +648,7 @@
 /* ==========================================================================
    EQUIPMENT MAP
    The two effects that need to run continuously rather than once, so they
-   are CSS animations rather than GSAP tweens — the compositor can own them
+   are CSS animations rather than GSAP tweens - the compositor can own them
    outright and the main thread is not woken to keep them going.
    ========================================================================== */
 
@@ -645,7 +673,7 @@
   animation-delay: calc(var(--float-offset, 0) * -1s);
 }
 
-/* Selection halo. Opacity and transform only — never box-shadow, which would
+/* Selection halo. Opacity and transform only - never box-shadow, which would
    repaint the plate and its neighbours on every frame of the pulse. */
 @keyframes map-pulse {
   0%,
