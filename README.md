@@ -24,8 +24,40 @@ npm start          # serve the build
 npm run typecheck  # tsc --noEmit
 ```
 
-No database or mail provider is needed for local development. The enquiry API logs
-messages to the console when `RESEND_API_KEY` is unset.
+No database or mail provider is needed for the pages themselves. The enquiry form,
+hall booking, payments, GST lookup and file uploads talk to the **ERP** (ERPOne): set
+`ERP_API_URL`, `ERP_API_KEY_ID` and `ERP_API_SECRET` (see `.env.example`) to point at an
+ERP copy, for example one running on your Mac at `http://localhost:3001`.
+
+---
+
+## The ERP connection
+
+Since the `erp-connect` branch, the website keeps no data of its own for these:
+
+| Website | ERP (signed call to `/api/public/v1/...`) |
+|---|---|
+| `/contact` enquiry form (`POST /api/enquiry`) | `POST /enquiries`: filed in the CRM, routed, emails sent by the ERP |
+| Attachments (`POST /api/upload`) | `POST /uploads/sign`: the browser then uploads straight to the ERP's private storage (25 MB max) |
+| GST autofill (`/api/gst/<gstin>`) | `GET /gst/<gstin>` |
+| Hall calendar and price (`/api/hall-booking/availability`, `pencil-availability`) | `GET /halls`, `/halls/<slug>/availability`, `/halls/<slug>/range` |
+| Booking (`pencil-order`), paying (`pencil-balance`, `pencil-verify`) | `POST /hall-bookings`, `/hall-bookings/<code>/payment-order`, `/verify` |
+| Manage booking (`/hall-booking/manage/<code>`) | `GET /hall-bookings/<code>` |
+| Test payment (`simulate-payment`) | `POST /hall-bookings/<code>/simulate-payment`: only works on an ERP copy without real Razorpay keys |
+| `/staff/...` | Redirects to the ERP's sign-in page; the old staff console is gone |
+
+Razorpay's webhook goes to the ERP (`/api/webhooks/razorpay`), and holds that run out
+are released by the ERP's own scheduled jobs, so this site has no cron jobs. The
+`src/server/erp-signing.ts` file must stay identical in behaviour to the ERP's
+`lib/public-api/signing.ts` (a test checks a signature made by the ERP).
+
+### Hosting on Hostinger instead of Vercel
+
+The site is a normal Next.js app, so it runs on any Node host (Hostinger's Node.js
+hosting or a VPS): `npm ci && npm run build && npm start`, with the same `ERP_*`
+variables set in the host's panel. Leave `ERP_VERCEL_BYPASS` empty when the ERP is the
+live (unprotected) copy. File uploads go from the visitor's browser straight to the
+ERP's storage, so the host's upload size limit doesn't matter.
 
 ---
 

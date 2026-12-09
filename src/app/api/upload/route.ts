@@ -1,30 +1,23 @@
 import { NextResponse } from 'next/server'
-import { saveUpload, UploadRejected } from '@/server/uploads'
+import { z } from 'zod'
+import { erp, erpErrorBody } from '@/server/erp-client'
+
+const schema = z.object({ fileName: z.string().trim().min(1).max(200), size: z.number().int().nonnegative() })
 
 /**
- * POST /api/upload — one file (a CAD/drawing, or a résumé on the careers
- * form), ahead of the enquiry form's own submit. The form uploads on
- * file-select and holds onto the returned token, then sends that token (not
- * the file) with the enquiry payload — keeps the enquiry POST body small
- * JSON rather than multipart, and lets the form show "uploaded" before the
- * visitor finishes typing their message.
+ * POST /api/upload {fileName, size}
+ * Asks the ERP for a short-lived upload ticket. The browser then uploads the
+ * file straight to the ERP's private storage with it (up to 25 MB) and sends
+ * the returned token with the enquiry form.
  */
 export async function POST(request: Request) {
-  const form = await request.formData().catch(() => null)
-  const file = form?.get('file')
-
-  if (!file || !(file instanceof File)) {
-    return NextResponse.json({ message: 'No file received.' }, { status: 400 })
-  }
-
+  const parsed = schema.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) return NextResponse.json({ message: 'No file received.' }, { status: 400 })
   try {
-    const record = await saveUpload(file)
-    return NextResponse.json({ token: record.token, name: record.originalName })
-  } catch (error) {
-    if (error instanceof UploadRejected) {
-      return NextResponse.json({ message: error.message }, { status: 422 })
-    }
-    console.error('[upload] failed', error)
-    return NextResponse.json({ message: 'Upload failed. Try again.' }, { status: 500 })
+    const t = await erp<{ token: string; uploadPath: string; clientToken: string; contentType: string }>('POST', '/uploads/sign', { body: parsed.data, create: true })
+    return NextResponse.json(t)
+  } catch (e) {
+    const { body, status } = erpErrorBody(e)
+    return NextResponse.json(body, { status })
   }
 }

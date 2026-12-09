@@ -223,7 +223,7 @@ export function HallBookingForm({
     }
     let cancelled = false
     setCheckingRange(true)
-    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}`)
+    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}${pricingMode === 'hourly' && tierHours ? `&tierHours=${tierHours}` : ''}`)
       .then((res) => res.json())
       .then((data) => {
         if (!cancelled) setRangeCheck(data)
@@ -234,7 +234,7 @@ export function HallBookingForm({
     return () => {
       cancelled = true
     }
-  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd])
+  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd, tierHours])
 
   const isExhibition = info?.hallType === 'exhibition'
 
@@ -261,8 +261,8 @@ export function HallBookingForm({
   // Amount before GST: for a day-priced hall this is the range's own quote;
   // for an hourly hall it's the chosen tier's price (independent of the
   // range check, which only reports the date's own status).
-  const subtotal = pricingMode === 'hourly' ? selectedTier?.price : rangeCheck?.quote?.subtotal
-  const gstAmount = pricingMode === 'hourly' ? (subtotal ? Math.round(subtotal * 0.18) : undefined) : rangeCheck?.quote?.gstAmount
+  const subtotal = pricingMode === 'hourly' ? (rangeCheck?.quote?.subtotal ?? selectedTier?.price) : rangeCheck?.quote?.subtotal
+  const gstAmount = pricingMode === 'hourly' ? (rangeCheck?.quote?.gstAmount ?? (subtotal ? Math.round(subtotal * 0.18) : undefined)) : rangeCheck?.quote?.gstAmount
   const totalAmount = subtotal !== undefined && gstAmount !== undefined ? subtotal + gstAmount : undefined
 
   const minDeposit = totalAmount ? Math.ceil(totalAmount * PENCIL_MIN_DEPOSIT_PCT) : undefined
@@ -417,13 +417,35 @@ export function HallBookingForm({
         return
       }
 
-      const purpose = paymentChoice === 'part' ? 'deposit' : 'full'
+      const done = (v: { referenceCode: string; status: string; pencilExpiresAt?: string | null }) =>
+        setConfirmed({ referenceCode: v.referenceCode, status: v.status, pencilExpiresAt: v.pencilExpiresAt })
+
+      // Test copy only (no real Razorpay keys on the ERP): a pretend payment, checked by the ERP like a real one.
+      if (order.simulated) {
+        const ok = window.confirm(`Test copy: no real money is taken.\n\nPretend to pay ₹${Number(order.amount).toLocaleString('en-IN')} now?`)
+        if (!ok) {
+          setError(`Your booking ${order.referenceCode} is waiting for payment. It is held for a short while; you can pay from the booking page.`)
+          setSubmitting(false)
+          return
+        }
+        const simRes = await fetch('/api/hall-booking/simulate-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ referenceCode: order.referenceCode, orderId: order.razorpayOrderId }),
+        })
+        const sim = await simRes.json()
+        if (simRes.ok) done(sim)
+        else setError(sim.message || 'The test payment did not go through.')
+        setSubmitting(false)
+        return
+      }
+
       const razorpay = new window.Razorpay({
         key: order.keyId,
-        amount: order.amount * 100,
+        amount: Math.round(order.amount * 100),
         currency: 'INR',
         name: 'Auto Cluster Development and Research Institute',
-        description: `Hall booking — ${hallSlug} — ${eventStartDate} to ${eventEndDate}`,
+        description: `Hall booking ${order.bookingNo ?? order.referenceCode}`,
         order_id: order.razorpayOrderId,
         prefill: { name: contactName, email, contact: phone },
         handler: async (response: {
@@ -434,15 +456,11 @@ export function HallBookingForm({
           const verifyRes = await fetch('/api/hall-booking/pencil-verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ bookingId: order.bookingId, purpose, ...response }),
+            body: JSON.stringify({ referenceCode: order.referenceCode, ...response }),
           })
           const verify = await verifyRes.json()
           if (verifyRes.ok) {
-            setConfirmed({
-              referenceCode: verify.referenceCode,
-              status: verify.status,
-              pencilExpiresAt: verify.pencilExpiresAt,
-            })
+            done(verify)
           } else {
             setError(verify.message || 'Payment went through but we could not confirm the booking — call us with your payment reference.')
           }

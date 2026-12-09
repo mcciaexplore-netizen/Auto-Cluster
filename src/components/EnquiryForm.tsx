@@ -141,19 +141,25 @@ export function EnquiryForm({
     if (!file) return
 
     setUpload({ status: 'uploading', name: file.name })
-    const body = new FormData()
-    body.append('file', file)
 
     try {
-      const res = await fetch('/api/upload', { method: 'POST', body })
-      const json = await res.json()
+      // 1. A short-lived upload ticket from the ERP (checks the type and size).
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileName: file.name, size: file.size }),
+      })
+      const ticket = await res.json()
       if (!res.ok) {
-        setUpload({ status: 'error', name: file.name, message: json.message ?? 'Upload failed.' })
+        setUpload({ status: 'error', name: file.name, message: ticket.message ?? 'Upload failed.' })
         return
       }
-      setUpload({ status: 'done', name: json.name, token: json.token })
+      // 2. The file goes straight to private storage, not through this website.
+      const { put } = await import('@vercel/blob/client')
+      await put(ticket.uploadPath, file, { access: 'private', token: ticket.clientToken, contentType: ticket.contentType })
+      setUpload({ status: 'done', name: file.name, token: ticket.token })
     } catch {
-      setUpload({ status: 'error', name: file.name, message: 'Could not reach the server.' })
+      setUpload({ status: 'error', name: file.name, message: 'The file could not be uploaded. Try again.' })
     }
   }
 

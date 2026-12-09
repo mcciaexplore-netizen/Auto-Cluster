@@ -13,23 +13,29 @@ export function BookingConfirmation({
   pencilExpiresAt?: string
 }) {
   const isPencil = status === 'pencil'
+  const isRequest = status === 'requested'
+  const waiting = isPencil || isRequest || status === 'pending-payment'
   return (
     <div className="rounded-lg border border-rule bg-white p-8 shadow-[var(--shadow-card)] text-center">
       <span
         className={
           'mx-auto flex size-12 items-center justify-center rounded-full text-[22px] ' +
-          (isPencil ? 'bg-warning/15 text-warning' : 'bg-success/15 text-success')
+          (waiting ? 'bg-warning/15 text-warning' : 'bg-success/15 text-success')
         }
       >
-        {isPencil ? '🕐' : '✓'}
+        {waiting ? '🕐' : '✓'}
       </span>
       <h3 className="mt-4 text-[19px] font-display font-semibold m-0">
-        {isPencil ? 'Pencil Booking Request Submitted' : 'Booking confirmed'}
+        {isRequest ? 'Booking request received' : isPencil ? 'Pencil Booking Request Submitted' : status === 'pending-payment' ? 'Waiting for your payment' : status === 'advance-paid' ? 'Advance received' : 'Booking confirmed'}
       </h3>
       <p className="mt-2 text-ink-700">
-        {isPencil
-          ? 'Your Exhibition Hall dates have been tentatively held. Your booking is not yet confirmed. Please complete the confirmation process before the hold expires.'
-          : 'A confirmation has been emailed to you — quote this reference in any follow-up.'}
+        {isRequest
+          ? 'Our team will check your request and reply by email. Once it is approved you can pay online from your booking page to confirm it.'
+          : isPencil
+            ? 'Your hall dates have been tentatively held. Your booking is not yet confirmed. Please complete the confirmation process before the hold expires.'
+            : status === 'pending-payment'
+              ? 'Your dates are held for a short while. Complete the payment from your booking page to confirm them.'
+              : 'A confirmation has been emailed to you — quote this reference in any follow-up.'}
       </p>
 
       <div className="mt-4 flex items-center justify-center gap-3">

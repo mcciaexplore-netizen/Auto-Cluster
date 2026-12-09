@@ -5,7 +5,7 @@ import { ratesForVenue } from '@/content/rates'
 import { venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
 import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
-import { listHalls } from '@/server/halls'
+import { listHalls } from '@/server/erp-halls'
 
 /** Local to this page only — the rest of the site runs edge-to-edge via the global `--page-max: none`. */
 const PAGE_WIDTH = 'max-w-[1360px] mx-auto w-full'
@@ -45,7 +45,8 @@ export default async function BookVenuePage({
   searchParams: Promise<{ venue?: string; expo?: string }>
 }) {
   const { venue, expo } = await searchParams
-  const halls = await listHalls()
+  // Halls (and which are open for online booking) come from the ERP; if it can't be reached, the form says so.
+  const halls = await listHalls().catch(() => [])
 
   return (
     <>
