@@ -2,6 +2,9 @@ import Link from 'next/link'
 import { ButtonLink } from '@/components/ui/Button'
 import { BookingStatusBadge } from '@/components/hall-booking/BookingStatusBadge'
 
+/** Paid bookings (an advance or in full) have a confirmation PDF to download. */
+const HAS_CONFIRMATION = ['advance-paid', 'confirmed', 'completed']
+
 /** Redesign of the existing success view — same two states (pencil vs confirmed), same data, plus the pencil-specific copy and actions the spec asks for. */
 export function BookingConfirmation({
   referenceCode,
@@ -50,6 +53,11 @@ export function BookingConfirmation({
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        {HAS_CONFIRMATION.includes(status) && (
+          <ButtonLink href={`/api/hall-booking/confirmation/${referenceCode}`} download prefetch={false} size="sm">
+            Download Confirmation (PDF)
+          </ButtonLink>
+        )}
         <ButtonLink href={`/hall-booking/manage/${referenceCode}`} variant="secondary" size="sm">
           View Booking Details
         </ButtonLink>

@@ -43,6 +43,7 @@ Since the `erp-connect` branch, the website keeps no data of its own for these:
 | Hall calendar and price (`/api/hall-booking/availability`, `pencil-availability`) | `GET /halls`, `/halls/<slug>/availability`, `/halls/<slug>/range` |
 | Booking (`pencil-order`), paying (`pencil-balance`, `pencil-verify`) | `POST /hall-bookings`, `/hall-bookings/<code>/payment-order`, `/verify` |
 | Manage booking (`/hall-booking/manage/<code>`) | `GET /hall-bookings/<code>` |
+| Confirmation PDF download (`/api/hall-booking/confirmation/<code>`, on the booking page and the "booked" screen once paid) | `GET /hall-bookings/<code>/confirmation`: the same PDF the ERP's staff download |
 | Test payment (`simulate-payment`) | `POST /hall-bookings/<code>/simulate-payment`: only works on an ERP copy without real Razorpay keys |
 | `/staff/...` | Redirects to the ERP's sign-in page; the old staff console is gone |
 

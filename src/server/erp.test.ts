@@ -5,7 +5,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded
 import { signedHeaders } from './erp-signing'
 import { erp, erpErrorBody, ErpError, ERP_DOWN } from './erp-client'
 import { rangeCheck, monthAvailability } from './erp-halls'
-import { websiteStatus } from './erp-bookings'
+import { confirmationPdf, websiteStatus } from './erp-bookings'
 import { listActiveOpenings } from './erp-openings'
 
 const SECRET = 'x'.repeat(40)
@@ -104,6 +104,16 @@ describe('ERP client', () => {
     const d = await monthAvailability('auditorium', '2027-02')
     expect(fetchMock.mock.calls[0][0]).toContain('from=2027-02-01&to=2027-02-28')
     expect(d[0].price).toBe(5000)
+  })
+
+  it('the confirmation PDF comes back as bytes with the ERP file name; "not paid yet" stays a plain message', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(new Uint8Array([37, 80, 68, 70, 45]), { status: 200, headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="Confirmation-DMC-VB-2026-27-0015.pdf"' } }))
+    const f = await confirmationPdf('sonifhswi8')
+    expect(fetchMock.mock.calls[0][0]).toBe('https://erp.example/api/public/v1/hall-bookings/SONIFHSWI8/confirmation')
+    expect(new TextDecoder().decode(f.bytes)).toBe('%PDF-')
+    expect(f).toMatchObject({ type: 'application/pdf', disposition: 'attachment; filename="Confirmation-DMC-VB-2026-27-0015.pdf"' })
+    fetchMock.mockResolvedValueOnce(json(409, { error: 'The confirmation is ready once the booking is paid (advance or in full).' }))
+    await expect(confirmationPdf('PENCILCODE')).rejects.toMatchObject({ status: 409, message: 'The confirmation is ready once the booking is paid (advance or in full).' })
   })
 
   it('every ERP booking status has a website word', () => {

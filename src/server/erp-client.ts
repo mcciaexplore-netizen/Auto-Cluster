@@ -57,6 +57,16 @@ interface CallOptions {
   create?: boolean
   /** For cached server rendering of public reads (halls list). */
   revalidate?: number
+  /** The answer is a download (e.g. a PDF), not JSON. */
+  file?: boolean
+}
+
+/** A download the ERP sent back. */
+export interface ErpFile {
+  bytes: Uint8Array
+  type: string
+  /** The ERP's Content-Disposition (it names the file). */
+  disposition: string
 }
 
 async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip: string) {
@@ -83,6 +93,9 @@ async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip:
     signal: AbortSignal.timeout(method === 'GET' ? 8_000 : 15_000),
     cache: 'no-store',
   })
+  if (opts.file && res.ok) {
+    return { bytes: new Uint8Array(await res.arrayBuffer()), type: res.headers.get('content-type') ?? 'application/octet-stream', disposition: res.headers.get('content-disposition') ?? '' }
+  }
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   if (!res.ok) throw new ErpError(res.status, typeof json.error === 'string' ? json.error : ERP_DOWN, json)
   return json

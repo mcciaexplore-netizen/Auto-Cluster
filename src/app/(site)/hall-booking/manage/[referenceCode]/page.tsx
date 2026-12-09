@@ -5,6 +5,7 @@ import { ErpError, ERP_DOWN } from '@/server/erp-client'
 import { PageHero, Section } from '@/components/ui/Section'
 import { formatRupees } from '@/content/rates'
 import { PayBalanceButton } from '@/components/PayBalanceButton'
+import { ButtonLink } from '@/components/ui/Button'
 import { BookingStatusBadge } from '@/components/hall-booking/BookingStatusBadge'
 
 export const metadata: Metadata = { title: 'Manage your booking', robots: { index: false, follow: false } }
@@ -92,6 +93,14 @@ export default async function ManageBookingPage({ params }: { params: Promise<{ 
                 </>
               )}
             </dl>
+
+            {booking.hasConfirmation && (
+              <div className="mt-5">
+                <ButtonLink href={`/api/hall-booking/confirmation/${booking.code}`} download prefetch={false} variant="secondary" size="sm">
+                  Download confirmation (PDF)
+                </ButtonLink>
+              </div>
+            )}
 
             {booking.canPay && (
               <div className="mt-5">

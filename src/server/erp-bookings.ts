@@ -1,4 +1,4 @@
-import { erp } from './erp-client'
+import { erp, type ErpFile } from './erp-client'
 
 /**
  * Hall bookings live in the ERP. The website keeps its own status words and
@@ -83,6 +83,8 @@ export interface PublicBooking {
   refunds: { amountPaise: number; status: string; doneAt: string | null }[]
   canPay: boolean
   minPaymentPaise: number
+  /** The confirmation PDF can be downloaded (the booking is paid: an advance or in full). */
+  hasConfirmation: boolean
 }
 
 export async function getBooking(code: string): Promise<PublicBooking | null> {
@@ -106,3 +108,7 @@ export const verifyPayment = (code: string, v: { orderId: string; paymentId: str
 /** The test copy's "test payment" (the ERP refuses it unless it runs a simulated Razorpay). */
 export const simulatePayment = (code: string, orderId: string) =>
   erp<Verified>('POST', `/hall-bookings/${encodeURIComponent(code.toUpperCase())}/simulate-payment`, { body: { orderId } })
+
+/** The booking confirmation PDF (once the booking is paid), the same one the ERP's staff download. */
+export const confirmationPdf = (code: string) =>
+  erp<ErpFile>('GET', `/hall-bookings/${encodeURIComponent(code.toUpperCase())}/confirmation`, { file: true })
