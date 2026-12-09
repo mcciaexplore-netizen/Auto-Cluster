@@ -86,6 +86,8 @@ async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip:
   return json
 }
 
+const isNextSignal = (e: unknown) => typeof (e as { digest?: unknown } | null)?.digest === 'string'
+
 /** One signed call to the ERP. Throws ErpError with a message a visitor can read. */
 export async function erp<T = Record<string, unknown>>(method: 'GET' | 'POST', path: string, opts: CallOptions = {}): Promise<T> {
   const ip = await visitorIp()
@@ -94,6 +96,8 @@ export async function erp<T = Record<string, unknown>>(method: 'GET' | 'POST', p
   try {
     return (await once(method, path, opts, ip)) as T
   } catch (e) {
+    // Next.js's own signals (render per request, redirects, not found) must pass straight through.
+    if (isNextSignal(e)) throw e
     const retryable = !(e instanceof ErpError) || e.status >= 500
     // Reads are safe to repeat; a create call with a request key is too (the ERP answers the first result).
     if (retryable && (method === 'GET' || opts.create)) {

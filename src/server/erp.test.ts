@@ -6,6 +6,7 @@ import { signedHeaders } from './erp-signing'
 import { erp, erpErrorBody, ErpError, ERP_DOWN } from './erp-client'
 import { rangeCheck, monthAvailability } from './erp-halls'
 import { websiteStatus } from './erp-bookings'
+import { listActiveOpenings } from './erp-openings'
 
 const SECRET = 'x'.repeat(40)
 
@@ -102,5 +103,14 @@ describe('ERP client', () => {
     expect(['PAYING', 'PENCIL', 'REQUESTED', 'APPROVED', 'ADVANCE_PAID', 'CONFIRMED', 'COMPLETED', 'DECLINED', 'CANCELLED', 'EXPIRED', 'RELEASED', 'FAILED'].map(websiteStatus)).toEqual([
       'pending-payment', 'pencil', 'requested', 'approved', 'advance-paid', 'confirmed', 'completed', 'declined', 'cancelled', 'expired', 'released', 'failed',
     ])
+  })
+
+  it('careers: published openings come from the ERP; if it is down the page shows none instead of failing', async () => {
+    fetchMock.mockResolvedValueOnce(json(200, { openings: [{ id: 'o1', title: 'VMC Operator', qualification: 'ITI', experience: '3 years', summary: 'Runs VMCs.', vacancies: 2 }] }))
+    expect((await listActiveOpenings()).map((o) => o.title)).toEqual(['VMC Operator'])
+    expect(fetchMock.mock.calls[0][0]).toBe('https://erp.example/api/public/v1/openings')
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    fetchMock.mockRejectedValue(new Error('down'))
+    expect(await listActiveOpenings()).toEqual([])
   })
 })

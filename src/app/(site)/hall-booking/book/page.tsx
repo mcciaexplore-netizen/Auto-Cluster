@@ -46,7 +46,10 @@ export default async function BookVenuePage({
 }) {
   const { venue, expo } = await searchParams
   // Halls (and which are open for online booking) come from the ERP; if it can't be reached, the form says so.
-  const halls = await listHalls().catch(() => [])
+  const halls = await listHalls().catch((e: { digest?: unknown }) => {
+    if (typeof e?.digest === 'string') throw e
+    return []
+  })
 
   return (
     <>

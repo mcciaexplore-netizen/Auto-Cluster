@@ -2,13 +2,16 @@ import type { Metadata } from 'next'
 import { site } from '@/content/site'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
-import { listActiveOpenings } from '@/server/openings'
+import { listActiveOpenings } from '@/server/erp-openings'
 
 export const metadata: Metadata = {
   title: 'Careers — Work at Auto Cluster',
   description:
     'Apply for a role at the Auto Cluster Development and Research Institute, Chinchwad, Pune — testing laboratories, the machining facility and venue operations.',
 }
+
+/** The openings come from the ERP on each visit, so a newly published role shows at once. */
+export const dynamic = 'force-dynamic'
 
 export default async function CareersPage() {
   const openings = await listActiveOpenings()
@@ -72,9 +75,9 @@ export default async function CareersPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-2 text-[13.5px] text-ink-500 m-0">
-                  {o.qualification} · {o.experience}
-                </p>
+                {(o.qualification || o.experience) && (
+                  <p className="mt-2 text-[13.5px] text-ink-500 m-0">{[o.qualification, o.experience].filter(Boolean).join(' · ')}</p>
+                )}
                 <p className="mt-3 text-[14.5px] text-ink-700 m-0">{o.summary}</p>
                 <a href="#apply" className="mt-3 inline-block text-[13.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
                   Apply for this role →
