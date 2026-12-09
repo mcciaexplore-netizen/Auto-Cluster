@@ -117,13 +117,14 @@ export function VenueSummaryCard({
         </div>
         <p className="mt-1.5 text-[15px] text-ink-700">{info.summary}</p>
 
+        {/* A plain icon + label grid, not bordered pills: the pill shape
+            read as another clickable control, easy to mistake for the
+            Hall A/B/A+B selector above (an actual control) rather than
+            informational specs - on request. */}
         {info.facilities.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
             {info.facilities.map((f) => (
-              <span
-                key={f}
-                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-brand-700 bg-brand-50 border border-rule rounded-full px-3 py-1.5"
-              >
+              <span key={f} className="inline-flex items-center gap-2 text-[13.5px] text-ink-700">
                 <span className="text-brand-600">{iconFor(f)}</span>
                 {f}
               </span>
