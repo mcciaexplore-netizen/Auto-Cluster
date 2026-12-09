@@ -9,7 +9,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
  * GET /api/hall-booking/pencil-availability?hall=<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD
  *
  * Read-only range-availability check powering the frontend's 3-state
- * display (Available / Tentatively held — full payment only / Booked). For
+ * display (Available / Tentatively held - full payment only / Booked). For
  * a day-priced hall, also returns a subtotal/GST/total quote for this exact
  * range (hourly halls need a duration tier chosen first, so no quote here).
  */

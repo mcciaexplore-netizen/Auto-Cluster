@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getUploadByToken, readUploadFile } from '@/server/uploads'
 
 /**
- * GET /api/files/[token] — the only way to read back an enquiry attachment.
+ * GET /api/files/[token] - the only way to read back an enquiry attachment.
  * Never a `public/` path: the token is a 24-byte random value issued at
  * upload time, unrelated to the upload record's own id, so it isn't
  * guessable by walking ids sequentially or reading one out of a log line

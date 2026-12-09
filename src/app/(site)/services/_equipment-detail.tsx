@@ -8,7 +8,7 @@ import { Figure } from '@/components/ui/Figure'
 import { ButtonLink } from '@/components/ui/Button'
 
 /**
- * The equipment-kind half of `/services/[slug]` — formerly
+ * The equipment-kind half of `/services/[slug]` - formerly
  * `equipment/[slug]/page.tsx`.
  *
  * The spec table shows its correction trail: corrected values lead, the

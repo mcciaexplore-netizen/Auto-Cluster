@@ -18,7 +18,7 @@ const CHOICE_DESCRIPTION: Record<PaymentChoice, string> = {
 
 /**
  * Pay-later/part/full choice. `rangeCheck.status === 'pencilled'` (someone
- * else already holds these dates) hides every option but full payment —
+ * else already holds these dates) hides every option but full payment -
  * the parent already filters that; this component just renders what it's
  * handed.
  */

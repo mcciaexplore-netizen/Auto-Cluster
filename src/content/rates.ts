@@ -5,13 +5,13 @@ import type { RateLine } from '@/lib/types'
  *
  * Base list from the signed "Core Operation Rate On Web" sheet (ACDRI_Rate_2026.pdf,
  * prepared by HOD Testing / HOD Proto, approved by the Managing Director,
- * effective 16 Oct 2026) — supersedes the prior transcription from
+ * effective 16 Oct 2026) - supersedes the prior transcription from
  * `Core-Operation-Rates-1.jpg`. Two figures changed from that prior source:
- * SLA — local resin (₹25 → ₹30 minimum) and Figure 4 Standalone Pro, black
+ * SLA - local resin (₹25 → ₹30 minimum) and Figure 4 Standalone Pro, black
  * (₹70–100 → ₹100–120).
  *
  * Extended with the fuller revision of the same signed sheet (ACDRI_Rate_2026_1.pdf,
- * same 16 Oct 2026 effective date and signatories) — adds the EV department in
+ * same 16 Oct 2026 effective date and signatories) - adds the EV department in
  * full, 2 more Environmental tests, ~18 more Rubber & Polymer line items, 2 more
  * Rapid Prototyping items, and 3 Prototype Production Facility items. Added
  * additively alongside the base list rather than replacing it: none of the new
@@ -120,7 +120,7 @@ export function formatRupees(value: number): string {
 
 /**
  * The rate card's own "GST additional on all rates below" note, made real at
- * checkout — single source for both the server (src/server/bookings.ts,
+ * checkout - single source for both the server (src/server/bookings.ts,
  * what Razorpay actually charges) and the client (HallBookingForm's
  * pre-payment charges breakdown), so the two can't drift apart.
  */
@@ -131,11 +131,11 @@ export function gstAmountFor(subtotal: number): number {
 }
 
 /**
- * Hall / auditorium / training hall / meeting room rates — from the signed
+ * Hall / auditorium / training hall / meeting room rates - from the signed
  * "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf),
  * applicable 1 Dec 2026 – 31 Mar 2027. A separate document from the core
  * operation rate card above, with its own validity window and a different
- * shape (set-up/event day rates for halls, hourly tiers for the rest) —
+ * shape (set-up/event day rates for halls, hourly tiers for the rest) -
  * kept as its own export rather than forced into `RateLine`'s MSME/OEM
  * column shape, which these rates don't have.
  */
@@ -182,7 +182,7 @@ export const hallRates: HallRateLine[] = [
 
 /**
  * Single source of truth for how each Hall Booking venue relates to the rate
- * card — consumed both by the public listing (`ratesForVenue`, the rows
+ * card - consumed both by the public listing (`ratesForVenue`, the rows
  * shown on each card) and by `src/server/halls.ts` (which `hourlyFacility`/
  * `dayRateFacility` to seed a bookable hall's price from). Previously these
  * lived as three separately hand-kept maps across two files, which let the
@@ -190,7 +190,7 @@ export const hallRates: HallRateLine[] = [
  * facility a venue prices against.
  */
 export interface VenueRateConfig {
-  /** `hallRates` rows shown on this venue's listing card — Exhibition Centre spans three (Hall A / B / A+B). */
+  /** `hallRates` rows shown on this venue's listing card - Exhibition Centre spans three (Hall A / B / A+B). */
   facilities: string[]
   /** Set when the venue's bookable price is auto-seeded from one `hallRates` row's duration tiers (2/4/8 hours). */
   hourlyFacility?: string
@@ -198,7 +198,7 @@ export interface VenueRateConfig {
   dayRateFacility?: string
   /**
    * Set for an exhibition-type hall whose `hallRates` row has distinct
-   * "Set-up day"/"Event day" tiers rather than one flat day rate — used by
+   * "Set-up day"/"Event day" tiers rather than one flat day rate - used by
    * pencil-booking's date-range pricing (src/server/pencil-bookings.ts).
    * Exhibition Centre's single combined `Hall` record uses the "Hall A + B"
    * row for this, rather than modelling Hall A/B as separately bookable
@@ -209,7 +209,7 @@ export interface VenueRateConfig {
 
 export const venueRateConfig: Record<string, VenueRateConfig> = {
   // Exhibition Centre's single `Hall` record doesn't model Hall A/B/A+B as
-  // separately bookable combinations (known, separately-tracked gap) — it
+  // separately bookable combinations (known, separately-tracked gap) - it
   // prices the whole centre against the combined "Hall A + B" row's
   // Set-up day / Event day tiers instead of a flat day rate.
   'exhibition-centre': { facilities: ['Hall A', 'Hall B', 'Hall A + B'], setupEventFacility: 'Hall A + B' },

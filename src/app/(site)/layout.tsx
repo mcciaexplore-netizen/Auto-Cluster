@@ -29,7 +29,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {/* The current site has a skip link. It is one of the few accessibility
-          features already correct — keep it. */}
+          features already correct - keep it. */}
       <a href="#content" className="skip-link">
         Skip to content
       </a>

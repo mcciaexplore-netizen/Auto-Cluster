@@ -5,9 +5,9 @@ import type { OrgPerson } from '@/content/orgChart'
 import type { ImageRef } from '@/lib/types'
 
 /**
- * The Leadership Team org chart on /about/whos-who — Managing Director at
+ * The Leadership Team org chart on /about/whos-who - Managing Director at
  * the root, the three people who report to them directly below. No
- * interactivity needed (no expand/collapse — removed on request), so this
+ * interactivity needed (no expand/collapse - removed on request), so this
  * stays a plain server component like the rest of the page.
  */
 
@@ -33,13 +33,13 @@ function MailIcon() {
   )
 }
 
-/** One org-chart node — a thin colour-accent header strip above an avatar
+/** One org-chart node - a thin colour-accent header strip above an avatar
  * (left) + name/designation/contact (right) row. `h-full` so every card in
- * a row matches the row's tallest card — without it, Amit Desai's longer
+ * a row matches the row's tallest card - without it, Amit Desai's longer
  * email (`business@…`, one line longer than his neighbours' once wrapped)
  * made only his card taller, throwing off the row's bottom alignment ("the
  * alignment is not proper"). The Managing Director's card (`top`) gets the
- * stronger accent colour and a larger avatar, nothing louder than that —
+ * stronger accent colour and a larger avatar, nothing louder than that -
  * and less vertical padding than before, so it reads as a compact "title
  * card" rather than the tallest box on the page. */
 function LeadershipCard({ person, photo, top = false }: { person: OrgPerson; photo?: ImageRef; top?: boolean }) {
@@ -105,7 +105,7 @@ export function LeadershipChart({
       <div className="relative w-full max-w-[96rem]">
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-1 bg-brand-400"
+          className="hidden lg:block absolute top-0 left-[calc(16.666%-1.667rem)] right-[calc(16.666%-1.667rem)] h-1 bg-brand-400"
         />
         <div className="grid grid-cols-1 gap-10 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
           {leadership.map((person) => (

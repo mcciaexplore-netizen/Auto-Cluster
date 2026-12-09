@@ -15,14 +15,14 @@ import { PersonList } from '@/components/people/PeopleDirectory'
 import { cn } from '@/lib/cn'
 import styles from './service.module.css'
 
-/** The facility-kind half of `/services/[slug]` — formerly `facilities/[slug]/page.tsx`. */
+/** The facility-kind half of `/services/[slug]` - formerly `facilities/[slug]/page.tsx`. */
 export function FacilityDetail({ facility }: { facility: Facility }) {
   const machines = facility.category ? getServiceEquipmentByCategory(facility.category) : []
   const rateCardHref = facility.category ? rateCardHrefFor(facility.category) : undefined
   const enhanced = Boolean(facility.category)
   const photos = facilityPhotos[facility.slug] ?? []
-  // Sourced from content/orgChart.ts — the same Who's Who data as
-  // /about/whos-who — rather than this page's own name-only roster, so
+  // Sourced from content/orgChart.ts - the same Who's Who data as
+  // /about/whos-who - rather than this page's own name-only roster, so
   // every member here carries a real designation, email and phone.
   const team = teamForFacility(facility.slug)
   // Same borrowed-contact fallback /about/whos-who's table applies per
@@ -291,13 +291,13 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           <p className="mt-3 text-ink-700 max-w-[66ch]">
             The people behind {facility.name}, with their direct email and phone number.
           </p>
-          {/* One team is one person for several facilities — a single-column
+          {/* One team is one person for several facilities - a single-column
               list has nowhere to go but a narrow, left-aligned card on a
               full-width section. Two or more side by side instead, so the
               row fills the width instead of leaving it blank next to one
               narrow column. */}
           {team.length > 1 ? (
-            // `sm` avatars here, not the list's own `md` default — a large
+            // `sm` avatars here, not the list's own `md` default - a large
             // team (PPF's is ten) in a grid of one-person cards means ten
             // avatars on screen at once, where the default size reads as
             // needlessly heavy repeated ten times over.

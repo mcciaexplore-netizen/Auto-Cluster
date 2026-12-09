@@ -7,10 +7,10 @@ import type { Facility } from '@/lib/types'
  * CONTENT_QUESTIONS.md §B applied. Where the source had near-duplicate test
  * descriptions (environmental items 1/2/3/10 were ~90% identical; RPL items
  * 9/15 and 12/13 substantially overlapped), the tests are differentiated
- * rather than dropped — no test method is lost.
+ * rather than dropped - no test method is lost.
  *
  * Test standards are attached to each method. The source cites none on either
- * testing page, even though the machine records carry them — for a NABL lab
+ * testing page, even though the machine records carry them - for a NABL lab
  * that was the most conspicuous omission on the site.
  */
 
@@ -70,7 +70,7 @@ export const facilities: Facility[] = [
       'E-vehicles',
       'Automotive heavy engineering',
     ],
-    // Reframed from "Recently our team completed…" — this is 2020 work.
+    // Reframed from "Recently our team completed…" - this is 2020 work.
     projects: [
       'COVID-19 response, 2020: prototype development for medical instruments including oximeters and temperature guns, face shields, masks and hands-free door openers, supporting R&D operations for medical equipment manufacturers',
     ],
@@ -91,7 +91,7 @@ export const facilities: Facility[] = [
       'In environmental testing, most parts, components and sub-assemblies are validated against national and international test standards. An environmental chamber, also called a climatic chamber, is used for these tests, exposing products to controlled conditions. At Auto Cluster we serve more than 200 MSME, OEM and MNC customers in environmental testing. We are also equipped to undertake special projects such as water drop testing.',
     ],
     // Source ran items 2 and 3 together as one bullet, "High Low Cyclic
-    // Temperature Salt Spray" — split back into the two chambers it names.
+    // Temperature Salt Spray" - split back into the two chambers it names.
     // docs/audit/09-environmental-testing.md § Capabilities.
     capabilities: [
       'Thermal Shock',
@@ -267,7 +267,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        // Source item 11 described flexural testing verbatim — the body text
+        // Source item 11 described flexural testing verbatim - the body text
         // was pasted from item 10 and never rewritten. Rewritten here. CQ §E.
         name: 'Endurance Testing',
         body: [
@@ -394,7 +394,7 @@ export const facilities: Facility[] = [
     summary:
       'CAD design on Siemens NX, 3D-scan reverse engineering, and CAE simulation on Ansys: FEA, CFD, electromagnetic, thermal and multiphysics, supporting product development from digital modelling through validation.',
     intro: [
-      'The Design Centre brings together reverse engineering (3D scanning and modelling), design engineering on Siemens NX CAD, and CAE simulation on Ansys — the complete journey from digital modelling to simulation, validation and optimisation.',
+      'The Design Centre brings together reverse engineering (3D scanning and modelling), design engineering on Siemens NX CAD, and CAE simulation on Ansys: the complete journey from digital modelling to simulation, validation and optimisation.',
       'Ansys simulation covers structural FEA, CFD, thermal (Icepak/Fluent), signal and power integrity (SIwave), and electromagnetic (EMI/EMC) analysis, backed by HPC servers and an experienced engineering team, available on demand.',
       'Product design service covers component and subsystem design, benchmarking, value engineering, reverse engineering, and CAD modelling and detailing.',
     ],
@@ -427,7 +427,7 @@ export const facilities: Facility[] = [
           'Structural and drop-test simulations for enclosures, connectors and assemblies',
           'Electromagnetic analysis (EMI/EMC) for devices operating in noisy environments',
           'Design optimisation and prototyping support using validated CAE workflows',
-          'HPC servers, Siemens NX licences, Ansys licences and expert engineers — on demand',
+          'HPC servers, Siemens NX licences, Ansys licences and expert engineers, available on demand',
         ],
       },
       {
@@ -443,7 +443,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'FEA — structural analysis capabilities',
+        title: 'FEA: structural analysis capabilities',
         items: [
           'Linear static',
           'Nonlinear static (geometric, material and contact non-linearities)',
@@ -534,7 +534,7 @@ export const facilities: Facility[] = [
       },
     ],
     highlights: [
-      // Previously "1,476+" — ACDRI's own equipment & services data sheet gives "1,467+
+      // Previously "1,476+" - ACDRI's own equipment & services data sheet gives "1,467+
       // beneficiaries trained across all domains in last 3 years" for this exact figure.
       { label: 'Participants trained', value: '1,467+' },
       { label: 'Students visited', value: '1,000+' },
@@ -556,16 +556,16 @@ export const facilities: Facility[] = [
     ],
     industries: ['Manufacturing', 'Automobile', 'Product-based start-ups'],
     // ACDRI's own equipment & services data sheet gives "85 alumni startups and 15 live
-    // startups" for this centre — the live count (15) matches, but its graduated count (85)
+    // startups" for this centre - the live count (15) matches, but its graduated count (85)
     // doesn't match the 95 below. Kept at 95 since that figure is corroborated twice in this
     // record (here and in the "Startup Incubation Dashboard" section) alongside jobs-created,
-    // revenue and mentor counts the data sheet doesn't carry at all — flagging rather than
+    // revenue and mentor counts the data sheet doesn't carry at all - flagging rather than
     // overwriting a single-line brochure figure against a more granular internal dashboard.
     highlights: [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },
     ],
-    // Was the external Google Form (forms.gle/wgJuWJWG39fM2f836) — now the
+    // Was the external Google Form (forms.gle/wgJuWJWG39fM2f836) - now the
     // site's own registration form (src/components/EnquiryForm.tsx's
     // 'incubation' kind), pre-selected via ?service=.
     registerUrl: '/contact?service=incubation-centre',
@@ -857,5 +857,5 @@ export function getFacility(slug: string): Facility | undefined {
   return facilities.find((f) => f.slug === slug)
 }
 
-/** Facilities shown in the main grid — excludes the NABL scope document page. */
+/** Facilities shown in the main grid - excludes the NABL scope document page. */
 export const primaryFacilities = facilities.filter((f) => f.slug !== 'nabl-scope')

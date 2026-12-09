@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 /**
- * A statistic that counts up every time it scrolls into view — on first
+ * A statistic that counts up every time it scrolls into view - on first
  * load, and again on every subsequent scroll back into the viewport.
  *
  * The real figure is server-rendered and is what a crawler, a reader with
@@ -14,7 +14,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
  * as JavaScript animation targets, invisible to search engines. Animating a
  * number must not cost us the number.
  *
- * Values arrive as display strings — "900+", "17025", "4,000 sq m" — so the
+ * Values arrive as display strings - "900+", "17025", "4,000 sq m" - so the
  * numeric run is isolated and the surrounding characters are preserved
  * verbatim rather than reconstructed.
  */
@@ -36,7 +36,7 @@ const DURATION = 1100
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
 /** `entering` is true when the element has just scrolled into view, false
- * when it has just scrolled out — the element stays observed either way, so
+ * when it has just scrolled out - the element stays observed either way, so
  * the next re-entry fires again. */
 const callbacks = new WeakMap<Element, (entering: boolean) => void>()
 let sharedObserver: IntersectionObserver | null = null
@@ -57,14 +57,14 @@ function getObserver(): IntersectionObserver {
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const parsed = parse(value)
   const ref = useRef<HTMLSpanElement>(null)
-  /** The node holding the painted digits. Written to directly — see below. */
+  /** The node holding the painted digits. Written to directly - see below. */
   const digits = useRef<HTMLSpanElement>(null)
   const frame = useRef(0)
 
   // The digits are written straight to the DOM node rather than held in
   // state. This used to call setState once per animation frame, which meant
   // React reconciled the component ~60 times a second, per counter, for the
-  // whole run — four counters on the home page was ~240 renders a second and
+  // whole run - four counters on the home page was ~240 renders a second and
   // was visible as jank in the band above it. Nothing else on the page reads
   // this value, so there is no reason for React to know about it mid-flight.
   //
@@ -74,7 +74,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     if (!parsed || !digits.current) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (typeof IntersectionObserver === 'undefined') return
-    // Before paint, drop to zero — no frame where the final value flashes
+    // Before paint, drop to zero - no frame where the final value flashes
     // and rewinds.
     digits.current.textContent = `${parsed.prefix}0${parsed.suffix}`
     // parsed is derived from `value`; re-running on identity churn is wasted work.
@@ -105,7 +105,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
         const progress = Math.min((now - start) / DURATION, 1)
         const current = Math.round(easeOutCubic(progress) * target)
         const next = `${prefix}${grouped ? current.toLocaleString('en-IN') : current}${suffix}`
-        // Skip the write when the rounded figure has not changed — a
+        // Skip the write when the rounded figure has not changed - a
         // counter ending at 100 only has 100 distinct states, so most
         // frames of a 1.1s run would otherwise rewrite the same string.
         if (next !== painted && digits.current) {

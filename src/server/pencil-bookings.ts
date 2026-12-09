@@ -32,14 +32,14 @@ import {
 import type { Hall } from './halls'
 
 /**
- * Pencil bookings — tentative holds (pay later / pay a deposit) that can be
+ * Pencil bookings - tentative holds (pay later / pay a deposit) that can be
  * taken over by a later full-payment booking, with automatic release and
  * refund. Lives alongside src/server/bookings.ts rather than inside it:
  * the single-date, full-payment-only flow there is untouched and still
  * works exactly as before for any caller that still uses it directly.
  *
  * Exhibition-type halls automatically block (and charge, at the Set-up day
- * rate) one day before and after the event — see `blockedRangeFor`. Every
+ * rate) one day before and after the event - see `blockedRangeFor`. Every
  * other hall type blocks exactly its event dates, same as today.
  */
 
@@ -59,7 +59,7 @@ export class PastDateError extends Error {
   }
 }
 
-/** Tentative holds are an Exhibition Centre-only feature — every other hall only offers full payment. */
+/** Tentative holds are an Exhibition Centre-only feature - every other hall only offers full payment. */
 export class PencilNotAllowedForHallError extends Error {
   constructor() {
     super('Tentative (pencil) booking is only available for the Exhibition Centre.')
@@ -94,7 +94,7 @@ function assertValidRange(hall: Hall, eventStartDate: string, eventEndDate: stri
 /**
  * The price due before GST. Exhibition-type halls charge the Event day rate
  * per event day plus the Set-up day rate for both the pre- and post-day
- * (confirmed with the user — setup and teardown are charged the same).
+ * (confirmed with the user - setup and teardown are charged the same).
  * Every other day-priced hall charges its flat `basePricePerDay` per event
  * day. Hourly halls charge their chosen duration tier, unchanged from today.
  */
@@ -114,7 +114,7 @@ export function computeSubtotal(hall: Hall, eventStartDate: string, eventEndDate
   return hall.basePricePerDay * eventDays
 }
 
-/** True if a 'pencilled' slot's owning booking is still an active pencil — a pencil whose clock ran out is treated as available right away, not just after the cron sweeps it. */
+/** True if a 'pencilled' slot's owning booking is still an active pencil - a pencil whose clock ran out is treated as available right away, not just after the cron sweeps it. */
 async function isPencilSlotStillActive(slot: Slot): Promise<boolean> {
   if (!slot.bookingId) return false
   const booking = await findById<Booking>(BOOKINGS_COLLECTION, slot.bookingId)
@@ -176,13 +176,13 @@ interface CreateResult {
 }
 
 /**
- * Creates a pencil booking — "Pay Later" (no payment, straight to `pencil`
+ * Creates a pencil booking - "Pay Later" (no payment, straight to `pencil`
  * status) or "Pay Part Now" (opens a Razorpay order for the deposit; the
  * booking becomes `pencil` once `confirmPencilPayment` confirms it).
  */
 export async function createPencilBooking(input: PencilBookingInput, hall: Hall): Promise<CreateResult> {
   if (input.paymentChoice === 'full') {
-    throw new Error('createPencilBooking only handles "later"/"part" — use createFullPaymentBooking for full payment.')
+    throw new Error('createPencilBooking only handles "later"/"part" - use createFullPaymentBooking for full payment.')
   }
   if (hall.hallType !== 'exhibition') {
     throw new PencilNotAllowedForHallError()
@@ -253,7 +253,7 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
     },
     contact: input.contact,
     event: { name: input.event.name, description: input.event.description || '' },
-    // Descriptive only — the organiser's own note of planned daily hours for a
+    // Descriptive only - the organiser's own note of planned daily hours for a
     // multi-day event. Never read by pricing or slot/availability logic.
     dailySchedule: input.dailySchedule ?? null,
     expoType: input.expoType || '',
@@ -304,7 +304,7 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
     return { booking, razorpayOrderId: null, amount: 0, keyId: null }
   }
 
-  // 'part' — minimum 50% of the total, clamped server-side; never trust a raw browser-supplied figure outright.
+  // 'part' - minimum 50% of the total, clamped server-side; never trust a raw browser-supplied figure outright.
   const minDeposit = Math.ceil(total * PENCIL_MIN_DEPOSIT_PCT)
   const requested = input.depositAmount ? Math.round(input.depositAmount) : minDeposit
   const depositAmount = Math.min(Math.max(requested, minDeposit), total - 1)
@@ -333,19 +333,19 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
 }
 
 /**
- * Creates a full-payment booking — opens a Razorpay order for the full
+ * Creates a full-payment booking - opens a Razorpay order for the full
  * amount. Dates that are currently `available` are briefly `held` for the
  * payment window, same as today's single-date flow; dates already
  * `pencilled` by someone else are left alone and only resolved (taken over,
  * with that pencil released and refunded) once this payment actually
- * confirms — see `confirmPencilPayment`. This is what lets two people race
+ * confirms - see `confirmPencilPayment`. This is what lets two people race
  * for the same pencilled dates safely: the loser's payment, if it still
  * succeeds after the winner's, is refunded automatically rather than ever
  * silently double-booking the hall.
  */
 export async function createFullPaymentBooking(input: PencilBookingInput, hall: Hall): Promise<CreateResult> {
   if (input.paymentChoice !== 'full') {
-    throw new Error('createFullPaymentBooking only handles "full" — use createPencilBooking for later/part.')
+    throw new Error('createFullPaymentBooking only handles "full" - use createPencilBooking for later/part.')
   }
   const keyId = publicKeyId()
 
@@ -377,7 +377,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
     for (const date of dates) {
       const index = next.findIndex((s) => s.hallId === hall.id && s.date === date)
       const existing = index === -1 ? null : next[index]
-      if (existing && existing.status === 'pencilled') continue // left alone — resolved at confirm time
+      if (existing && existing.status === 'pencilled') continue // left alone - resolved at confirm time
       const row: Slot = {
         id: existing?.id ?? randomUUID(),
         hallId: hall.id,
@@ -418,7 +418,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
     },
     contact: input.contact,
     event: { name: input.event.name, description: input.event.description || '' },
-    // Descriptive only — the organiser's own note of planned daily hours for a
+    // Descriptive only - the organiser's own note of planned daily hours for a
     // multi-day event. Never read by pricing or slot/availability logic.
     dailySchedule: input.dailySchedule ?? null,
     expoType: input.expoType || '',
@@ -459,7 +459,7 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
   }
 }
 
-/** Opens a Razorpay order for an active pencil's remaining balance — the "Pay Balance" action. */
+/** Opens a Razorpay order for an active pencil's remaining balance - the "Pay Balance" action. */
 export async function createBalancePaymentOrder(
   bookingId: string,
 ): Promise<{ booking: Booking; razorpayOrderId: string; amount: number; keyId: string }> {
@@ -558,7 +558,7 @@ export async function confirmPencilPayment(
     return final
   }
 
-  // 'balance' — this booking already owns these 'pencilled' slots; flip them to 'booked'.
+  // 'balance' - this booking already owns these 'pencilled' slots; flip them to 'booked'.
   const dates = datesInRange(booking.blockedStartDate, booking.blockedEndDate)
   await transaction<Slot, void>(SLOTS_COLLECTION, (records) => {
     const now = new Date().toISOString()
@@ -590,7 +590,7 @@ export async function confirmPencilPayment(
     actorRole: null,
     targetCollection: BOOKINGS_COLLECTION,
     targetId: booking.id,
-    summary: `Balance payment confirmed for ${booking.referenceCode} (₹${amount}) — booking now confirmed.`,
+    summary: `Balance payment confirmed for ${booking.referenceCode} (₹${amount}) - booking now confirmed.`,
   })
   await sendBookingConfirmation(updated ?? booking)
   return updated
@@ -697,7 +697,7 @@ async function confirmFullPayment(booking: Booking, razorpayPaymentId: string): 
       actorRole: null,
       targetCollection: BOOKINGS_COLLECTION,
       targetId: released.id,
-      summary: `Pencil ${released.referenceCode} released — superseded by ${booking.referenceCode}'s full payment.`,
+      summary: `Pencil ${released.referenceCode} released - superseded by ${booking.referenceCode}'s full payment.`,
     })
     await notify(
       sendPencilReleased({ ...released, status: 'released' }),
@@ -776,7 +776,7 @@ export async function releaseExpiredPencils(): Promise<{ holdsReleased: number; 
   return { holdsReleased, pencilsExpired: expired.length }
 }
 
-/** Reminder email/SMS for a pencil nearing its balance deadline — not wired to a schedule yet; exported for a future "remind N days before" cron addition. */
+/** Reminder email/SMS for a pencil nearing its balance deadline - not wired to a schedule yet; exported for a future "remind N days before" cron addition. */
 export async function sendPencilBalanceReminder(booking: Booking): Promise<void> {
   await notify(
     sendBalanceReminder(booking),

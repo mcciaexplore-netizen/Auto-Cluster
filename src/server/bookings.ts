@@ -11,7 +11,7 @@ import type { Hall } from './halls'
 
 /**
  * Hall booking orders. A booking moves `pending-payment` -> `confirmed` (via
- * /api/hall-booking/verify or the Razorpay webhook, whichever runs first —
+ * /api/hall-booking/verify or the Razorpay webhook, whichever runs first -
  * both call `confirmBooking`, which is idempotent) or -> `failed`/expires
  * back to an open slot (the cron route). The matching `slots` row is the
  * thing that actually blocks a double-booking; this collection is the
@@ -23,10 +23,10 @@ const SLOTS_COLLECTION = 'slots'
 const HOLD_MINUTES = 15
 
 /**
- * 'pending-payment' and 'failed' are transient — a Razorpay order currently
+ * 'pending-payment' and 'failed' are transient - a Razorpay order currently
  * open (for a deposit, a balance top-up, or a full payment), or an attempt
  * that was abandoned before paying. 'pencil', 'confirmed', 'released' and
- * 'expired' are the settled pencil-booking states — see
+ * 'expired' are the settled pencil-booking states - see
  * src/server/pencil-bookings.ts for the state machine between them.
  * 'cancelled' is reserved for a future manual staff cancel action; nothing
  * sets it yet.
@@ -41,7 +41,7 @@ export type BookingStatus =
   | 'failed'
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
 
-/** One successful payment against a booking — a part-paid pencil can have a deposit AND a later balance entry. */
+/** One successful payment against a booking - a part-paid pencil can have a deposit AND a later balance entry. */
 export interface BookingPayment {
   purpose: 'deposit' | 'balance' | 'full'
   amount: number
@@ -62,14 +62,14 @@ export interface Booking extends Stamped {
   company: { name: string; gstin: string; address: string; state: string; pincode: string }
   contact: { name: string; email: string; phone: string }
   event: { name: string; description: string }
-  /** Descriptive only — the organiser's planned hours per day for a multi-day event. Never read by pricing or availability logic. */
+  /** Descriptive only - the organiser's planned hours per day for a multi-day event. Never read by pricing or availability logic. */
   dailySchedule: { date: string; startTime: string; endTime: string }[] | null
   expoType: string
-  /** The hall's rate card figure, before GST — see `amount` for what is actually charged. */
+  /** The hall's rate card figure, before GST - see `amount` for what is actually charged. */
   subtotal: number
   /** 18%, per the rate card's own "GST additional on all rates below" note. */
   gstAmount: number
-  /** `subtotal + gstAmount` — this is what Razorpay actually charges. */
+  /** `subtotal + gstAmount` - this is what Razorpay actually charges. */
   amount: number
   status: BookingStatus
   paymentStatus: PaymentStatus
@@ -80,23 +80,23 @@ export interface Booking extends Stamped {
   /** What the customer is paying to use. For a single-date/hourly booking, equal to `date`. */
   eventStartDate: string
   eventEndDate: string
-  /** What's actually blocked on the calendar — equal to the event dates, or ±1 day for an exhibition-type hall. */
+  /** What's actually blocked on the calendar - equal to the event dates, or ±1 day for an exhibition-type hall. */
   blockedStartDate: string
   blockedEndDate: string
   /** What the customer chose, independent of the booking's current `status`. */
   bookingType: 'pencil' | 'confirmed'
-  /** Full price due (subtotal + GST) — same figure as `amount`, kept under this name for the pencil flow's partial-payment math. */
+  /** Full price due (subtotal + GST) - same figure as `amount`, kept under this name for the pencil flow's partial-payment math. */
   totalAmount: number
   /** Sum of every entry in `payments` so far. */
   amountPaid: number
   payments: BookingPayment[]
   /** Deadline while `status === 'pencil'`; null once confirmed/released/expired. */
   pencilExpiresAt: string | null
-  /** Set when `status === 'released'` — the id of the booking that took over these dates with full payment. */
+  /** Set when `status === 'released'` - the id of the booking that took over these dates with full payment. */
   releasedByBookingId: string | null
   /**
    * The exact amount (rupees) the currently-open Razorpay order (if any) is
-   * for — set when a deposit/balance/full order opens, read back at confirm
+   * for - set when a deposit/balance/full order opens, read back at confirm
    * time instead of re-deriving a figure, so what gets credited always
    * matches what was actually quoted and charged, never a value computed
    * fresh (and therefore possibly different) at confirmation time.
@@ -138,7 +138,7 @@ function minutesToHHMM(mins: number): string {
   return `${h}:${m}`
 }
 
-/** Resolves an hourly booking's price, tier label and time range — null if the request doesn't match a real tier or falls outside business hours. */
+/** Resolves an hourly booking's price, tier label and time range - null if the request doesn't match a real tier or falls outside business hours. */
 export function resolveHourlyBooking(
   hall: Hall,
   tierHours: number | undefined,
@@ -286,7 +286,7 @@ export async function createBookingOrder(
 
 /**
  * Confirms a booking and books the slot. Idempotent: called from both the
- * client-side verify call and the webhook, whichever lands first — the
+ * client-side verify call and the webhook, whichever lands first - the
  * second call is a no-op against an already-`confirmed` booking.
  */
 export async function confirmBooking(bookingId: string, razorpayPaymentId: string): Promise<Booking | undefined> {
@@ -336,7 +336,7 @@ export async function confirmBooking(bookingId: string, razorpayPaymentId: strin
  * Releases every date an abandoned payment attempt was holding, back to
  * `available`. Iterates `blockedStartDate..blockedEndDate` (for an
  * old-style single-date booking that's just the one date) and only touches
- * a slot still owned by THIS booking — a date that moved on to a different
+ * a slot still owned by THIS booking - a date that moved on to a different
  * booking in the meantime (e.g. a pencil that was already taken over) is
  * left alone.
  */
@@ -368,7 +368,7 @@ export async function getBooking(id: string): Promise<Booking | undefined> {
   return findById<Booking>(COLLECTION, id)
 }
 
-/** For the "manage booking" page — reached only via the booking's own reference-code link, no customer login exists. */
+/** For the "manage booking" page - reached only via the booking's own reference-code link, no customer login exists. */
 export async function getBookingByReferenceCode(referenceCode: string): Promise<Booking | undefined> {
   const all = await findAll<Booking>(COLLECTION)
   return all.find((b) => b.referenceCode === referenceCode)

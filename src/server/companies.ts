@@ -2,13 +2,13 @@ import { findOne, insert, update, type Stamped } from './store'
 
 /**
  * Our own GSTIN -> company-details cache. Checked before ever calling the
- * external GST verification provider (src/server/gst.ts) — "if any company
+ * external GST verification provider (src/server/gst.ts) - "if any company
  * info is there in database then it fetch it automatically" without a
  * network call or a repeat charge against the provider's per-lookup pricing.
  */
 
 const COLLECTION = 'companies'
-const STALE_AFTER_MS = 180 * 24 * 60 * 60 * 1000 // ~6 months — a GSTIN's registered address rarely changes sooner
+const STALE_AFTER_MS = 180 * 24 * 60 * 60 * 1000 // ~6 months - a GSTIN's registered address rarely changes sooner
 
 export interface CompanyRecord extends Stamped {
   gstin: string

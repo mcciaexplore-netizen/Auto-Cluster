@@ -36,14 +36,14 @@ function MailIcon() {
  * codebase or from ACDRI yet (CQ-55, same gap as the rest of this page).
  * Pune Expo 2026 (15th edition, MCCIA Engineering Innovation Exhibition) is
  * the one listing supplied directly by the client, at the Auto Cluster
- * Premises itself — kept as real data rather than the "none scheduled yet"
+ * Premises itself - kept as real data rather than the "none scheduled yet"
  * placeholder below.
  */
 const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string; poster?: ImageRef }[] = [
   {
     name: 'Pune Expo 2026',
     dateLabel: '22–24 Dec 2026',
-    organiser: 'MCCIA Engineering Innovation Exhibition — 15th edition, Auto Cluster Premises, Chinchwad, Pune',
+    organiser: 'MCCIA Engineering Innovation Exhibition, 15th edition, Auto Cluster Premises, Chinchwad, Pune',
     poster: puneExpo2026Logo,
   },
 ]
@@ -58,7 +58,7 @@ export default function EventsPage() {
   return (
     <PendingPage
       eyebrow="Events"
-      title="Exhibitions and events"
+      title="Exhibitions and Events"
       subtitle="More than 100 industrial exhibitions have been held here over the last ten years, by organisers including the Machine Tools Association and the Auto Components Manufacturers Association."
       reason="No event archive exists on the current site: a significant untapped asset. Past exhibition records, dates and photography have been requested from ACDRI."
       question="CQ-55"
@@ -86,7 +86,7 @@ export default function EventsPage() {
                     <span className="block font-display font-semibold text-[17px] text-ink-900">{e.name}</span>
                     {e.organiser && <span className="block mt-1 text-[14px] text-ink-600">{e.organiser}</span>}
                     {/* Exhibition bookings' own inbox (site.email.admin2, per
-                        site.ts's own doc comment), not a per-event contact —
+                        site.ts's own doc comment), not a per-event contact -
                         no event-specific phone/email was supplied for this
                         listing, and none is invented here. */}
                     <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
@@ -125,7 +125,7 @@ export default function EventsPage() {
               </ButtonLink>
             </div>
             <BuildNote question="CQ-55">
-              No upcoming exhibition schedule has been supplied by ACDRI yet — dates, names and
+              No upcoming exhibition schedule has been supplied by ACDRI yet - dates, names and
               organisers for this section have been requested.
             </BuildNote>
           </div>
@@ -139,8 +139,8 @@ export default function EventsPage() {
           start a request with it pre-selected.
         </p>
         {/* Each category carries the live site's own illustration for it.
-            They are category art, not photographs of the hall itself — the
-            Dental Expo tile is a dental surgery — so they are decorative
+            They are category art, not photographs of the hall itself - the
+            Dental Expo tile is a dental surgery - so they are decorative
             and the link text is the only thing announced. The image is
             inside the anchor so the whole tile is one target. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">

@@ -26,12 +26,12 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 
 /**
  * The real hall-booking flow. A visitor picks a hall and open date(s), sees
- * whether those dates are free, and — if bookable — pays in full to confirm
+ * whether those dates are free, and - if bookable - pays in full to confirm
  * immediately. Submits through /api/hall-booking/pencil-order +
  * /api/hall-booking/pencil-verify (src/server/pencil-bookings.ts).
  *
- * The backend still supports tentative ("pencil") holds — "Pay Later"/"Pay
- * Part Now", Exhibition-Centre-only — via `createPencilBooking` and
+ * The backend still supports tentative ("pencil") holds - "Pay Later"/"Pay
+ * Part Now", Exhibition-Centre-only - via `createPencilBooking` and
  * `PencilNotAllowedForHallError`, but that choice is currently removed from
  * this UI on request (`showTypeSelector`/`showPaymentOptions` below are
  * hard-coded `false`): `paymentChoice` is always `'full'`, so only the
@@ -41,11 +41,11 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
  * those two booleans back to real conditions rather than rebuilding them.
  *
  * Two pricing modes:
- *   'day'    — a date RANGE (Exhibition Centre, Open Space). Exhibition
+ *   'day'    - a date RANGE (Exhibition Centre, Open Space). Exhibition
  *              Centre's range automatically reserves one setup day before
- *              and one teardown day after the event — shown to the visitor
+ *              and one teardown day after the event - shown to the visitor
  *              before payment, never chosen by them.
- *   'hourly' — a single date, a duration tier (2/4/8 hrs) and a start time
+ *   'hourly' - a single date, a duration tier (2/4/8 hrs) and a start time
  *              within business hours (08:00–20:00).
  *
  * The JSX below is a two-column layout (main column + a sticky booking
@@ -62,7 +62,7 @@ export interface HallBookingInfo {
   roomType: string
   hallType: 'exhibition' | 'standard'
   summary: string
-  /** Pre-formatted — e.g. "Hall A — 2,000 sq m" or just "Air conditioned". */
+  /** Pre-formatted - e.g. "Hall A - 2,000 sq m" or just "Air conditioned". */
   facilities: string[]
   rates: HallRateLine[]
 }
@@ -130,9 +130,9 @@ export function HallBookingForm({
   initialExpoType,
 }: {
   halls: HallOption[]
-  /** Keyed by hall slug — the summary/facilities/rates card shown above the calendar. */
+  /** Keyed by hall slug - the summary/facilities/rates card shown above the calendar. */
   hallInfo: Record<string, HallBookingInfo>
-  /** Keyed by hall slug — optional venue photograph for the summary card. */
+  /** Keyed by hall slug - optional venue photograph for the summary card. */
   venuePhotos?: Record<string, ImageRef>
   initialHallSlug?: string
   initialExpoType?: string
@@ -156,7 +156,7 @@ export function HallBookingForm({
 
   const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>('full')
   const [depositAmount, setDepositAmount] = useState<number | ''>('')
-  // Confirmed-vs-pencil choice — only meaningful (and only ever rendered) for
+  // Confirmed-vs-pencil choice - only meaningful (and only ever rendered) for
   // the Exhibition Centre. Every other hall stays 'confirmed'/'full'.
   const [bookingKind, setBookingKind] = useState<BookingKind>('confirmed')
   const [dailySchedule, setDailySchedule] = useState<DaySchedule[]>([])
@@ -216,7 +216,7 @@ export function HallBookingForm({
       .finally(() => setLoadingDays(false))
   }, [hallSlug, month])
 
-  // The authoritative, self-healing availability check — re-run whenever the
+  // The authoritative, self-healing availability check - re-run whenever the
   // selected date (hourly) or range (day-priced) changes. A pencil whose
   // clock ran out shows as available here immediately, not just after the
   // cron sweeps it.
@@ -246,8 +246,8 @@ export function HallBookingForm({
 
   // Keep paymentChoice valid as rangeCheck's status changes, and enforce the
   // Exhibition-Centre-only restriction defensively here too (the server
-  // rejects a non-exhibition pencil attempt regardless — see
-  // PencilNotAllowedForHallError — this just keeps the UI from ever
+  // rejects a non-exhibition pencil attempt regardless - see
+  // PencilNotAllowedForHallError - this just keeps the UI from ever
   // presenting an option that would be rejected).
   useEffect(() => {
     if (!isExhibition) {
@@ -282,13 +282,13 @@ export function HallBookingForm({
         (paymentChoice === 'later' || (depositAmount !== '' && minDeposit !== undefined && depositAmount >= minDeposit))
 
   // Step 1 is "done" once a bookable date (and, for hourly halls, a tier +
-  // start time) is chosen — the same date/time conditions `canSubmit` checks,
+  // start time) is chosen - the same date/time conditions `canSubmit` checks,
   // minus the details-page-only ones (guidelines agreement, deposit choice).
   const dateStepValid = datesChosen && isBookable && (pricingMode === 'day' || Boolean(tierHours && startTime))
 
   const canSubmit = dateStepValid && guidelinesAgreed && choiceOk
 
-  // Presentational-only derived values for the summary sidebar/progress —
+  // Presentational-only derived values for the summary sidebar/progress -
   // read existing state, compute nothing pricing-related.
   const eventStartDate = pricingMode === 'hourly' ? date : rangeStart
   const eventEndDate = pricingMode === 'hourly' ? date : rangeEnd
@@ -301,7 +301,7 @@ export function HallBookingForm({
   const setupDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedStartDate : undefined
   const teardownDate = pricingMode === 'day' && info?.hallType === 'exhibition' && rangeCheck ? rangeCheck.blockedEndDate : undefined
   // The event's own days, distinct from `totalReservedDays` (which includes
-  // the setup/teardown padding for an exhibition hall) — only meaningfully
+  // the setup/teardown padding for an exhibition hall) - only meaningfully
   // different from it when that padding applies.
   const actualExhibitionDays =
     pricingMode === 'day' && rangeStart && rangeEnd ? daysBetweenInclusive(rangeStart, rangeEnd) : undefined
@@ -412,7 +412,7 @@ export function HallBookingForm({
         return
       }
 
-      // "Pay Later" never opens Razorpay — the booking is already a pencil.
+      // "Pay Later" never opens Razorpay - the booking is already a pencil.
       if (order.razorpayOrderId === null) {
         setConfirmed({
           referenceCode: order.referenceCode,
@@ -476,7 +476,7 @@ export function HallBookingForm({
   }
 
   // Confirmed-vs-Pencil choice, the payment-option pills and the pencil
-  // policy notice are removed from the UI on request — every hall (including
+  // policy notice are removed from the UI on request - every hall (including
   // the Exhibition Centre) goes straight from the calendar to the
   // customer-details form as a plain, full-payment confirmed booking now.
   // `bookingKind`/`paymentChoice` are still forced to 'confirmed'/'full' by

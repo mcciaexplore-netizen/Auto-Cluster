@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-/** The "manage booking" page's Pay Balance action — opens a Razorpay order for the remaining amount on an active pencil. */
+/** The "manage booking" page's Pay Balance action - opens a Razorpay order for the remaining amount on an active pencil. */
 export function PayBalanceButton({ bookingId, balance }: { bookingId: string; balance: number }) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')

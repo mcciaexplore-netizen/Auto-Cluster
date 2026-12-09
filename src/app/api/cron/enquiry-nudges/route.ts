@@ -4,7 +4,7 @@ import { sendFollowUpNudge } from '@/lib/email'
 import { requireCronSecret } from '@/server/cron-auth'
 
 /**
- * GET /api/cron/enquiry-nudges — meant to be hit by an external scheduler
+ * GET /api/cron/enquiry-nudges - meant to be hit by an external scheduler
  * (Vercel Cron, or any cron-job.org-style pinger), not a browser. There is
  * no in-process scheduler here: a Next.js server has no durable clock of its
  * own between requests, so "check every hour" has to come from outside.

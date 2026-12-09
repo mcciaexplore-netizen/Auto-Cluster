@@ -5,14 +5,14 @@ import { confirmPencilPayment } from '@/server/pencil-bookings'
 import { sendBookingConfirmation } from '@/lib/email'
 
 /**
- * POST /api/hall-booking/webhook — Razorpay calls this directly, not a
+ * POST /api/hall-booking/webhook - Razorpay calls this directly, not a
  * browser. Source of truth for payment state: a visitor who closes the tab
  * right after paying never calls /verify, so this is what actually confirms
  * (or fails) their booking. Idempotent against /verify having already run.
  *
  * `notes.purpose` distinguishes a pencil-flow order (set at order-creation
  * time in src/server/pencil-bookings.ts: 'deposit' | 'balance' | 'full')
- * from the legacy /api/hall-booking/order flow (no `purpose` note at all) —
+ * from the legacy /api/hall-booking/order flow (no `purpose` note at all) -
  * routes to `confirmPencilPayment` or `confirmBooking` accordingly.
  * `confirmPencilPayment` sends its own notifications, so this route only
  * sends one for the legacy path.
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   const entity = payload.payload?.payment?.entity
   const bookingId = entity?.notes?.bookingId
   if (!bookingId) {
-    // Not a payment event this route cares about — acknowledge so Razorpay doesn't retry.
+    // Not a payment event this route cares about - acknowledge so Razorpay doesn't retry.
     return NextResponse.json({ ok: true })
   }
 

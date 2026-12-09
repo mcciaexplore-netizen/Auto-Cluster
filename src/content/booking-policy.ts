@@ -1,6 +1,6 @@
 /**
- * Pencil-booking policy knobs. Kept as plain constants — same spirit as
- * `rateCardEffectiveFrom` in src/content/rates.ts — so these can be tuned
+ * Pencil-booking policy knobs. Kept as plain constants - same spirit as
+ * `rateCardEffectiveFrom` in src/content/rates.ts - so these can be tuned
  * without touching the business logic that reads them.
  */
 

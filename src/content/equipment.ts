@@ -1,17 +1,17 @@
 import type { Equipment, EquipmentCategory, ImageRef } from '@/lib/types'
 
 /**
- * THE EQUIPMENT CATALOGUE — 34 machines.
+ * THE EQUIPMENT CATALOGUE - 34 machines.
  *
  * Source: docs/audit/12-equipment-catalogue.md, itself extracted from the
  * global modal library that renders in the DOM of every page on the current
  * site, reconciled down to only the machines `Equipment INPUT DATA01.pdf`
- * (ACDRI's own equipment data sheet) actually lists — the user's explicit
+ * (ACDRI's own equipment data sheet) actually lists - the user's explicit
  * choice, since the modal library includes machines no ACDRI document
  * confirms. Removed entirely: 5+1 Axis Laser, Turn Mill Centre, Deep Hole
  * Drilling, Die Sinking EDM, Wire EDM (PPF); FDM (RPT); Melt Flow Indexer,
  * HDT & VICAT Tester, Multi Head Micro Hardness Tester (RPL); the Metrology/CMM
- * record and its "Large Bed CMM & Metrology" category — ACDRI confirmed it
+ * record and its "Large Bed CMM & Metrology" category - ACDRI confirmed it
  * runs no such machine or service.
  *
  * COUNT RECONCILIATION (CONTENT_QUESTIONS.md CQ-06)
@@ -34,17 +34,17 @@ export const categories: {
   label: string
   facility: string
   /** The isometric illustration on the category's map card. Omitted rather
-   * than reusing another category's icon under a false caption — 'battery'
+   * than reusing another category's icon under a false caption - 'battery'
    * has none of its own yet. */
   image?: ImageRef
   /**
    * A signed rate-card PDF for this category, for the one category
-   * `/hall-booking/k4x92pzq` doesn't cover (battery — no published figures
-   * exist in `content/rates.ts` for it). Unset until ACDRI supplies one —
+   * `/hall-booking/k4x92pzq` doesn't cover (battery - no published figures
+   * exist in `content/rates.ts` for it). Unset until ACDRI supplies one -
    * place the file at /public/documents/rate-cards/<category-id>.pdf and
    * set this to that path once it exists; do not fabricate a figure or a
    * link in the meantime. The other four categories link to their own
-   * section of the in-site rate card instead — see `rateCardHrefFor`
+   * section of the in-site rate card instead - see `rateCardHrefFor`
    * below.
    */
   rateCardUrl?: string
@@ -89,18 +89,18 @@ export const categories: {
     id: 'battery',
     label: 'EV & battery testing',
     facility: 'battery-cell-testing-lab',
-    // No `image` — this category previously reused the now-removed
+    // No `image` - this category previously reused the now-removed
     // Metrology/CMM category's icon under an incorrect "battery pack
     // cycler" caption. The facility's own facilityPhotos entry (a real
     // chamber photo) covers the card instead.
   },
 ]
 
-/** The four categories `/hall-booking/k4x92pzq` publishes real figures for — matches `RateLine['department']` in lib/types.ts. */
+/** The four categories `/hall-booking/k4x92pzq` publishes real figures for - matches `RateLine['department']` in lib/types.ts. */
 const PUBLISHED_RATE_DEPARTMENTS: EquipmentCategory[] = ['environmental', 'rubber-polymer', 'rapid-prototyping', 'prototype']
 
 /**
- * Where to send a visitor who wants this category's pricing — the in-site
+ * Where to send a visitor who wants this category's pricing - the in-site
  * rate card's own section for the four categories it covers, or this
  * category's own signed PDF once one exists. `undefined` (never a
  * fabricated link) for battery until ACDRI supplies a rate card.
@@ -112,7 +112,7 @@ export function rateCardHrefFor(categoryId: EquipmentCategory): string | undefin
 
 export const equipment: Equipment[] = [
   // =========================================================================
-  // A. PROTOTYPE PRODUCTION FACILITY — 4
+  // A. PROTOTYPE PRODUCTION FACILITY - 4
   // =========================================================================
   {
     slug: 'five-axis-vmc-rambaudi',
@@ -132,7 +132,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Listed on the live site as "5-Axis"',
-          note: 'ACDRI\'s own 2026 equipment data sheet names this machine (Rambaudi MG260) as 3+2 axis, non-continuous — not simultaneous 5-axis. A separate, genuinely 5-axis simultaneous machine (Mazak, ⌀700mm × 500mm platform) is also listed there and is now published as its own record (see "five-axis-vmc-mazak" below).',
+          note: 'ACDRI\'s own 2026 equipment data sheet names this machine (Rambaudi MG260) as 3+2 axis, non-continuous - not simultaneous 5-axis. A separate, genuinely 5-axis simultaneous machine (Mazak, ⌀700mm × 500mm platform) is also listed there and is now published as its own record (see "five-axis-vmc-mazak" below).',
         },
       },
       {
@@ -141,7 +141,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: '3 M * 2 M * 0.8 M',
-          note: 'Unit convention normalised to millimetres across the catalogue. Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
+          note: 'Unit convention normalised to millimetres across the catalogue. Labelled "Platform size", not "Max. job size" - the user\'s own machine data sheet gives this figure under "Platform Size".',
         },
       },
       { label: 'Max. workpiece weight', value: '10,000 kg' },
@@ -177,7 +177,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: '3 M * 1.4 M * 0.75 M (old site); 3000mm × 1500mm × 650mm (ACDRI\'s 2026 equipment data sheet)',
-          note: 'Updated to match ACDRI\'s own 2026 equipment data sheet. Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
+          note: 'Updated to match ACDRI\'s own 2026 equipment data sheet. Labelled "Platform size", not "Max. job size" - the user\'s own machine data sheet gives this figure under "Platform Size".',
         },
       },
       {
@@ -193,7 +193,7 @@ export const equipment: Equipment[] = [
     isAccredited: false,
   },
   {
-    // New record — `Equipment INPUT DATA01.pdf` lists a true 5-axis Mazak
+    // New record - `Equipment INPUT DATA01.pdf` lists a true 5-axis Mazak
     // VMC (distinct from the 3+2-axis Rambaudi above) that previously had
     // no specification record at all, per CQ-06.
     slug: 'five-axis-vmc-mazak',
@@ -217,7 +217,7 @@ export const equipment: Equipment[] = [
     isAccredited: false,
   },
   {
-    // `Equipment INPUT DATA01.pdf`'s only 3+1-axis VMC is Mazak, not TAI —
+    // `Equipment INPUT DATA01.pdf`'s only 3+1-axis VMC is Mazak, not TAI -
     // no TAI machine appears anywhere in that document. Corrected rather
     // than kept as an unconfirmed make.
     slug: 'three-plus-one-axis-vmc-tai',
@@ -234,7 +234,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'TAI',
-          note: '`Equipment INPUT DATA01.pdf`\'s only 3+1-axis VMC is Mazak — no TAI machine appears anywhere in that document.',
+          note: '`Equipment INPUT DATA01.pdf`\'s only 3+1-axis VMC is Mazak - no TAI machine appears anywhere in that document.',
         },
       },
       { label: 'Axis', value: '3+1 axis' },
@@ -244,7 +244,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: '1 M * 0.5 M * 0.65 M',
-          note: 'Labelled "Platform size", not "Max. job size" — the user\'s own machine data sheet gives this figure under "Platform Size".',
+          note: 'Labelled "Platform size", not "Max. job size" - the user\'s own machine data sheet gives this figure under "Platform Size".',
         },
       },
       { label: 'Max. workpiece size', value: '762 × 410 × 510 mm' },
@@ -260,7 +260,7 @@ export const equipment: Equipment[] = [
       },
       { label: 'Suitable for', value: 'All types of machinable metals' },
     ],
-    // Previously 2D and 3D profile machining, boring, drilling, reaming — ACDRI's equipment
+    // Previously 2D and 3D profile machining, boring, drilling, reaming - ACDRI's equipment
     // data sheet gives this 3+1-axis Mazak the same application wording as the 5-axis Mazak
     // above, not the Rambaudi/Hartford profile-machining list this record carried before,
     // which looks like it was copied from the wrong record.
@@ -271,7 +271,7 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // B. RAPID PROTOTYPING — 7
+  // B. RAPID PROTOTYPING - 7
   // =========================================================================
   {
     slug: 'sla-3d-systems-7000-hd',
@@ -292,7 +292,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Accura Phoenix (SLA), Visijet SL Flex',
-          note: 'ACDRI\'s equipment data sheet describes the Accura Phoenix resin as "(Translucent)", not "(SLA)" — SLA is this machine\'s process, not a material variant.',
+          note: 'ACDRI\'s equipment data sheet describes the Accura Phoenix resin as "(Translucent)", not "(SLA)" - SLA is this machine\'s process, not a material variant.',
         },
       },
       {
@@ -333,7 +333,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Platform : 320 mm * 320 mm * 520 mm (this entry\'s own prior figure)',
-          note: "Corrected to 620 mm per ACDRI's own machine data sheet, which lists one combined spec for both the EOS P385 and P396 units — now matching the P396 entry below.",
+          note: "Corrected to 620 mm per ACDRI's own machine data sheet, which lists one combined spec for both the EOS P385 and P396 units - now matching the P396 entry below.",
         },
       },
       { label: 'Material', value: 'PA 2200 (polyamide)' },
@@ -375,7 +375,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Multiple components at low cost'],
     standards: [],
-    // Photo shows a visible "NOT IN USE" sign on the unit — crop or reshoot before this
+    // Photo shows a visible "NOT IN USE" sign on the unit - crop or reshoot before this
     // goes live; using it as-is until a cleaner shot is available.
     image: { src: '/images/equipment/vacuum-casting-klm.jpg', alt: 'KLM vacuum casting machine', width: 2400, height: 1600 },
     isAccredited: false,
@@ -473,14 +473,14 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // C. ENVIRONMENTAL TESTING — 6
+  // C. ENVIRONMENTAL TESTING - 6
   // Every one of these has a title and a photograph and nothing else. This is
   // the most damaging gap in the catalogue: ACDRI markets this service to
   // aeronautical, space and automotive customers, and these are precisely the
   // numbers an engineer needs to know whether their part fits. CQ-50.
   //
   // The Xenon Test Chamber is cross-listed into this category but lives under
-  // D. RUBBER & POLYMER TESTING below — confirmed by the user as a Rubber
+  // D. RUBBER & POLYMER TESTING below - confirmed by the user as a Rubber
   // Polymer Lab (RPL) machine, not an Environmental Testing Lab one.
   // =========================================================================
   {
@@ -540,7 +540,7 @@ export const equipment: Equipment[] = [
     // Page copy used to refer to both a "Mini Salt Spray" and a "Big Salt
     // Spray"; the rate card only ever priced a Mini Salt Spray Chamber, and
     // ACDRI's own equipment data sheet lists only this one unit, with full
-    // specs — resolves CQ-51.
+    // specs - resolves CQ-51.
     slug: 'salt-spray-test-chamber',
     name: 'Mini Salt Spray Chamber',
     category: 'environmental',
@@ -564,7 +564,7 @@ export const equipment: Equipment[] = [
     isAccredited: true,
   },
   {
-    // Specs and standards from Equipment INPUT DATA01.pdf — resolves CQ-53
+    // Specs and standards from Equipment INPUT DATA01.pdf - resolves CQ-53
     // for this machine.
     slug: 'dust-spray-test-chamber',
     name: 'Dust Spray Test Chamber',
@@ -592,7 +592,7 @@ export const equipment: Equipment[] = [
   {
     // The old site's "Water Spray" and "Rain" tests were near-duplicates
     // (see CQ §E) describing the same chamber. Equipment INPUT DATA01.pdf
-    // calls it the Rain Test Chamber — specs and standards from there.
+    // calls it the Rain Test Chamber - specs and standards from there.
     slug: 'water-spray-test-chamber',
     name: 'Rain Test Chamber',
     category: 'environmental',
@@ -673,7 +673,7 @@ export const equipment: Equipment[] = [
   },
   {
     // `Equipment INPUT DATA01.pdf` lists this as a distinct second chamber
-    // from the Zetatek above (same document, next entry) — previously
+    // from the Zetatek above (same document, next entry) - previously
     // withheld pending confirmation it was a real, separate unit (CQ-53).
     slug: 'ultra-high-low-humidity-chamber',
     name: 'Ultra High-Low & Humidity Chamber',
@@ -710,7 +710,7 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // D. RUBBER & POLYMER TESTING — 11 (includes the Xenon Test Chamber above,
+  // D. RUBBER & POLYMER TESTING - 11 (includes the Xenon Test Chamber above,
   // physically kept in the Environmental section with the rest of the
   // chambers it's grouped with on the data sheet; cross-listed back here)
   // =========================================================================
@@ -730,8 +730,8 @@ export const equipment: Equipment[] = [
         value: 'H25KS',
         flag: {
           kind: 'corrected',
-          published: 'Missing — "absent from all source material"',
-          note: 'Filled in from ACDRI\'s 2026 equipment data sheet, which also matches this record\'s crosshead travel (1100 mm) and horizontal clearance (405 mm) exactly — high confidence this is the same machine.',
+          published: 'Missing - "absent from all source material"',
+          note: 'Filled in from ACDRI\'s 2026 equipment data sheet, which also matches this record\'s crosshead travel (1100 mm) and horizontal clearance (405 mm) exactly - high confidence this is the same machine.',
         },
       },
       {
@@ -740,7 +740,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: '0.1 – 225 kN (converted from "100 N to 23 Tons", CQ-43)',
-          note: 'ACDRI\'s 2026 equipment data sheet gives three interchangeable load cells for this exact machine (model H25KS) — 25 kN, 0.5 kN and 0.01 kN — rather than one 225 kN cell.',
+          note: 'ACDRI\'s 2026 equipment data sheet gives three interchangeable load cells for this exact machine (model H25KS) - 25 kN, 0.5 kN and 0.01 kN - rather than one 225 kN cell.',
         },
       },
       {
@@ -781,7 +781,7 @@ export const equipment: Equipment[] = [
     // Previously excluded as a suspected duplicate of the Tinius Olsen UTM
     // above (CQ-03). ACDRI's own equipment data sheet lists it immediately
     // after that machine, under a different make and a different load-cell
-    // capacity — a second, real machine, not a duplicate entry.
+    // capacity - a second, real machine, not a duplicate entry.
     slug: 'universal-testing-machine-unitech',
     name: 'Universal Testing Machine (UTM): UNITECH',
     category: 'rubber-polymer',
@@ -819,7 +819,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Shimadzu / Shimatzu',
-          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, model STA 6000 — resolves CQ-47; the Shimadzu attribution was the old site\'s error. (Shimadzu does make the separate DSC 60 — see that record.)',
+          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, model STA 6000 - resolves CQ-47; the Shimadzu attribution was the old site\'s error. (Shimadzu does make the separate DSC 60 - see that record.)',
         },
       },
       { label: 'Model', value: 'STA 6000' },
@@ -863,13 +863,13 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'In USA Inc, India',
-          note: 'ACDRI\'s own equipment data sheet names the maker "Future Foundation, Delhi Ozone Analyzer, USA" — resolves CQ-48.',
+          note: 'ACDRI\'s own equipment data sheet names the maker "Future Foundation, Delhi Ozone Analyzer, USA" - resolves CQ-48.',
         },
       },
       {
         label: 'Model',
         value: 'in-2000-L2-LC',
-        flag: { kind: 'corrected', published: 'In 2000 – L2 (low concentration)', note: 'ACDRI\'s 2026 equipment data sheet gives the model as "in-2000-L2-LC" — matches closely enough to confirm it\'s the same machine, correcting the punctuation/casing.' },
+        flag: { kind: 'corrected', published: 'In 2000 – L2 (low concentration)', note: 'ACDRI\'s 2026 equipment data sheet gives the model as "in-2000-L2-LC" - matches closely enough to confirm it\'s the same machine, correcting the punctuation/casing.' },
       },
       {
         label: 'Temperature range',
@@ -877,7 +877,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Room Temp to 1000C (old site); "Room temperature to 100 °C" shown here previously, on the assumption the degree symbol had been stripped',
-          note: 'Reverted: ACDRI\'s 2026 equipment data sheet independently states "Ambient to 1000°C" for this exact machine (same model, same chamber size, same measuring range and gas phase) — the prior assumption that "1000C" meant a stripped-degree-symbol "100°C" was wrong.',
+          note: 'Reverted: ACDRI\'s 2026 equipment data sheet independently states "Ambient to 1000°C" for this exact machine (same model, same chamber size, same measuring range and gas phase) - the prior assumption that "1000C" meant a stripped-degree-symbol "100°C" was wrong.',
         },
       },
       { label: 'Chamber size', value: '500 × 500 × 600 mm' },
@@ -887,7 +887,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Listed twice with near-identical values; a separate "Gas phase: 0 to 9999" field dropped',
-          note: 'Duplicate field in the source record, consolidated. The "Gas phase" figure carried no unit in either the old site or ACDRI\'s own equipment data sheet (CQ-49) — dropped rather than published unexplained.',
+          note: 'Duplicate field in the source record, consolidated. The "Gas phase" figure carried no unit in either the old site or ACDRI\'s own equipment data sheet (CQ-49) - dropped rather than published unexplained.',
         },
       },
       {
@@ -922,7 +922,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'verify',
           published: '0967:000, per ACDRI\'s 2026 equipment data sheet',
-          note: 'That figure reads like an internal asset/serial tag rather than a product model name, so "Resil Impactor" (the actual CEAST product line) is kept — flagging the discrepancy rather than overwriting.',
+          note: 'That figure reads like an internal asset/serial tag rather than a product model name, so "Resil Impactor" (the actual CEAST product line) is kept - flagging the discrepancy rather than overwriting.',
         },
       },
       {
@@ -971,7 +971,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Chamber Size : 75 mm * 150 mm * 6 mm',
-          note: 'That figure is the specimen size, not the chamber size — confirmed by ACDRI\'s own equipment data sheet (CQ-46), which gives the chamber/platform as 700 × 400 mm.',
+          note: 'That figure is the specimen size, not the chamber size - confirmed by ACDRI\'s own equipment data sheet (CQ-46), which gives the chamber/platform as 700 × 400 mm.',
         },
       },
       { label: 'Specimen size', value: '75 × 150 × 6 mm' },
@@ -1028,7 +1028,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'Room Temp to 6000C (old site); "Room temperature to 600 °C" shown here previously',
-          note: 'ACDRI\'s 2026 equipment data sheet gives a wider range for this exact machine (same make and model, DSC 60) — the room-temperature lower bound was incomplete, not wrong.',
+          note: 'ACDRI\'s 2026 equipment data sheet gives a wider range for this exact machine (same make and model, DSC 60) - the room-temperature lower bound was incomplete, not wrong.',
         },
       },
       { label: 'Measuring range', value: '± 40 mW' },
@@ -1038,7 +1038,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'verify',
           published: 'Resolution: ±1 Mg (ACDRI\'s equipment data sheet); shown here previously as "1 mW" with no source',
-          note: 'A mass resolution is an unusual figure for a DSC (a heat-flow instrument, hence its mW measuring range above) — this may be a mistyped power unit rather than a mass. No machine-specific datasheet confirms either reading.',
+          note: 'A mass resolution is an unusual figure for a DSC (a heat-flow instrument, hence its mW measuring range above) - this may be a mistyped power unit rather than a mass. No machine-specific datasheet confirms either reading.',
         },
       },
       {
@@ -1052,13 +1052,13 @@ export const equipment: Equipment[] = [
       },
     ],
     applications: ['Melting point', 'Crystallisation', 'Degradation'],
-    // Previously ASTM E928/D1525/D648 — D1525 (Vicat softening point) and D648 (heat
+    // Previously ASTM E928/D1525/D648 - D1525 (Vicat softening point) and D648 (heat
     // deflection temperature) are standards for the HDT & VICAT Tester this catalogue's
     // own header note says was removed from the site, not for a DSC. ACDRI's equipment
     // data sheet gives this exact machine (Shimadzu DSC 60) the standards below instead.
     standards: ['ASTM E794', 'ASTM D3418', 'ASTM E2160'],
     // Same thermal-analysis bench photo as the TGA above (DSC 60 sits on the same bench,
-    // no separate close-up exists yet) — swap for a dedicated shot if one is taken later.
+    // no separate close-up exists yet) - swap for a dedicated shot if one is taken later.
     image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Thermal analysis bench including the Shimadzu DSC 60 differential scanning calorimeter', width: 2400, height: 1600 },
     isAccredited: true,
   },
@@ -1078,7 +1078,7 @@ export const equipment: Equipment[] = [
         flag: {
           kind: 'corrected',
           published: 'ThermoElectron / Nicolet 380 (old site)',
-          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, with a calibration range of 4000–400 cm⁻¹ — it does not give a model number, so the old site\'s "Nicolet 380" (a Thermo product line, inconsistent with Perkin Elmer) is dropped rather than corrected to a guess.',
+          note: 'ACDRI\'s own equipment data sheet names this machine\'s maker as Perkin Elmer, with a calibration range of 4000–400 cm⁻¹ - it does not give a model number, so the old site\'s "Nicolet 380" (a Thermo product line, inconsistent with Perkin Elmer) is dropped rather than corrected to a guess.',
         },
       },
       { label: 'Calibration range', value: '4000 – 400 cm⁻¹' },
@@ -1101,7 +1101,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Polymer identification', 'Reverse engineering', 'Material identification'],
     // ACDRI's own equipment data sheet also lists "ASTM D1252" alongside D3677 for this
-    // machine. D1252 is "Air Content of Rubber Latex" — unrelated to IR spectroscopy — and
+    // machine. D1252 is "Air Content of Rubber Latex" - unrelated to IR spectroscopy - and
     // reads like a mis-transcription of the E1252 already listed here (same digits, different
     // ASTM committee letter), so it isn't duplicated as a separate standard.
     standards: ['ASTM E1252', 'ASTM D3677'],
@@ -1173,9 +1173,9 @@ export const equipment: Equipment[] = [
   },
 
   // =========================================================================
-  // F. EV & BATTERY TESTING — 5
+  // F. EV & BATTERY TESTING - 5
   // =========================================================================
-  // Source: "Equipment INPUT DATA01.pdf" (ACDRI, 2026) — the EV Testing Lab
+  // Source: "Equipment INPUT DATA01.pdf" (ACDRI, 2026) - the EV Testing Lab
   // had facility-page narrative content with zero catalogued machines until
   // this PDF supplied full specs for all five instruments.
   {
@@ -1208,7 +1208,7 @@ export const equipment: Equipment[] = [
     standards: [],
     // The one image available for this machine anywhere (ACDRI's own equipment data
     // sheet, p.33) is 2D Debus & Diebold's own catalog photo of their sensor/logger
-    // product line, not a photo of ACDRI's specific installed unit — kept anyway, on
+    // product line, not a photo of ACDRI's specific installed unit - kept anyway, on
     // request, as the closest thing to a real photo of the actual make.
     image: { src: '/images/equipment/data-acquisition-system-2d.jpg', alt: '2D Debus & Diebold data acquisition sensors and logger product line', width: 830, height: 556 },
     isAccredited: false,
@@ -1358,7 +1358,7 @@ export function allMakes(): string[] {
   return [...new Set(equipment.map((e) => e.make).filter((m): m is string => Boolean(m)))].sort()
 }
 
-/** Records still awaiting data from ACDRI — drives the CONTENT_QUESTIONS list. */
+/** Records still awaiting data from ACDRI - drives the CONTENT_QUESTIONS list. */
 export function incompleteRecords(): Equipment[] {
   return equipment.filter((e) => e.specs.some((s) => s.flag?.kind === 'missing'))
 }

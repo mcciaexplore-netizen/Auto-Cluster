@@ -4,7 +4,7 @@ import { insert, transaction, update, type Stamped } from './store'
  * Job openings shown on /careers. Editable from /staff/openings rather than
  * hardcoded, so HR can add, change or retire a role without a deploy.
  *
- * Soft-delete only — `active: false` instead of removing the record — so a
+ * Soft-delete only - `active: false` instead of removing the record - so a
  * closed role's history (and any enquiry that named it) isn't erased, same
  * reasoning as `StaffUser.active` elsewhere in this codebase.
  */
@@ -20,7 +20,7 @@ export interface JobOpening extends Stamped {
   active: boolean
 }
 
-// The six roles ACDRI's own CAREER INPUT/ job descriptions gave at launch —
+// The six roles ACDRI's own CAREER INPUT/ job descriptions gave at launch -
 // seeded once so the page isn't empty before anyone touches /staff/openings.
 const SEED_OPENINGS: Omit<JobOpening, keyof Stamped>[] = [
   {
@@ -96,13 +96,13 @@ async function ensureSeeded(): Promise<JobOpening[]> {
   })
 }
 
-/** Every opening, active or not — for the admin list. */
+/** Every opening, active or not - for the admin list. */
 export async function listOpenings(): Promise<JobOpening[]> {
   const all = await ensureSeeded()
   return all.slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
 
-/** Active openings only, in listed order — for the public /careers page. */
+/** Active openings only, in listed order - for the public /careers page. */
 export async function listActiveOpenings(): Promise<JobOpening[]> {
   const all = await listOpenings()
   return all.filter((o) => o.active)

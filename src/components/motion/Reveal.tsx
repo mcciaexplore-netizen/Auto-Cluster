@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
  * Scroll-triggered reveal.
  *
  * One IntersectionObserver is shared by every instance on the page rather
- * than one per element — a facility page mounts ~40 of these, and 40
+ * than one per element - a facility page mounts ~40 of these, and 40
  * observers is 40 sets of callbacks competing on the same scroll.
  *
  * Elements unobserve themselves once shown. The reveal is a first-impression
@@ -16,7 +16,7 @@ import { cn } from '@/lib/cn'
  * The hidden state lives behind `html.js` (see layout.tsx) so that without
  * JavaScript the content renders visible rather than stranded at opacity 0.
  * prefers-reduced-motion is handled globally in globals.css, which collapses
- * the transition to ~0s — the element still shows, it just does not travel.
+ * the transition to ~0s - the element still shows, it just does not travel.
  */
 
 let shared: IntersectionObserver | null = null
@@ -53,7 +53,7 @@ export function Reveal({
   children: ReactNode
   className?: string
   as?: Tag
-  /** Milliseconds. Use sparingly — `stagger` handles lists. */
+  /** Milliseconds. Use sparingly - `stagger` handles lists. */
   delay?: number
   /** Stagger direct children instead of revealing as one block. */
   stagger?: boolean

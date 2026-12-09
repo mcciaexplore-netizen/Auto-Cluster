@@ -4,14 +4,14 @@ import type { EnquiryDepartment } from '@/lib/types'
  * The service catalogue that sits beside the enquiry form.
  *
  * Picking a service does two things: it sets the fields the form shows
- * (`kind`), and it sets which team the enquiry is routed to (`department`) —
+ * (`kind`), and it sets which team the enquiry is routed to (`department`) -
  * a finer grain than the department alone. "Prototype production" and
  * "Rapid prototyping" both route to the same `prototyping` inbox today, but
  * are recorded as the specific service the enquirer actually picked, so
  * staff can filter and report below the department level once there's
  * enough volume for that to matter.
  *
- * `venue` and `training` are not filled in here — selecting either hands the
+ * `venue` and `training` are not filled in here - selecting either hands the
  * visitor off to that module's own flow rather than showing inline fields
  * (see EnquiryForm). Venue's hand-off is a real page, `/hall-booking/book`.
  * Training's isn't built yet, so it hands off to a contact card instead of a
@@ -118,7 +118,7 @@ export function serviceIdForCategory(category: string | undefined): string | und
   return category ? CATEGORY_TO_SERVICE[category] : undefined
 }
 
-/** First service in a given department — for legacy `?department=` links that predate per-service routing. */
+/** First service in a given department - for legacy `?department=` links that predate per-service routing. */
 export function serviceIdForDepartment(department: string): string | undefined {
   return services.find((s) => s.department === department)?.id
 }

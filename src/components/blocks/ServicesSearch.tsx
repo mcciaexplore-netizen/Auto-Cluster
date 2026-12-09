@@ -36,7 +36,7 @@ interface SearchCategory {
   label: string
 }
 
-/** A linkable result that isn't a facility or equipment page — e.g. Venue
+/** A linkable result that isn't a facility or equipment page - e.g. Venue
  * hire, which routes to the hall-booking flow rather than /services/:slug. */
 interface ExtraLink {
   key: string
@@ -281,7 +281,7 @@ export function ServicesSearch({
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => {
-            // Clicking a result fires blur before click — give the click a
+            // Clicking a result fires blur before click - give the click a
             // moment to register before the list disappears under it.
             blurTimeout.current = setTimeout(() => setOpen(false), 150)
           }}

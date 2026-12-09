@@ -13,7 +13,7 @@ const timeInputClass =
  * Descriptive-only daily schedule for a multi-day, day-priced booking (the
  * Exhibition Centre). One shared start/end time applies to every day by
  * default; a day can be edited individually (e.g. a shorter last day).
- * Carries no pricing or availability weight — purely what the organiser
+ * Carries no pricing or availability weight - purely what the organiser
  * tells us their planned hours are, shown back to them in the summary and
  * confirmation, and stored with the booking as-is.
  */
@@ -22,7 +22,7 @@ export function DailyScheduleEditor({
   value,
   onChange,
 }: {
-  /** The event's own days only — not the setup/teardown days, which aren't part of the programme. */
+  /** The event's own days only - not the setup/teardown days, which aren't part of the programme. */
   eventDates: string[]
   value: DaySchedule[]
   onChange: (schedule: DaySchedule[]) => void

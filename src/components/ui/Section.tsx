@@ -10,7 +10,7 @@ import type { ImageRef } from '@/lib/types'
  *
  * Both values come from `--page-max` / `--page-gutter` in globals.css, so
  * the site's width is a token rather than a number repeated in a dozen
- * components. The shell is the viewport at every realistic screen size —
+ * components. The shell is the viewport at every realistic screen size -
  * the max width only stops an ultrawide from running content to 3000px.
  */
 export function Container({
@@ -35,7 +35,7 @@ export function Container({
 /**
  * A content section.
  *
- * Used to carry a small "01 · LABEL" eyebrow above the heading — removed on
+ * Used to carry a small "01 · LABEL" eyebrow above the heading - removed on
  * request: at the section's own width it read as a short, low-contrast
  * fragment rather than a real piece of the page.
  */
@@ -56,12 +56,12 @@ export function Section({
    * rule rather than by inverting to a near-black ground.
    *
    * `glow` is the same idea in the brand's own gradient rather than a flat
-   * wash — two soft radial stops (indigo, cyan) instead of one flat tint.
+   * wash - two soft radial stops (indigo, cyan) instead of one flat tint.
    */
   tone?: 'paper' | 'white' | 'accent' | 'glow'
   /** Set false where two adjacent sections should read as one continuous run rather than separate bands. */
   border?: boolean
-  /** Roughly half the standard vertical rhythm — for a section that should sit close to its neighbour instead of at the site's usual pacing. */
+  /** Roughly half the standard vertical rhythm - for a section that should sit close to its neighbour instead of at the site's usual pacing. */
   compact?: boolean
 }) {
   const backgrounds = {
@@ -120,7 +120,7 @@ export function PageHero({
   eyebrow?: string
   title: string
   subtitle?: string
-  /** Opt-in — every other PageHero call site keeps its single-column layout unchanged. */
+  /** Opt-in - every other PageHero call site keeps its single-column layout unchanged. */
   image?: ImageRef
   children?: ReactNode
   /** For a page whose hero has no `children` and is immediately followed by
@@ -139,11 +139,11 @@ export function PageHero({
 
        38svh, not 58svh: every call site passes an eyebrow and a subtitle,
        whose actual content (with the Container's own py-20/py-24) already
-       runs to ~44svh at a common 900px-tall viewport — 58svh's floor sat
+       runs to ~44svh at a common 900px-tall viewport - 58svh's floor sat
        above that on every real page, forcing ~130px of pure padding beyond
        what the copy needed. 38svh is comfortably below that natural height,
-       so it now works as an actual floor — a safety minimum for the rare
-       thin-content page — rather than the thing setting every page's
+       so it now works as an actual floor - a safety minimum for the rare
+       thin-content page - rather than the thing setting every page's
        height regardless of how little it has to show. */
     <div
       className={cn(
@@ -154,12 +154,12 @@ export function PageHero({
       <Container className={compact ? 'w-full py-14 md:py-16' : 'w-full py-20 md:py-24'}>
         <div className={cn('grid gap-10 lg:gap-16 items-center', image && 'lg:grid-cols-2')}>
           {/* The hero is above the fold, so this reveals on mount rather than
-              on scroll — the observer fires immediately at this position.
+              on scroll - the observer fires immediately at this position.
               Staggered so the headline, the eyebrow and the subtitle arrive
               in reading order. The stagger applies to direct children, so it
               wraps the elements themselves, not the Container. */}
           <Reveal stagger>
-            {/* No colour override — the h1 takes its gradient from the base
+            {/* No colour override - the h1 takes its gradient from the base
                 stylesheet. The measure widens with the type: 18ch held at
                 44px, but at 68px it forces a headline into five short lines. */}
             <h1 className="max-w-[20ch]">{title}</h1>
@@ -171,7 +171,7 @@ export function PageHero({
             {subtitle && (
               // mt-5, not mt-3: at mt-3 the eyebrow and subtitle read as one
               // run-on block rather than two tiers (a short label, then the
-              // actual description) — the extra few pixels is what separates
+              // actual description) - the extra few pixels is what separates
               // them visually.
               <p className="mt-5 text-[clamp(19px,1.4vw,24px)] leading-relaxed text-ink-700 max-w-[58ch]">
                 {subtitle}
@@ -181,7 +181,7 @@ export function PageHero({
           </Reveal>
 
           {/* Stays inside the Container's own gutter rather than bleeding to
-              the window edge the way the home hero's collage does — the
+              the window edge the way the home hero's collage does - the
               same right-hand padding the text has on its left. */}
           {image && (
             <Reveal className="relative w-full aspect-[3/2]">
@@ -201,7 +201,7 @@ export function PageHero({
 }
 
 /**
- * A statistic. Renders nothing when there is no verified value — the current
+ * A statistic. Renders nothing when there is no verified value - the current
  * site ships five counters that all read `1 +`. See CONTENT_QUESTIONS CQ-57.
  */
 export function Stat({

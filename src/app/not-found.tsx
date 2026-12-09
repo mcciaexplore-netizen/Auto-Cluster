@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { site } from '@/content/site'
 
 /**
- * Designed 404. The current site has none, and `/exhibition-center/` — linked
- * from its own homepage — lands on the WordPress default.
+ * Designed 404. The current site has none, and `/exhibition-center/` - linked
+ * from its own homepage - lands on the WordPress default.
  */
 export default function NotFound() {
   const suggestions = [

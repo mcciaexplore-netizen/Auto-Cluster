@@ -5,22 +5,22 @@ import { logAudit } from './audit'
 import type { StaffUser } from './roles'
 
 /**
- * Bookable halls — one record per `src/content/venues.ts` entry (every one
+ * Bookable halls - one record per `src/content/venues.ts` entry (every one
  * is `bookable: true`: Exhibition Centre, Auditorium, Training Hall, the two
  * Meeting Rooms and Open Space, matching the official "Exhibition Space
  * Inquiry Form" and the signed "Facility Details and Rates" sheet). Seeded
- * on first read, and backfilled for any bookable venue added since — so
+ * on first read, and backfilled for any bookable venue added since - so
  * there is nothing to run by hand before the staff calendar has something
  * to show, in a fresh environment or one that already has halls stored.
  *
  * Two pricing modes, both driven by `venueRateConfig` (src/content/rates.ts
- * — the single source the public rate table reads too):
- *   'day'    — Exhibition Centre (staff-set: the signed rate card prices
+ * - the single source the public rate table reads too):
+ *   'day'    - Exhibition Centre (staff-set: the signed rate card prices
  *              Hall A / B / A+B separately by combination, which this
  *              single-hall record doesn't model yet) and Open Space (seeded
  *              from the rate card's single flat day rate, since it has no
  *              combinations to model).
- *   'hourly' — Auditorium, Training Hall, both meeting rooms. Seeded directly
+ *   'hourly' - Auditorium, Training Hall, both meeting rooms. Seeded directly
  *              from the signed rate card's duration tiers (2/4/8 hours); a
  *              booking picks one tier and a start time, still one booking
  *              per date (no intraday overlap scheduling yet).
@@ -45,13 +45,13 @@ export interface Hall extends Stamped {
   hourlyTiers: HourlyTier[]
   /**
    * 'exhibition' automatically blocks (and charges, at the "Set-up day" rate)
-   * one extra day before and after the event — see src/server/pencil-bookings.ts.
+   * one extra day before and after the event - see src/server/pencil-bookings.ts.
    * Never customer-selectable; derived from the venue's `roomType`.
    */
   hallType: 'exhibition' | 'standard'
-  /** Only meaningful when hallType is 'exhibition' — the rate for the automatically-blocked day before/after the event. */
+  /** Only meaningful when hallType is 'exhibition' - the rate for the automatically-blocked day before/after the event. */
   setupDayPrice: number | null
-  /** Only meaningful when hallType is 'exhibition' — the rate charged per event day (not per blocked day). */
+  /** Only meaningful when hallType is 'exhibition' - the rate charged per event day (not per blocked day). */
   eventDayPrice: number | null
   active: boolean
 }
@@ -77,7 +77,7 @@ function setupEventRatesFromRateCard(facility: string): { setupDayPrice: number 
 }
 
 /**
- * Seeds any bookable venue not yet stored as a `Hall` — on an empty
+ * Seeds any bookable venue not yet stored as a `Hall` - on an empty
  * collection that's every bookable venue; on one already populated (an
  * existing checkout, or a venue added after the first deploy) it backfills
  * just the missing ones, so a newly-added venue like Open Space isn't stuck

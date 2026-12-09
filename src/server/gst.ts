@@ -1,5 +1,5 @@
 /**
- * External GST (GSTIN) verification — a licensed GSP/aggregator (e.g.
+ * External GST (GSTIN) verification - a licensed GSP/aggregator (e.g.
  * Surepass, Cashfree Verification, KarzaApps, Signzy); GSTN does not expose
  * a public lookup API directly to third-party apps. One function to
  * implement against whichever provider is signed up: everything that calls
@@ -20,7 +20,7 @@ export interface GstLookupResult {
 
 export class GstProviderNotConfiguredError extends Error {
   constructor() {
-    super('GST_VERIFY_API_URL / GST_VERIFY_API_KEY are not set — no verification provider configured.')
+    super('GST_VERIFY_API_URL / GST_VERIFY_API_KEY are not set - no verification provider configured.')
   }
 }
 

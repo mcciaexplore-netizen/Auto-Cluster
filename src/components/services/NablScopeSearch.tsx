@@ -5,7 +5,7 @@ import { StandardList } from '@/components/ui/SpecTable'
 import { SearchBox } from '@/components/hall-booking/RateCardSearch'
 import type { TestMethod } from '@/lib/types'
 
-/** Client half of the NABL Scope facility page's test list — the page (a
+/** Client half of the NABL Scope facility page's test list - the page (a
  * Server Component) only passes plain `TestMethod[]` data in; this owns the
  * search box and switches between the collapsed-by-default accordion (no
  * search active) and an open, filtered list (search active). */

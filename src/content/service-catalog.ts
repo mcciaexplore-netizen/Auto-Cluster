@@ -17,7 +17,7 @@ export const serviceCatalog: CatalogItem[] = [
   ...equipment.map((e) => ({ ...e, kind: 'equipment' as const })),
 ]
 
-/** The catalogue items shown on the `/services` hub grid — excludes the NABL scope document page, same as the old facilities hub. */
+/** The catalogue items shown on the `/services` hub grid - excludes the NABL scope document page, same as the old facilities hub. */
 export const primaryCatalog: CatalogItem[] = [
   ...primaryFacilities.map((f) => ({ ...f, kind: 'facility' as const })),
   ...equipment.map((e) => ({ ...e, kind: 'equipment' as const })),

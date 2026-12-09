@@ -5,7 +5,7 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 type PaymentChoice = 'later' | 'part' | 'full'
 
 /**
- * Pure readout of state the parent already computed — no pricing math
+ * Pure readout of state the parent already computed - no pricing math
  * lives here. Renders a placeholder state until dates are chosen rather
  * than inventing a number.
  */
@@ -42,11 +42,11 @@ export function BookingSummarySidebar({
   endTime?: string
   durationHours?: number
   dailySchedule?: DaySchedule[]
-  /** Exhibition Centre only — switches the schedule rows to the dedicated "Exhibition Reservation Schedule" labels. */
+  /** Exhibition Centre only - switches the schedule rows to the dedicated "Exhibition Reservation Schedule" labels. */
   isExhibition?: boolean
   setupDate?: string
   teardownDate?: string
-  /** The event's own days only — distinct from `totalReservedDays`, which includes the setup/teardown padding. */
+  /** The event's own days only - distinct from `totalReservedDays`, which includes the setup/teardown padding. */
   actualExhibitionDays?: number
   totalReservedDays?: number
   subtotal?: number

@@ -9,7 +9,7 @@ import { site } from '@/content/site'
  *
  * Nine pages on the current site still need a verbatim capture, and several
  * routes in the new IA have no source content at all. They ship as real pages
- * rather than dead links or 404s — the current site has seven `href="#"` nav
+ * rather than dead links or 404s - the current site has seven `href="#"` nav
  * items, three of which point at pages that already exist.
  */
 export function PendingPage({

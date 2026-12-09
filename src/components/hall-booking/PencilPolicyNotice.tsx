@@ -6,7 +6,7 @@ import {
 
 type PaymentChoice = 'later' | 'part' | 'full'
 
-/** Policy text pulled from the existing, already-configurable constants — nothing hardcoded here. */
+/** Policy text pulled from the existing, already-configurable constants - nothing hardcoded here. */
 export function PencilPolicyNotice({ paymentChoice }: { paymentChoice: PaymentChoice }) {
   return (
     <div className="rounded-lg border border-rule bg-paper-2 p-4 text-[13.5px] leading-relaxed text-ink-700">

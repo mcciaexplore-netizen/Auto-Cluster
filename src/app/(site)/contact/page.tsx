@@ -23,7 +23,7 @@ export default async function ContactPage({
   const { address } = site
 
   // `?machine=` and `?facility=` both resolve against the one merged
-  // catalogue now — the slugs never collide, so either param name reaches
+  // catalogue now - the slugs never collide, so either param name reaches
   // the right record regardless of which kind it actually is.
   const resolved = params.machine
     ? getServiceItem(params.machine)
@@ -57,7 +57,7 @@ export default async function ContactPage({
           One form for every department. We store your enquiry, route it to the right team
           and send you an acknowledgement.
         </p>
-        {/* Left-aligned, not `mx-auto` — the page itself runs edge to edge
+        {/* Left-aligned, not `mx-auto` - the page itself runs edge to edge
             with no max width (see --page-max in globals.css), so a centred
             wrapper here floated the form away from the "Send an enquiry"
             heading above it on anything wider than ~1600px, with the gap
@@ -65,7 +65,7 @@ export default async function ContactPage({
             flush with the heading's own left edge instead keeps the two
             reading as one block regardless of viewport width.
 
-            Only the machine-scoped case still caps its own width — that
+            Only the machine-scoped case still caps its own width - that
             layout has no sidebar to absorb extra space, so an uncapped form
             would just stretch its inputs. The full picker+form layout below
             caps the form internally (EnquiryForm's own grid columns) and
@@ -82,15 +82,15 @@ export default async function ContactPage({
       <Section compact>
         <h2>Address and Contact</h2>
 
-        {/* One text style throughout — 16px, the body sans — rather than
+        {/* One text style throughout - 16px, the body sans - rather than
             the address, the phone (previously font-mono) and the emails
             each carrying their own size. Colour is the only thing that
             still varies: ink-900 for the address (not a link), brand-800
             for phone/email (are links), which is a real distinction worth
             keeping rather than a leftover inconsistency. */}
         {/* `items-start`: a grid row's cells stretch to the tallest one by
-            default. The map's own box was that tallest cell — 4:3, so
-            noticeably taller than the two text columns' natural height —
+            default. The map's own box was that tallest cell - 4:3, so
+            noticeably taller than the two text columns' natural height -
             which stretched the address/phone/email columns down with it and
             left visible blank space under their actual content. Left to its
             own height instead, each column is only as tall as it needs. */}

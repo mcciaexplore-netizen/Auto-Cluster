@@ -6,7 +6,7 @@ import type { ImageRef } from '@/lib/types'
 /**
  * A photograph on the page.
  *
- * Framed the way every other surface on this site is framed — a hairline, a
+ * Framed the way every other surface on this site is framed - a hairline, a
  * small radius, no shadow at rest. The image is the content, so nothing is
  * drawn on top of it and nothing crops it to a fashionable ratio: `aspect`
  * is opt-in, and without it the frame takes the picture's own proportions.
@@ -26,7 +26,7 @@ export function Figure({
   aspect?: string
   /**
    * Stretch to the height of whatever it sits beside instead of keeping the
-   * source proportions — for a grid row where the photo should match a
+   * source proportions - for a grid row where the photo should match a
    * sibling column's height rather than dictate its own. The caller supplies
    * that height (a `lg:items-stretch` grid row, typically); `Figure` just
    * fills it and crops.
@@ -68,7 +68,7 @@ export function Figure({
  *
  * Kept separate from `Figure` because a card thumbnail is not a figure: it has
  * no caption, it is cropped to a common ratio so a grid of them lines up, and
- * it never carries the pending-photography tag — twenty of those stacked down
+ * it never carries the pending-photography tag - twenty of those stacked down
  * the equipment catalogue would be the loudest thing on the page.
  */
 export function CardImage({
@@ -83,8 +83,8 @@ export function CardImage({
   /**
    * Negative margins that pull the image out to the card's edge, plus the
    * radius that matches the card it is sitting in. Cards on this site do not
-   * share one padding — the service card is `p-7 sm:p-8`, the catalogue card
-   * `p-6` — and an image that is bled by the wrong amount leaves a visible
+   * share one padding - the service card is `p-7 sm:p-8`, the catalogue card
+   * `p-6` - and an image that is bled by the wrong amount leaves a visible
    * sliver of card on three sides.
    */
   bleed?: string

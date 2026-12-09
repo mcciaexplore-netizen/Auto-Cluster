@@ -1,6 +1,6 @@
 /* Two independently-animated marquee rows. Plain CSS, not JS: the whole
    effect is a transform animation plus a :hover pause, which needs no state
-   — keeping TestimonialSlider a server component instead of 'use client'. */
+   - keeping TestimonialSlider a server component instead of 'use client'. */
 
 .rowViewport {
   overflow: hidden;
@@ -29,7 +29,7 @@
 }
 
 /* The two halves of `.track` are the same 15 cards twice over (see the
-   component) — animating exactly one half's width (-50%) is what makes the
+   component) - animating exactly one half's width (-50%) is what makes the
    loop seamless: by the time the first copy has scrolled fully out of view,
    the second copy is sitting exactly where the first one started. */
 @keyframes marquee {

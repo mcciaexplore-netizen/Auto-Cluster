@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : 0.8,
     })),
-    // Facilities keep their 0.9 priority, equipment its 0.7 — the 34 machine
+    // Facilities keep their 0.9 priority, equipment its 0.7 - the 34 machine
     // records that only gained a URL at all when /equipment first shipped,
     // and are still the highest-value pages on the site for search.
     ...serviceCatalog.map((s) => ({

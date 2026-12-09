@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 /**
  * Resolves CQ-65. The live site's two privacy policies were compared
- * directly: `/privacy-policy-2/` is the dated (8 March 2023), complete one —
+ * directly: `/privacy-policy-2/` is the dated (8 March 2023), complete one -
  * `/privacy-policy/` is an unfinished WordPress scaffold describing
  * WordPress-specific behaviour (comments, Gravatar, EXIF warnings) this site
  * doesn't have. Rather than migrate either verbatim, this is written fresh

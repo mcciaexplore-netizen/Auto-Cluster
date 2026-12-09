@@ -12,7 +12,7 @@ const schema = z.object({
 })
 
 /**
- * POST /api/hall-booking/verify — called by the client immediately after
+ * POST /api/hall-booking/verify - called by the client immediately after
  * Razorpay Checkout's `handler` fires. Not the only way a booking gets
  * confirmed (the webhook is authoritative for a closed tab), but the fast
  * path for the visitor who stays on the page.

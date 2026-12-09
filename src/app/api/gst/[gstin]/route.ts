@@ -19,7 +19,7 @@ function rateLimited(ip: string): boolean {
 }
 
 /**
- * GET /api/gst/:gstin — "our own records first, external provider on a miss"
+ * GET /api/gst/:gstin - "our own records first, external provider on a miss"
  * autofill for the booking form's company fields.
  */
 export async function GET(request: Request, { params }: { params: Promise<{ gstin: string }> }) {

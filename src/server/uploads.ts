@@ -5,23 +5,23 @@ import path from 'node:path'
 import { findOne, insert, type Stamped } from './store'
 
 /**
- * Enquiry attachments — CAD files and drawings, or a résumé on the careers
+ * Enquiry attachments - CAD files and drawings, or a résumé on the careers
  * form. "Stored securely, not publicly accessible by guessing a link" rules
  * out `public/`, which Next
  * serves to anyone who has the path. Files instead live outside the web
  * root, in `.data/uploads/`, and the only way to one is `/api/files/[token]`
- * (see that route) presenting the random token issued at upload time — not
+ * (see that route) presenting the random token issued at upload time - not
  * the record's own id, so a leaked enquiry id in a log or URL doesn't also
  * leak the file.
  */
 
-// See store.ts's DATA_DIR comment — same read-only-filesystem problem on
+// See store.ts's DATA_DIR comment - same read-only-filesystem problem on
 // Vercel, same /tmp stopgap (uploaded files won't survive a cold start there;
 // needs real object storage, not just a database, before launch).
 const UPLOAD_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), 'autocluster-uploads')
   : path.join(process.cwd(), '.data', 'uploads')
-const MAX_SIZE = 25 * 1024 * 1024 // 25MB — a STEP assembly or a scanned drawing set
+const MAX_SIZE = 25 * 1024 * 1024 // 25MB - a STEP assembly or a scanned drawing set
 
 const ALLOWED_EXTENSIONS = new Set([
   '.pdf',
@@ -35,10 +35,10 @@ const ALLOWED_EXTENSIONS = new Set([
   '.png',
   '.jpg',
   '.jpeg',
-  // .doc/.docx: résumés, not CAD — added for the careers application form.
+  // .doc/.docx: résumés, not CAD - added for the careers application form.
   '.doc',
   '.docx',
-  // .ppt/.pptx: a startup pitch deck — added for the Incubation Centre registration form.
+  // .ppt/.pptx: a startup pitch deck - added for the Incubation Centre registration form.
   '.ppt',
   '.pptx',
 ])

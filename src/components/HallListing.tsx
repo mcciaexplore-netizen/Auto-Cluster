@@ -18,7 +18,7 @@ const ALL = 'All' as const
 
 /**
  * Room-type filter, built from the venues actually present rather than a
- * fixed list — stays correct if a venue's roomType ever changes without a
+ * fixed list - stays correct if a venue's roomType ever changes without a
  * second place to update.
  */
 function roomTypesPresent(items: HallListingItem[]): (RoomType | typeof ALL)[] {
@@ -28,10 +28,10 @@ function roomTypesPresent(items: HallListingItem[]): (RoomType | typeof ALL)[] {
 }
 
 /**
- * The Hall Booking listing — modelled on MCCIA's own hall-booking page
+ * The Hall Booking listing - modelled on MCCIA's own hall-booking page
  * (stacked cards, a room-type filter), with ACDRI's existing live-calendar +
  * online-payment flow kept as the "Book" action rather than MCCIA's
- * enquiry-only redirect. Each card's own rate table was removed on request —
+ * enquiry-only redirect. Each card's own rate table was removed on request -
  * pricing now lives only on the rate card page (/hall-booking/k4x92pzq),
  * reached via the "Cost" link on the About page's "Why Choose Auto Cluster?"
  * card, the same link-a-word-not-a-table convention equipment.ts's
@@ -87,10 +87,10 @@ export function HallListing({ items }: { items: HallListingItem[] }) {
 
 /**
  * A small outline icon for a facility chip, chosen by matching keywords in
- * the facility's own label — there is no icon field in the venue data, and
+ * the facility's own label - there is no icon field in the venue data, and
  * adding one would mean hand-tagging every `highlights` entry across all
  * three venues for a purely decorative glyph. Unmatched labels (e.g. "Hall
- * A — 2,000 sq m") fall back to a generic check mark rather than guessing.
+ * A - 2,000 sq m") fall back to a generic check mark rather than guessing.
  */
 function FacilityIcon({ label, className }: { label: string; className?: string }) {
   const l = label.toLowerCase()
@@ -106,8 +106,8 @@ function FacilityIcon({ label, className }: { label: string; className?: string 
     )
   }
   if (l.includes('air condition') || l.includes('a/c') || l === 'ac') {
-    // A conventional snowflake — three crossing axes, each tip branching
-    // into a small V — rather than the circled-asterisk this replaced,
+    // A conventional snowflake - three crossing axes, each tip branching
+    // into a small V - rather than the circled-asterisk this replaced,
     // which read as a flower/star at a glance instead of "AC".
     return (
       <svg {...common}>
@@ -219,7 +219,7 @@ function MailIcon({ className }: { className?: string }) {
   )
 }
 
-/** People glyph for a headcount badge, an area/footprint glyph otherwise — chosen from the headline's own label rather than hard-coded per venue. */
+/** People glyph for a headcount badge, an area/footprint glyph otherwise - chosen from the headline's own label rather than hard-coded per venue. */
 function HeadlineIcon({ label, className }: { label: string; className?: string }) {
   const common = { className, viewBox: '0 0 24 24', fill: 'none' as const, 'aria-hidden': true as const }
   const stroke = { stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -255,7 +255,7 @@ export function HallListingCard({ venue, photo }: HallListingItem) {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start">
         {/* Photo, with the room type pinned top-left and the headline figure
             (capacity or total area) overlapping its bottom-right corner as a
-            badge — matching the reference hall-booking card rather than the
+            badge - matching the reference hall-booking card rather than the
             card's own flat top-right stat box this replaced. */}
         <div className="relative min-w-0">
           <div className="relative aspect-[3/2] w-full rounded-md overflow-hidden bg-paper-2 border border-rule">

@@ -1,14 +1,14 @@
 import type { Venue } from '@/lib/types'
 import { site } from '@/content/site'
 
-/** "H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019" — single campus, same address for every hall. */
+/** "H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019" - single campus, same address for every hall. */
 const campusAddress = [...site.address.lines, `${site.address.city} ${site.address.postalCode}`].join(', ')
 
-/** 08:00–20:00 — matches BUSINESS_HOURS_START_MIN/END_MIN in src/server/bookings.ts. */
+/** 08:00–20:00 - matches BUSINESS_HOURS_START_MIN/END_MIN in src/server/bookings.ts. */
 const defaultWorkingHours = { start: '08:00', end: '20:00' }
 
 /**
- * The guidelines/rules PDF every organiser agrees to when booking any hall —
+ * The guidelines/rules PDF every organiser agrees to when booking any hall -
  * one shared document, not per-venue (CQ-55). Self-hosted from /public since
  * it's a static asset, same as the logos.
  */
@@ -23,12 +23,12 @@ export const guidelinesDocument = {
  * The current booking form offers four of these. Plasto, Renewable Energy,
  * Rubber Die & Mould, Consumer, Dental, Education, Property, Jewellery and
  * Defence are advertised on the Exhibition Centre page but cannot be
- * selected when booking — the single most costly conversion defect on the
+ * selected when booking - the single most costly conversion defect on the
  * site.
  *
  * Defence Expo: `defence.png` already sat in
  * `public/images/venues/expo/`, correctly named and sized (410x275) exactly
- * like the other twelve, but this list didn't include it — almost
+ * like the other twelve, but this list didn't include it - almost
  * certainly dropped from the original reconciliation by oversight.
  */
 export const expoTypes = [
@@ -88,8 +88,8 @@ export const venues: Venue[] = [
       { label: 'Cafeteria on site' },
     ],
     expoTypes: [...expoTypes],
-    // No person-capacity figure is published for the Exhibition Centre —
-    // only floor area (see `specs` above) — so `capacity` stays unset
+    // No person-capacity figure is published for the Exhibition Centre -
+    // only floor area (see `specs` above) - so `capacity` stays unset
     // rather than guessing one from square metres.
     address: campusAddress,
     workingHours: defaultWorkingHours,
@@ -117,7 +117,7 @@ export const venues: Venue[] = [
         flag: {
           kind: 'corrected',
           published: '170/172 (old site); 174 (ACDRI "Website Data" doc and the signed hall rate card); 173 (Exhibition Hall Agreement Guidelines)',
-          note: 'Confirmed by the user as 175 — the figure from "Equipment INPUT DATA01.pdf" — resolving the conflict with the other three documents.',
+          note: 'Confirmed by the user as 175 - the figure from "Equipment INPUT DATA01.pdf" - resolving the conflict with the other three documents.',
         },
       },
       {
@@ -182,8 +182,8 @@ export const venues: Venue[] = [
         value: '50',
         flag: {
           kind: 'corrected',
-          published: '30 and 15 (two halls), elsewhere 10 and 35 — both from ACDRI\'s old "Website Data" document',
-          note: 'Resolved by the signed "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf), which gives a single Training Hall with capacity 50 — supersedes the old document\'s conflicting figures (CQ-01/CQ-68).',
+          published: '30 and 15 (two halls), elsewhere 10 and 35 - both from ACDRI\'s old "Website Data" document',
+          note: 'Resolved by the signed "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf), which gives a single Training Hall with capacity 50 - supersedes the old document\'s conflicting figures (CQ-01/CQ-68).',
         },
       },
       { label: 'Seating style', value: 'Theatre' },
@@ -194,14 +194,14 @@ export const venues: Venue[] = [
         flag: {
           kind: 'corrected',
           published: 'Withheld (CQ-68) pending confirmation',
-          note: 'Confirmed by fetching the current live page (autoclusterpune.org/training-seminar-hall-in-pune/) directly — it states "CAD/CAM Training Centre with 30 workstations" in its own body copy, independent of the "Website Data" document\'s unrelated hall-seating figures. Resolves CQ-68.',
+          note: 'Confirmed by fetching the current live page (autoclusterpune.org/training-seminar-hall-in-pune/) directly - it states "CAD/CAM Training Centre with 30 workstations" in its own body copy, independent of the "Website Data" document\'s unrelated hall-seating figures. Resolves CQ-68.',
         },
       },
       {
         label: 'Floor area',
         flag: {
           kind: 'missing',
-          note: 'Checked the live page directly — it gives no floor area figure at all, in the body copy or the "Highlights" list. Not a capture gap; the number simply isn\'t published anywhere (CQ-67).',
+          note: 'Checked the live page directly - it gives no floor area figure at all, in the body copy or the "Highlights" list. Not a capture gap; the number simply isn\'t published anywhere (CQ-67).',
         },
       },
     ],
@@ -294,7 +294,7 @@ export function getVenue(slug: string): Venue | undefined {
 
 /**
  * Pencil-booking's pre/post (setup/teardown) day blocking applies only to
- * exhibition-type halls — never to a hall type the customer picks. The only
+ * exhibition-type halls - never to a hall type the customer picks. The only
  * `roomType` that maps to 'exhibition' today is Exhibition Centre itself;
  * every other room type (Auditorium, Training Hall, Meeting Room, Open
  * Space) is 'standard' and never gets extra blocked days.
@@ -307,7 +307,7 @@ export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standa
  * The one headline figure for a venue card (capacity, or total area).
  *
  * Most venues have exactly one highlight with a value (capacity, area) and
- * the rest are plain facility bullets — picking "the first highlight with a
+ * the rest are plain facility bullets - picking "the first highlight with a
  * value" works for those. Exhibition Centre breaks that: it has three area
  * figures (Hall A, Hall B, Open display area) as highlights, none of which
  * is "the" headline, so it uses its own `specs` "Total" figure instead and

@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 }
 
-/** /services/[slug] — one page per facility and per machine, same route tree. */
+/** /services/[slug] - one page per facility and per machine, same route tree. */
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const item = getServiceItem(slug)

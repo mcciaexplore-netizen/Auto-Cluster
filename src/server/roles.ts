@@ -4,7 +4,7 @@ import type { Stamped } from './store'
 /**
  * The seven roles from the requirement list, and what each may do.
  *
- * `hod` is scoped to a single department (`StaffUser.department`) — checked
+ * `hod` is scoped to a single department (`StaffUser.department`) - checked
  * in `can()`, not just in the UI, so a HOD account can't see another
  * department's enquiries by hitting the API directly.
  */
@@ -39,7 +39,7 @@ export interface StaffUser extends Stamped {
 }
 
 /**
- * Every checkable action, foundation-wide — not just the ones Module 1
+ * Every checkable action, foundation-wide - not just the ones Module 1
  * (Enquiry) wires up yet. Booking approval and payment recording are
  * reserved here now, before either feature exists, specifically so the
  * "never the same role" rule below has something to check against the day
@@ -75,7 +75,7 @@ const GRANTS: Record<Role, Action[]> = {
     'training:manage',
     'halls:manage-availability',
     'openings:manage',
-    // Deliberately NOT 'payments:record' — see assertApprovalPaymentSeparation
+    // Deliberately NOT 'payments:record' - see assertApprovalPaymentSeparation
     // below. Even the super-admin does not hold both sides of that split;
     // it exists to make the rule true structurally, not by convention.
   ],
@@ -99,7 +99,7 @@ export function can(user: Pick<StaffUser, 'role'>, action: Action): boolean {
 
 /**
  * "Approval and payment recording split across different roles, never the
- * same person" — enforced here as an invariant over the grant table itself,
+ * same person" - enforced here as an invariant over the grant table itself,
  * checked once at module load, rather than trusted to stay true by hand as
  * roles gain actions over time. Throws at import time (dev and build) if
  * violated, the same fail-fast contract as the `Href` type and the Media

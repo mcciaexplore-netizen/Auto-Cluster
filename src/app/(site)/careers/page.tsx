@@ -93,7 +93,7 @@ export default async function CareersPage() {
           you're interested in and attach your résumé, and it reaches our HR team directly.
           Students, fresh graduates and working professionals are all welcome to apply.
         </p>
-        {/* Left-aligned, not `mx-auto` — see the same fix on /contact for why:
+        {/* Left-aligned, not `mx-auto` - see the same fix on /contact for why:
             the page runs edge to edge, so a centred wrapper here floats away
             from the heading above it on anything wider than ~1600px. */}
         <div className="mt-8 max-w-[680px]">

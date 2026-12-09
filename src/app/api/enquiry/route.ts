@@ -13,7 +13,7 @@ import { createEnquiry } from '@/server/enquiries'
  *   -> auto-acknowledge the sender
  *
  * Everything is stored, not just emailed. That gives ACDRI an enquiry history
- * they have never had — today submissions land in a Google Sheet outside their
+ * they have never had - today submissions land in a Google Sheet outside their
  * governed environment.
  */
 
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true }, { status: 202 })
   }
 
-  // Timing trap. Same silent-accept reasoning as the honeypot above — a
+  // Timing trap. Same silent-accept reasoning as the honeypot above - a
   // rejection would teach a bot exactly what tripped it.
   if (Date.now() - enquiry.formRenderedAt < MIN_FILL_TIME_MS) {
     return NextResponse.json({ ok: true }, { status: 202 })
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   try {
     await Promise.all([sendDepartmentNotification(record), sendAcknowledgement(record)])
   } catch (error) {
-    // The enquiry is already saved and has a reference number — a delivery
+    // The enquiry is already saved and has a reference number - a delivery
     // failure here is a notification problem, not a lost enquiry.
     console.error('[enquiry] delivery failed', error)
   }

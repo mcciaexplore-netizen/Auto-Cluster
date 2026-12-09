@@ -2,7 +2,7 @@ import type { Spec } from '@/lib/types'
 import { cn } from '@/lib/cn'
 
 /**
- * The specification table — the atomic unit of the whole site.
+ * The specification table - the atomic unit of the whole site.
  *
  * Shows its working. The source material carries real technical errors
  * (`1100 M` of crosshead travel, `6000C` for 600 °C, a chamber listed as 6 mm

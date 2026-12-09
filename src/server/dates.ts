@@ -1,5 +1,5 @@
 /**
- * Shared YYYY-MM-DD date-range helpers — used by both src/server/bookings.ts
+ * Shared YYYY-MM-DD date-range helpers - used by both src/server/bookings.ts
  * (whose single-date bookings are a one-day range) and
  * src/server/pencil-bookings.ts (real multi-day exhibition ranges), so the
  * two don't each carry a slightly different copy.

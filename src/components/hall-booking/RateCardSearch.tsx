@@ -4,7 +4,7 @@ import { useInPageFilter, type FilterGroup } from '@/components/blocks/useInPage
 import { formatRupees } from '@/content/rates'
 import type { RateLine } from '@/lib/types'
 
-/** Client half of /hall-booking/k4x92pzq — the page (a Server Component)
+/** Client half of /hall-booking/k4x92pzq - the page (a Server Component)
  * only passes plain rate-line data in; this owns the search box + tables. */
 export function RateCardSearch({ groups }: { groups: FilterGroup<RateLine>[] }) {
   const { query, setQuery, filtered } = useInPageFilter(groups, (line) => `${line.process} ${line.uom}`)

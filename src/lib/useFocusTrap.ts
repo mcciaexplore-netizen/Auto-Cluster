@@ -14,8 +14,8 @@ const FOCUSABLE = [
 /**
  * Traps focus inside an open dialog, and gives it back on close.
  *
- * The project has no dialog primitive to reuse — there is no Radix, no
- * Headless UI, and the only `<details>` on the site is an accordion — so the
+ * The project has no dialog primitive to reuse - there is no Radix, no
+ * Headless UI, and the only `<details>` on the site is an accordion - so the
  * behaviour WCAG 2.4.3 and 2.1.2 ask for is implemented here once.
  *
  *   - focus moves into the panel on open
@@ -39,7 +39,7 @@ export function useFocusTrap(
     const returnTo = document.activeElement as HTMLElement | null
 
     // Replacing the scrollbar's width with padding keeps the page from
-    // jumping sideways as it locks — the map is mid-scroll behind this and a
+    // jumping sideways as it locks - the map is mid-scroll behind this and a
     // horizontal lurch is exactly the disorientation the panel must avoid.
     const { body } = document
     const gap = window.innerWidth - document.documentElement.clientWidth
