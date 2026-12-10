@@ -668,7 +668,7 @@ export const equipment: Equipment[] = [
       'IEC 60068-2-78',
       'IEC 60068-3-1',
     ],
-    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'Zetatek high-low temperature and humidity chamber, door open showing the interior fans', width: 574, height: 862 },
     isAccredited: true,
   },
   {
@@ -705,7 +705,7 @@ export const equipment: Equipment[] = [
       'IEC 60068-2-78',
       'IEC 60068-3-1',
     ],
-    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/ultra-high-low-humidity-chamber.jpg', alt: 'Ultra Thermal Scientific climatic test chamber in the Environmental Testing Lab', width: 1018, height: 952 },
     isAccredited: true,
   },
 
