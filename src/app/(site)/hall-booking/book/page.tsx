@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { venues, hallTypeFor } from '@/content/venues'
+import { venues, hallTypeFor, pickHeadline } from '@/content/venues'
 import { ratesForVenue } from '@/content/rates'
 import { venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
@@ -25,6 +25,9 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
         summary: v.summary,
         facilities: v.highlights.map((h) => (h.value ? `${h.label}: ${h.value}` : h.label)),
         rates: ratesForVenue(v.slug),
+        address: v.address,
+        includedFacilityTags: v.includedFacilityTags,
+        headline: pickHeadline(v),
       } satisfies HallBookingInfo,
     ]),
 )
@@ -36,6 +39,13 @@ const hallInfo: Record<string, HallBookingInfo> = Object.fromEntries(
  * Exhibition Centre's own summary/facilities text and roomType/hallType,
  * with only `rates` differing (each against its own rate-card row). */
 const exhibitionCentre = venues.find((v) => v.slug === 'exhibition-centre')!
+// Each hall's own area (from its own `highlights` entry, same figures
+// `ratesForVenue` already prices against) as its headline badge, rather
+// than reusing the combined centre's 4,000 sq m total for both.
+const hallAreaBySlug: Record<string, string> = {
+  'exhibition-hall-a': exhibitionCentre.highlights.find((h) => h.label === 'Hall A')?.value ?? '',
+  'exhibition-hall-b': exhibitionCentre.highlights.find((h) => h.label === 'Hall B')?.value ?? '',
+}
 for (const slug of ['exhibition-hall-a', 'exhibition-hall-b']) {
   hallInfo[slug] = {
     roomType: exhibitionCentre.roomType,
@@ -43,6 +53,9 @@ for (const slug of ['exhibition-hall-a', 'exhibition-hall-b']) {
     summary: exhibitionCentre.summary,
     facilities: exhibitionCentre.highlights.map((h) => (h.value ? `${h.label}: ${h.value}` : h.label)),
     rates: ratesForVenue(slug),
+    address: exhibitionCentre.address,
+    includedFacilityTags: exhibitionCentre.includedFacilityTags,
+    headline: hallAreaBySlug[slug] ? { label: 'Total area', value: hallAreaBySlug[slug] } : undefined,
   }
 }
 

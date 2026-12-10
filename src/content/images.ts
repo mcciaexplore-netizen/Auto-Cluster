@@ -59,6 +59,23 @@ export const venuePhotos: Record<string, ImageRef> = {
     width: 2400,
     height: 1600,
   },
+  // Neither meeting room has a photograph of its own yet - the Training and
+  // Seminar Hall's classroom photo stands in for both, on request, rather
+  // than leaving their listing cards with no image at all. Alt text
+  // describes what the photo actually shows, not the meeting room itself,
+  // since it isn't a photograph of either room.
+  'meeting-room-1': {
+    src: '/images/venues/training-seminar-hall.jpg',
+    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    width: 2400,
+    height: 1600,
+  },
+  'meeting-room-2': {
+    src: '/images/venues/training-seminar-hall.jpg',
+    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    width: 2400,
+    height: 1600,
+  },
 }
 
 /**

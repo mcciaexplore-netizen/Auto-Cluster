@@ -66,6 +66,14 @@ export interface HallBookingInfo {
   /** Pre-formatted - e.g. "Hall A - 2,000 sq m" or just "Air conditioned". */
   facilities: string[]
   rates: HallRateLine[]
+  /** Matches the Hall Booking listing card's own fields (HallListingCard,
+   * HallListing.tsx) - reused here, on request, so the booking page's own
+   * venue card looks the same: a single-line postal address, the short
+   * amenity tags shown as an icon grid, and one headline stat (area or
+   * capacity) as a circular badge over the photo's corner. */
+  address?: string
+  includedFacilityTags?: string[]
+  headline?: { label: string; value: string }
 }
 
 type RangeCheck = {
@@ -537,6 +545,7 @@ export function HallBookingForm({
                   rather than as its own block above it. */}
               {info && (
                 <VenueSummaryCard
+                  name={hallName}
                   info={{ ...info, facilities: displayedFacilities }}
                   photo={EXHIBITION_HALL_SLUGS.has(hallSlug) ? venuePhotos['exhibition-centre'] : venuePhotos[hallSlug]}
                   selector={
