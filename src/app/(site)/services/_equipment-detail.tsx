@@ -33,18 +33,23 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
       <div className="bg-white border-b border-rule">
         <Container className="py-10 md:py-14">
           {/* Large uncropped photograph, with all machine details alongside it. */}
-          <div className={item.image ? 'grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start' : 'min-w-0'}>
+          <div className={item.image ? 'grid gap-8 lg:gap-10 lg:grid-cols-[42fr_58fr] lg:items-start' : 'min-w-0'}>
             {item.image && (
               <Figure
                 image={item.image}
-                className="w-full min-w-0"
-                imageClassName="max-h-[60vh] w-auto mx-auto object-contain"
-                sizes="(min-width: 1024px) 60vw, 100vw"
+                className="w-full min-w-0 [&>div:first-child]:rounded-[14px]"
+                imageClassName="max-h-[78vh] w-auto mx-auto object-contain rounded-[14px]"
+                sizes="(min-width: 1024px) 42vw, 100vw"
                 priority
               />
             )}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-start gap-3 mb-2">
+              <div className="flex flex-wrap items-center gap-3 mb-2">
+                {category && (
+                  <span className="font-mono text-[11.5px] tracking-[0.1em] uppercase text-ink-400">
+                    {category.label}
+                  </span>
+                )}
                 {item.isAccredited && (
                   <span className="font-mono text-[11.5px] tracking-[0.08em] text-brand-600 border border-brand-600 rounded-sm px-2 py-1">
                     {site.accreditation.nabl}
@@ -52,7 +57,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
                 )}
               </div>
 
-              <h1 className="text-[clamp(33px,3.4vw,57px)] [overflow-wrap:anywhere]">{item.name}</h1>
+              <h1 className="text-[clamp(32px,3.2vw,48px)] [overflow-wrap:anywhere]">{item.name}</h1>
 
               {(item.make || item.model) && (
                 <p className="mt-2 font-mono text-[16px] text-ink-500">
@@ -60,14 +65,10 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
                 </p>
               )}
 
-              <p className="mt-3 text-[19px] text-ink-500 max-w-[58ch]">{item.summary}</p>
-              <div className="mt-6">
+              <p className="mt-3 text-[18px] leading-relaxed text-ink-500 max-w-[58ch]">{item.summary}</p>
+              <div className="mt-7">
                 <h2 className="sr-only">Specification</h2>
-                <SpecTable
-                  specs={item.specs}
-                  caption="Specification · as verified against source"
-                  className="[&_th]:py-2.5 [&_td]:py-2.5 [&>div]:mt-4 [&>div]:pt-3"
-                />
+                <SpecTable specs={item.specs} caption="Specification · as verified against source" />
               </div>
             </div>
           </div>
@@ -84,7 +85,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
                   {item.applications.map((a) => (
                     <li
                       key={a}
-                      className="min-w-0 border border-rule rounded-md p-4 font-poppins text-[17px] font-medium leading-relaxed text-brand-800"
+                      className="min-w-0 border border-rule rounded-[14px] p-4 font-poppins text-[17px] font-medium leading-relaxed text-brand-800"
                     >
                       {a}
                     </li>

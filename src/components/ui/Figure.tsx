@@ -50,6 +50,10 @@ export function Figure({
         className={cn(
           'relative overflow-hidden rounded-md border border-rule bg-paper-2',
           fill && 'flex-1',
+          // A bounded (e.g. `imageClassName`-capped) photo renders narrower
+          // than the column it sits in - `w-fit` shrinks the frame to match
+          // it instead of leaving pale empty gutters on either side.
+          !fill && imageClassName && 'w-fit mx-auto',
         )}
       >
         <Image
@@ -61,7 +65,11 @@ export function Figure({
           sizes={sizes}
           priority={priority}
           className={cn(
-            fill ? 'object-cover' : 'block w-full h-auto',
+            fill ? 'object-cover' : 'block h-auto',
+            // `imageClassName` (e.g. a `max-h` cap) sets its own width -
+            // skip the default `w-full` so the two don't fight over which
+            // wins in the generated stylesheet.
+            !fill && !imageClassName && 'w-full',
             aspect && 'object-cover',
             imageClassName,
           )}
