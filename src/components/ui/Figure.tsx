@@ -19,6 +19,7 @@ export function Figure({
   sizes = '(min-width: 768px) 50vw, 100vw',
   priority = false,
   className,
+  imageClassName,
 }: {
   image: ImageRef
   caption?: ReactNode
@@ -35,6 +36,13 @@ export function Figure({
   sizes?: string
   priority?: boolean
   className?: string
+  /**
+   * Extra classes on the `<Image>` itself - e.g. a `max-h` cap for a very
+   * tall portrait photo that would otherwise dictate the whole section's
+   * height. Doesn't crop: pair with `object-contain` so the full photo still
+   * shows, just bounded.
+   */
+  imageClassName?: string
 }) {
   return (
     <figure className={cn('m-0 flex flex-col gap-2.5', fill && 'h-full', className)}>
@@ -52,7 +60,11 @@ export function Figure({
             : { width: image.width ?? 1200, height: image.height ?? 800 })}
           sizes={sizes}
           priority={priority}
-          className={cn(fill ? 'object-cover' : 'block w-full h-auto', aspect && 'object-cover')}
+          className={cn(
+            fill ? 'object-cover' : 'block w-full h-auto',
+            aspect && 'object-cover',
+            imageClassName,
+          )}
           style={aspect && !fill ? { aspectRatio: aspect } : undefined}
         />
       </div>

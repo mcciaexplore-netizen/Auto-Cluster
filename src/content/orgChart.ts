@@ -211,10 +211,21 @@ export const branches: OrgBranch[] = [
  * Wadkar") - with this org chart's own name + title + email + phone for
  * every member, keyed by department instead.
  */
+/** Kiran Gojare heads three departments, each behind its own alias mailbox
+ * (rpthod@/ppfhod@/designhod@) - `branches[0].heads![1]` (used directly
+ * below for RPT) carries the RPT one; these two variants keep her same
+ * name, title and phone, with only the email swapped to match whichever
+ * department she's shown as the contact for, so her PPF/Design Centre
+ * facility pages (and the Full Team Directory's own per-department
+ * sections) don't all show her RPT address regardless of which
+ * department they're actually about. */
+export const kiranGojarePPF: OrgPerson = { ...branches[0].heads![1], email: 'ppfhod@autoclusterpune.org' }
+export const kiranGojareDesign: OrgPerson = { ...branches[0].heads![1], email: 'designhod@autoclusterpune.org' }
+
 const facilityDepartments: Record<string, { head?: OrgPerson; dept: string }> = {
-  'prototype-production-facility': { head: branches[0].heads![1], dept: 'Prototype Production Facility (PPF)' },
+  'prototype-production-facility': { head: kiranGojarePPF, dept: 'Prototype Production Facility (PPF)' },
   'rapid-prototyping': { head: branches[0].heads![1], dept: 'Rapid Prototyping (RPT)' },
-  'design-centre': { head: branches[0].heads![1], dept: 'Design Centre' },
+  'design-centre': { head: kiranGojareDesign, dept: 'Design Centre' },
   'environmental-testing': { head: branches[0].heads![0], dept: 'Environmental Testing Lab (ENV)' },
   'rubber-polymer-testing': { head: branches[0].heads![0], dept: 'Rubber & Polymer Lab (RPL)' },
   'battery-cell-testing-lab': { head: branches[0].heads![0], dept: 'EV: Battery & Cell Testing Lab' },

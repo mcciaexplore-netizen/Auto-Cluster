@@ -99,7 +99,6 @@ export const facilities: Facility[] = [
       'Salt Spray',
       'Water Spray',
       'Dust Spray',
-      'Vibration Shaker with Coupled Chamber',
     ],
     industries: [
       'Automotive component manufacturers',

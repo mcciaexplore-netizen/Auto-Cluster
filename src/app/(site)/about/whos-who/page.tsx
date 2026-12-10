@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PageHero, Section, Stat } from '@/components/ui/Section'
-import { branches, leadership, managingDirector } from '@/content/orgChart'
+import { branches, leadership, managingDirector, kiranGojarePPF, kiranGojareDesign } from '@/content/orgChart'
 import { site } from '@/content/site'
 import { boardPhotos } from '@/content/images'
 import { FullTeamDirectory, type DirectorySection } from '@/components/people/FullTeamDirectory'
@@ -53,7 +53,10 @@ const tableSections: DirectorySection[] = [
     title: 'Prototype Production Facility (PPF)',
     shortLabel: 'PPF',
     seniorContact: teamOf('Prototype Production Facility (PPF)').members[0],
-    people: [amitDesai, kiranGojare, ...teamOf('Prototype Production Facility (PPF)').members],
+    // `kiranGojarePPF`, not the plain `kiranGojare` (RPT's own email) -
+    // she heads three departments behind three different alias mailboxes,
+    // on request.
+    people: [amitDesai, kiranGojarePPF, ...teamOf('Prototype Production Facility (PPF)').members],
   },
   {
     id: 'design',
@@ -62,8 +65,10 @@ const tableSections: DirectorySection[] = [
     // Kept as the department head, not this team's own (only) member: she
     // has no phone number of her own, so the head's is the only reason
     // her row shows one at all - switching would silently drop it.
-    seniorContact: kiranGojare,
-    people: [amitDesai, kiranGojare, ...teamOf('Design Centre').members],
+    // `kiranGojareDesign`, not the plain `kiranGojare` (RPT's own email) -
+    // see the PPF section above for why.
+    seniorContact: kiranGojareDesign,
+    people: [amitDesai, kiranGojareDesign, ...teamOf('Design Centre').members],
   },
   {
     id: 'rpl',

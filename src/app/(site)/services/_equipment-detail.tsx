@@ -38,6 +38,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
               <Figure
                 image={item.image}
                 className="w-full min-w-0"
+                imageClassName="max-h-[60vh] w-auto mx-auto object-contain"
                 sizes="(min-width: 1024px) 60vw, 100vw"
                 priority
               />
