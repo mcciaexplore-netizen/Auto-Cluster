@@ -419,7 +419,7 @@ export const facilities: Facility[] = [
     ],
     sections: [
       {
-        title: 'Specialised services',
+        title: 'Specialised Services', // client feedback item 27: title-case audit
         items: [
           'Thermal simulation (heat sinks, LEDs, PCBs, enclosures) using Ansys Icepak / Fluent',
           'Signal and power integrity analysis for high-speed boards (Ansys SIwave)',
@@ -430,7 +430,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Product design service',
+        title: 'Product Design Service',
         items: [
           'Component and subsystem design and development',
           'Product modification and improvements',
@@ -442,7 +442,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'FEA: structural analysis capabilities',
+        title: 'FEA: Structural Analysis Capabilities',
         items: [
           'Linear static',
           'Nonlinear static (geometric, material and contact non-linearities)',
@@ -455,7 +455,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'CFD analysis capabilities',
+        title: 'CFD Analysis Capabilities',
         items: [
           'Incompressible and compressible flow simulation',
           'Steady-state analysis',
@@ -470,7 +470,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Electromagnetics analysis capabilities',
+        title: 'Electromagnetics Analysis Capabilities',
         items: [
           'Antenna design',
           'Antenna placement studies',
@@ -524,7 +524,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Who should attend',
+        title: 'Who Should Attend',
         items: [
           'Graduate, undergraduate and postgraduate students',
           'Supervisors, managers and managing directors',
