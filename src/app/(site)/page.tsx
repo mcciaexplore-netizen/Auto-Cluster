@@ -269,7 +269,7 @@ export default function HomePage() {
                     image={(f.category ? serviceTiles[f.category] : undefined) ?? facilityPhotos[f.slug]?.[0]}
                     badge={f.isAccredited ? 'NABL 17025' : undefined}
                     data={[
-                      { label: 'Machines', value: String(machines.length) },
+                      { label: 'Machines', value: `${machines.length}+` },
                       ...(f.tests ? [{ label: 'Test methods', value: `${f.tests.length}+` }] : []),
                     ]}
                   />
