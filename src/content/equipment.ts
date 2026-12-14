@@ -315,7 +315,9 @@ export const equipment: Equipment[] = [
       'Investment casting patterns',
     ],
     standards: [],
-    image: { src: '/images/equipment/sla-3d-systems-7000-hd.jpg', alt: '3D Systems ProJet 7000 stereolithography machine', width: 2400, height: 1600 },
+    // Client-supplied replacement photo (client feedback item 16): lower
+    // resolution than the other equipment photos, but client-confirmed.
+    image: { src: '/images/equipment/sla-3d-systems-7000-hd.jpg', alt: '3D Systems ProJet 7000 stereolithography machine', width: 284, height: 292 },
     isAccredited: false,
   },
   {
@@ -857,9 +859,11 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Polymer content', 'Filler content', 'Ash content', 'Material identification'],
     standards: ['ASTM D1131', 'ASTM D6370', 'ASTM E794', 'ASTM D3418'],
-    // Client-supplied replacement photo (client feedback item 20): lower
-    // resolution than the other equipment photos, but client-confirmed.
-    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 237, height: 317 },
+    // Client-supplied replacement photo (client feedback item 20): cropped to
+    // just the instrument (the client's own photo paired it with a second,
+    // unrelated bench shot in the same file) - lower resolution than the
+    // other equipment photos, but client-confirmed.
+    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 240, height: 180 },
     isAccredited: true,
   },
   {
