@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import { PageHero, Section, Stat } from '@/components/ui/Section'
-import { branches, leadership, managingDirector } from '@/content/orgChart'
+import { branches, leadership, managingDirector, kiranGojarePPF, kiranGojareDesign } from '@/content/orgChart'
 import { site } from '@/content/site'
-import { boardPhotos } from '@/content/images'
 import { FullTeamDirectory, type DirectorySection } from '@/components/people/FullTeamDirectory'
-import { LeadershipChart } from '@/components/people/LeadershipChart'
 
 export const metadata: Metadata = {
   title: "Who's Who: ACDRI",
@@ -42,97 +40,113 @@ const tableSections: DirectorySection[] = [
     id: 'rpt',
     title: 'Rapid Prototyping (RPT)',
     shortLabel: 'RPT',
-    seniorContact: kiranGojare,
-    people: [amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
+    // The team's own Assistant Manager (its first member), not the
+    // department head - the fallback contact for anyone here with no
+    // direct line of their own, on request.
+    seniorContact: teamOf('Rapid Prototyping (RPT)').members[0],
+    // The Managing Director's own row, added before RPT on request (client
+    // feedback item 5) - same card/row format as every other team member.
+    people: [managingDirector, amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
   },
   {
     id: 'ppf',
     title: 'Prototype Production Facility (PPF)',
     shortLabel: 'PPF',
-    seniorContact: kiranGojare,
-    people: [amitDesai, kiranGojare, ...teamOf('Prototype Production Facility (PPF)').members],
+    seniorContact: teamOf('Prototype Production Facility (PPF)').members[0],
+    // `kiranGojarePPF`, not the plain `kiranGojare` (RPT's own email) -
+    // she heads three departments behind three different alias mailboxes,
+    // on request.
+    people: [amitDesai, kiranGojarePPF, ...teamOf('Prototype Production Facility (PPF)').members],
   },
   {
     id: 'design',
     title: 'Design Centre',
     shortLabel: 'Design',
-    seniorContact: kiranGojare,
-    people: [amitDesai, kiranGojare, ...teamOf('Design Centre').members],
+    // Kept as the department head, not this team's own (only) member: she
+    // has no phone number of her own, so the head's is the only reason
+    // her row shows one at all - switching would silently drop it.
+    // `kiranGojareDesign`, not the plain `kiranGojare` (RPT's own email) -
+    // see the PPF section above for why.
+    seniorContact: kiranGojareDesign,
+    people: [amitDesai, kiranGojareDesign, ...teamOf('Design Centre').members],
   },
   {
     id: 'rpl',
     title: 'Rubber & Polymer Lab (RPL)',
     shortLabel: 'RPL',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('Rubber & Polymer Lab (RPL)').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('Rubber & Polymer Lab (RPL)').members],
   },
   {
     id: 'env',
     title: 'Environmental Testing Lab (ENV)',
     shortLabel: 'ENV',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('Environmental Testing Lab (ENV)').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('Environmental Testing Lab (ENV)').members],
   },
   {
     id: 'ev',
     title: 'EV: Battery & Cell Testing Lab',
     shortLabel: 'EV',
-    seniorContact: prathmeshPhansekar,
+    seniorContact: teamOf('EV: Battery & Cell Testing Lab').members[0],
     people: [amitDesai, prathmeshPhansekar, ...teamOf('EV: Battery & Cell Testing Lab').members],
   },
   {
     id: 'purchase-store-maintenance',
     title: 'Purchase / Store / Maintenance',
     shortLabel: 'Purchase',
-    seniorContact: amitDesai,
+    seniorContact: teamOf('Purchase / Store / Maintenance').members[0],
     people: [amitDesai, ...teamOf('Purchase / Store / Maintenance').members],
   },
   {
     id: 'bdco',
     title: 'BDCO: Business Development & Commercial Operations',
     shortLabel: 'BDCO',
-    seniorContact: amitDesai,
+    seniorContact: teamOf('BDCO: Business Development & Commercial Operations').members[0],
     people: [amitDesai, ...teamOf('BDCO: Business Development & Commercial Operations').members],
   },
   {
     id: 'it',
     title: 'IT',
     shortLabel: 'IT',
-    seniorContact: eaknathBobade,
+    seniorContact: teamOf('IT').members[0],
     people: [eaknathBobade, ...teamOf('IT').members],
   },
   {
     id: 'accounts',
     title: 'Accounts',
     shortLabel: 'Accounts',
-    seniorContact: eaknathBobade,
+    seniorContact: teamOf('Accounts').members[0],
     people: [eaknathBobade, ...teamOf('Accounts').members],
   },
   {
     id: 'hr',
     title: 'HR',
     shortLabel: 'HR',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('HR').members[0],
     people: [amolJoshi, ...teamOf('HR').members],
   },
   {
     id: 'admin',
     title: 'Administration',
     shortLabel: 'Admin',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('Administration').members[0],
     people: [amolJoshi, ...teamOf('Administration').members],
   },
   {
     id: 'skill-development',
     title: 'Skill Development',
     shortLabel: 'Skill Dev',
-    seniorContact: amolJoshi,
+    seniorContact: teamOf('Skill Development').members[0],
     people: [amolJoshi, ...teamOf('Skill Development').members],
   },
   {
     id: 'incubation',
     title: 'Incubation Centre',
     shortLabel: 'Incubation',
+    // Kept as the department head, not this team's own (only) member, for
+    // the same reason as Design Centre above: she has no phone number of
+    // her own.
     seniorContact: amolJoshi,
     people: [amolJoshi, ...teamOf('Incubation Centre').members],
   },
@@ -155,24 +169,9 @@ export default function WhosWhoPage() {
         <div className="flex flex-wrap gap-x-10 gap-y-4">
           <Stat label="Team" value={`${Math.floor(peopleCount / 10) * 10}+`} note="professionals" />
           <Stat label="Accreditation" value={site.accreditation.iso} />
-          <Stat label="Testing" value="NABL-accredited" note={site.accreditation.nabl} />
+          <Stat label="Testing" value="NABL-ACCREDITED" note={site.accreditation.nabl} />
         </div>
       </PageHero>
-
-      {/* The Leadership Team org chart only - the Managing Director and the
-          three people who report to them directly. No technicians, no
-          assistants, no general staff, and no further level beneath them:
-          that full roster is the separate "Full Team Directory" section
-          below, not this chart. */}
-      <Section tone="white">
-        <h2 className="mt-3">Our Leadership</h2>
-        <p className="mt-2 text-ink-700">Meet the people leading our organisation.</p>
-        <LeadershipChart
-          managingDirector={managingDirector}
-          managingDirectorPhoto={boardPhotos['shrikrishna-gadgil']}
-          leadership={leadership}
-        />
-      </Section>
 
       {/* The searchable, department-filterable directory covering everyone
           on this page - a client component (filter/search need state); see

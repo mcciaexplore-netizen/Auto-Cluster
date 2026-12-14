@@ -59,6 +59,23 @@ export const venuePhotos: Record<string, ImageRef> = {
     width: 2400,
     height: 1600,
   },
+  // Neither meeting room has a photograph of its own yet - the Training and
+  // Seminar Hall's classroom photo stands in for both, on request, rather
+  // than leaving their listing cards with no image at all. Alt text
+  // describes what the photo actually shows, not the meeting room itself,
+  // since it isn't a photograph of either room.
+  'meeting-room-1': {
+    src: '/images/venues/training-seminar-hall.jpg',
+    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    width: 2400,
+    height: 1600,
+  },
+  'meeting-room-2': {
+    src: '/images/venues/training-seminar-hall.jpg',
+    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    width: 2400,
+    height: 1600,
+  },
 }
 
 /**
@@ -167,41 +184,14 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
       height: 2400,
     },
   ],
-  'design-centre': [
-    {
-      src: '/images/facilities/design-centre.jpg',
-      alt: 'The design centre, with CAD workstations in facing pairs along the window wall',
-      width: 1900,
-      height: 700,
-    },
-  ],
-  'incubation-centre': [
-    {
-      src: '/images/facilities/incubation-centre.jpg',
-      alt: 'The Incubation Centre workspace with collaborative benches, CAD workstations, and machined automotive prototype parts',
-      width: 1264,
-      height: 848,
-    },
-  ],
-  // Supplied directly, low-resolution (a phone photo and a cropped slide
-  // screenshot respectively) - resolves CQ-69's "no photography at all" gap
-  // for Battery/EV, and gives Skill Development its first photo.
-  'battery-cell-testing-lab': [
-    {
-      src: '/images/facilities/battery-cell-testing-bay.jpg',
-      alt: 'A Diggaj Motors electric three-wheeler and an electric scooter parked in the EV/battery test bay',
-      width: 2400,
-      height: 1600,
-    },
-  ],
-  'skill-development': [
-    {
-      src: '/images/facilities/skill-development-classroom-new.jpg',
-      alt: 'A classroom in the Skill Development Centre, with desks facing a wall-mounted screen',
-      width: 2400,
-      height: 1600,
-    },
-  ],
+  // Design Centre, EV/battery, Skill Development and Incubation Centre each
+  // had exactly one gallery photo, and the client flagged that one photo for
+  // removal in each case (client feedback items 25, 26, 28, 29) - so each
+  // list is now empty rather than missing a now-absent second photo.
+  'design-centre': [],
+  'incubation-centre': [],
+  'battery-cell-testing-lab': [],
+  'skill-development': [],
 }
 
 /**
@@ -246,12 +236,12 @@ export const serviceTiles: Partial<Record<EquipmentCategory, ImageRef>> = {
 /**
  * The services mega-menu's own imagery - these same real shop-floor and
  * laboratory photographs, keyed by facility slug instead of equipment
- * category id, plus Design Centre and Incubation Centre's own facility
- * photos so both render in the panel too. Skill Development was removed
- * from the Services dropdown on request (client prefers it absent from
- * that menu) and NABL Scope still has no photo of its own, so neither
- * renders in the panel (see `servicesMegaItems`'s own filter in
- * Header.tsx).
+ * category id, plus Design Centre, Incubation Centre and Skill
+ * Development's own facility photos so all three render in the panel
+ * too. Skill Development was previously removed from the Services
+ * dropdown on request, then re-added on request; NABL Scope still has no
+ * photo of its own, so it alone doesn't render in the panel (see
+ * `servicesMegaItems`'s own filter in Header.tsx).
  */
 export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
   ...Object.fromEntries(
@@ -261,6 +251,7 @@ export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
   ),
   'design-centre': facilityPhotos['design-centre']?.[0],
   'incubation-centre': facilityPhotos['incubation-centre']?.[0],
+  'skill-development': facilityPhotos['skill-development']?.[0],
 }
 
 /* ------------------------------------------------------------------------ */

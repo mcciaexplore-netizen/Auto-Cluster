@@ -221,12 +221,15 @@ export const equipment: Equipment[] = [
     // no TAI machine appears anywhere in that document. Corrected rather
     // than kept as an unconfirmed make.
     slug: 'three-plus-one-axis-vmc-tai',
-    name: '3+1 Axis VMC (Rotary Attachment)',
+    // "(Rotary Attachment)" dropped from the name, and from the summary
+    // below - client feedback item 15: this machine is 3+1 axis only, with
+    // no rotary attachment.
+    name: '3+1 Axis VMC',
     category: 'prototype',
     make: 'MAZAK',
     machineType: 'Vertical machining centre',
     summary:
-      'Three-plus-one axis vertical machining with a rotary attachment and a 24-tool automatic tool changer.',
+      'Three-plus-one axis vertical machining with a 24-tool automatic tool changer.',
     specs: [
       {
         label: 'Make',
@@ -369,7 +372,15 @@ export const equipment: Equipment[] = [
           note: 'This entry previously flagged ACDRI\'s 2026 equipment data sheet figure (2 M × 1 M × 1 M) as unconfirmed, suspecting it was mixed up with another machine\'s row. Confirmed by the user as correct for this machine.',
         },
       },
-      { label: 'Material', value: 'ABS-M30, ABS-M30i, ASA (Acrylonitrile Styrene Acrylate)' },
+      {
+        label: 'Material',
+        value: 'PR 700 (PU)',
+        flag: {
+          kind: 'corrected',
+          published: 'ABS-M30, ABS-M30i, ASA (Acrylonitrile Styrene Acrylate)',
+          note: 'Client-supplied correction (client feedback item 14): this machine runs PR 700 (PU), not the ABS/ASA materials this record previously carried.',
+        },
+      },
       { label: 'Max. job size', value: '2 × 1 × 1 m' },
       { label: 'Suitable for', value: 'Aesthetics, fitment and design validation' },
     ],
@@ -487,7 +498,9 @@ export const equipment: Equipment[] = [
     slug: 'xenon-test-chamber',
     name: 'Xenon Test Chamber',
     category: 'rubber-polymer',
-    alsoIn: ['environmental'],
+    // No longer cross-listed into Environmental - the client confirmed
+    // (client feedback item 10) it does not belong in the ENV Lab at all,
+    // only RPL.
     make: 'Q-Lab Corporation',
     model: 'Xe-3',
     machineType: 'Xenon-arc weathering chamber',
@@ -567,7 +580,7 @@ export const equipment: Equipment[] = [
     // Specs and standards from Equipment INPUT DATA01.pdf - resolves CQ-53
     // for this machine.
     slug: 'dust-spray-test-chamber',
-    name: 'Dust Spray Test Chamber',
+    name: 'Dust Spray Chamber', // client feedback item 9
     category: 'environmental',
     model: 'Kasco 76/12/2K5',
     summary:
@@ -594,7 +607,7 @@ export const equipment: Equipment[] = [
     // (see CQ §E) describing the same chamber. Equipment INPUT DATA01.pdf
     // calls it the Rain Test Chamber - specs and standards from there.
     slug: 'water-spray-test-chamber',
-    name: 'Rain Test Chamber',
+    name: 'Rain Test Chamber', // already matches the client's requested name (item 9)
     category: 'environmental',
     model: 'Kasco 77/12/2k5',
     summary:
@@ -614,7 +627,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'thermal-shock-test-chamber',
-    name: 'Thermal Shock Test Chamber',
+    name: 'Thermal Shock Chamber', // client feedback item 9
     category: 'environmental',
     model: 'Kasco 71/12/2k5',
     summary:
@@ -637,7 +650,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'high-low-temperature-chamber',
-    name: 'High-Low Temperature & Humidity Chamber',
+    name: 'High-Low Humidity Chamber', // client feedback item 9
     category: 'environmental',
     make: 'Zetatek',
     model: 'ZHF-10C',
@@ -668,7 +681,7 @@ export const equipment: Equipment[] = [
       'IEC 60068-2-78',
       'IEC 60068-3-1',
     ],
-    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'Zetatek high-low temperature and humidity chamber, door open showing the interior fans', width: 574, height: 862 },
     isAccredited: true,
   },
   {
@@ -676,7 +689,7 @@ export const equipment: Equipment[] = [
     // from the Zetatek above (same document, next entry) - previously
     // withheld pending confirmation it was a real, separate unit (CQ-53).
     slug: 'ultra-high-low-humidity-chamber',
-    name: 'Ultra High-Low & Humidity Chamber',
+    name: 'Ultra-High Low & Humidity Chamber', // client feedback item 9
     category: 'environmental',
     model: 'UTS08/0724-25 & UTS44/022526',
     summary:
@@ -705,7 +718,7 @@ export const equipment: Equipment[] = [
       'IEC 60068-2-78',
       'IEC 60068-3-1',
     ],
-    image: { src: '/images/equipment/high-low-temperature-chamber.jpg', alt: 'High-low cyclic temperature and humidity chamber', width: 500, height: 333, needsPhotography: true },
+    image: { src: '/images/equipment/ultra-high-low-humidity-chamber.jpg', alt: 'Ultra Thermal Scientific climatic test chamber in the Environmental Testing Lab', width: 1018, height: 952 },
     isAccredited: true,
   },
 
@@ -844,7 +857,9 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Polymer content', 'Filler content', 'Ash content', 'Material identification'],
     standards: ['ASTM D1131', 'ASTM D6370', 'ASTM E794', 'ASTM D3418'],
-    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 2400, height: 1600 },
+    // Client-supplied replacement photo (client feedback item 20): lower
+    // resolution than the other equipment photos, but client-confirmed.
+    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 237, height: 317 },
     isAccredited: true,
   },
   {
@@ -897,7 +912,10 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Ozone cracking resistance', 'Rubber ageing'],
     standards: ['ASTM D1171', 'ASTM D1149', 'IS 3400 (P-20)', 'ISO 1431-1'],
-    image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber', width: 2400, height: 1600 },
+    // Photo replaced with the client-supplied close-up of the chamber itself
+    // (client feedback item 24) - was a distant, through-the-glass-door shot
+    // of the lab that barely showed the machine.
+    image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber, control panel and viewing window', width: 699, height: 466 },
     isAccredited: true,
   },
   {
@@ -947,9 +965,13 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Impact strength', 'Resilience'],
     standards: ['ISO 180', 'ISO 179', 'ASTM D256', 'ASTM D6110'],
+    // Client-supplied correction (client feedback items 17/18): the photo
+    // previously here was a wheel-hub-bearing workbench, unrelated equipment -
+    // replaced with the client's own photo of the Resil Impactor (lower
+    // resolution than the other equipment photos, but confirmed correct).
     image: {
       src: '/images/equipment/impact-tester-ceast.jpg',
-      alt: 'CEAST Resil Impactor pendulum impact tester', width: 2400, height: 1600,
+      alt: 'CEAST Resil Impactor pendulum impact tester', width: 253, height: 345,
     },
     isAccredited: true,
   },
@@ -1059,7 +1081,9 @@ export const equipment: Equipment[] = [
     standards: ['ASTM E794', 'ASTM D3418', 'ASTM E2160'],
     // Same thermal-analysis bench photo as the TGA above (DSC 60 sits on the same bench,
     // no separate close-up exists yet) - swap for a dedicated shot if one is taken later.
-    image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Thermal analysis bench including the Shimadzu DSC 60 differential scanning calorimeter', width: 2400, height: 1600 },
+    // Client-supplied replacement photo (client feedback item 21): lower
+    // resolution than the other equipment photos, but client-confirmed.
+    image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Thermal analysis bench including the Shimadzu DSC 60 differential scanning calorimeter', width: 320, height: 327 },
     isAccredited: true,
   },
   {
@@ -1105,7 +1129,9 @@ export const equipment: Equipment[] = [
     // reads like a mis-transcription of the E1252 already listed here (same digits, different
     // ASTM committee letter), so it isn't duplicated as a separate standard.
     standards: ['ASTM E1252', 'ASTM D3677'],
-    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer and gravimetric analyzer bench', width: 2400, height: 1600 },
+    // Client-supplied replacement photo (client feedback item 19): lower
+    // resolution than the other equipment photos, but client-confirmed.
+    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer bench', width: 167, height: 275 },
     isAccredited: true,
   },
   {

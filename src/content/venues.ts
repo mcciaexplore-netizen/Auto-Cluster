@@ -8,6 +8,29 @@ const campusAddress = [...site.address.lines, `${site.address.city} ${site.addre
 const defaultWorkingHours = { start: '08:00', end: '20:00' }
 
 /**
+ * Exhibition Centre's Hall A, Hall B and the combined Hall A+B are three
+ * separately bookable *configurations* of the same physical floor space,
+ * not three different venues - there is no `Venue` entry for Hall A or
+ * Hall B here, so neither gets its own `/hall-booking` listing card or
+ * detail page; they only exist as extra `Hall` records (src/server/halls.ts)
+ * a customer picks between inside the booking form once Exhibition Centre
+ * is selected.
+ *
+ * Booking any one of a key's own slug blocks every slug in its value list,
+ * for the same date(s), since they occupy overlapping floor space - Hall A
+ * and Hall B don't conflict with *each other* (different halls), but either
+ * one conflicts with the combined Hall A+B, and vice versa. Read by
+ * src/server/pencil-bookings.ts and src/server/slots.ts wherever a date's
+ * availability is decided, so this is the single place that relationship is
+ * defined.
+ */
+export const exhibitionHallConflicts: Record<string, string[]> = {
+  'exhibition-hall-a': ['exhibition-centre'],
+  'exhibition-hall-b': ['exhibition-centre'],
+  'exhibition-centre': ['exhibition-hall-a', 'exhibition-hall-b'],
+}
+
+/**
  * The guidelines/rules PDF every organiser agrees to when booking any hall -
  * one shared document, not per-venue (CQ-55). Self-hosted from /public since
  * it's a static asset, same as the logos.
@@ -85,7 +108,8 @@ export const venues: Venue[] = [
       { label: 'Open display area', value: '1,000 sq m' },
       { label: 'Dedicated visitor parking' },
       { label: 'Both halls air conditioned' },
-      { label: 'Cafeteria on site' },
+      // Client feedback item 30: the cafeteria is not included by default.
+      { label: 'Not included. Additional facility as per requirement.' },
     ],
     expoTypes: [...expoTypes],
     // No person-capacity figure is published for the Exhibition Centre -
@@ -93,7 +117,7 @@ export const venues: Venue[] = [
     // rather than guessing one from square metres.
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Air Conditioning', 'Parking', 'Cafeteria'],
+    includedFacilityTags: ['Air Conditioning', 'Parking'],
     paidFacilityTags: [],
   },
 
@@ -102,11 +126,11 @@ export const venues: Venue[] = [
     name: 'Auditorium',
     navLabel: 'Auditorium',
     h1: 'Auditorium for industrial events',
-    h2: 'Seated, air-conditioned auditorium with stage and VIP room',
+    h2: 'Seated, air-conditioned auditorium with stage and Green Room',
     bookable: true,
     roomType: 'Auditorium',
     summary:
-      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
+      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached Green Room and power backup.',
     intro: [
       "Auto Cluster's auditorium has a built-in audio system and seats 175. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
     ],
@@ -131,7 +155,8 @@ export const venues: Venue[] = [
         },
       },
       { label: 'Air conditioning', value: 'Throughout' },
-      { label: 'VIP room', value: 'Attached, with toilet' },
+      // "VIP Room & Toilet" replaced with "Green Room" on request (client feedback item 31).
+      { label: 'Green Room', value: 'Attached' },
       { label: 'Power backup', value: 'Yes' },
       { label: 'Audio system', value: 'Built in' },
       {
@@ -153,13 +178,13 @@ export const venues: Venue[] = [
       { label: 'Seating capacity', value: '175' },
       { label: 'Stage', value: '10.67 m × 5.06 m' },
       { label: 'Air conditioned' },
-      { label: 'Attached VIP room and toilet' },
+      { label: 'Attached Green Room' },
       { label: 'Power backup' },
     ],
     capacity: 175,
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'VIP Room'],
+    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'Green Room'],
     paidFacilityTags: [],
   },
 
@@ -187,7 +212,8 @@ export const venues: Venue[] = [
         },
       },
       { label: 'Seating style', value: 'Theatre' },
-      { label: 'Facilities', value: 'AC system, podium, mic, projector' },
+      // Client feedback item 32.
+      { label: 'Facilities', value: 'Centralized A.C. with Projector, White Board & Mic' },
       {
         label: 'CAD/CAM workstations',
         value: '30',

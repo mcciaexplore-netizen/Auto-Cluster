@@ -99,7 +99,6 @@ export const facilities: Facility[] = [
       'Salt Spray',
       'Water Spray',
       'Dust Spray',
-      'Vibration Shaker with Coupled Chamber',
     ],
     industries: [
       'Automotive component manufacturers',
@@ -420,7 +419,7 @@ export const facilities: Facility[] = [
     ],
     sections: [
       {
-        title: 'Specialised services',
+        title: 'Specialised Services', // client feedback item 27: title-case audit
         items: [
           'Thermal simulation (heat sinks, LEDs, PCBs, enclosures) using Ansys Icepak / Fluent',
           'Signal and power integrity analysis for high-speed boards (Ansys SIwave)',
@@ -431,7 +430,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Product design service',
+        title: 'Product Design Service',
         items: [
           'Component and subsystem design and development',
           'Product modification and improvements',
@@ -443,7 +442,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'FEA: structural analysis capabilities',
+        title: 'FEA: Structural Analysis Capabilities',
         items: [
           'Linear static',
           'Nonlinear static (geometric, material and contact non-linearities)',
@@ -456,7 +455,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'CFD analysis capabilities',
+        title: 'CFD Analysis Capabilities',
         items: [
           'Incompressible and compressible flow simulation',
           'Steady-state analysis',
@@ -471,7 +470,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Electromagnetics analysis capabilities',
+        title: 'Electromagnetics Analysis Capabilities',
         items: [
           'Antenna design',
           'Antenna placement studies',
@@ -525,7 +524,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Who should attend',
+        title: 'Who Should Attend',
         items: [
           'Graduate, undergraduate and postgraduate students',
           'Supervisors, managers and managing directors',
@@ -539,6 +538,15 @@ export const facilities: Facility[] = [
       { label: 'Participants trained', value: '1,467+' },
       { label: 'Students visited', value: '1,000+' },
     ],
+    // Client-supplied QR poster (client feedback item 28) - replaces the
+    // "Send an enquiry" button with scan-to-register, in place of this
+    // site's own enquiry form.
+    enquiryQr: {
+      src: '/images/facilities/skill-development-enquiry-qr.png',
+      alt: 'QR code to register for Skill Development programmes',
+      width: 107,
+      height: 82,
+    },
   },
 
   {
@@ -569,6 +577,14 @@ export const facilities: Facility[] = [
     // site's own registration form (src/components/EnquiryForm.tsx's
     // 'incubation' kind), pre-selected via ?service=.
     registerUrl: '/contact?service=incubation-centre',
+    // QR code from the client's Incubation Centre info sheet, replacing the
+    // "Send an enquiry" button in the hero (client feedback item 29).
+    enquiryQr: {
+      src: '/images/facilities/incubation-centre-enquiry-qr.png',
+      alt: 'QR code to register interest for Incubation Centre',
+      width: 152,
+      height: 85,
+    },
     sections: [
       {
         title: 'Steps to Incubate',

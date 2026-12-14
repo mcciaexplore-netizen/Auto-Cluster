@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Script from 'next/script'
 import { Button } from '@/components/ui/Button'
+import { cn } from '@/lib/cn'
 import { gstinSchema } from '@/lib/validation'
 import { guidelinesDocument } from '@/content/venues'
 import { formatRupees, type HallRateLine } from '@/content/rates'
@@ -65,6 +66,14 @@ export interface HallBookingInfo {
   /** Pre-formatted - e.g. "Hall A - 2,000 sq m" or just "Air conditioned". */
   facilities: string[]
   rates: HallRateLine[]
+  /** Matches the Hall Booking listing card's own fields (HallListingCard,
+   * HallListing.tsx) - reused here, on request, so the booking page's own
+   * venue card looks the same: a single-line postal address, the short
+   * amenity tags shown as an icon grid, and one headline stat (area or
+   * capacity) as a circular badge over the photo's corner. */
+  address?: string
+  includedFacilityTags?: string[]
+  headline?: { label: string; value: string }
 }
 
 type RangeCheck = {
@@ -113,6 +122,19 @@ function minutesToHHMM(mins: number): string {
   const m = (mins % 60).toString().padStart(2, '0')
   return `${h}:${m}`
 }
+
+/** Hall A, Hall B and the combined Hall A+B are three configurations of
+ * the Exhibition Centre's own floor space (see `exhibitionHallConflicts`,
+ * content/venues.ts) - switching between them just re-points `hallSlug` at
+ * a different seeded `Hall`, which the existing availability/pricing
+ * effects below already react to on their own; no separate fetch logic
+ * needed for this selector itself. */
+const EXHIBITION_HALL_OPTIONS = [
+  { slug: 'exhibition-hall-a', label: 'Hall A' },
+  { slug: 'exhibition-hall-b', label: 'Hall B' },
+  { slug: 'exhibition-centre', label: 'Hall A + B' },
+] as const
+const EXHIBITION_HALL_SLUGS = new Set<string>(EXHIBITION_HALL_OPTIONS.map((o) => o.slug))
 
 function startTimeOptions(durationHours: number): string[] {
   const options: string[] = []
@@ -191,6 +213,19 @@ export function HallBookingForm({
   } | null>(null)
 
   const info = hallInfo[hallSlug]
+  // Hall A and Hall B share the same `facilities` list (both reuse
+  // Exhibition Centre's own, since neither has a separate `hallInfo` entry
+  // worth duplicating it into) - showing the *other* hall's own area chip
+  // while that hall isn't what's being booked read as irrelevant/confusing,
+  // on request. The combined Hall A+B keeps both; Open display area,
+  // parking, AC and cafeteria apply regardless of configuration, so those
+  // stay for all three.
+  const displayedFacilities = useMemo(() => {
+    if (!info) return []
+    if (hallSlug === 'exhibition-hall-a') return info.facilities.filter((f) => !f.startsWith('Hall B'))
+    if (hallSlug === 'exhibition-hall-b') return info.facilities.filter((f) => !f.startsWith('Hall A'))
+    return info.facilities
+  }, [info, hallSlug])
   const hallName = halls.find((h) => h.slug === hallSlug)?.name
 
   useEffect(() => {
@@ -363,6 +398,12 @@ export function HallBookingForm({
     }
   }
 
+  function handleClearDates() {
+    setRangeStart('')
+    setRangeEnd('')
+    setDailySchedule([])
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
@@ -494,7 +535,53 @@ export function HallBookingForm({
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
           {step === 'dates' && (
             <>
-              {info && <VenueSummaryCard info={info} photo={venuePhotos[hallSlug]} />}
+              {/* Hall A/Hall B have no photo of their own in `venuePhotos` -
+                  they're configurations of the Exhibition Centre, not a
+                  separately photographed venue (see EXHIBITION_HALL_OPTIONS
+                  above), so all three configurations show that same photo
+                  rather than the card silently losing its image for two
+                  of them. The selector itself now renders inside the card
+                  (its `selector` prop), beside the room-type eyebrow,
+                  rather than as its own block above it. */}
+              {info && (
+                <VenueSummaryCard
+                  name={hallName}
+                  info={{ ...info, facilities: displayedFacilities }}
+                  photo={EXHIBITION_HALL_SLUGS.has(hallSlug) ? venuePhotos['exhibition-centre'] : venuePhotos[hallSlug]}
+                  selector={
+                    EXHIBITION_HALL_SLUGS.has(hallSlug) && (
+                      // A single connected segmented control (one bordered
+                      // track, the active segment filled), not three
+                      // separate pill buttons - those read too close to the
+                      // facility chips just below for users to tell "this
+                      // one's a control" at a glance, on request.
+                      <div
+                        className="inline-flex gap-0.5 rounded-full border border-rule-strong/50 bg-paper-2 p-1"
+                        role="radiogroup"
+                        aria-label="Hall configuration"
+                      >
+                        {EXHIBITION_HALL_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.slug}
+                            type="button"
+                            role="radio"
+                            aria-checked={hallSlug === opt.slug}
+                            onClick={() => setHallSlug(opt.slug)}
+                            className={cn(
+                              'rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer',
+                              hallSlug === opt.slug
+                                ? 'bg-brand-600 text-white shadow-[var(--shadow-card)]'
+                                : 'text-ink-700 hover:text-brand-700',
+                            )}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    )
+                  }
+                />
+              )}
 
               <BookingCalendar
                 month={month}
@@ -516,6 +603,7 @@ export function HallBookingForm({
                 onPrevMonth={() => setMonth((m) => shiftMonth(m, -1))}
                 onNextMonth={() => setMonth((m) => shiftMonth(m, 1))}
                 onDayClick={handleDayClick}
+                onClearDates={handleClearDates}
                 onSelectTier={(hours) => {
                   setTierHours(hours)
                   setStartTime('')
@@ -550,13 +638,21 @@ export function HallBookingForm({
 
               {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
 
-              {!dateStepValid && (datesChosen || pricingMode === 'hourly') && (
+              {/* Shown at every invalid state now, not only once dates/a
+                  tier are already chosen - the button's disabled state had
+                  no explanation at all before the visitor had touched
+                  anything, on request. */}
+              {!dateStepValid && (
                 <p className="text-[14.5px] text-ink-500">
-                  {!isBookable
-                    ? 'These dates are fully booked.'
-                    : pricingMode === 'hourly'
-                      ? 'Choose a duration and start time to continue.'
-                      : 'Choose a start and end date to continue.'}
+                  {!datesChosen
+                    ? pricingMode === 'hourly'
+                      ? 'Select a date to check availability.'
+                      : 'Select dates to check availability.'
+                    : !isBookable
+                      ? 'These dates are fully booked.'
+                      : pricingMode === 'hourly'
+                        ? 'Choose a duration and start time to continue.'
+                        : 'Choose a start and end date to continue.'}
                 </p>
               )}
 
@@ -649,8 +745,17 @@ export function HallBookingForm({
 
         <div className="lg:sticky lg:top-24">
           <BookingSummarySidebar
-            venueName={hallName}
-            hallConfigLabel={info?.roomType}
+            // `venueName` always the parent venue ("Exhibition Centre"),
+            // never the specific configuration - both rows showed the same
+            // `hallName` before ("Exhibition Centre" / "Exhibition Centre"
+            // for Hall A+B, or the same longer string twice for Hall A/B),
+            // which read as the Configuration row not actually updating.
+            venueName={EXHIBITION_HALL_SLUGS.has(hallSlug) ? halls.find((h) => h.slug === 'exhibition-centre')?.name : hallName}
+            hallConfigLabel={
+              EXHIBITION_HALL_SLUGS.has(hallSlug)
+                ? EXHIBITION_HALL_OPTIONS.find((o) => o.slug === hallSlug)?.label
+                : info?.roomType
+            }
             bookingType={datesChosen ? (paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
             eventStartDate={eventStartDate}
             eventEndDate={eventEndDate}

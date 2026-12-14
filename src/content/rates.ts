@@ -208,11 +208,13 @@ export interface VenueRateConfig {
 }
 
 export const venueRateConfig: Record<string, VenueRateConfig> = {
-  // Exhibition Centre's single `Hall` record doesn't model Hall A/B/A+B as
-  // separately bookable combinations (known, separately-tracked gap) - it
-  // prices the whole centre against the combined "Hall A + B" row's
-  // Set-up day / Event day tiers instead of a flat day rate.
+  // Exhibition Centre's own card still shows all three rows and still
+  // prices the combined "Hall A + B" row by default; Hall A and Hall B are
+  // now also separately bookable (see `exhibitionHallConflicts` in
+  // content/venues.ts and the two keys below), each against its own row.
   'exhibition-centre': { facilities: ['Hall A', 'Hall B', 'Hall A + B'], setupEventFacility: 'Hall A + B' },
+  'exhibition-hall-a': { facilities: ['Hall A'], setupEventFacility: 'Hall A' },
+  'exhibition-hall-b': { facilities: ['Hall B'], setupEventFacility: 'Hall B' },
   auditorium: { facilities: ['Auditorium'], hourlyFacility: 'Auditorium' },
   'training-seminar-hall': { facilities: ['Training hall'], hourlyFacility: 'Training hall' },
   'meeting-room-1': { facilities: ['Meeting room 1'], hourlyFacility: 'Meeting room 1' },

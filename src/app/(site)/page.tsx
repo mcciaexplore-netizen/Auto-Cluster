@@ -105,6 +105,10 @@ export default function HomePage() {
                 solutions.
               </p>
 
+              {/* The secondary "Browse N+ Services" button was removed on
+                  request (client feedback item 1) - redundant with the
+                  Services section directly below and its own "View all
+                  services" link. */}
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
               </div>
@@ -266,7 +270,7 @@ export default function HomePage() {
                     badge={f.isAccredited ? 'NABL 17025' : undefined}
                     data={[
                       { label: 'Machines', value: String(machines.length) },
-                      ...(f.tests ? [{ label: 'Test methods', value: String(f.tests.length) }] : []),
+                      ...(f.tests ? [{ label: 'Test methods', value: `${f.tests.length}+` }] : []),
                     ]}
                   />
                 </li>
@@ -280,10 +284,19 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
+          {/* Same heading/subheading/paragraph as /about/achievements
+              (client feedback item 3) - the two pages now share this intro
+              copy, not just the `credentials` data beneath it. */}
           <div className="max-w-[66ch]">
-            <h2>Our Impact &amp; Achievements</h2>
+            <h2>18+ Years of Impact &amp; Achievements</h2>
+            <p className="mt-2 font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400">
+              Driving Industrial Growth, Innovation &amp; Skill Development
+            </p>
             <p className="mt-4 text-ink-700">
-              Real, audited figures across our two most recent financial years.
+              With over 18 years of dedicated service, Auto Cluster has been contributing to
+              industrial growth, technological advancement and workforce development by
+              supporting industries, delivering projects and empowering individuals through
+              skill development initiatives.
             </p>
           </div>
           {/* One card per financial year (content/site.ts's `fy` field),
@@ -313,15 +326,17 @@ export default function HomePage() {
             ))}
           </Reveal>
           {/* Lifetime totals, not tied to either financial year. */}
-          <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
-            {credentials
-              .filter((c) => !c.fy)
-              .map((c) => (
-                <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
-                  <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
-                </div>
-              ))}
-          </div>
+          {credentials.some((c) => !c.fy) && (
+            <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
+              {credentials
+                .filter((c) => !c.fy)
+                .map((c) => (
+                  <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                    <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+                  </div>
+                ))}
+            </div>
+          )}
         </Container>
       </div>
 

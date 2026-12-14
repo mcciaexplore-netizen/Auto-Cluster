@@ -19,6 +19,7 @@ export function Figure({
   sizes = '(min-width: 768px) 50vw, 100vw',
   priority = false,
   className,
+  imageClassName,
 }: {
   image: ImageRef
   caption?: ReactNode
@@ -35,6 +36,13 @@ export function Figure({
   sizes?: string
   priority?: boolean
   className?: string
+  /**
+   * Extra classes on the `<Image>` itself - e.g. a `max-h` cap for a very
+   * tall portrait photo that would otherwise dictate the whole section's
+   * height. Doesn't crop: pair with `object-contain` so the full photo still
+   * shows, just bounded.
+   */
+  imageClassName?: string
 }) {
   return (
     <figure className={cn('m-0 flex flex-col gap-2.5', fill && 'h-full', className)}>
@@ -42,6 +50,10 @@ export function Figure({
         className={cn(
           'relative overflow-hidden rounded-md border border-rule bg-paper-2',
           fill && 'flex-1',
+          // A bounded (e.g. `imageClassName`-capped) photo renders narrower
+          // than the column it sits in - `w-fit` shrinks the frame to match
+          // it instead of leaving pale empty gutters on either side.
+          !fill && imageClassName && 'w-fit mx-auto',
         )}
       >
         <Image
@@ -52,7 +64,15 @@ export function Figure({
             : { width: image.width ?? 1200, height: image.height ?? 800 })}
           sizes={sizes}
           priority={priority}
-          className={cn(fill ? 'object-cover' : 'block w-full h-auto', aspect && 'object-cover')}
+          className={cn(
+            fill ? 'object-cover' : 'block h-auto',
+            // `imageClassName` (e.g. a `max-h` cap) sets its own width -
+            // skip the default `w-full` so the two don't fight over which
+            // wins in the generated stylesheet.
+            !fill && !imageClassName && 'w-full',
+            aspect && 'object-cover',
+            imageClassName,
+          )}
           style={aspect && !fill ? { aspectRatio: aspect } : undefined}
         />
       </div>

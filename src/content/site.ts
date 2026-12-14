@@ -71,6 +71,13 @@ export const site = {
     iso: 'ISO 9001:2015',
   },
 
+  /** ACDRI's own social channels (client feedback item 34) - linked from the Contact page. */
+  social: {
+    linkedin: 'https://www.linkedin.com/company/auto-cluster-development-research-institute/',
+    instagram: 'https://www.instagram.com/autocluster_pune/',
+    facebook: 'https://www.facebook.com/acdrinews/',
+  },
+
   gtmId: process.env.NEXT_PUBLIC_GTM_ID,
 } as const
 
@@ -114,6 +121,11 @@ export const mainNav: NavItem[] = [
       },
       { label: 'Design Centre', href: '/services/design-centre' },
       { label: 'Incubation Centre', href: '/services/incubation-centre' },
+      {
+        label: 'Skill Development',
+        href: '/services/skill-development',
+        description: 'Training programmes for industry employees and students',
+      },
       {
         label: 'NABL Scope',
         href: '/services/nabl-scope',
@@ -224,8 +236,11 @@ export const promoters = [
     caption: 'Mahratta Chamber of Commerce, Industries and Agriculture',
     alt: 'Logo of the Mahratta Chamber of Commerce, Industries and Agriculture',
     src: '/logos/mccia.png',
-    width: 156,
-    height: 112,
+    // Enlarged on request (client feedback item 2) - was 156x112, same as
+    // the other three promoter logos; this one now renders larger than its
+    // neighbours in the "Promoted & supported by" strip.
+    width: 195,
+    height: 140,
     url: 'https://www.mcciapune.com',
   },
 ]
@@ -318,18 +333,9 @@ export const credentials = [
     countUp: true,
     fy: 'FY 2026-27',
   },
-  {
-    key: 'Training Participants',
-    value: '1476+',
-    note: 'Individuals trained and skilled',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
-  {
-    key: 'Years of Excellence',
-    value: '18+',
-    note: 'Supporting industrial development',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
+  // "Training Participants" (1476+) was removed on request (client feedback
+  // item 3) - it duplicated "Skill Dev. Beneficiaries" above, just not
+  // split by financial year.
+  // "Years of Excellence" (18+) was removed on request - it duplicated the
+  // "18+ Years of Impact & Achievements" copy block shown on the same pages.
 ]
