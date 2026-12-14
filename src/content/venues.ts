@@ -108,7 +108,8 @@ export const venues: Venue[] = [
       { label: 'Open display area', value: '1,000 sq m' },
       { label: 'Dedicated visitor parking' },
       { label: 'Both halls air conditioned' },
-      { label: 'Cafeteria on site' },
+      // Client feedback item 30: the cafeteria is not included by default.
+      { label: 'Not included. Additional facility as per requirement.' },
     ],
     expoTypes: [...expoTypes],
     // No person-capacity figure is published for the Exhibition Centre -
@@ -116,7 +117,7 @@ export const venues: Venue[] = [
     // rather than guessing one from square metres.
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Air Conditioning', 'Parking', 'Cafeteria'],
+    includedFacilityTags: ['Air Conditioning', 'Parking'],
     paidFacilityTags: [],
   },
 
@@ -125,11 +126,11 @@ export const venues: Venue[] = [
     name: 'Auditorium',
     navLabel: 'Auditorium',
     h1: 'Auditorium for industrial events',
-    h2: 'Seated, air-conditioned auditorium with stage and VIP room',
+    h2: 'Seated, air-conditioned auditorium with stage and Green Room',
     bookable: true,
     roomType: 'Auditorium',
     summary:
-      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached VIP room and power backup.',
+      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached Green Room and power backup.',
     intro: [
       "Auto Cluster's auditorium has a built-in audio system and seats 175. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
     ],
@@ -154,7 +155,8 @@ export const venues: Venue[] = [
         },
       },
       { label: 'Air conditioning', value: 'Throughout' },
-      { label: 'VIP room', value: 'Attached, with toilet' },
+      // "VIP Room & Toilet" replaced with "Green Room" on request (client feedback item 31).
+      { label: 'Green Room', value: 'Attached' },
       { label: 'Power backup', value: 'Yes' },
       { label: 'Audio system', value: 'Built in' },
       {
@@ -176,13 +178,13 @@ export const venues: Venue[] = [
       { label: 'Seating capacity', value: '175' },
       { label: 'Stage', value: '10.67 m × 5.06 m' },
       { label: 'Air conditioned' },
-      { label: 'Attached VIP room and toilet' },
+      { label: 'Attached Green Room' },
       { label: 'Power backup' },
     ],
     capacity: 175,
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'VIP Room'],
+    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'Green Room'],
     paidFacilityTags: [],
   },
 
@@ -210,7 +212,8 @@ export const venues: Venue[] = [
         },
       },
       { label: 'Seating style', value: 'Theatre' },
-      { label: 'Facilities', value: 'AC system, podium, mic, projector' },
+      // Client feedback item 32.
+      { label: 'Facilities', value: 'Centralized A.C. with Projector, White Board & Mic' },
       {
         label: 'CAD/CAM workstations',
         value: '30',

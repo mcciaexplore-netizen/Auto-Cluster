@@ -127,6 +127,10 @@ export interface Facility {
   }[]
   /** External registration or application link. */
   registerUrl?: string
+  /** A QR code image that replaces the "Send an enquiry" button in the
+   * hero, for facilities whose enquiry form is a scan-to-register poster
+   * rather than this site's own form (client feedback items 28/29). */
+  enquiryQr?: ImageRef
   /** Set when the page still needs a verbatim capture from the live site. */
   pendingCapture?: boolean
 }

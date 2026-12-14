@@ -184,41 +184,14 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
       height: 2400,
     },
   ],
-  'design-centre': [
-    {
-      src: '/images/facilities/design-centre.jpg',
-      alt: 'The design centre, with CAD workstations in facing pairs along the window wall',
-      width: 1900,
-      height: 700,
-    },
-  ],
-  'incubation-centre': [
-    {
-      src: '/images/facilities/incubation-centre.jpg',
-      alt: 'The Incubation Centre workspace with collaborative benches, CAD workstations, and machined automotive prototype parts',
-      width: 1264,
-      height: 848,
-    },
-  ],
-  // Supplied directly, low-resolution (a phone photo and a cropped slide
-  // screenshot respectively) - resolves CQ-69's "no photography at all" gap
-  // for Battery/EV, and gives Skill Development its first photo.
-  'battery-cell-testing-lab': [
-    {
-      src: '/images/facilities/battery-cell-testing-bay.jpg',
-      alt: 'A Diggaj Motors electric three-wheeler and an electric scooter parked in the EV/battery test bay',
-      width: 2400,
-      height: 1600,
-    },
-  ],
-  'skill-development': [
-    {
-      src: '/images/facilities/skill-development-classroom-new.jpg',
-      alt: 'A classroom in the Skill Development Centre, with desks facing a wall-mounted screen',
-      width: 2400,
-      height: 1600,
-    },
-  ],
+  // Design Centre, EV/battery, Skill Development and Incubation Centre each
+  // had exactly one gallery photo, and the client flagged that one photo for
+  // removal in each case (client feedback items 25, 26, 28, 29) - so each
+  // list is now empty rather than missing a now-absent second photo.
+  'design-centre': [],
+  'incubation-centre': [],
+  'battery-cell-testing-lab': [],
+  'skill-development': [],
 }
 
 /**

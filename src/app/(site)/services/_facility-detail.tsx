@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
 import { rateCardHrefFor } from '@/content/equipment'
@@ -55,8 +56,29 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           subtitle={facility.h2}
           image={facilityHeroImages[facility.slug]}
         >
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+          <div className="flex flex-wrap items-center gap-3">
+            {/* A client-supplied QR poster replaces the "Send an enquiry"
+                button for facilities whose enquiry form is scan-to-register
+                (client feedback items 28/29), rather than this site's own
+                form. */}
+            {facility.enquiryQr ? (
+              <div className="flex items-center gap-3 rounded-lg border border-rule bg-white px-4 py-3">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded bg-paper-2">
+                  <Image
+                    src={facility.enquiryQr.src}
+                    alt={facility.enquiryQr.alt}
+                    fill
+                    sizes="64px"
+                    className="object-contain"
+                  />
+                </div>
+                <span className="text-[14px] text-ink-700 max-w-[20ch]">
+                  Scan to send an enquiry
+                </span>
+              </div>
+            ) : (
+              <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+            )}
             {facility.registerUrl && (
               <ButtonLink href={facility.registerUrl} variant="secondary">
                 Register here
@@ -117,32 +139,8 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
-      {facility.capabilities && facility.capabilities.length > 0 && (
-        <Section>
-          <h2 className="text-[23px]">Our {facility.name} Capabilities</h2>
-          <p className={cn('mt-4 text-ink-700', facility.slug === 'environmental-testing' && 'max-w-none')}>
-            Auto Cluster Development and Research Institute Pune is equipped with the
-            following chamber types.
-          </p>
-          <ul
-            className={
-              facility.slug === 'environmental-testing'
-                ? cn('mt-5', styles.pointsGrid)
-                : 'mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0'
-            }
-          >
-            {facility.capabilities.map((c) => (
-              <li key={c} className="relative pl-6 text-ink-700 text-[16px]">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-[0.62em] w-2.5 h-px bg-rule-strong"
-                />
-                {c}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      {/* The "Capabilities" section (chamber-type chips etc.) was removed
+          from every service page on request - client feedback item 8. */}
 
       {machines.length > 0 && (
         <Section>

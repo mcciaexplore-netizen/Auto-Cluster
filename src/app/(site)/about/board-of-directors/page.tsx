@@ -42,6 +42,9 @@ const board = [
   },
   { slug: 'reji-mathai', name: 'Dr. Reji Mathai', role: ['Director, ACDRI', 'Director, ARAI'] },
   {
+    // TODO(needs input): client re-flagged this exact photo for
+    // confirmation again (client feedback item 33) - kept as-is, not
+    // removed, pending that confirmation.
     slug: 'sandeep-rokade',
     name: 'Mr. Sandeep Rokade',
     role: ['Director, ACDRI', 'Joint Director of Industries, Pune Region'],
@@ -77,26 +80,28 @@ function BoardBox({ member }: { member: (typeof board)[number] }) {
   const photo = boardPhotos[member.slug]
   return (
     <li className="flex min-h-full flex-col items-center justify-center gap-3 rounded-lg border border-rule bg-white px-5 py-5 text-center">
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2 ring-1 ring-rule">
+      {/* Image and font sizes increased on request (client feedback item
+          33) - was size-20/80px photo, 16px name, 14px role. */}
+      <div className="relative size-28 shrink-0 overflow-hidden rounded-full bg-paper-2 ring-1 ring-rule">
         {photo ? (
           <Image
             src={photo.src}
             alt={`Portrait of ${member.name}`}
             fill
-            sizes="80px"
+            sizes="112px"
             className="object-contain"
           />
         ) : (
           <span
-            className="flex h-full w-full items-center justify-center font-display text-[20px] font-semibold text-ink-400"
+            className="flex h-full w-full items-center justify-center font-display text-[26px] font-semibold text-ink-400"
             aria-label={`${member.name} (no photo on file)`}
           >
             {initials(member.name)}
           </span>
         )}
       </div>
-      <span className="font-display text-[16px] font-semibold leading-snug text-ink-900">{member.name}</span>
-      <span className="flex flex-col text-[14px] leading-snug text-ink-600">
+      <span className="font-display text-[18px] font-semibold leading-snug text-ink-900">{member.name}</span>
+      <span className="flex flex-col text-[15.5px] leading-snug text-ink-600">
         {member.role.map((line) => (
           <span key={line}>{line}</span>
         ))}

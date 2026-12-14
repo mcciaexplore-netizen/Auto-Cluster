@@ -105,15 +105,12 @@ export default function HomePage() {
                 solutions.
               </p>
 
-              {/* `equipment.length`, not a hardcoded count: the same figure
-                  the /services catalogue itself shows ("All {equipment
-                  .length}"), so this never drifts out of sync with the
-                  real number of machines as entries are added or removed. */}
+              {/* The secondary "Browse N+ Services" button was removed on
+                  request (client feedback item 1) - redundant with the
+                  Services section directly below and its own "View all
+                  services" link. */}
               <div className="mt-4 flex flex-wrap gap-4">
                 <ButtonLink href="/contact">Send an enquiry</ButtonLink>
-                <ButtonLink href="/services#equipment" variant="secondary">
-                  Browse {equipment.length}+ Services
-                </ButtonLink>
               </div>
             </Reveal>
 
@@ -273,7 +270,7 @@ export default function HomePage() {
                     badge={f.isAccredited ? 'NABL 17025' : undefined}
                     data={[
                       { label: 'Machines', value: String(machines.length) },
-                      ...(f.tests ? [{ label: 'Test methods', value: String(f.tests.length) }] : []),
+                      ...(f.tests ? [{ label: 'Test methods', value: `${f.tests.length}+` }] : []),
                     ]}
                   />
                 </li>
@@ -287,10 +284,19 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <div className="bg-white border-b border-rule">
         <Container className="py-16 md:py-20 xl:py-24">
+          {/* Same heading/subheading/paragraph as /about/achievements
+              (client feedback item 3) - the two pages now share this intro
+              copy, not just the `credentials` data beneath it. */}
           <div className="max-w-[66ch]">
-            <h2>Our Impact &amp; Achievements</h2>
+            <h2>18+ Years of Impact &amp; Achievements</h2>
+            <p className="mt-2 font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400">
+              Driving Industrial Growth, Innovation &amp; Skill Development
+            </p>
             <p className="mt-4 text-ink-700">
-              Real, audited figures across our two most recent financial years.
+              With over 18 years of dedicated service, Auto Cluster has been contributing to
+              industrial growth, technological advancement and workforce development by
+              supporting industries, delivering projects and empowering individuals through
+              skill development initiatives.
             </p>
           </div>
           {/* One card per financial year (content/site.ts's `fy` field),

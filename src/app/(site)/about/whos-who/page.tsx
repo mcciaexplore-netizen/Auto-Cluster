@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import { PageHero, Section, Stat } from '@/components/ui/Section'
 import { branches, leadership, managingDirector, kiranGojarePPF, kiranGojareDesign } from '@/content/orgChart'
 import { site } from '@/content/site'
-import { boardPhotos } from '@/content/images'
 import { FullTeamDirectory, type DirectorySection } from '@/components/people/FullTeamDirectory'
-import { LeadershipChart } from '@/components/people/LeadershipChart'
 
 export const metadata: Metadata = {
   title: "Who's Who: ACDRI",
@@ -46,7 +44,9 @@ const tableSections: DirectorySection[] = [
     // department head - the fallback contact for anyone here with no
     // direct line of their own, on request.
     seniorContact: teamOf('Rapid Prototyping (RPT)').members[0],
-    people: [amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
+    // The Managing Director's own row, added before RPT on request (client
+    // feedback item 5) - same card/row format as every other team member.
+    people: [managingDirector, amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
   },
   {
     id: 'ppf',
@@ -169,24 +169,9 @@ export default function WhosWhoPage() {
         <div className="flex flex-wrap gap-x-10 gap-y-4">
           <Stat label="Team" value={`${Math.floor(peopleCount / 10) * 10}+`} note="professionals" />
           <Stat label="Accreditation" value={site.accreditation.iso} />
-          <Stat label="Testing" value="NABL-accredited" note={site.accreditation.nabl} />
+          <Stat label="Testing" value="NABL-ACCREDITED" note={site.accreditation.nabl} />
         </div>
       </PageHero>
-
-      {/* The Leadership Team org chart only - the Managing Director and the
-          three people who report to them directly. No technicians, no
-          assistants, no general staff, and no further level beneath them:
-          that full roster is the separate "Full Team Directory" section
-          below, not this chart. */}
-      <Section tone="white">
-        <h2 className="mt-3">Our Leadership</h2>
-        <p className="mt-2 text-ink-700">Meet the people leading our organisation.</p>
-        <LeadershipChart
-          managingDirector={managingDirector}
-          managingDirectorPhoto={boardPhotos['shrikrishna-gadgil']}
-          leadership={leadership}
-        />
-      </Section>
 
       {/* The searchable, department-filterable directory covering everyone
           on this page - a client component (filter/search need state); see

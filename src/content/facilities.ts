@@ -538,6 +538,15 @@ export const facilities: Facility[] = [
       { label: 'Participants trained', value: '1,467+' },
       { label: 'Students visited', value: '1,000+' },
     ],
+    // Client-supplied QR poster (client feedback item 28) - replaces the
+    // "Send an enquiry" button with scan-to-register, in place of this
+    // site's own enquiry form.
+    enquiryQr: {
+      src: '/images/facilities/skill-development-enquiry-qr.png',
+      alt: 'QR code to register for Skill Development programmes',
+      width: 107,
+      height: 82,
+    },
   },
 
   {
@@ -568,6 +577,14 @@ export const facilities: Facility[] = [
     // site's own registration form (src/components/EnquiryForm.tsx's
     // 'incubation' kind), pre-selected via ?service=.
     registerUrl: '/contact?service=incubation-centre',
+    // QR code from the client's Incubation Centre info sheet, replacing the
+    // "Send an enquiry" button in the hero (client feedback item 29).
+    enquiryQr: {
+      src: '/images/facilities/incubation-centre-enquiry-qr.png',
+      alt: 'QR code to register interest for Incubation Centre',
+      width: 152,
+      height: 85,
+    },
     sections: [
       {
         title: 'Steps to Incubate',
