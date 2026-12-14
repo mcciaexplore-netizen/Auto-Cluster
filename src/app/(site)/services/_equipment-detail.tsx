@@ -68,7 +68,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
               <p className="mt-3 text-[18px] leading-relaxed text-ink-500 max-w-[58ch]">{item.summary}</p>
               <div className="mt-7">
                 <h2 className="sr-only">Specification</h2>
-                <SpecTable specs={item.specs} caption="Specification · as verified against source" />
+                <SpecTable specs={item.specs} />
               </div>
             </div>
           </div>
