@@ -336,11 +336,6 @@ export const credentials = [
   // "Training Participants" (1476+) was removed on request (client feedback
   // item 3) - it duplicated "Skill Dev. Beneficiaries" above, just not
   // split by financial year.
-  {
-    key: 'Years of Excellence',
-    value: '18+',
-    note: 'Supporting industrial development',
-    source: 'Provided by ACDRI',
-    countUp: true,
-  },
+  // "Years of Excellence" (18+) was removed on request - it duplicated the
+  // "18+ Years of Impact & Achievements" copy block shown on the same pages.
 ]

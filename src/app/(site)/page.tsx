@@ -326,15 +326,17 @@ export default function HomePage() {
             ))}
           </Reveal>
           {/* Lifetime totals, not tied to either financial year. */}
-          <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
-            {credentials
-              .filter((c) => !c.fy)
-              .map((c) => (
-                <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
-                  <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
-                </div>
-              ))}
-          </div>
+          {credentials.some((c) => !c.fy) && (
+            <div className="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2">
+              {credentials
+                .filter((c) => !c.fy)
+                .map((c) => (
+                  <div key={c.key} className="border border-rule rounded-md bg-paper-2 p-6">
+                    <Stat label={c.key} value={c.value} note={c.note} count={c.countUp} />
+                  </div>
+                ))}
+            </div>
+          )}
         </Container>
       </div>
 
