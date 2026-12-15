@@ -18,7 +18,7 @@ import type { EnquiryDepartment } from '@/lib/types'
  * form that would pretend to be one.
  */
 
-export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'general'
+export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'design' | 'general'
 
 export interface Service {
   id: string
@@ -31,49 +31,49 @@ export interface Service {
 export const services: Service[] = [
   {
     id: 'prototype-production',
-    label: 'Prototype production',
+    label: 'Prototype Production',
     kind: 'manufacturing',
     department: 'prototyping',
     description: 'VMC machining, EDM and manual finishing for one-off and short-run parts.',
   },
   {
     id: 'rapid-prototyping',
-    label: 'Rapid prototyping',
+    label: 'Rapid Prototyping',
     kind: 'manufacturing',
     department: 'prototyping',
     description: '3D printing and additive processes for form, fit and function prototypes.',
   },
   {
     id: 'environmental-testing',
-    label: 'Environmental testing',
+    label: 'Environmental Testing',
     kind: 'testing',
     department: 'testing',
     description: 'Temperature, humidity, vibration and ingress testing to automotive standards.',
   },
   {
     id: 'rubber-polymer-testing',
-    label: 'Rubber & polymer testing',
+    label: 'Rubber & Polymer Testing',
     kind: 'testing',
     department: 'testing',
     description: 'Mechanical and material testing of rubber, polymer and elastomer components.',
   },
   {
     id: 'ev-battery-testing',
-    label: 'EV & battery testing',
+    label: 'EV & Battery Testing',
     kind: 'testing',
     department: 'ev',
     description: 'Cell and battery pack cycling, drop/immersion testing, and EV data acquisition.',
   },
   {
     id: 'venue-hire',
-    label: 'Venue hire',
+    label: 'Venue Hire',
     kind: 'venue',
     department: 'venue',
     description: 'Exhibition Centre, Auditorium or Training & Seminar Hall: dates and availability.',
   },
   {
     id: 'training',
-    label: 'Training programs',
+    label: 'Training Programs',
     kind: 'training',
     department: 'training',
     description: 'Skill development and CAD/CAM training courses.',
@@ -93,8 +93,15 @@ export const services: Service[] = [
     description: 'Register your startup for the 18-month incubation programme.',
   },
   {
+    id: 'design-centre',
+    label: 'Design Centre',
+    kind: 'design',
+    department: 'prototyping',
+    description: 'CAD design, 3D-scan reverse engineering and CAE simulation (FEA, CFD, thermal, EMI/EMC) on Ansys and Siemens NX.',
+  },
+  {
     id: 'general',
-    label: 'General enquiry',
+    label: 'General Enquiry',
     kind: 'general',
     department: 'general',
     description: 'Anything that doesn’t fit the categories above.',

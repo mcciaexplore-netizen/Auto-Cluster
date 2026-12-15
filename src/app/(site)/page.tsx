@@ -85,7 +85,7 @@ export default function HomePage() {
               </h1>
 
               <p className="font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400 mt-3 max-w-none">
-                Your Partner in Engineering, Technology, Testing &amp; Skill Development
+                Your Partner In Engineering, Technology, Testing &amp; Skill Development
               </p>
 
               {/* `max-w-[48ch]`, not `max-w-none`: the grid's text column is
@@ -110,7 +110,7 @@ export default function HomePage() {
                   Services section directly below and its own "View all
                   services" link. */}
               <div className="mt-4 flex flex-wrap gap-4">
-                <ButtonLink href="/contact">Send an enquiry</ButtonLink>
+                <ButtonLink href="/contact">Send An Enquiry</ButtonLink>
               </div>
             </Reveal>
 
@@ -180,7 +180,7 @@ export default function HomePage() {
               viewport width without a fixed magic-number offset. */}
           <div className="mb-4 flex items-center gap-4">
             <p className="font-mono text-[11.5px] font-semibold tracking-[0.18em] uppercase text-brand-600 m-0 max-w-none shrink-0">
-              Promoted &amp; supported by
+              Promoted &amp; Supported By
             </p>
             <hr className="h-px flex-1 shrink border-none bg-rule" />
           </div>
@@ -241,7 +241,7 @@ export default function HomePage() {
             href="/services"
             className="shrink-0 text-[15px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
           >
-            View all services →
+            View All Services →
           </Link>
         </div>
 
@@ -288,7 +288,7 @@ export default function HomePage() {
               (client feedback item 3) - the two pages now share this intro
               copy, not just the `credentials` data beneath it. */}
           <div className="max-w-[66ch]">
-            <h2>18+ Years of Impact &amp; Achievements</h2>
+            <h2>18+ Years Of Impact &amp; Achievements</h2>
             <p className="mt-2 font-poppins text-[14px] font-medium tracking-[0.1em] uppercase text-brand-400">
               Driving Industrial Growth, Innovation &amp; Skill Development
             </p>
@@ -357,7 +357,7 @@ export default function HomePage() {
             href="/hall-booking"
             className="shrink-0 text-[15px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
           >
-            View all halls →
+            View All Halls →
           </Link>
         </div>
 
@@ -395,9 +395,9 @@ export default function HomePage() {
       <Section>
         <div className="max-w-[66ch]">
           <span className="label">A Complete Product Development Journey</span>
-          <h2 className="mt-2">From Concept to Creation. From Testing to Confidence.</h2>
+          <h2 className="mt-2">From Concept To Creation. From Testing To Confidence.</h2>
         </div>
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
           {[
             { title: 'Concept & Innovation', desc: 'Idea development, innovation and technical consultation.' },
             { title: 'Design & Engineering', desc: 'CAD modelling, reverse engineering and simulation.' },
@@ -406,14 +406,14 @@ export default function HomePage() {
             { title: 'Quality & Improvement', desc: 'Engineering evaluation, inspection and performance improvement.' },
             { title: 'Incubation & Skill Development', desc: 'Training, incubation, knowledge sharing and industry collaboration.' },
           ].map((step, idx) => (
-            <li key={step.title} className="border border-rule rounded-md bg-white p-5">
-              <span className="font-mono text-[13px] text-brand-600 block">
+            <li key={step.title} className="border border-rule rounded-md bg-white p-6">
+              <span className="font-mono text-[14px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="block mt-1 font-display font-semibold text-[17px] text-ink-900">
+              <span className="block mt-1.5 font-display font-semibold text-[19px] text-ink-900">
                 {step.title}
               </span>
-              <p className="mt-2 text-[15px] text-ink-600 m-0">{step.desc}</p>
+              <p className="mt-2.5 text-[16px] text-ink-600 m-0">{step.desc}</p>
             </li>
           ))}
         </ol>
@@ -425,13 +425,13 @@ export default function HomePage() {
       <Section tone="accent" compact>
         <div className="grid lg:grid-cols-2 gap-10 lg:items-center">
           <div>
-            <h2 className="text-[calc(clamp(30px,2.9vw,48px)-1.5px)]">Have an Idea? Let&rsquo;s Engineer It Together.</h2>
+            <h2 className="text-[calc(clamp(30px,2.9vw,48px)-1.5px)]">Have An Idea? Let&rsquo;s Engineer It Together.</h2>
             <p className="mt-4 text-[19.5px] text-ink-700">
               Your Challenges. Our Expertise. Shared Success. Connect with Auto Cluster today
               to turn your engineering requirements into practical solutions.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href="/contact">Send an enquiry</ButtonLink>
+              <ButtonLink href="/contact">Send An Enquiry</ButtonLink>
               <ButtonLink href={site.phone.href} variant="secondary">
                 Call {site.phone.display}
               </ButtonLink>

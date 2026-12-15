@@ -117,7 +117,7 @@ export function PayBalanceButton({ referenceCode, due, minimum }: { referenceCod
         </label>
       )}
       <Button type="button" onClick={handlePay} loading={submitting}>
-        Pay {formatRupees(canChoose ? amount || 0 : due)}
+        Pay {formatRupees(canChoose ? amount || 0 : due)}{canChoose && (amount || 0) < due ? '' : ' Balance'}
       </Button>
       {error && <p className="mt-2 text-error text-[14px]">{error}</p>}
     </>

@@ -56,7 +56,7 @@ export function PaymentOptionsFieldset({
 }) {
   return (
     <fieldset className="flex flex-col gap-3 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-      <legend className="text-[15px] font-semibold px-1">How do you want to pay?</legend>
+      <legend className="text-[15px] font-semibold px-1">How Do You Want To Pay?</legend>
 
       <div className="grid gap-2.5 sm:grid-cols-3">
         {availableChoices.map((choice) => (
@@ -89,7 +89,7 @@ export function PaymentOptionsFieldset({
 
       {paymentChoice === 'part' && totalAmount !== undefined && minDeposit !== undefined && (
         <label className="flex flex-col gap-1 text-[14px]">
-          Deposit amount (minimum {formatRupees(minDeposit)}, {Math.round(depositMinPct * 100)}%)
+          Deposit Amount (minimum {formatRupees(minDeposit)}, {Math.round(depositMinPct * 100)}%)
           <input
             type="number"
             min={minDeposit}

@@ -47,7 +47,7 @@ describe('every form goes to the ERP', () => {
         message: 'We would like to join the programme.',
         startupCategory: 'Product',
         sector: 'Automobile',
-        stage: 'Proof of Concept',
+        stage: 'Proof Of Concept',
         problemStatement: 'Battery packs overheat.',
         solution: 'Cooling sleeves.',
         registrationStatus: 'NA',
@@ -60,7 +60,7 @@ describe('every form goes to the ERP', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('https://erp.example/api/public/v1/enquiries')
     const body = sent(fetchMock)
     expect(body).toMatchObject({ serviceId: 'incubation-centre', kind: 'incubation', company: 'CoolCell Labs', pptFileToken: 'tok-ppt', cadFileToken: null, resumeFileToken: null, consent: true })
-    expect(body.fields).toEqual({ startupCategory: 'Product', sector: 'Automobile', stage: 'Proof of Concept', problemStatement: 'Battery packs overheat.', solution: 'Cooling sleeves.', registrationStatus: 'NA' })
+    expect(body.fields).toEqual({ startupCategory: 'Product', sector: 'Automobile', stage: 'Proof Of Concept', problemStatement: 'Battery packs overheat.', solution: 'Cooling sleeves.', registrationStatus: 'NA' })
   })
 
   it('careers application: service id "careers" with the résumé token; a bot (honeypot) is dropped without calling the ERP', async () => {
@@ -70,6 +70,37 @@ describe('every form goes to the ERP', () => {
     expect(sent(fetchMock)).toMatchObject({ serviceId: 'careers', resumeFileToken: 'tok-cv', fields: { applicantType: 'professional', position: 'VMC Operator', education: 'ITI' } })
     expect((await postEnquiry(req('https://site.example/api/enquiry', { ...careers, website: 'spam' }))).status).toBe(202)
     expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('Design Centre enquiry: service id "design-centre", its answers as fields, the CAD file token', async () => {
+    fetchMock.mockResolvedValueOnce(json(201, { reference: 'ENQ-0044' }))
+    const design = {
+      ...BASE,
+      kind: 'design',
+      serviceId: 'design-centre',
+      company: 'Pune Brackets Pvt Ltd',
+      companyAddress: 'Bhosari, Pune',
+      gstin: '27AABCS1234K1Z5',
+      subject: 'Bracket redesign',
+      message: 'Reverse-engineer a cast bracket.',
+      serviceRequirements: 'Reverse Engineering, 3D Modeling',
+      fileInputs: 'Photos',
+      output2DFormat: 'DWG',
+      output3DFormat: 'STEP',
+      needsAssemblyOutputs: true,
+      budgetRange: '50,000 to 1,00,000',
+      msmeType: 'Small',
+      ndaRequired: 'Yes',
+      cadFileToken: 'tok-cad',
+    }
+    expect((await postEnquiry(req('https://site.example/api/enquiry', design))).status).toBe(200)
+    expect(sent(fetchMock)).toMatchObject({
+      serviceId: 'design-centre',
+      kind: 'design',
+      companyAddress: 'Bhosari, Pune',
+      cadFileToken: 'tok-cad',
+      fields: { serviceRequirements: 'Reverse Engineering, 3D Modeling', output2DFormat: 'DWG', output3DFormat: 'STEP', needsAssemblyOutputs: true, ndaRequired: 'Yes' },
+    })
   })
 
   it("the ERP's field errors come back to the form", async () => {

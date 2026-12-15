@@ -71,7 +71,7 @@ export function BookingSummarySidebar({
   return (
     <div className="rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[11.5px] tracking-[0.12em] uppercase text-brand-600">Booking summary</span>
+        <span className="font-mono text-[11.5px] tracking-[0.12em] uppercase text-brand-600">Booking Summary</span>
         {bookingType && <BookingStatusBadge status={bookingType === 'request' ? 'requested' : bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
       </div>
 
@@ -79,7 +79,7 @@ export function BookingSummarySidebar({
         <Row label="Venue" value={venueName} />
         {hallConfigLabel && <Row label="Configuration" value={hallConfigLabel} />}
         {bookingType && (
-          <Row label="Booking type" value={bookingType === 'request' ? 'Booking Request' : bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />
+          <Row label="Booking Type" value={bookingType === 'request' ? 'Booking Request' : bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />
         )}
         {hasDates ? (
           isExhibition ? (
@@ -87,30 +87,30 @@ export function BookingSummarySidebar({
               <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-400">
                 Exhibition Reservation Schedule
               </span>
-              <Row label="Exhibition start" value={eventStartDate} />
-              <Row label="Exhibition end" value={eventEndDate} />
-              {setupDate && <Row label="Pre-preparation date" value={setupDate} />}
-              {teardownDate && <Row label="Post-preparation date" value={teardownDate} />}
+              <Row label="Exhibition Start" value={eventStartDate} />
+              <Row label="Exhibition End" value={eventEndDate} />
+              {setupDate && <Row label="Pre-Preparation Date" value={setupDate} />}
+              {teardownDate && <Row label="Post-Preparation Date" value={teardownDate} />}
               {actualExhibitionDays !== undefined && (
-                <Row label="Actual exhibition duration" value={`${actualExhibitionDays} day${actualExhibitionDays === 1 ? '' : 's'}`} />
+                <Row label="Actual Exhibition Duration" value={`${actualExhibitionDays} day${actualExhibitionDays === 1 ? '' : 's'}`} />
               )}
               {totalReservedDays !== undefined && (
-                <Row label="Total reserved duration" value={`${totalReservedDays} day${totalReservedDays === 1 ? '' : 's'}`} />
+                <Row label="Total Reserved Duration" value={`${totalReservedDays} day${totalReservedDays === 1 ? '' : 's'}`} />
               )}
               {pencilExpiresAt && (
-                <Row label="Hold expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+                <Row label="Hold Expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
               )}
             </>
           ) : (
             <>
-              <Row label="Event start" value={eventStartDate} />
-              <Row label="Event end" value={eventEndDate} />
+              <Row label="Event Start" value={eventStartDate} />
+              <Row label="Event End" value={eventEndDate} />
               {startTime && endTime && <Row label="Start Time" value={startTime} />}
               {startTime && endTime && <Row label="End Time" value={endTime} />}
-              {durationHours !== undefined && <Row label="Total duration" value={`${durationHours} Hours`} />}
-              {totalReservedDays !== undefined && <Row label="Total reserved days" value={String(totalReservedDays)} />}
+              {durationHours !== undefined && <Row label="Total Duration" value={`${durationHours} Hours`} />}
+              {totalReservedDays !== undefined && <Row label="Total Reserved Days" value={String(totalReservedDays)} />}
               {pencilExpiresAt && (
-                <Row label="Hold expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+                <Row label="Hold Expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
               )}
             </>
           )

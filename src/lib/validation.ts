@@ -27,21 +27,21 @@ export const departments = [
 ] as const
 
 export const departmentLabels: Record<(typeof departments)[number], string> = {
-  testing: 'Testing: environmental, rubber & polymer',
-  prototyping: 'Prototyping: machining, 3D printing',
-  ev: 'EV & battery testing',
-  venue: 'Venue hire: exhibition, auditorium, training hall',
-  training: 'Training programs',
+  testing: 'Testing: Environmental, Rubber & Polymer',
+  prototyping: 'Designing & Prototyping: Designing, Machining & 3D Printing',
+  ev: 'EV & Battery Testing',
+  venue: 'Venue Hire: Exhibition, Auditorium, Training Hall',
+  training: 'Training Programs',
   careers: 'Careers',
   incubation: 'Incubation Centre',
-  general: 'General enquiry',
+  general: 'General Enquiry',
 }
 
 export const companyTypes = ['MSME', 'MCCIA', 'OEM'] as const
 export type CompanyType = (typeof companyTypes)[number]
 export const companyTypeLabels: Record<CompanyType, string> = {
   MSME: 'MSME',
-  MCCIA: 'MCCIA member',
+  MCCIA: 'MCCIA Member',
   OEM: 'OEM / Tier 1-2',
 }
 
@@ -162,13 +162,69 @@ const generalSchema = z.object({
   kind: z.literal('general'),
 })
 
+/** Design Centre's own enquiry form (Google Form the client already uses for
+ * design/CAE work - concept design, reverse engineering, 3D modeling, 2D
+ * drafting, FEA) - distinct from `manufacturingSchema`'s machining/printing
+ * fields, which don't apply to a design-only engagement. */
+export const preferredContactMethods = ['Email', 'Phone', 'WhatsApp'] as const
+
+export const serviceRequirementOptions = [
+  'Concept Design',
+  'Reverse Engineering',
+  '3D Modeling',
+  '2D Drafting',
+  'FEA',
+] as const
+
+export const fileInputOptions = [
+  'Sketches (hand-drawn)',
+  'Old 2D drawings',
+  'Photos',
+  'Existing CAD files (DWG, DXF, STEP, IGES, STL, etc.)',
+  'Measurements (dimensions, tolerances)',
+] as const
+
+export const output2DFormats = ['DWG', 'PDF', 'Other'] as const
+export const output3DFormats = ['STEP', 'IGES', 'Other'] as const
+export const timelineOptions = ['Urgent', 'Flexible', 'Other'] as const
+export const msmeTypeOptions = ['Micro', 'Small', 'Medium', 'MCCIA', 'OEM', 'Tier 1', 'Tier 2'] as const
+
+const designSchema = z.object({
+  ...base,
+  kind: z.literal('design'),
+  // Required for a design engagement, unlike the base (optional) fields.
+  company: z.string().trim().min(1, 'Enter the company name.').max(160),
+  companyAddress: z.string().trim().min(1, 'Enter the company address.').max(300),
+  gstin: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/, 'Enter a valid 15-character GSTIN.'),
+  preferredContactMethod: z.enum(preferredContactMethods).optional().or(z.literal('')),
+  /** Checked boxes (plus a free-text "Other"), joined as text client-side - same convention as `processRequested`. */
+  serviceRequirements: z.string().trim().min(1, 'Choose at least one service requirement.'),
+  fileInputs: z.string().trim().min(1, 'Tell us what sketches, drawings or data you can share.'),
+  output2DFormat: z.string().trim().min(1, 'Choose a 2D output format.'),
+  output3DFormat: z.string().trim().min(1, 'Choose a 3D output format.'),
+  needsAssemblyOutputs: z.boolean().default(false),
+  overallDimensions: z.string().trim().max(200).optional().or(z.literal('')),
+  manufacturingTolerances: z.string().trim().max(200).optional().or(z.literal('')),
+  units: z.string().trim().max(100).optional().or(z.literal('')),
+  timeline: z.string().trim().max(200).optional().or(z.literal('')),
+  budgetRange: z.string().trim().min(1, 'Enter a budget range.').max(200),
+  msmeType: z.string().trim().min(1, 'Choose your MSME / company type.').max(200),
+  ndaRequired: z.enum(['Yes', 'No'], { message: 'Tell us if you need an NDA.' }),
+  referralSource: z.string().trim().max(200).optional().or(z.literal('')),
+  cadFileToken: z.string().optional().or(z.literal('')),
+})
+
 export const applicantTypes = ['student', 'graduate', 'professional'] as const
 export type ApplicantType = (typeof applicantTypes)[number]
 
 export const applicantTypeLabels: Record<ApplicantType, string> = {
-  student: 'Currently studying',
-  graduate: 'Fresh graduate',
-  professional: 'Working professional',
+  student: 'Currently Studying',
+  graduate: 'Fresh Graduate',
+  professional: 'Working Professional',
 }
 
 const careersSchema = z.object({
@@ -186,7 +242,7 @@ const careersSchema = z.object({
 /** From the Incubation Centre's own Google Form ("Stage of Startup"). */
 export const startupStages = [
   'Ideation',
-  'Proof of Concept',
+  'Proof Of Concept',
   'Minimum Viable Product',
   'Early Revenue',
   'Scaling',
@@ -215,6 +271,7 @@ export const enquirySchema = z.discriminatedUnion('kind', [
   testingSchema,
   careersSchema,
   incubationSchema,
+  designSchema,
   generalSchema,
 ])
 

@@ -102,11 +102,11 @@ export const rateConditions = [
 ]
 
 export const rateDepartmentLabels: Record<RateLine['department'], string> = {
-  environmental: 'Environmental testing',
-  ev: 'EV testing',
-  'rubber-polymer': 'Rubber and polymer testing',
-  'rapid-prototyping': 'Rapid prototyping',
-  prototype: 'Prototype production facility',
+  environmental: 'Environmental Testing',
+  ev: 'EV Testing',
+  'rubber-polymer': 'Rubber And Polymer Testing',
+  'rapid-prototyping': 'Rapid Prototyping',
+  prototype: 'Prototype Production Facility',
 }
 
 export function ratesByDepartment(department: RateLine['department']): RateLine[] {
@@ -153,7 +153,7 @@ export const hallRates: HallRateLine[] = [
   { facility: 'Hall A', area: '2,000 sq ft', tiers: [{ label: 'Set-up day', rate: 170000 }, { label: 'Event day', rate: 400000 }] },
   { facility: 'Hall B', area: '1,000 sq ft', tiers: [{ label: 'Set-up day', rate: 80000 }, { label: 'Event day', rate: 200000 }] },
   { facility: 'Hall A + B', area: '3,000 sq ft', tiers: [{ label: 'Set-up day', rate: 220000 }, { label: 'Event day', rate: 500000 }] },
-  { facility: 'Open space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
+  { facility: 'Open Space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
   {
     facility: 'Auditorium',
     capacity: '175, theatre style',
@@ -161,19 +161,19 @@ export const hallRates: HallRateLine[] = [
     tiers: [{ label: '4 hours', rate: 10000 }, { label: '8 hours', rate: 18000 }],
   },
   {
-    facility: 'Training hall',
+    facility: 'Training Hall',
     capacity: '50',
     features: 'AC system, podium, mic, projector',
     tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 4700 }, { label: '8 hours', rate: 8600 }],
   },
   {
-    facility: 'Meeting room 1',
+    facility: 'Meeting Room 1',
     capacity: '10',
     features: 'AC system, screen, whiteboard',
     tiers: [{ label: '2 hours', rate: 2800 }, { label: '4 hours', rate: 3500 }, { label: '8 hours', rate: 5400 }],
   },
   {
-    facility: 'Meeting room 2',
+    facility: 'Meeting Room 2',
     capacity: '10',
     features: 'AC system, screen, whiteboard',
     tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 3300 }, { label: '8 hours', rate: 5200 }],

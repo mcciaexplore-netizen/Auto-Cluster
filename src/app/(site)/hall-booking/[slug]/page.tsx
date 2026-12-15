@@ -98,7 +98,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
       )}
 
       <Section tone="accent">
-        <h2 className="text-[25px]">Request a Booking</h2>
+        <h2 className="text-[25px]">Request A Booking</h2>
         <p className="mt-3 text-ink-700">
           Send us your dates and requirements. We confirm availability and cost by return.
         </p>

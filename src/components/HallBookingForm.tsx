@@ -764,7 +764,7 @@ export function HallBookingForm({
                 onClick={() => setStep('details')}
                 className="w-full sm:w-auto"
               >
-                Continue to your details
+                Continue To Your Details
               </Button>
             </>
           )}
@@ -776,7 +776,7 @@ export function HallBookingForm({
                 onClick={() => setStep('dates')}
                 className="self-start text-[14.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4"
               >
-                ← Back to dates
+                ← Back To Dates
               </button>
 
               <CustomerDetailsFieldsets
@@ -852,14 +852,14 @@ export function HallBookingForm({
 
               <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
                 {requestOnly
-                  ? 'Request booking'
+                  ? 'Request Booking'
                   : paymentChoice === 'later'
-                    ? 'Hold these dates'
+                    ? 'Hold These Dates'
                     : paymentChoice === 'part' && depositAmount !== ''
-                      ? `Pay ${formatRupees(depositAmount)} deposit`
+                      ? `Pay ${formatRupees(depositAmount)} Deposit`
                       : totalAmount
-                        ? `Pay ${formatRupees(totalAmount)} and confirm`
-                        : 'Pay and confirm'}
+                        ? `Pay ${formatRupees(totalAmount)} And Confirm`
+                        : 'Pay And Confirm'}
               </Button>
             </>
           )}

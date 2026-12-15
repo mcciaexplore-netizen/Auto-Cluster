@@ -33,7 +33,7 @@ export default function VenuesPage() {
     <>
       <PageHero
         eyebrow="Hall Booking"
-        title="Find the Perfect Space for Your Event"
+        title="Find The Perfect Space For Your Event"
         subtitle="Explore our versatile event spaces designed for exhibitions, conferences, training programmes and corporate gatherings."
       />
 
