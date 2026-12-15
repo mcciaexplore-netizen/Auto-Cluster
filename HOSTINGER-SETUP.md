@@ -543,20 +543,12 @@ TTL 300, visitors return to the old site within minutes.
 
 ---
 
-## Appendix A. Scheduled jobs (only if the deployed version has them)
+## Appendix A. No scheduled jobs
 
-On Vercel, `vercel.json` ran some website routes on a timer (for example
-`/api/cron/pencil-expiry` every 15 minutes). A VPS has no Vercel Cron. If the version
-you deploy still has a `vercel.json` with `crons`, and those jobs have not moved to the
-ERP, add `CRON_SECRET=<a long random value>` to the env file (generate one with
-`openssl rand -hex 32`), deploy, and add a timer on the **server** with `crontab -e`:
-
-```
-*/15 * * * * curl -fsS -o /dev/null -H "Authorization: Bearer $(grep '^CRON_SECRET=' $HOME/autocluster-site/shared/.env.production | cut -d= -f2-)" http://127.0.0.1:3000/api/cron/pencil-expiry
-```
-
-(one line per route in `vercel.json`, same schedule). If the website no longer has
-`vercel.json` crons — because the ERP does that work — skip this appendix.
+The website has no timers. On Vercel the old version ran `/api/cron/*` routes from
+`vercel.json`; that work (holds that run out, reminders, clean-up) now happens in the ERP,
+so the website needs no `crontab` and no `CRON_SECRET`. It also keeps no files of its own:
+every form and booking is saved in the ERP.
 
 ## Appendix B. Folder layout on the server
 
@@ -570,8 +562,7 @@ ERP, add `CRON_SECRET=<a long random value>` to the env file (generate one with
 ├── repo.git/                                     (copy of the GitHub repo)
 └── shared/
     ├── .env.production                           (the secrets, mode 600)
-    ├── ecosystem.config.cjs                      (PM2 settings, uploaded by deploy.sh)
-    └── data/                                     (unused unless an older site version needs it)
+    └── ecosystem.config.cjs                      (PM2 settings, uploaded by deploy.sh)
 /etc/caddy/Caddyfile                              (HTTPS + redirect)
 ```
 

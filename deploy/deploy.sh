@@ -142,10 +142,6 @@ printf '%s %s %s\n' "$SHA" "$REF" "$(date -Is)" > "$RELEASE/REVISION"
 # Private env file: Next reads .env.production itself at build time
 # (NEXT_PUBLIC_* are baked into the pages) and at run time (ERP_* secrets).
 ln -s "$ENV_FILE" "$RELEASE/.env.production"
-# Older versions of the site kept an interim store in .data/; share it across
-# releases so nothing is lost on a switch. Harmless when unused.
-mkdir -p "$SHARED/data"
-ln -sfn "$SHARED/data" "$RELEASE/.data"
 
 cd "$RELEASE"
 say "npm ci (this takes a minute or two)"

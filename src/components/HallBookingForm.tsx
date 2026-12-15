@@ -231,6 +231,13 @@ export function HallBookingForm({
   const [guidelinesAgreed, setGuidelinesAgreed] = useState(false)
 
   const [submitting, setSubmitting] = useState(false)
+  // A booking whose payment window was closed: its dates stay held for a few minutes, so "Pay" again reuses it
+  // instead of asking the ERP for a second booking (which its own hold would block). Cleared when dates change.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const openOrder = useRef<any>(null)
+  useEffect(() => {
+    if (step === 'dates') openOrder.current = null
+  }, [step])
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [confirmed, setConfirmed] = useState<{
@@ -476,29 +483,37 @@ export function HallBookingForm({
 
     setSubmitting(true)
     try {
-      const orderRes = await fetch('/api/hall-booking/pencil-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          hallSlug,
-          eventStartDate,
-          eventEndDate,
-          paymentChoice,
-          ...(paymentChoice === 'part' ? { depositAmount } : {}),
-          ...(pricingMode === 'hourly' ? { tierHours, startTime } : {}),
-          ...(pricingMode === 'day' && dailySchedule.length > 0 ? { dailySchedule } : {}),
-          company: { name: companyName, gstin, address, state, pincode },
-          contact: { name: contactName, email, phone },
-          event: { name: eventName, description: programmeDescription },
-          expoType: initialExpoType || '',
-        }),
-      })
-      const order = await orderRes.json()
-      if (!orderRes.ok) {
-        setError(order.message || 'Could not start this booking.')
-        setFieldErrors(order.errors || {})
+      let order = openOrder.current
+      if (!order) {
+        const orderRes = await fetch('/api/hall-booking/pencil-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hallSlug,
+            eventStartDate,
+            eventEndDate,
+            paymentChoice,
+            ...(paymentChoice === 'part' ? { depositAmount } : {}),
+            ...(pricingMode === 'hourly' ? { tierHours, startTime } : {}),
+            ...(pricingMode === 'day' && dailySchedule.length > 0 ? { dailySchedule } : {}),
+            company: { name: companyName, gstin, address, state, pincode },
+            contact: { name: contactName, email, phone },
+            event: { name: eventName, description: programmeDescription },
+            expoType: initialExpoType || '',
+          }),
+        })
+        order = await orderRes.json()
+        if (!orderRes.ok) {
+          setError(order.message || 'Could not start this booking.')
+          setFieldErrors(order.errors || {})
+          setSubmitting(false)
+          return
+        }
+      }
+      const notPaid = () => {
+        openOrder.current = order
+        setError(`Payment not finished. Your booking ${order.referenceCode} holds these dates for a few minutes: press the pay button again to finish.`)
         setSubmitting(false)
-        return
       }
 
       // "Pay Later" and requests never open Razorpay - the booking is already a pencil or a request.
@@ -513,17 +528,15 @@ export function HallBookingForm({
         return
       }
 
-      const done = (v: { referenceCode: string; status: string; pencilExpiresAt?: string | null }) =>
+      const done = (v: { referenceCode: string; status: string; pencilExpiresAt?: string | null }) => {
+        openOrder.current = null
         setConfirmed({ referenceCode: v.referenceCode, status: v.status, pencilExpiresAt: v.pencilExpiresAt })
+      }
 
       // Test copy only (no real Razorpay keys on the ERP): a pretend payment, checked by the ERP like a real one.
       if (order.simulated) {
         const ok = window.confirm(`Test copy: no real money is taken.\n\nPretend to pay ${formatRupees(Number(order.amount))} now?`)
-        if (!ok) {
-          setError(`Your booking ${order.referenceCode} is waiting for payment. It is held for a short while; you can pay from the booking page.`)
-          setSubmitting(false)
-          return
-        }
+        if (!ok) return notPaid()
         const simRes = await fetch('/api/hall-booking/simulate-payment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -563,7 +576,7 @@ export function HallBookingForm({
           setSubmitting(false)
         },
         modal: {
-          ondismiss: () => setSubmitting(false),
+          ondismiss: notPaid,
         },
       })
       razorpay.open()

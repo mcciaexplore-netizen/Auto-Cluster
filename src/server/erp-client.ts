@@ -28,7 +28,7 @@ export class ErpError extends Error {
   }
 }
 
-export const ERP_DOWN = 'We could not reach our booking system just now. Please try again in a minute, or call +91 20 6633 3700.'
+export const ERP_DOWN = 'We could not reach our office system just now, so nothing was sent. Please try again in a minute, or call +91 20 6633 3700.'
 
 function config() {
   const url = process.env.ERP_API_URL?.trim().replace(/\/+$/, '')

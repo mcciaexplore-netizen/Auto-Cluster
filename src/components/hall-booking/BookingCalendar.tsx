@@ -97,8 +97,8 @@ function DateField({ label, value, onClick }: { label: string; value: string; on
 /** Every date from `start` to `end` inclusive - the event's own days, not setup/teardown. */
 function datesInRangeInclusive(start: string, end: string): string[] {
   const out: string[] = []
-  let cur = new Date(`${start}T00:00:00`)
-  const last = new Date(`${end}T00:00:00`)
+  let cur = new Date(`${start}T00:00:00Z`)
+  const last = new Date(`${end}T00:00:00Z`)
   while (cur <= last) {
     out.push(cur.toISOString().slice(0, 10))
     cur = new Date(cur.getTime() + 86_400_000)
