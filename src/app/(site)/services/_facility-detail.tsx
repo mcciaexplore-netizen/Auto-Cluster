@@ -57,28 +57,48 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           image={facilityHeroImages[facility.slug]}
         >
           <div className="flex flex-wrap items-center gap-3">
-            {/* A client-supplied QR poster replaces the "Send an enquiry"
-                button for facilities whose enquiry form is scan-to-register
-                (client feedback items 28/29), rather than this site's own
-                form. */}
-            {facility.enquiryQr ? (
-              <div className="flex items-center gap-3 rounded-lg border border-rule bg-white px-4 py-3">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded bg-paper-2">
-                  <Image
-                    src={facility.enquiryQr.src}
-                    alt={facility.enquiryQr.alt}
-                    fill
-                    sizes="64px"
-                    className="object-contain"
-                  />
-                </div>
-                <span className="text-[14px] text-ink-700 max-w-[20ch]">
-                  Scan to send an enquiry
-                </span>
-              </div>
-            ) : (
-              <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
-            )}
+            {/* The QR poster (client feedback items 28/29) now sits beside
+                "Send an enquiry" rather than replacing it - either path should
+                reach the form, not force a choice between them. When the QR's
+                own destination is confirmed (`enquiryQrHref`), the card is a
+                real link to it too, not just a printable image. */}
+            <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+            {facility.enquiryQr &&
+              (() => {
+                const qrCard = (
+                  <>
+                    <div className="relative size-36 shrink-0 overflow-hidden rounded bg-paper-2">
+                      <Image
+                        src={facility.enquiryQr.src}
+                        alt={facility.enquiryQr.alt}
+                        fill
+                        sizes="144px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <span className="flex flex-col">
+                      <span className="text-[14px] font-semibold text-ink-900">Prefer to scan?</span>
+                      <span className="text-[13.5px] text-ink-500 max-w-[20ch]">
+                        {facility.enquiryQrCaption ?? 'Scan the code to open the same form on your phone'}
+                      </span>
+                    </span>
+                  </>
+                )
+                const cardCls =
+                  'flex items-center gap-3 rounded-lg border border-rule bg-white px-4 py-3'
+                return facility.enquiryQrHref ? (
+                  <a
+                    href={facility.enquiryQrHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(cardCls, 'no-underline transition-colors hover:border-brand-400')}
+                  >
+                    {qrCard}
+                  </a>
+                ) : (
+                  <div className={cardCls}>{qrCard}</div>
+                )
+              })()}
             {facility.registerUrl && (
               <ButtonLink href={facility.registerUrl} variant="secondary">
                 Register here
