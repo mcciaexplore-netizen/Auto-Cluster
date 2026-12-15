@@ -157,7 +157,8 @@ export const equipment: Equipment[] = [
       'Side-face operations',
     ],
     standards: [],
-    image: { src: '/images/equipment/five-axis-vmc-rambaudi.jpg', alt: 'Rambaudi five-axis vertical machining centre', width: 1600, height: 2400 },
+    // Photo replaced with ACDRI's own 2026 equipment data sheet photo of this machine.
+    image: { src: '/images/equipment/five-axis-vmc-rambaudi.jpg', alt: 'Rambaudi five-axis vertical machining centre', width: 1141, height: 760 },
     isAccredited: false,
   },
   {
@@ -189,7 +190,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Casting machining', 'Dies and moulds', '2D and 3D profile machining', 'Boring', 'Drilling', 'Reaming'],
     standards: [],
-    image: { src: '/images/equipment/three-axis-vmc-hartford.jpg', alt: 'Hartford three-axis vertical machining centre', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/three-axis-vmc-hartford.jpg', alt: 'Hartford three-axis vertical machining centre', width: 915, height: 684 },
     isAccredited: false,
   },
   {
@@ -213,7 +214,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['High-accuracy, high-speed machining of multiple surfaces'],
     standards: [],
-    image: { src: '/images/equipment/five-axis-vmc-mazak.jpg', alt: 'Mazak five-axis vertical machining centre', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/five-axis-vmc-mazak.jpg', alt: 'Mazak five-axis vertical machining centre', width: 860, height: 573 },
     isAccredited: false,
   },
   {
@@ -315,9 +316,8 @@ export const equipment: Equipment[] = [
       'Investment casting patterns',
     ],
     standards: [],
-    // Client-supplied replacement photo (client feedback item 16): lower
-    // resolution than the other equipment photos, but client-confirmed.
-    image: { src: '/images/equipment/sla-3d-systems-7000-hd.jpg', alt: '3D Systems ProJet 7000 stereolithography machine', width: 284, height: 292 },
+    // Photo replaced with ACDRI's own 2026 equipment data sheet photo of this machine.
+    image: { src: '/images/equipment/sla-3d-systems-7000-hd.jpg', alt: '3D Systems ProJet 7000 stereolithography machine', width: 546, height: 820 },
     isAccredited: false,
   },
   {
@@ -353,7 +353,7 @@ export const equipment: Equipment[] = [
       'Styling models',
     ],
     standards: [],
-    image: { src: '/images/equipment/sls-eos-p385.jpg', alt: 'EOS P385 selective laser sintering machine', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/sls-eos-p385.jpg', alt: 'EOS P385 selective laser sintering machine', width: 834, height: 556 },
     isAccredited: false,
   },
   {
@@ -390,7 +390,7 @@ export const equipment: Equipment[] = [
     standards: [],
     // Photo shows a visible "NOT IN USE" sign on the unit - crop or reshoot before this
     // goes live; using it as-is until a cleaner shot is available.
-    image: { src: '/images/equipment/vacuum-casting-klm.jpg', alt: 'KLM vacuum casting machine', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/vacuum-casting-klm.jpg', alt: 'KLM vacuum casting machine', width: 1118, height: 745 },
     isAccredited: false,
   },
   {
@@ -418,7 +418,7 @@ export const equipment: Equipment[] = [
       'Styling models',
     ],
     standards: [],
-    image: { src: '/images/equipment/sls-eos-p396.jpg', alt: 'EOS P396 selective laser sintering machine mid-print', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/sls-eos-p396.jpg', alt: 'EOS P396 selective laser sintering machine mid-print', width: 370, height: 556 },
     isAccredited: false,
   },
   {
@@ -439,7 +439,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
-    image: { src: '/images/equipment/dlp-3d-systems-fig4.jpg', alt: '3D Systems Figure 4 Standalone printer mid-print', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/dlp-3d-systems-fig4.jpg', alt: '3D Systems Figure 4 Standalone printer mid-print', width: 504, height: 756 },
     isAccredited: false,
   },
   {
@@ -460,7 +460,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
-    image: { src: '/images/equipment/dlp-stratasys-origin-one.jpg', alt: 'Stratasys Origin One digital light processing printer', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/dlp-stratasys-origin-one.jpg', alt: 'Stratasys Origin One digital light processing printer', width: 587, height: 881 },
     isAccredited: false,
   },
   {
@@ -481,7 +481,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive', 'Aerospace', 'Research', 'Medical', 'Investment casting patterns'],
     standards: [],
-    image: { src: '/images/equipment/sla-uniontech-lite-600.jpg', alt: 'UnionTech Lite 600 stereolithography machine', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/sla-uniontech-lite-600.jpg', alt: 'UnionTech Lite 600 stereolithography machine', width: 666, height: 1000 },
     isAccredited: false,
   },
 
@@ -548,7 +548,7 @@ export const equipment: Equipment[] = [
       'ISO 4892-2',
       'DIN 53387',
     ],
-    image: { src: '/images/equipment/xenon-test-chamber.jpg', alt: 'Xenon arc weathering test chamber', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/xenon-test-chamber.jpg', alt: 'Xenon arc weathering test chamber', width: 1212, height: 808 },
     isAccredited: true,
   },
   {
@@ -600,7 +600,7 @@ export const equipment: Equipment[] = [
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0207'],
     image: {
       src: '/images/equipment/dust-spray-test-chamber.jpg',
-      alt: 'Dust ingress test chamber', width: 2400, height: 1600,
+      alt: 'Dust ingress test chamber', width: 517, height: 777,
     },
     isAccredited: true,
   },
@@ -624,7 +624,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive components', 'Electronic assemblies', 'Electrical items'],
     standards: ['JSS 55555', 'MIL 202', 'IS 9000', 'JIS D0203'],
-    image: { src: '/images/equipment/water-spray-test-chamber.jpg', alt: 'Rain and water spray ingress test chamber', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/water-spray-test-chamber.jpg', alt: 'Rain and water spray ingress test chamber', width: 715, height: 1073 },
     isAccredited: true,
   },
   {
@@ -647,7 +647,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Automotive components', 'Electrical components', 'Electronic assemblies'],
     standards: ['JSS 55555', 'IS 9000', 'IEC 60068-2-14'],
-    image: { src: '/images/equipment/thermal-shock-test-chamber.jpg', alt: 'Thermal shock test chamber', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/thermal-shock-test-chamber.jpg', alt: 'Thermal shock test chamber', width: 583, height: 876 },
     isAccredited: true,
   },
   {
@@ -789,7 +789,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
     standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
-    image: { src: '/images/equipment/universal-testing-machine-tinius-olsen.jpg', alt: 'Tinius Olsen H25KS universal testing machine with data-logging workstation', width: 2400, height: 1600 },
+    image: { src: '/images/equipment/universal-testing-machine-tinius-olsen.jpg', alt: 'Tinius Olsen H25KS universal testing machine with data-logging workstation', width: 710, height: 1066 },
     isAccredited: true,
   },
   {
@@ -814,7 +814,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Tensile testing', 'Flexural testing', 'Mechanical testing', 'Tear strength', 'Lap shear strength', 'Compressive testing'],
     standards: ['ASTM D638', 'ASTM D412', 'ASTM D624', 'ASTM D790', 'ASTM D1002', 'ASTM D695', 'ISO 178', 'ISO 527-2', 'IS 3400'],
-    image: { src: '/images/equipment/universal-testing-machine-unitech.jpg', alt: 'UNITECH universal testing machine', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/universal-testing-machine-unitech.jpg', alt: 'UNITECH universal testing machine', width: 719, height: 1079 },
     isAccredited: true,
   },
   {
@@ -863,7 +863,7 @@ export const equipment: Equipment[] = [
     // just the instrument (the client's own photo paired it with a second,
     // unrelated bench shot in the same file) - lower resolution than the
     // other equipment photos, but client-confirmed.
-    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser bench', width: 240, height: 180 },
+    image: { src: '/images/equipment/thermogravimetric-analyser-shimadzu.jpg', alt: 'Perkin Elmer STA 6000 thermogravimetric analyser, asset tag AC/MC/105', width: 619, height: 517 },
     isAccredited: true,
   },
   {
@@ -919,7 +919,7 @@ export const equipment: Equipment[] = [
     // Photo replaced with the client-supplied close-up of the chamber itself
     // (client feedback item 24) - was a distant, through-the-glass-door shot
     // of the lab that barely showed the machine.
-    image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber, control panel and viewing window', width: 699, height: 466 },
+    image: { src: '/images/equipment/ozone-test-chamber.jpg', alt: 'Ozone resistance test chamber, control panel and viewing window', width: 654, height: 981 },
     isAccredited: true,
   },
   {
@@ -975,7 +975,7 @@ export const equipment: Equipment[] = [
     // resolution than the other equipment photos, but confirmed correct).
     image: {
       src: '/images/equipment/impact-tester-ceast.jpg',
-      alt: 'CEAST Resil Impactor pendulum impact tester', width: 253, height: 345,
+      alt: 'CEAST Resil Impactor pendulum impact tester', width: 610, height: 916,
     },
     isAccredited: true,
   },
@@ -1028,7 +1028,7 @@ export const equipment: Equipment[] = [
       'JIS K 7350-3',
       'JIS D 0205',
     ],
-    image: { src: '/images/equipment/accelerated-weathering-tester-quv.jpg', alt: 'Q-Lab QUV accelerated weathering tester', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/accelerated-weathering-tester-quv.jpg', alt: 'Q-Lab QUV accelerated weathering tester', width: 682, height: 454 },
     isAccredited: true,
   },
   {
@@ -1087,7 +1087,7 @@ export const equipment: Equipment[] = [
     // no separate close-up exists yet) - swap for a dedicated shot if one is taken later.
     // Client-supplied replacement photo (client feedback item 21): lower
     // resolution than the other equipment photos, but client-confirmed.
-    image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Thermal analysis bench including the Shimadzu DSC 60 differential scanning calorimeter', width: 320, height: 327 },
+    image: { src: '/images/equipment/differential-scanning-calorimeter-shimadzu.jpg', alt: 'Shimadzu DSC-60 differential scanning calorimeter on the bench', width: 960, height: 989 },
     isAccredited: true,
   },
   {
@@ -1135,7 +1135,7 @@ export const equipment: Equipment[] = [
     standards: ['ASTM E1252', 'ASTM D3677'],
     // Client-supplied replacement photo (client feedback item 19): lower
     // resolution than the other equipment photos, but client-confirmed.
-    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer bench', width: 167, height: 275 },
+    image: { src: '/images/equipment/ftir-spectrometer-nicolet-380.jpg', alt: 'Perkin Elmer FTIR spectrometer, asset tag AC/MC/104', width: 534, height: 925 },
     isAccredited: true,
   },
   {
@@ -1158,7 +1158,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Filler content (%)', 'Ash content (%)', 'Material identification'],
     standards: ['ASTM D297', 'IS 3400', 'ASTM D5630', 'ISO 3451', 'ISO 1172'],
-    image: { src: '/images/equipment/muffle-furnace-sensoheat.jpg', alt: 'Sensoheat muffle furnace', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/muffle-furnace-sensoheat.jpg', alt: 'Sensoheat muffle furnace', width: 960, height: 925 },
     isAccredited: false,
   },
   {
@@ -1198,7 +1198,7 @@ export const equipment: Equipment[] = [
     ],
     applications: ['Gloss measurement'],
     standards: [],
-    image: { src: '/images/equipment/micro-tri-gloss-meter-byk-gardner.jpg', alt: 'BYK-Gardner micro-TRI-gloss meter', width: 534, height: 605 },
+    image: { src: '/images/equipment/micro-tri-gloss-meter-byk-gardner.jpg', alt: 'BYK-Gardner micro-TRI-gloss meter', width: 605, height: 534 },
     isAccredited: false,
   },
 
@@ -1362,7 +1362,7 @@ export const equipment: Equipment[] = [
       'IEC 60068-3-1',
       'IEC 60068-3-5',
     ],
-    image: { src: '/images/equipment/high-low-humidity-chamber-indeecon.jpg', alt: 'Indeecon high-low humidity and thermal shock chamber in the EV lab', width: 1600, height: 2400 },
+    image: { src: '/images/equipment/high-low-humidity-chamber-indeecon.jpg', alt: 'Indeecon high-low humidity and thermal shock chamber in the EV lab', width: 677, height: 1017 },
     isAccredited: false,
   },
 ]
