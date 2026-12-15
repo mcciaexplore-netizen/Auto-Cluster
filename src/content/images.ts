@@ -461,14 +461,4 @@ export const boardPhotos: Partial<Record<string, ImageRef>> = {
     width: 640,
     height: 800,
   },
-  'sandeep-rokade': {
-    src: '/images/about/board/sandeep-rokade.jpg',
-    alt: 'Mr. Sandeep Rokade',
-    // Cropped from the original 800x800 to 640x800 (4:5) - trimmed the
-    // white padding strip along its bottom edge and the thin dark line
-    // along its top edge, both artifacts of the source image rather than
-    // part of the photo.
-    width: 640,
-    height: 800,
-  },
 }

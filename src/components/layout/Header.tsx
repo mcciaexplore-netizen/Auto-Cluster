@@ -29,17 +29,17 @@ const servicesNav = mainNav.find((i) => i.href === '/services')
 const venuesNav = mainNav.find((i) => i.href === '/hall-booking')
 const aboutNav = mainNav.find((i) => i.href === '/about')
 
-/* Only the children with a real photograph of their own (facilityMegaPhotos):
-   the five equipment facilities, plus Design Centre, Incubation Centre and
-   Skill Development. NABL Scope and the trailing "Equipment catalogue" link
-   have no photograph and so no mega-menu image; keeping them out of this
-   list rather than showing them with no image (or the previous item's) is
-   what keeps the panel the same compact height as every other mega menu.
-   All ten children still show on /services itself, via "View all
-   services" below. */
+/* Every child except NABL Scope and the trailing "Equipment catalogue" link
+   (neither is its own facility page) - the five equipment facilities plus
+   Design Centre, Incubation Centre and Skill Development, on request. The
+   latter three have no photo of their own (client feedback items 25, 28,
+   29 asked those removed) and so render without an image, same as Hall
+   Booking's image-less rows already do (see venuesMegaItems above): the
+   panel keeps showing the last real photo instead of going blank, rather
+   than dropping the item from the list entirely. */
 const servicesMegaItems: MegaItem[] = buildMegaItems(servicesNav?.children ?? [], (c) =>
   facilityMegaPhotos[slugFromHref(c.href)],
-).filter((item) => item.image)
+).filter((item) => !item.href.endsWith('nabl-scope') && !item.href.endsWith('#equipment'))
 
 /* Every bookable space, not filtered down to only the photographed ones -
    unlike servicesMegaItems. Meeting Room 1/2 and Open Space have no

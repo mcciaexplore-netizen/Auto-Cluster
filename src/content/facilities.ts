@@ -540,13 +540,17 @@ export const facilities: Facility[] = [
     ],
     // Client-supplied QR poster (client feedback item 28) - replaces the
     // "Send an enquiry" button with scan-to-register, in place of this
-    // site's own enquiry form.
+    // site's own enquiry form. Now shown alongside that button instead - see
+    // enquiryQrHref below for where it actually goes.
     enquiryQr: {
       src: '/images/facilities/skill-development-enquiry-qr.png',
-      alt: 'QR code to register for Skill Development programmes',
+      alt: 'QR code linking to the Skill Development programme information PDF',
       width: 107,
       height: 82,
     },
+    enquiryQrHref: 'https://qrr.to/4d7cd2bd',
+    // This QR opens a PDF of programme information, not a registration form.
+    enquiryQrCaption: 'Scan to open the Skill Development programme PDF',
   },
 
   {
@@ -573,18 +577,12 @@ export const facilities: Facility[] = [
       { label: 'Start-ups graduated', value: '95' },
       { label: 'Jobs created', value: '345' },
     ],
-    // Was the external Google Form (forms.gle/wgJuWJWG39fM2f836) - now the
-    // site's own registration form (src/components/EnquiryForm.tsx's
-    // 'incubation' kind), pre-selected via ?service=.
-    registerUrl: '/contact?service=incubation-centre',
-    // QR code from the client's Incubation Centre info sheet, replacing the
-    // "Send an enquiry" button in the hero (client feedback item 29).
-    enquiryQr: {
-      src: '/images/facilities/incubation-centre-enquiry-qr.png',
-      alt: 'QR code to register interest for Incubation Centre',
-      width: 152,
-      height: 85,
-    },
+    // registerUrl removed on request - "Send an enquiry" above already opens
+    // this exact form (src/components/EnquiryForm.tsx's 'incubation' kind,
+    // resolved by /contact's own serviceId lookup), so a second "Register
+    // here" button pointing at the same place was redundant.
+    // QR code removed on request - "Send an enquiry" above is now the only
+    // way in, now that the redundant "Register here" button is also gone.
     sections: [
       {
         title: 'Steps to Incubate',

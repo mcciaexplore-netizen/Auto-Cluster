@@ -127,10 +127,18 @@ export interface Facility {
   }[]
   /** External registration or application link. */
   registerUrl?: string
-  /** A QR code image that replaces the "Send an enquiry" button in the
-   * hero, for facilities whose enquiry form is a scan-to-register poster
-   * rather than this site's own form (client feedback items 28/29). */
+  /** A QR code image shown alongside the "Send an enquiry" button in the
+   * hero, for facilities that also have a scan-to-register poster
+   * (client feedback items 28/29). */
   enquiryQr?: ImageRef
+  /** Where the QR code itself links to, so it's a working link as well as a
+   * printable code - the same destination a phone's camera would resolve it
+   * to. Omitted (QR stays a plain image) until a facility's real link is confirmed. */
+  enquiryQrHref?: string
+  /** What `enquiryQrHref` actually opens, since that varies by facility - a
+   * registration form for some, a plain info PDF for others. Falls back to a
+   * generic "same form" caption when omitted. */
+  enquiryQrCaption?: string
   /** Set when the page still needs a verbatim capture from the live site. */
   pendingCapture?: boolean
 }
