@@ -6,6 +6,7 @@ import { venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
 import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
 import { listHalls } from '@/server/erp-halls'
+import { getBookingRules } from '@/server/erp-bookings'
 
 /** Local to this page only — the rest of the site runs edge-to-edge via the global `--page-max: none`. */
 const PAGE_WIDTH = 'max-w-[1360px] mx-auto w-full'
@@ -47,18 +48,26 @@ export default async function BookVenuePage({
   const { venue, expo } = await searchParams
   // Halls (and which are open for online booking) come from the ERP; if it can't be reached, the form says so.
   let erpDown = false
-  const halls = await listHalls().catch((e: { digest?: unknown }) => {
-    if (typeof e?.digest === 'string') throw e
-    erpDown = true
-    return []
-  })
+  const [halls, rules] = await Promise.all([
+    listHalls().catch((e: { digest?: unknown }) => {
+      if (typeof e?.digest === 'string') throw e
+      erpDown = true
+      return []
+    }),
+    // Request only (no payment now) when online payments are off in the ERP; today's flow otherwise.
+    getBookingRules(),
+  ])
 
   return (
     <>
       <PageHero
         eyebrow="Hall Booking"
         title="Book Your Event Space"
-        subtitle="Select your preferred dates, review your venue pricing and complete your booking securely online."
+        subtitle={
+          rules.requestOnly
+            ? 'Select your preferred dates, review your venue pricing and send us a booking request. We hold your dates while we confirm it.'
+            : 'Select your preferred dates, review your venue pricing and complete your booking securely online.'
+        }
       />
 
       <Section tone="white" reveal={false}>
@@ -105,6 +114,7 @@ export default async function BookVenuePage({
                 venuePhotos={venuePhotos}
                 initialHallSlug={venue}
                 initialExpoType={expo}
+                rules={rules}
               />
             )}
             <p className="mt-6 text-[13.5px] text-ink-500">

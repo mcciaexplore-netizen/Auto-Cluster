@@ -1,4 +1,5 @@
 import { erp, type ErpFile } from './erp-client'
+import { PAY_ONLINE_RULES, toBookingRules, type BookingRules } from '@/lib/hall-booking-rules'
 
 /**
  * Hall bookings live in the ERP. The website keeps its own status words and
@@ -49,6 +50,16 @@ export interface CreatedBooking {
   payment: PaymentOrder | null
 }
 
+/** Request only (online payments off, or approval needed) or today's pay-online flow; an older or unreachable ERP gives today's flow. */
+export async function getBookingRules(): Promise<BookingRules> {
+  try {
+    return toBookingRules(await erp<Record<string, unknown>>('GET', '/booking-rules'))
+  } catch (e) {
+    if (typeof (e as { digest?: unknown } | null)?.digest === 'string') throw e
+    return PAY_ONLINE_RULES
+  }
+}
+
 export const createBooking = (input: unknown) => erp<CreatedBooking>('POST', '/hall-bookings', { body: input, create: true })
 
 export interface PublicBooking {
@@ -83,8 +94,23 @@ export interface PublicBooking {
   refunds: { amountPaise: number; status: string; doneAt: string | null }[]
   canPay: boolean
   minPaymentPaise: number
+  /** Online payments are off and money is due: pay by bank transfer, UPI or cheque (missing from older ERPs). */
+  payOffline?: boolean
+  /** Where to pay: only on an approved (or part-paid) booking while online payments are off. */
+  bankDetails?: BankDetails | null
+  /** What to quote with the payment (the booking number). */
+  paymentReference?: string | null
   /** The confirmation PDF can be downloaded (the booking is paid: an advance or in full). */
   hasConfirmation: boolean
+}
+
+export interface BankDetails {
+  accountName: string | null
+  bankName: string | null
+  branch: string | null
+  accountNumber: string | null
+  ifsc: string | null
+  upiId: string | null
 }
 
 export async function getBooking(code: string): Promise<PublicBooking | null> {

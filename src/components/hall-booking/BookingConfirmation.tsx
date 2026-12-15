@@ -10,10 +10,14 @@ export function BookingConfirmation({
   referenceCode,
   status,
   pencilExpiresAt,
+  offlinePayment = false,
 }: {
   referenceCode: string
   status: string
+  /** A pencil's hold, or (online payments off) how long a request holds the dates. */
   pencilExpiresAt?: string
+  /** Online payments are off: after approval the visitor pays by bank transfer, UPI or cheque. */
+  offlinePayment?: boolean
 }) {
   const isPencil = status === 'pencil'
   const isRequest = status === 'requested'
@@ -33,7 +37,9 @@ export function BookingConfirmation({
       </h3>
       <p className="mt-2 text-ink-700">
         {isRequest
-          ? 'Our team will check your request and reply by email. Once it is approved you can pay online from your booking page to confirm it.'
+          ? offlinePayment
+            ? 'No payment is needed now. Our team will check your request and reply by email. Once it is approved, we send you the amount and our bank details; pay by bank transfer, UPI or cheque to confirm the booking.'
+            : 'Our team will check your request and reply by email. Once it is approved you can pay online from your booking page to confirm it.'
           : isPencil
             ? 'Your hall dates have been tentatively held. Your booking is not yet confirmed. Please complete the confirmation process before the hold expires.'
             : status === 'pending-payment'
@@ -46,9 +52,9 @@ export function BookingConfirmation({
         <span className="font-mono font-semibold text-ink-900">{referenceCode}</span>
       </div>
 
-      {isPencil && pencilExpiresAt && (
+      {(isPencil || isRequest) && pencilExpiresAt && (
         <p className="mt-3 text-[13.5px] text-ink-500">
-          Hold expires <span className="font-semibold text-ink-900">{new Date(pencilExpiresAt).toLocaleString('en-IN')}</span>
+          {isRequest ? 'Your dates are held until' : 'Hold expires'} <span className="font-semibold text-ink-900">{new Date(pencilExpiresAt).toLocaleString('en-IN')}</span>
         </p>
       )}
 

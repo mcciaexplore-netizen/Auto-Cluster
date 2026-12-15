@@ -5,7 +5,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded
 import { signedHeaders } from './erp-signing'
 import { erp, erpErrorBody, ErpError, ERP_DOWN } from './erp-client'
 import { rangeCheck, monthAvailability } from './erp-halls'
-import { confirmationPdf, websiteStatus } from './erp-bookings'
+import { confirmationPdf, getBookingRules, websiteStatus } from './erp-bookings'
 import { listActiveOpenings } from './erp-openings'
 
 const SECRET = 'x'.repeat(40)
@@ -120,6 +120,22 @@ describe('ERP client', () => {
     expect(['PAYING', 'PENCIL', 'REQUESTED', 'APPROVED', 'ADVANCE_PAID', 'CONFIRMED', 'COMPLETED', 'DECLINED', 'CANCELLED', 'EXPIRED', 'RELEASED', 'FAILED'].map(websiteStatus)).toEqual([
       'pending-payment', 'pencil', 'requested', 'approved', 'advance-paid', 'confirmed', 'completed', 'declined', 'cancelled', 'expired', 'released', 'failed',
     ])
+  })
+
+  it('booking rules: online payments off (or approval needed) means request only; an older or unreachable ERP keeps the pay-online flow', async () => {
+    fetchMock.mockResolvedValueOnce(json(200, { paymentMode: 'after-approval', offlinePayment: true, requestHoldDays: 3, onlinePayments: 'off' }))
+    expect(await getBookingRules()).toEqual({ requestOnly: true, offlinePayment: true, requestHoldDays: 3 })
+    expect(fetchMock.mock.calls[0][0]).toBe('https://erp.example/api/public/v1/booking-rules')
+    // Online payments on, approval mode: a request, paid online after approval.
+    fetchMock.mockResolvedValueOnce(json(200, { paymentMode: 'after-approval', offlinePayment: false, requestHoldDays: 3 }))
+    expect(await getBookingRules()).toEqual({ requestOnly: true, offlinePayment: false, requestHoldDays: 3 })
+    // An older ERP (no new fields), at booking: today's flow.
+    fetchMock.mockResolvedValueOnce(json(200, { paymentMode: 'at-booking', onlinePayments: 'live' }))
+    expect(await getBookingRules()).toEqual({ requestOnly: false, offlinePayment: false, requestHoldDays: null })
+    // The ERP can't be reached: today's flow (the ERP still decides when the booking is sent).
+    fetchMock.mockRejectedValue(new Error('down'))
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+    expect(await getBookingRules()).toEqual({ requestOnly: false, offlinePayment: false, requestHoldDays: null })
   })
 
   it('careers: published openings come from the ERP; if it is down the page shows none instead of failing', async () => {

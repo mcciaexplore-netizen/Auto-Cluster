@@ -88,7 +88,7 @@ export default async function ManageBookingPage({ params }: { params: Promise<{ 
               )}
               {booking.holdUntil && (
                 <>
-                  <dt className="text-ink-500">{status === 'pencil' || status === 'pending-payment' ? 'Held until' : 'Pay by'}</dt>
+                  <dt className="text-ink-500">{status === 'pencil' || status === 'pending-payment' || status === 'requested' ? 'Held until' : 'Pay by'}</dt>
                   <dd className="m-0 text-right">{when(booking.holdUntil)}</dd>
                 </>
               )}
@@ -109,6 +109,43 @@ export default async function ManageBookingPage({ params }: { params: Promise<{ 
                   due={booking.duePaise / 100}
                   minimum={booking.minPaymentPaise < booking.duePaise ? Math.ceil(booking.minPaymentPaise / 100) : undefined}
                 />
+              </div>
+            )}
+
+            {booking.payOffline && (
+              <div className="mt-5 rounded-md border border-rule bg-paper-2 p-4">
+                <h3 className="text-[14px] font-semibold m-0">How to pay</h3>
+                <p className="mt-1 text-[13.5px] text-ink-700">
+                  Please pay <span className="font-semibold tabular-nums">{rupees(booking.duePaise)}</span>
+                  {booking.holdUntil ? ` by ${when(booking.holdUntil)}` : ''} by bank transfer, UPI or cheque, quoting{' '}
+                  <span className="font-mono">{booking.paymentReference ?? booking.bookingNo}</span>. We confirm your booking once the payment reaches us.
+                  {status === 'approved' && booking.minPaymentPaise < booking.duePaise
+                    ? ` Paying at least ${rupees(booking.minPaymentPaise)} now books your dates; the rest is due before the event.`
+                    : ''}
+                </p>
+                {booking.bankDetails ? (
+                  <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13.5px]">
+                    {(
+                      [
+                        ['Account name', booking.bankDetails.accountName],
+                        ['Bank', booking.bankDetails.bankName],
+                        ['Branch', booking.bankDetails.branch],
+                        ['Account number', booking.bankDetails.accountNumber],
+                        ['IFSC', booking.bankDetails.ifsc],
+                        ['UPI ID', booking.bankDetails.upiId],
+                      ] as const
+                    )
+                      .filter(([, v]) => v)
+                      .map(([k, v]) => (
+                        <div key={k} className="contents">
+                          <dt className="text-ink-500">{k}</dt>
+                          <dd className="m-0 font-mono select-all">{v}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                ) : (
+                  <p className="mt-2 text-[13.5px] text-ink-700">Call +91 20 6633 3700 for our bank details.</p>
+                )}
               </div>
             )}
 

@@ -30,11 +30,12 @@ export function BookingSummarySidebar({
   totalAmount,
   paymentChoice,
   depositAmount,
+  requestOnly = false,
 }: {
   venueName?: string
   hallConfigLabel?: string
   /** Undefined before a payment choice is meaningfully made yet. */
-  bookingType?: 'confirmed' | 'pencil'
+  bookingType?: 'confirmed' | 'pencil' | 'request'
   pencilExpiresAt?: string
   eventStartDate: string
   eventEndDate: string
@@ -54,22 +55,24 @@ export function BookingSummarySidebar({
   totalAmount?: number
   paymentChoice: PaymentChoice
   depositAmount: number | ''
+  /** A request (no payment now): the amounts are what is paid after approval. */
+  requestOnly?: boolean
 }) {
   const hasDates = Boolean(eventStartDate && eventEndDate)
   const showDailySchedule = dailySchedule && dailySchedule.length > 1
-  const estimated = paymentChoice !== 'full'
+  const estimated = requestOnly || paymentChoice !== 'full'
 
   return (
     <div className="rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[10.5px] tracking-[0.12em] uppercase text-brand-600">Booking summary</span>
-        {bookingType && <BookingStatusBadge status={bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
+        {bookingType && <BookingStatusBadge status={bookingType === 'request' ? 'requested' : bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
       </div>
 
       <dl className="mt-4 flex flex-col gap-2.5 text-[13.5px] m-0">
         <Row label="Venue" value={venueName} />
         {hallConfigLabel && <Row label="Configuration" value={hallConfigLabel} />}
-        {bookingType && <Row label="Booking type" value={bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />}
+        {bookingType && <Row label="Booking type" value={bookingType === 'request' ? 'Booking Request' : bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />}
         {hasDates ? (
           isExhibition ? (
             <>
@@ -128,7 +131,7 @@ export function BookingSummarySidebar({
         <div className="mt-4 border-t border-rule pt-4 flex flex-col gap-1.5 text-[14px]">
           {estimated && (
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-400">
-              Estimated — not yet collected
+              {requestOnly ? 'Payable after approval' : 'Estimated — not yet collected'}
             </span>
           )}
           <div className="flex items-center justify-between">

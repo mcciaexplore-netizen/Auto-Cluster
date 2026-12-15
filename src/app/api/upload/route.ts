@@ -1,23 +1,28 @@
 import { NextResponse } from 'next/server'
-import { z } from 'zod'
-import { erp, erpErrorBody } from '@/server/erp-client'
-
-const schema = z.object({ fileName: z.string().trim().min(1).max(200), size: z.number().int().nonnegative() })
+import { erpErrorBody } from '@/server/erp-client'
+import { forwardUploadPart, readUploadPart, UploadPartProblem } from '@/server/erp-uploads'
 
 /**
- * POST /api/upload {fileName, size}
- * Asks the ERP for a short-lived upload ticket. The browser then uploads the
- * file straight to the ERP's private storage with it (up to 25 MB) and sends
- * the returned token with the enquiry form.
+ * POST /api/upload (multipart: index, fileName, size, token, part)
+ * One part (up to 2.5 MB) of a file a visitor attaches. This server passes it on to the ERP, which
+ * stores the file; the answer {token, parts, complete} gives the token to send with the enquiry.
+ * Parts keep each request under Vercel's ~4.5 MB limit for functions (see src/lib/upload-parts.ts).
  */
 export async function POST(request: Request) {
-  const parsed = schema.safeParse(await request.json().catch(() => null))
-  if (!parsed.success) return NextResponse.json({ message: 'No file received.' }, { status: 400 })
+  let form: FormData
   try {
-    const t = await erp<{ token: string; uploadPath: string; clientToken: string; contentType: string }>('POST', '/uploads/sign', { body: parsed.data, create: true })
-    return NextResponse.json(t)
+    form = await request.formData()
+  } catch {
+    return NextResponse.json({ message: 'No file received. Please reload the page and attach the file again.' }, { status: 400 })
+  }
+  try {
+    const part = await readUploadPart(form)
+    return NextResponse.json(await forwardUploadPart(part))
   } catch (e) {
+    if (e instanceof UploadPartProblem) return NextResponse.json({ message: e.message }, { status: 400 })
     const { body, status } = erpErrorBody(e)
+    // A field problem in the part itself: the visitor can only try again.
+    if (status === 422) return NextResponse.json({ message: 'The file could not be uploaded. Try again.' }, { status })
     return NextResponse.json(body, { status })
   }
 }

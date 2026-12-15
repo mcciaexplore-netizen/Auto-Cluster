@@ -17,6 +17,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
+import { uploadFile, UploadError, UPLOAD_FAILED } from '@/lib/upload-parts'
 
 /** service.id -> its category's isometric illustration, for the five services
  * that are also an equipment category. The other four (venue hire, training,
@@ -44,7 +45,7 @@ const PROCESS_OPTIONS: Record<string, string[]> = {
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type UploadState =
   | { status: 'idle' }
-  | { status: 'uploading'; name: string }
+  | { status: 'uploading'; name: string; progress?: number }
   | { status: 'done'; name: string; token: string }
   | { status: 'error'; name: string; message: string }
 
@@ -143,23 +144,13 @@ export function EnquiryForm({
     setUpload({ status: 'uploading', name: file.name })
 
     try {
-      // 1. A short-lived upload ticket from the ERP (checks the type and size).
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fileName: file.name, size: file.size }),
+      // In parts of 2.5 MB through this website's server, which passes them to the ERP's storage.
+      const token = await uploadFile(file, {
+        onProgress: (done) => setUpload((u) => (u.status === 'uploading' && u.name === file.name ? { ...u, progress: done } : u)),
       })
-      const ticket = await res.json()
-      if (!res.ok) {
-        setUpload({ status: 'error', name: file.name, message: ticket.message ?? 'Upload failed.' })
-        return
-      }
-      // 2. The file goes straight to private storage, not through this website.
-      const { put } = await import('@vercel/blob/client')
-      await put(ticket.uploadPath, file, { access: 'private', token: ticket.clientToken, contentType: ticket.contentType })
-      setUpload({ status: 'done', name: file.name, token: ticket.token })
-    } catch {
-      setUpload({ status: 'error', name: file.name, message: 'The file could not be uploaded. Try again.' })
+      setUpload({ status: 'done', name: file.name, token })
+    } catch (e) {
+      setUpload({ status: 'error', name: file.name, message: e instanceof UploadError ? e.message : UPLOAD_FAILED })
     }
   }
 
@@ -788,7 +779,9 @@ function FileField({
         className="text-[13.5px] file:mr-3 file:min-h-11 file:px-4 file:rounded-md file:border file:border-rule-strong file:bg-white file:text-[13.5px] file:font-semibold file:cursor-pointer"
       />
       {upload.status === 'uploading' && (
-        <p className="text-[13px] text-ink-500 m-0">Uploading {upload.name}…</p>
+        <p className="text-[13px] text-ink-500 m-0">
+          Uploading {upload.name}…{upload.progress && upload.progress < 1 ? ` ${Math.round(upload.progress * 100)}%` : ''}
+        </p>
       )}
       {upload.status === 'done' && (
         <p className="text-[13px] text-success m-0">Uploaded: {upload.name}</p>

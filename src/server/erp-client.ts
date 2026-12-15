@@ -59,6 +59,8 @@ interface CallOptions {
   revalidate?: number
   /** The answer is a download (e.g. a PDF), not JSON. */
   file?: boolean
+  /** Longer wait than the usual 8 s / 15 s (file uploads: the body is a few MB). */
+  timeoutMs?: number
 }
 
 /** A download the ERP sent back. */
@@ -90,7 +92,7 @@ async function once(method: 'GET' | 'POST', path: string, opts: CallOptions, ip:
     method,
     headers: h,
     body: raw || undefined,
-    signal: AbortSignal.timeout(method === 'GET' ? 8_000 : 15_000),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? (method === 'GET' ? 8_000 : 15_000)),
     cache: 'no-store',
   })
   if (opts.file && res.ok) {

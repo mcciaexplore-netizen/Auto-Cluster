@@ -23,6 +23,7 @@ import { CustomerDetailsFieldsets } from '@/components/hall-booking/CustomerDeta
 import { BookingSummarySidebar } from '@/components/hall-booking/BookingSummarySidebar'
 import { BookingConfirmation } from '@/components/hall-booking/BookingConfirmation'
 import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
+import { PAY_ONLINE_RULES, type BookingRules } from '@/lib/hall-booking-rules'
 
 /**
  * The real hall-booking flow. A visitor picks a hall and open date(s), sees
@@ -47,6 +48,11 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
  *              before payment, never chosen by them.
  *   'hourly' — a single date, a duration tier (2/4/8 hrs) and a start time
  *              within business hours (08:00–20:00).
+ *
+ * Request only (rules.requestOnly, from the ERP: online payments off, or
+ * bookings need approval): no payment choice and no Razorpay; the button
+ * reads "Request booking" and the ERP holds the dates while staff check the
+ * request. After approval the visitor pays from their booking page.
  *
  * The JSX below is a two-column layout (main column + a sticky booking
  * summary sidebar) built from presentational components in
@@ -130,6 +136,7 @@ export function HallBookingForm({
   venuePhotos = {},
   initialHallSlug,
   initialExpoType,
+  rules = PAY_ONLINE_RULES,
 }: {
   halls: HallOption[]
   /** Keyed by hall slug — the summary/facilities/rates card shown above the calendar. */
@@ -138,7 +145,10 @@ export function HallBookingForm({
   venuePhotos?: Record<string, ImageRef>
   initialHallSlug?: string
   initialExpoType?: string
+  /** From the ERP: request only (no payment now), or today's pay-online flow. */
+  rules?: BookingRules
 }) {
+  const requestOnly = rules.requestOnly
   const [hallSlug, setHallSlug] = useState(initialHallSlug || halls[0]?.slug || '')
   const [month, setMonth] = useState(currentMonth())
   const [days, setDays] = useState<DayAvailability[]>([])
@@ -186,6 +196,7 @@ export function HallBookingForm({
     referenceCode: string
     status: string
     pencilExpiresAt?: string | null
+    offlinePayment?: boolean
   } | null>(null)
 
   const info = hallInfo[hallSlug]
@@ -415,12 +426,13 @@ export function HallBookingForm({
         return
       }
 
-      // "Pay Later" never opens Razorpay — the booking is already a pencil.
+      // "Pay Later" and requests never open Razorpay — the booking is already a pencil or a request.
       if (order.razorpayOrderId === null) {
         setConfirmed({
           referenceCode: order.referenceCode,
           status: order.bookingStatus,
           pencilExpiresAt: order.pencilExpiresAt,
+          offlinePayment: rules.offlinePayment,
         })
         setSubmitting(false)
         return
@@ -492,6 +504,7 @@ export function HallBookingForm({
         referenceCode={confirmed.referenceCode}
         status={confirmed.status}
         pencilExpiresAt={confirmed.pencilExpiresAt ?? undefined}
+        offlinePayment={confirmed.offlinePayment}
       />
     )
   }
@@ -618,7 +631,7 @@ export function HallBookingForm({
               >
                 Auto Cluster Guidelines
               </a>
-              . Agreement is required before payment.
+              . Agreement is required before {requestOnly ? 'sending a request' : 'payment'}.
             </span>
           </label>
 
@@ -628,14 +641,27 @@ export function HallBookingForm({
             </p>
           )}
 
+          {requestOnly && (
+            <p className="m-0 rounded-md border border-rule bg-paper-2 p-4 text-[13px] leading-relaxed text-ink-700">
+              No payment now. We hold these dates for you
+              {rules.requestHoldDays ? ` for ${rules.requestHoldDays} day${rules.requestHoldDays === 1 ? '' : 's'}` : ''} while our
+              team checks your request.{' '}
+              {rules.offlinePayment
+                ? 'Once it is approved, we email you the amount and our bank details; you pay by bank transfer, UPI or cheque to confirm the booking.'
+                : 'Once it is approved, you can pay online from your booking page to confirm it.'}
+            </p>
+          )}
+
           <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
-            {paymentChoice === 'later'
-              ? 'Hold these dates'
-              : paymentChoice === 'part' && depositAmount !== ''
-                ? `Pay ${formatRupees(depositAmount)} deposit`
-                : totalAmount
-                  ? `Pay ${formatRupees(totalAmount)} and confirm`
-                  : 'Pay and confirm'}
+            {requestOnly
+              ? 'Request booking'
+              : paymentChoice === 'later'
+                ? 'Hold these dates'
+                : paymentChoice === 'part' && depositAmount !== ''
+                  ? `Pay ${formatRupees(depositAmount)} deposit`
+                  : totalAmount
+                    ? `Pay ${formatRupees(totalAmount)} and confirm`
+                    : 'Pay and confirm'}
           </Button>
         </form>
 
@@ -643,7 +669,7 @@ export function HallBookingForm({
           <BookingSummarySidebar
             venueName={hallName}
             hallConfigLabel={info?.roomType}
-            bookingType={datesChosen ? (paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
+            bookingType={datesChosen ? (requestOnly ? 'request' : paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
             eventStartDate={eventStartDate}
             eventEndDate={eventEndDate}
             startTime={pricingMode === 'hourly' && startTime ? to12Hour(startTime) : undefined}
@@ -660,6 +686,7 @@ export function HallBookingForm({
             totalAmount={totalAmount}
             paymentChoice={paymentChoice}
             depositAmount={depositAmount}
+            requestOnly={requestOnly}
           />
         </div>
       </div>
