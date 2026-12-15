@@ -133,7 +133,7 @@ export const branches: OrgBranch[] = [
       {
         dept: 'BDCO: Business Development & Commercial Operations',
         members: [
-          { name: 'Mr. Yogesh Apune', title: 'Asst. Manager', email: 'customersupport@autoclusterpune.org', phone: '8669637004' },
+          { name: 'Mr. Ram Tekale', title: 'Asst. Manager', email: 'customersupport@autoclusterpune.org', phone: '8669637004' },
           { name: 'Mrs. Supriya Sattegiri', title: 'Sr. Technician', email: 'customersupport@autoclusterpune.org', phone: '8669637008' },
           { name: 'Mr. Amit Morbale', title: 'Sr. Technician', email: 'customersupport@autoclusterpune.org', phone: '8669637013' },
         ],
@@ -270,6 +270,13 @@ export function facilitySeniorContact(slug: string): OrgPerson | undefined {
  * hire enquiries), `training` to Skill Development, `careers` to HR, and
  * `general` to the AGM's own business mailbox.
  */
+/** ENV's own asst. manager, not the shared RPL/ENV/EV head - for the Contact
+ * page's "Who Handles What" list, which splits `testing` into an
+ * Environmental card and a Rubber & Polymer card (see contact/page.tsx). */
+export const environmentalTestingContact: OrgPerson = branches[0].teams.find(
+  (t) => t.dept === 'Environmental Testing Lab (ENV)',
+)!.members[0]
+
 export const departmentContacts: Record<
   'testing' | 'prototyping' | 'ev' | 'venue' | 'training' | 'careers' | 'incubation' | 'general',
   OrgPerson

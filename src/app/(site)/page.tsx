@@ -397,7 +397,7 @@ export default function HomePage() {
           <span className="label">A Complete Product Development Journey</span>
           <h2 className="mt-2">From Concept to Creation. From Testing to Confidence.</h2>
         </div>
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
           {[
             { title: 'Concept & Innovation', desc: 'Idea development, innovation and technical consultation.' },
             { title: 'Design & Engineering', desc: 'CAD modelling, reverse engineering and simulation.' },
@@ -406,14 +406,14 @@ export default function HomePage() {
             { title: 'Quality & Improvement', desc: 'Engineering evaluation, inspection and performance improvement.' },
             { title: 'Incubation & Skill Development', desc: 'Training, incubation, knowledge sharing and industry collaboration.' },
           ].map((step, idx) => (
-            <li key={step.title} className="border border-rule rounded-md bg-white p-5">
-              <span className="font-mono text-[13px] text-brand-600 block">
+            <li key={step.title} className="border border-rule rounded-md bg-white p-6">
+              <span className="font-mono text-[14px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="block mt-1 font-display font-semibold text-[17px] text-ink-900">
+              <span className="block mt-1.5 font-display font-semibold text-[19px] text-ink-900">
                 {step.title}
               </span>
-              <p className="mt-2 text-[15px] text-ink-600 m-0">{step.desc}</p>
+              <p className="mt-2.5 text-[16px] text-ink-600 m-0">{step.desc}</p>
             </li>
           ))}
         </ol>

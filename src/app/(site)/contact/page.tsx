@@ -3,7 +3,7 @@ import { site } from '@/content/site'
 import { departments, departmentLabels } from '@/lib/validation'
 import { getService, serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
 import { getServiceItem } from '@/content/service-catalog'
-import { departmentContacts } from '@/content/orgChart'
+import { departmentContacts, environmentalTestingContact } from '@/content/orgChart'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { cn } from '@/lib/cn'
@@ -169,26 +169,39 @@ export default async function ContactPage({
 
       <Section tone="white">
         <h2 className="text-[23px]">Who Handles What</h2>
-        {/* flex-wrap, not tile-grid: 7 departments don't divide evenly into
+        {/* flex-wrap, not tile-grid: these cards don't divide evenly into
             tile-grid's fixed column count, which left the trailing row's
             empty tracks as a wide blank gap. grow fills a short row; centre
-            it once grow hits the width cap below. */}
-        <ul className="mt-5 flex flex-wrap justify-center gap-3 list-none m-0 p-0">
-          {departments.map((d) => {
-            const contact = departmentContacts[d]
-            return (
+            it once grow hits the width cap below.
+
+            `testing` expands into two cards here - Environmental and
+            Rubber & polymer are both run by the same RPL/ENV/EV head (see
+            orgChart.ts), but readers scanning this list by lab name expect
+            each lab to get its own entry rather than one merged "Testing"
+            card, so the single department contact is just shown twice. */}
+        <ul className="mt-6 flex flex-wrap justify-center gap-6 list-none m-0 p-0">
+          {departments
+            .flatMap((d) =>
+              d === 'testing'
+                ? [
+                    { key: 'environmental', label: 'Environmental testing', contact: environmentalTestingContact },
+                    { key: 'rubber-polymer', label: 'Rubber & polymer testing', contact: departmentContacts.testing },
+                  ]
+                : [{ key: d, label: departmentLabels[d], contact: departmentContacts[d] }],
+            )
+            .map(({ key, label, contact }) => (
               <li
-                key={d}
-                className="grow basis-[13rem] max-w-[17rem] border border-rule rounded-md bg-white p-4"
+                key={key}
+                className="grow basis-[19rem] max-w-[25rem] border border-rule rounded-md bg-white p-8"
               >
-                <span className="block font-display font-semibold text-[16px] text-brand-600">
-                  {departmentLabels[d]}
+                <span className="block font-display font-semibold text-[21px] text-brand-600">
+                  {label}
                 </span>
-                <span className="block mt-2 text-[14.5px] text-ink-900">{contact.name}</span>
+                <span className="block mt-4 text-[18px] text-ink-900">{contact.name}</span>
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
+                    className="block mt-1.5 text-[17px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.email}
                   </a>
@@ -196,14 +209,13 @@ export default async function ContactPage({
                 {contact.phone && (
                   <a
                     href={`tel:+91${contact.phone}`}
-                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
+                    className="block mt-1.5 text-[17px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.phone}
                   </a>
                 )}
               </li>
-            )
-          })}
+            ))}
         </ul>
       </Section>
     </>

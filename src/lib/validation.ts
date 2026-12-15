@@ -28,7 +28,7 @@ export const departments = [
 
 export const departmentLabels: Record<(typeof departments)[number], string> = {
   testing: 'Testing: environmental, rubber & polymer',
-  prototyping: 'Prototyping: machining, 3D printing',
+  prototyping: 'Designing & prototyping: designing, machining & 3D printing',
   ev: 'EV & battery testing',
   venue: 'Venue hire: exhibition, auditorium, training hall',
   training: 'Training programs',

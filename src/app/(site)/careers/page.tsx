@@ -27,22 +27,22 @@ export default async function CareersPage() {
           <p className="mt-4 text-ink-700">
             Enter the role title exactly as listed here in the application form below.
           </p>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 list-none m-0 p-0">
             {openings.map((o) => (
-              <li key={o.id} className="border border-rule rounded-md bg-white p-5">
+              <li key={o.id} className="border border-rule rounded-md bg-white p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[17px] m-0">{o.title}</h3>
+                  <h3 className="text-[19px] m-0">{o.title}</h3>
                   {o.vacancies && (
-                    <span className="shrink-0 font-mono text-[12px] tracking-[0.1em] uppercase text-brand-600">
+                    <span className="shrink-0 font-mono text-[13px] tracking-[0.1em] uppercase text-brand-600">
                       {o.vacancies} {o.vacancies === 1 ? 'opening' : 'openings'}
                     </span>
                   )}
                 </div>
-                <p className="mt-2 text-[14.5px] text-ink-500 m-0">
+                <p className="mt-2.5 text-[16px] text-ink-500 m-0">
                   {o.qualification} · {o.experience}
                 </p>
-                <p className="mt-3 text-[15.5px] text-ink-700 m-0">{o.summary}</p>
-                <a href="#apply" className="mt-3 inline-block text-[14.5px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
+                <p className="mt-3.5 text-[17px] text-ink-700 m-0">{o.summary}</p>
+                <a href="#apply" className="mt-3.5 inline-block text-[16px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
                   Apply for this role →
                 </a>
               </li>
@@ -103,28 +103,28 @@ export default async function CareersPage() {
 
       <Section tone="white">
         <h2 className="text-[23px]">After You Apply</h2>
-        <ol className="mt-5 grid gap-5 sm:grid-cols-3 list-none m-0 p-0">
-          <li className="border border-rule rounded-md bg-white p-5">
-            <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-brand-600">
+        <ol className="mt-5 grid gap-6 sm:grid-cols-3 list-none m-0 p-0">
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-brand-600">
               Step 1
             </span>
-            <p className="mt-2 text-[15.5px] text-ink-700 m-0">
+            <p className="mt-2.5 text-[17px] text-ink-700 m-0">
               You get an emailed acknowledgement with a reference number, straight away.
             </p>
           </li>
-          <li className="border border-rule rounded-md bg-white p-5">
-            <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-brand-600">
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-brand-600">
               Step 2
             </span>
-            <p className="mt-2 text-[15.5px] text-ink-700 m-0">
+            <p className="mt-2.5 text-[17px] text-ink-700 m-0">
               Our HR team reviews it against current and upcoming openings in that area.
             </p>
           </li>
-          <li className="border border-rule rounded-md bg-white p-5">
-            <span className="font-mono text-[12px] tracking-[0.14em] uppercase text-brand-600">
+          <li className="border border-rule rounded-md bg-white p-6">
+            <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-brand-600">
               Step 3
             </span>
-            <p className="mt-2 text-[15.5px] text-ink-700 m-0">
+            <p className="mt-2.5 text-[17px] text-ink-700 m-0">
               If there's a fit, we call or email you to take it further. We keep applications
               on file for future openings too.
             </p>

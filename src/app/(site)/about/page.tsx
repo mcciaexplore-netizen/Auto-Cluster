@@ -290,7 +290,7 @@ export default function AboutPage() {
           We combine infrastructure, technical knowledge and industry-oriented support to help
           customers achieve their business and engineering objectives.
         </p>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+        <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
           {[
             {
               title: 'Integrated Infrastructure',
@@ -341,14 +341,14 @@ export default function AboutPage() {
               desc: 'Developing industry-ready talent and nurturing entrepreneurship.',
             },
           ].map((pillar, idx) => (
-            <li key={idx} className="border border-rule rounded-md bg-white p-5">
-              <span className="font-mono text-[13px] text-brand-600 block">
+            <li key={idx} className="border border-rule rounded-md bg-white p-6">
+              <span className="font-mono text-[14px] text-brand-600 block">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="block mt-1 font-display font-semibold text-[17px] text-ink-900">
+              <span className="block mt-1.5 font-display font-semibold text-[19px] text-ink-900">
                 {pillar.title}
               </span>
-              <p className="mt-2 text-[15px] text-ink-600 m-0">{pillar.desc}</p>
+              <p className="mt-2.5 text-[16px] text-ink-600 m-0">{pillar.desc}</p>
             </li>
           ))}
         </ol>

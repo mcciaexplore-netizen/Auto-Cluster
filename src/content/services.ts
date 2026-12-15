@@ -93,6 +93,13 @@ export const services: Service[] = [
     description: 'Register your startup for the 18-month incubation programme.',
   },
   {
+    id: 'design-centre',
+    label: 'Design Centre',
+    kind: 'general',
+    department: 'prototyping',
+    description: 'CAD design, 3D-scan reverse engineering and CAE simulation (FEA, CFD, thermal, EMI/EMC) on Ansys and Siemens NX.',
+  },
+  {
     id: 'general',
     label: 'General enquiry',
     kind: 'general',
