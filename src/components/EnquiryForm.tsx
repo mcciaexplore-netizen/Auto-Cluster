@@ -20,8 +20,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
 
 /** service.id -> its category's isometric illustration, for the five services
- * that are also an equipment category. The other four (venue hire, training,
- * careers, general) aren't machines and get no icon. */
+ * that are also an equipment category. */
 const SERVICE_ICON = Object.fromEntries(
   Object.entries(CATEGORY_TO_SERVICE).map(([categoryId, serviceId]) => [
     serviceId,
@@ -29,16 +28,73 @@ const SERVICE_ICON = Object.fromEntries(
   ]),
 )
 
+/** Plain line-icon fallback for the services with no isometric equipment
+ * illustration (venue hire, training, careers, incubation centre, design
+ * centre, general) - a lighter, complementary style rather than an
+ * attempt to fake the hand-made isometric art for machines that don't
+ * exist. 24x24 viewBox, stroke-only, sized to match the same 40px slot. */
+const SIMPLE_SERVICE_ICON: Record<string, React.ReactNode> = {
+  'ev-battery-testing': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="8" width="18" height="10" rx="2" />
+      <path d="M22 11v4" />
+      <path d="m11 10-2.5 4H12L9.5 18" />
+    </svg>
+  ),
+  'venue-hire': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 21V7l8-4 8 4v14" />
+      <path d="M4 21h16" />
+      <path d="M9 21v-6h6v6" />
+      <path d="M9 11h.01M15 11h.01M9 15h.01M15 15h.01" />
+    </svg>
+  ),
+  training: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 9.5 12 5l10 4.5-10 4.5-10-4.5Z" />
+      <path d="M6 11.5V17c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-5.5" />
+      <path d="M21 9.5v6" />
+    </svg>
+  ),
+  careers: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path d="M3 12h18" />
+    </svg>
+  ),
+  'incubation-centre': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 21c-4-2-6-5-6-9a6 6 0 0 1 12 0c0 4-2 7-6 9Z" />
+      <path d="M12 12v9" />
+      <path d="M9 9c0-1.7 1.3-3 3-3" />
+    </svg>
+  ),
+  'design-centre': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="m14 4 6 6-9 9H5v-6l9-9Z" />
+      <path d="m13 5 6 6" />
+    </svg>
+  ),
+  general: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.4c0 1.6-2.1 1.9-2.1 3.6" />
+      <path d="M12 17.5h.01" />
+    </svg>
+  ),
+}
+
 /** From ACDRI's own 3D Printing and Prototype Production service request forms - which checkboxes show for each manufacturing service. */
 const PROCESS_OPTIONS: Record<string, string[]> = {
-  'rapid-prototyping': ['SLA', 'SLS', 'DLP', 'Vacuum Casting', 'Plastic block machining', 'Scanning / modelling'],
+  'rapid-prototyping': ['SLA', 'SLS', 'DLP', 'Vacuum Casting', 'Plastic Block Machining', 'Scanning / Modelling'],
   'prototype-production': [
-    '3-Axis VMC machining',
-    '4-Axis VMC machining',
-    '5-Axis VMC machining',
-    'Precision machining',
+    '3-Axis VMC Machining',
+    '4-Axis VMC Machining',
+    '5-Axis VMC Machining',
+    'Precision Machining',
     'Fixture',
-    'Prototype development',
+    'Prototype Development',
   ],
 }
 
@@ -250,7 +306,7 @@ export function EnquiryForm({
     return (
       <div role="status" className="border border-success rounded-md bg-white p-6 flex flex-col gap-3">
         <h3 className="text-solid text-success text-[21px] m-0">
-          {formKind === 'careers' ? 'Application sent' : formKind === 'incubation' ? 'Registration sent' : 'Enquiry sent'}
+          {formKind === 'careers' ? 'Application Sent' : formKind === 'incubation' ? 'Registration Sent' : 'Enquiry Sent'}
         </h3>
         {referenceCode && (
           <p className="m-0">
@@ -294,7 +350,7 @@ export function EnquiryForm({
             availability and starts the request directly.
           </p>
           <div>
-            <ButtonLink href="/hall-booking/book">Go to hall booking</ButtonLink>
+            <ButtonLink href="/hall-booking/book">Go To Hall Booking</ButtonLink>
           </div>
         </div>
       ) : (
@@ -315,7 +371,7 @@ export function EnquiryForm({
           <div className="grid gap-5 sm:grid-cols-2">
             <Field
               id="name"
-              label={formKind === 'incubation' ? 'Startup founder name' : 'Your name'}
+              label={formKind === 'incubation' ? 'Startup Founder Name' : 'Your Name'}
               error={errors.name}
               required
             >
@@ -326,9 +382,9 @@ export function EnquiryForm({
               id="company"
               label={
                 formKind === 'careers'
-                  ? 'College / current employer'
+                  ? 'College / Current Employer'
                   : formKind === 'incubation'
-                    ? 'Startup organisation name'
+                    ? 'Startup Organisation Name'
                     : 'Company'
               }
               error={errors.company}
@@ -366,7 +422,7 @@ export function EnquiryForm({
 
             <Field
               id="email"
-              label={formKind === 'incubation' ? "Founder's email (one, if more than one founder)" : 'Email'}
+              label={formKind === 'incubation' ? "Founder's Email (One, If More Than One Founder)" : 'Email'}
               error={errors.email}
               required
             >
@@ -375,7 +431,7 @@ export function EnquiryForm({
 
             <Field
               id="phone"
-              label={formKind === 'incubation' ? 'Contact number of founder' : 'Phone'}
+              label={formKind === 'incubation' ? 'Contact Number Of Founder' : 'Phone'}
               error={errors.phone}
               required
             >
@@ -409,9 +465,9 @@ export function EnquiryForm({
                     <span className="text-[13.5px] text-warning">Could not find that GSTIN.</span>
                   )}
                 </Field>
-                <Field id="companyType" label="Type of company" error={errors.companyType} hint="Optional">
+                <Field id="companyType" label="Type Of Company" error={errors.companyType} hint="Optional">
                   <select id="companyType" name="companyType" defaultValue="" className={inputCls(errors.companyType)}>
-                    <option value="">Not specified</option>
+                    <option value="">Not Specified</option>
                     {companyTypes.map((t) => (
                       <option key={t} value={t}>
                         {companyTypeLabels[t]}
@@ -430,7 +486,7 @@ export function EnquiryForm({
           )}
 
           {categoryPicker && (
-            <Field id="category" label="Machine category">
+            <Field id="category" label="Machine Category">
               <select
                 id="category"
                 value={serviceId}
@@ -453,7 +509,7 @@ export function EnquiryForm({
               {PROCESS_OPTIONS[serviceId] && (
                 <div className="sm:col-span-2">
                   <span className="text-[15px] font-semibold text-ink-900 block mb-2">
-                    Technology / service required
+                    Technology / Service Required
                   </span>
                   <div className="flex flex-wrap gap-x-5 gap-y-2">
                     {PROCESS_OPTIONS[serviceId].map((option) => (
@@ -470,7 +526,7 @@ export function EnquiryForm({
                   </div>
                 </div>
               )}
-              <Field id="partName" label="Part name" error={errors.partName} required>
+              <Field id="partName" label="Part Name" error={errors.partName} required>
                 <input id="partName" name="partName" type="text" className={inputCls(errors.partName)} />
               </Field>
               <Field id="material" label="Material" error={errors.material} required>
@@ -482,15 +538,15 @@ export function EnquiryForm({
               <Field id="tolerance" label="Tolerance" error={errors.tolerance} hint="Optional">
                 <input id="tolerance" name="tolerance" type="text" className={inputCls(errors.tolerance)} />
               </Field>
-              <Field id="approxSize" label="Approximate size (mm)" error={errors.approxSize} hint="Optional">
+              <Field id="approxSize" label="Approximate Size (mm)" error={errors.approxSize} hint="Optional">
                 <input id="approxSize" name="approxSize" type="text" className={inputCls(errors.approxSize)} />
               </Field>
-              <Field id="deliveryDate" label="Delivery date needed" error={errors.deliveryDate} required>
+              <Field id="deliveryDate" label="Delivery Date Needed" error={errors.deliveryDate} required>
                 <input id="deliveryDate" name="deliveryDate" type="date" className={inputCls(errors.deliveryDate)} />
               </Field>
               <Field
                 id="specialRequirement"
-                label="Colour / finish / special requirement"
+                label="Colour / Finish / Special Requirement"
                 error={errors.specialRequirement}
                 hint="Optional"
               >
@@ -507,9 +563,9 @@ export function EnquiryForm({
                   <span>We need a CMM inspection report with this part.</span>
                 </label>
               )}
-              <Field id="cadFileFormat" label="CAD file format" error={errors.cadFileFormat} hint="Optional">
+              <Field id="cadFileFormat" label="CAD File Format" error={errors.cadFileFormat} hint="Optional">
                 <select id="cadFileFormat" name="cadFileFormat" defaultValue="" className={inputCls(errors.cadFileFormat)}>
-                  <option value="">Not specified</option>
+                  <option value="">Not Specified</option>
                   {cadFileFormats.map((f) => (
                     <option key={f} value={f}>
                       {f}
@@ -517,22 +573,22 @@ export function EnquiryForm({
                   ))}
                 </select>
               </Field>
-              <FileField label="CAD / drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
+              <FileField label="CAD / Drawing" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
           {formKind === 'testing' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
-              <Field id="sampleDescription" label="Sample description" error={errors.sampleDescription} required className="sm:col-span-2">
+              <Field id="sampleDescription" label="Sample Description" error={errors.sampleDescription} required className="sm:col-span-2">
                 <textarea id="sampleDescription" name="sampleDescription" rows={3} className={inputCls(errors.sampleDescription)} />
               </Field>
-              <Field id="standardOrTest" label="Standard / test required" error={errors.standardOrTest} required>
+              <Field id="standardOrTest" label="Standard / Test Required" error={errors.standardOrTest} required>
                 <input id="standardOrTest" name="standardOrTest" type="text" className={inputCls(errors.standardOrTest)} />
               </Field>
-              <Field id="sampleCount" label="Number of samples" error={errors.sampleCount} required>
+              <Field id="sampleCount" label="Number Of Samples" error={errors.sampleCount} required>
                 <input id="sampleCount" name="sampleCount" type="text" className={inputCls(errors.sampleCount)} />
               </Field>
-              <Field id="batchId" label="Batch / identification no." error={errors.batchId} hint="Optional">
+              <Field id="batchId" label="Batch / Identification No." error={errors.batchId} hint="Optional">
                 <input id="batchId" name="batchId" type="text" className={inputCls(errors.batchId)} />
               </Field>
               <label htmlFor="nablScope" className="flex items-start gap-3 text-[15.5px] text-ink-700 sm:col-span-2">
@@ -558,7 +614,7 @@ export function EnquiryForm({
               </label>
               <Field
                 id="conditioningParameters"
-                label="Conditioning parameters"
+                label="Conditioning Parameters"
                 error={errors.conditioningParameters}
                 hint="If pre-conditioning is needed"
               >
@@ -573,10 +629,10 @@ export function EnquiryForm({
                 <input id="witnessRequired" name="witnessRequired" type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]" />
                 <span>A third party needs to witness this test.</span>
               </label>
-              <Field id="witnessBody" label="Witnessing body" error={errors.witnessBody} hint="If a witness is required">
+              <Field id="witnessBody" label="Witnessing Body" error={errors.witnessBody} hint="If a witness is required">
                 <input id="witnessBody" name="witnessBody" type="text" className={inputCls(errors.witnessBody)} />
               </Field>
-              <FileField label="Drawing / spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
+              <FileField label="Drawing / Spec" hint="PDF, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional." upload={upload} onChange={onFileChange} className="sm:col-span-2" />
             </div>
           )}
 
@@ -584,7 +640,7 @@ export function EnquiryForm({
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
               <Field
                 id="startupCategory"
-                label="Startup category"
+                label="Startup Category"
                 error={errors.startupCategory}
                 hint="e.g. Product, Manufacturing, Service"
                 required
@@ -600,10 +656,10 @@ export function EnquiryForm({
               >
                 <input id="sector" name="sector" type="text" className={inputCls(errors.sector)} />
               </Field>
-              <Field id="stage" label="Stage of startup" error={errors.stage} required>
+              <Field id="stage" label="Stage Of Startup" error={errors.stage} required>
                 <select id="stage" name="stage" defaultValue="" className={inputCls(errors.stage)}>
                   <option value="" disabled>
-                    Choose one
+                    Choose One
                   </option>
                   {startupStages.map((s) => (
                     <option key={s} value={s}>
@@ -614,7 +670,7 @@ export function EnquiryForm({
               </Field>
               <Field
                 id="registrationStatus"
-                label="Registration status"
+                label="Registration Status"
                 error={errors.registrationStatus}
                 hint='If registered, the date, otherwise "NA"'
                 required
@@ -623,7 +679,7 @@ export function EnquiryForm({
               </Field>
               <Field
                 id="problemStatement"
-                label="Problem statement"
+                label="Problem Statement"
                 error={errors.problemStatement}
                 required
                 className="sm:col-span-2"
@@ -632,7 +688,7 @@ export function EnquiryForm({
               </Field>
               <Field
                 id="solution"
-                label="Solution your startup provides"
+                label="Solution Your Startup Provides"
                 error={errors.solution}
                 required
                 className="sm:col-span-2"
@@ -641,7 +697,7 @@ export function EnquiryForm({
               </Field>
               <Field
                 id="companyDetail"
-                label="Startup / company detail"
+                label="Startup / Company Detail"
                 error={errors.companyDetail}
                 hint="Any one or two: Udyam Aadhaar no., company PAN, incorporation certificate no., GST certificate no. Optional."
                 className="sm:col-span-2"
@@ -650,7 +706,7 @@ export function EnquiryForm({
               </Field>
               <FileField
                 id="pptFileToken"
-                label="Pitch deck"
+                label="Pitch Deck"
                 hint="PDF or PowerPoint, up to 25MB. Optional."
                 upload={upload}
                 onChange={onFileChange}
@@ -661,7 +717,7 @@ export function EnquiryForm({
 
           {formKind === 'careers' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
-              <Field id="applicantType" label="You are" error={errors.applicantType} required>
+              <Field id="applicantType" label="You Are" error={errors.applicantType} required>
                 <select
                   id="applicantType"
                   name="applicantType"
@@ -669,7 +725,7 @@ export function EnquiryForm({
                   className={inputCls(errors.applicantType)}
                 >
                   <option value="" disabled>
-                    Choose one
+                    Choose One
                   </option>
                   {applicantTypes.map((t) => (
                     <option key={t} value={t}>
@@ -678,7 +734,7 @@ export function EnquiryForm({
                   ))}
                 </select>
               </Field>
-              <Field id="position" label="Role you're applying for" error={errors.position} required>
+              <Field id="position" label="Role You're Applying For" error={errors.position} required>
                 <input
                   id="position"
                   name="position"
@@ -689,7 +745,7 @@ export function EnquiryForm({
               </Field>
               <Field
                 id="education"
-                label="Highest qualification"
+                label="Highest Qualification"
                 error={errors.education}
                 hint="Optional"
                 className="sm:col-span-2"
@@ -713,10 +769,10 @@ export function EnquiryForm({
             id="message"
             label={
               formKind === 'careers'
-                ? 'Cover letter'
+                ? 'Cover Letter'
                 : formKind === 'incubation'
-                  ? 'What kind of assistance and support are you looking to receive from the Incubation Centre?'
-                  : 'What do you need?'
+                  ? 'What Kind Of Assistance And Support Are You Looking To Receive From The Incubation Centre?'
+                  : 'What Do You Need?'
             }
             error={errors.message}
             hint={
@@ -733,7 +789,7 @@ export function EnquiryForm({
 
           {/* Honeypot. Off-screen rather than display:none, which some bots detect. */}
           <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-            <label htmlFor="website">Leave this field empty</label>
+            <label htmlFor="website">Leave This Field Empty</label>
             <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
@@ -759,10 +815,10 @@ export function EnquiryForm({
               {status === 'submitting'
                 ? 'Sending…'
                 : formKind === 'careers'
-                  ? 'Submit application'
+                  ? 'Submit Application'
                   : formKind === 'incubation'
-                    ? 'Submit registration'
-                    : 'Send enquiry'}
+                    ? 'Submit Registration'
+                    : 'Send Enquiry'}
             </Button>
           </div>
         </form>
@@ -777,7 +833,7 @@ export function EnquiryForm({
         // the page for whatever height it does end up at.
         <nav aria-label="Choose a service" className="lg:sticky lg:top-24">
           <p className="font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mb-3">
-            Choose a category
+            Choose A Category
           </p>
           <p className="text-[14.5px] text-ink-500 mb-3 max-w-none">
             Pick the one closest to your enquiry: the fields on the left adjust to match it.
@@ -785,10 +841,11 @@ export function EnquiryForm({
           <Reveal
             as="div"
             stagger
-            className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:pr-1"
+            className="grid items-stretch grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:pr-1"
           >
             {services.map((s) => {
               const icon = SERVICE_ICON[s.id]
+              const simpleIcon = SIMPLE_SERVICE_ICON[s.id]
               return (
                 <button
                   key={s.id}
@@ -796,16 +853,22 @@ export function EnquiryForm({
                   onClick={() => setServiceId(s.id)}
                   aria-current={s.id === serviceId ? 'true' : undefined}
                   className={cn(
-                    'flex items-start gap-3 text-left rounded-md border px-4 py-3 transition-colors duration-150',
+                    'flex h-full items-start gap-3 text-left rounded-md border px-4 py-3 transition-colors duration-150',
                     s.id === serviceId
                       ? 'border-brand-600 bg-brand-50'
                       : 'border-rule bg-white hover:border-rule-strong',
                   )}
                 >
-                  {icon && (
+                  {icon ? (
                     <span className="relative shrink-0 size-10 rounded-sm bg-paper-2 overflow-hidden">
                       <Image src={icon.src} alt="" fill sizes="40px" className="object-contain p-1" />
                     </span>
+                  ) : (
+                    simpleIcon && (
+                      <span className="flex shrink-0 size-10 items-center justify-center rounded-sm bg-paper-2 text-brand-600 p-2">
+                        {simpleIcon}
+                      </span>
+                    )
                   )}
                   <span className="flex flex-col min-w-0">
                     <span className="block text-[15.5px] font-semibold text-ink-900">{s.label}</span>

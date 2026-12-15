@@ -170,7 +170,7 @@ export default function WhosWhoPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the institute"
+        eyebrow="About The Institute"
         title="Who's Who"
         subtitle="ACDRI's team: leadership, department heads and the people behind every facility and support service."
       >

@@ -132,7 +132,7 @@ export const mainNav: NavItem[] = [
         description: 'Our accredited scope of testing',
       },
       {
-        label: 'Equipment catalogue',
+        label: 'Equipment Catalogue',
         href: '/services#equipment',
         description: '34 machines with full specifications',
       },
@@ -167,7 +167,7 @@ export const mainNav: NavItem[] = [
         href: '/hall-booking/meeting-room-2',
         description: '10 seats, centralized AC, screen and whiteboard',
       },
-      { label: 'Book a hall', href: '/hall-booking/book' },
+      { label: 'Book A Hall', href: '/hall-booking/book' },
     ],
   },
   // The first six entries are the desktop bar (Header.tsx slices to 6);
@@ -192,8 +192,8 @@ export const mainNav: NavItem[] = [
 ]
 
 export const legalNav: NavItem[] = [
-  { label: 'Data policy', href: '/legal/privacy-policy' },
-  { label: 'Terms and conditions', href: '/legal/terms' },
+  { label: 'Data Policy', href: '/legal/privacy-policy' },
+  { label: 'Terms And Conditions', href: '/legal/terms' },
   { label: 'Accessibility', href: '/legal/accessibility' },
 ]
 

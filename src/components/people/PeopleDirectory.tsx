@@ -278,7 +278,7 @@ export function PeopleDirectory({
 
           {category.heads && category.heads.length > 0 && (
             <div className="flex flex-col gap-3">
-              <SectionLabel label={category.heads.length > 1 ? 'Department heads' : 'Department head'} />
+              <SectionLabel label={category.heads.length > 1 ? 'Department Heads' : 'Department Head'} />
               <PersonList people={category.heads} photos={photos} />
             </div>
           )}

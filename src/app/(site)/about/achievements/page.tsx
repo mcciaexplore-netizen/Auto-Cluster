@@ -23,8 +23,8 @@ export default function AchievementsPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the institute"
-        title="18+ Years of Impact & Achievements"
+        eyebrow="About The Institute"
+        title="18+ Years Of Impact & Achievements"
         subtitle="Driving Industrial Growth, Innovation & Skill Development"
         compact
       />
@@ -38,7 +38,7 @@ export default function AchievementsPage() {
         </p>
 
         <div className="mt-10 max-w-[66ch]">
-          <h2>Our Impact at a Glance</h2>
+          <h2>Our Impact At A Glance</h2>
         </div>
 
         <Reveal stagger className="mt-6 grid gap-5 grid-cols-1 lg:grid-cols-2">

@@ -62,7 +62,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
                 reach the form, not force a choice between them. When the QR's
                 own destination is confirmed (`enquiryQrHref`), the card is a
                 real link to it too, not just a printable image. */}
-            <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+            <ButtonLink href={`/contact?facility=${facility.slug}`}>Send An Enquiry</ButtonLink>
             {facility.enquiryQr &&
               (() => {
                 const qrCard = (
@@ -101,7 +101,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
               })()}
             {facility.registerUrl && (
               <ButtonLink href={facility.registerUrl} variant="secondary">
-                Register here
+                Register Here
               </ButtonLink>
             )}
             {machines.length > 0 && (
@@ -225,7 +225,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {facility.tests && facility.tests.length > 0 && (
         <Section tone="white">
-          <h2>Tests Conducted at Auto Cluster</h2>
+          <h2>Tests Conducted At Auto Cluster</h2>
           <p className="mt-4 text-ink-700">
             {facility.tests.reduce((n, t) => n + t.body.length, 0)} tests across{' '}
             {facility.tests.length} categories, each with the applicable standard where it is
@@ -305,7 +305,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
 
       {team.length > 0 && (
         <Section tone="white">
-          <h2 className="text-[23px]">Meet the Team</h2>
+          <h2 className="text-[23px]">Meet The Team</h2>
           <p className="mt-3 text-ink-700 max-w-[66ch]">
             The people behind {facility.name}, with their direct email and phone number.
           </p>
@@ -338,7 +338,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       )}
 
       <Section tone="accent">
-        <h2 className="text-[25px]">Talk to the {facility.name} Team</h2>
+        <h2 className="text-[25px]">Talk To The {facility.name} Team</h2>
         <p className="mt-3 text-ink-700">
           Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (
@@ -351,7 +351,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={`/contact?facility=${facility.slug}`}>Send an enquiry</ButtonLink>
+          <ButtonLink href={`/contact?facility=${facility.slug}`}>Send An Enquiry</ButtonLink>
           <ButtonLink href={site.phone.href} variant="secondary">
             Call {site.phone.display}
           </ButtonLink>

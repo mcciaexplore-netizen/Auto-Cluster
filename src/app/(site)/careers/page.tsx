@@ -17,7 +17,7 @@ export default async function CareersPage() {
     <>
       <PageHero
         eyebrow="Careers"
-        title="Work at Auto Cluster"
+        title="Work At Auto Cluster"
         subtitle="Roles across our testing laboratories, machining facility and venue operations, in the Chinchwad–Talegaon–Chakan automotive belt of Pune."
       />
 
@@ -55,28 +55,28 @@ export default async function CareersPage() {
         <h2>What You'd Be Part Of</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           <li>
-            <h3 className="text-[18px] mb-1.5">NABL-accredited testing labs</h3>
+            <h3 className="text-[18px] mb-1.5">NABL-Accredited Testing Labs</h3>
             <p className="text-ink-700 m-0">
               Environmental and rubber &amp; polymer labs working to{' '}
               {site.accreditation.nabl}.
             </p>
           </li>
           <li>
-            <h3 className="text-[18px] mb-1.5">A working machining facility</h3>
+            <h3 className="text-[18px] mb-1.5">A Working Machining Facility</h3>
             <p className="text-ink-700 m-0">
               VMC machining, wire EDM, laser cutting and 3D printing producing real parts for
               regional manufacturers.
             </p>
           </li>
           <li>
-            <h3 className="text-[18px] mb-1.5">Exhibition &amp; training venues</h3>
+            <h3 className="text-[18px] mb-1.5">Exhibition &amp; Training Venues</h3>
             <p className="text-ink-700 m-0">
               An exhibition centre, auditorium and training halls that host industry events
               through the year.
             </p>
           </li>
           <li>
-            <h3 className="text-[18px] mb-1.5">A govt.-promoted institute</h3>
+            <h3 className="text-[18px] mb-1.5">A Govt.-Promoted Institute</h3>
             <p className="text-ink-700 m-0">
               Backed by the Ministry of Commerce and Industry, PCMC, the Government of
               Maharashtra and MCCIA.
@@ -86,7 +86,7 @@ export default async function CareersPage() {
       </Section>
 
       <Section id="apply">
-        <h2>Apply at Auto Cluster</h2>
+        <h2>Apply At Auto Cluster</h2>
         <p className="mt-4 text-ink-700">
           Applying for one of the roles above? Enter its title in "Role you're applying for"
           below. Don't see a fit? This also works as an open application: tell us the role

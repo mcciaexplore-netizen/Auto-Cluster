@@ -60,8 +60,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the institute"
-        title="Auto Cluster: Pioneering in Providing Infrastructure Support"
+        eyebrow="About The Institute"
+        title="Auto Cluster: Pioneering In Providing Infrastructure Support"
         subtitle="Solutions that promote innovation and collective learning."
       />
 
@@ -112,7 +112,7 @@ export default function AboutPage() {
               className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
-              <span className="label block">Laboratory accreditation</span>
+              <span className="label block">Laboratory Accreditation</span>
               <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
                 {site.accreditation.nabl}
               </span>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               className="w-24 h-24 shrink-0"
             />
             <div className="min-w-0">
-              <span className="label block">Quality management</span>
+              <span className="label block">Quality Management</span>
               <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
                 {site.accreditation.iso}
               </span>
@@ -153,9 +153,9 @@ export default function AboutPage() {
               />
             </div>
             <div className="min-w-0">
-              <span className="label block">Certification record</span>
+              <span className="label block">Certification Record</span>
               <span className="block mt-2 font-display font-semibold text-[21px] text-brand-600">
-                ISO 9001 certificate
+                ISO 9001 Certificate
               </span>
               <p className="mt-2 text-[15px] text-ink-500 m-0">
                 Registration no. 99 100 18903, issued by TÜV SÜD South Asia: the document
@@ -167,13 +167,13 @@ export default function AboutPage() {
 
         <div className="mt-8 flex justify-center">
           <ButtonLink href="/services/nabl-scope" variant="secondary" size="lg">
-            View our NABL scope
+            View Our NABL Scope
           </ButtonLink>
         </div>
       </Section>
 
       <Section id="vision-mission" tone="white">
-        <h2>Vision, Mission and Quality Policy</h2>
+        <h2>Vision, Mission And Quality Policy</h2>
         {/* Three equal-height cards on a light-blue icon badge, a heading
             with its own small accent rule, and the body centred in the
             leftover space below - the same top-aligned-icon/heading,
@@ -194,7 +194,7 @@ export default function AboutPage() {
               body: 'ACDRI exists to promote innovation and collective learning in product design and development for local industry, by providing appropriate and focused support. We assist in improving confidence, competence and reliability through well-designed training programmes for employees and students, assist in technology transfer and the adoption of new technologies, and facilitate information sharing and continuous quality improvement.',
             },
             {
-              label: 'Quality policy',
+              label: 'Quality Policy',
               icon: ShieldCheckIcon,
               body: "We commit to providing MSMEs and the automotive and engineering industries with prototype development, testing, skill development, training and exhibition centre services that meet applicable requirements with consistent quality, confidentiality and reliability, achieved by working as a team, using best practices, and continually improving for our customers' satisfaction.",
             },
@@ -362,7 +362,7 @@ export default function AboutPage() {
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-6">
             <span className="block font-display font-semibold text-[19px] text-ink-900">
-              Board of directors
+              Board Of Directors
             </span>
             <p className="mt-2 text-[15px] text-ink-500">
               The governing board overseeing ACDRI, drawn from government, industry and
@@ -370,20 +370,20 @@ export default function AboutPage() {
             </p>
             <div className="mt-4">
               <ButtonLink href="/about/board-of-directors" variant="secondary" size="sm">
-                View the board
+                View The Board
               </ButtonLink>
             </div>
           </li>
           <li className="border border-rule rounded-md bg-white p-6">
             <span className="block font-display font-semibold text-[19px] text-ink-900">
-              Who&rsquo;s who
+              Who&rsquo;s Who
             </span>
             <p className="mt-2 text-[15px] text-ink-500">
               The department-wise contact directory for our facilities and support teams.
             </p>
             <div className="mt-4">
               <ButtonLink href="/about/whos-who" variant="secondary" size="sm">
-                View the directory
+                View The Directory
               </ButtonLink>
             </div>
           </li>
@@ -397,7 +397,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-4">
               <ButtonLink href="/about/achievements" variant="secondary" size="sm">
-                View achievements
+                View Achievements
               </ButtonLink>
             </div>
           </li>

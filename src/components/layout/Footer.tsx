@@ -11,8 +11,8 @@ const exploreNav = mainNav.slice(0, 6)
 const quickLinks = [
   { label: 'Testing Labs', href: '/services/environmental-testing' },
   { label: 'Prototyping', href: '/services/prototype-production-facility' },
-  { label: 'Book a Hall', href: '/hall-booking/book' },
-  { label: 'Send an Enquiry', href: '/contact' },
+  { label: 'Book A Hall', href: '/hall-booking/book' },
+  { label: 'Send An Enquiry', href: '/contact' },
 ]
 
 const iconCommon = {
@@ -214,7 +214,7 @@ export function Footer() {
             </div>
             <div>
               <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500 mb-2">
-                Follow us
+                Follow Us
               </span>
               <SocialLinks />
             </div>
@@ -234,7 +234,7 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <ColumnHeading>Quick links</ColumnHeading>
+            <ColumnHeading>Quick Links</ColumnHeading>
             <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
               {quickLinks.map((item) => (
                 <li key={item.href}>
@@ -262,7 +262,7 @@ export function Footer() {
                 </address>
                 <div className="mt-2">
                   <FooterCta href={address.mapsShareUrl} external>
-                    Get directions
+                    Get Directions
                   </FooterCta>
                 </div>
               </div>

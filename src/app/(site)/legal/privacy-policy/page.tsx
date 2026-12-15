@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
           ]}
         />
 
-        <h2 className="mt-10">Changes to This Policy</h2>
+        <h2 className="mt-10">Changes To This Policy</h2>
         <Prose
           className="mt-4"
           wide

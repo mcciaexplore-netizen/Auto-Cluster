@@ -58,7 +58,7 @@ export default function EventsPage() {
   return (
     <PendingPage
       eyebrow="Events"
-      title="Exhibitions and Events"
+      title="Exhibitions And Events"
       subtitle="More than 100 industrial exhibitions have been held here over the last ten years, by organisers including the Machine Tools Association and the Auto Components Manufacturers Association."
       reason="No event archive exists on the current site: a significant untapped asset. Past exhibition records, dates and photography have been requested from ACDRI."
       question="CQ-55"
@@ -121,7 +121,7 @@ export default function EventsPage() {
             </p>
             <div className="mt-4">
               <ButtonLink href="/contact" variant="secondary">
-                Enquire about hosting
+                Enquire About Hosting
               </ButtonLink>
             </div>
             <BuildNote question="CQ-55">
@@ -133,7 +133,7 @@ export default function EventsPage() {
       </Section>
 
       <Section tone="white">
-        <h2>Types of Exhibition</h2>
+        <h2>Types Of Exhibition</h2>
         <p className="mt-4 text-ink-700">
           All {expoTypes.length} categories are bookable at the Exhibition Centre. Pick one to
           start a request with it pre-selected.
