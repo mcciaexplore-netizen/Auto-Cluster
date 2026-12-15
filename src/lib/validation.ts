@@ -27,21 +27,21 @@ export const departments = [
 ] as const
 
 export const departmentLabels: Record<(typeof departments)[number], string> = {
-  testing: 'Testing: environmental, rubber & polymer',
-  prototyping: 'Prototyping: machining, 3D printing',
-  ev: 'EV & battery testing',
-  venue: 'Venue hire: exhibition, auditorium, training hall',
-  training: 'Training programs',
+  testing: 'Testing: Environmental, Rubber & Polymer',
+  prototyping: 'Designing & Prototyping: Designing, Machining & 3D Printing',
+  ev: 'EV & Battery Testing',
+  venue: 'Venue Hire: Exhibition, Auditorium, Training Hall',
+  training: 'Training Programs',
   careers: 'Careers',
   incubation: 'Incubation Centre',
-  general: 'General enquiry',
+  general: 'General Enquiry',
 }
 
 export const companyTypes = ['MSME', 'MCCIA', 'OEM'] as const
 export type CompanyType = (typeof companyTypes)[number]
 export const companyTypeLabels: Record<CompanyType, string> = {
   MSME: 'MSME',
-  MCCIA: 'MCCIA member',
+  MCCIA: 'MCCIA Member',
   OEM: 'OEM / Tier 1-2',
 }
 
@@ -166,9 +166,9 @@ export const applicantTypes = ['student', 'graduate', 'professional'] as const
 export type ApplicantType = (typeof applicantTypes)[number]
 
 export const applicantTypeLabels: Record<ApplicantType, string> = {
-  student: 'Currently studying',
-  graduate: 'Fresh graduate',
-  professional: 'Working professional',
+  student: 'Currently Studying',
+  graduate: 'Fresh Graduate',
+  professional: 'Working Professional',
 }
 
 const careersSchema = z.object({
@@ -186,7 +186,7 @@ const careersSchema = z.object({
 /** From the Incubation Centre's own Google Form ("Stage of Startup"). */
 export const startupStages = [
   'Ideation',
-  'Proof of Concept',
+  'Proof Of Concept',
   'Minimum Viable Product',
   'Early Revenue',
   'Scaling',

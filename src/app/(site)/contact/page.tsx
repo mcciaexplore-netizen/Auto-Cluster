@@ -3,7 +3,7 @@ import { site } from '@/content/site'
 import { departments, departmentLabels } from '@/lib/validation'
 import { getService, serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
 import { getServiceItem } from '@/content/service-catalog'
-import { departmentContacts } from '@/content/orgChart'
+import { departmentContacts, environmentalTestingContact } from '@/content/orgChart'
 import { PageHero, Section } from '@/components/ui/Section'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { cn } from '@/lib/cn'
@@ -59,7 +59,7 @@ export default async function ContactPage({
       />
 
       <Section tone="white">
-        <h2>Send an Enquiry</h2>
+        <h2>Send An Enquiry</h2>
         <p className="mt-4 text-ink-700">
           One form for every department. We store your enquiry, route it to the right team
           and send you an acknowledgement.
@@ -87,7 +87,7 @@ export default async function ContactPage({
       </Section>
 
       <Section compact>
-        <h2>Address and Contact</h2>
+        <h2>Address And Contact</h2>
 
         {/* One text style throughout - 16px, the body sans - rather than
             the address, the phone (previously font-mono) and the emails
@@ -103,7 +103,7 @@ export default async function ContactPage({
             own height instead, each column is only as tall as it needs. */}
         <div className="mt-5 grid gap-8 items-start md:grid-cols-3">
           <div>
-            <h3 className="text-solid label mb-3">Postal address</h3>
+            <h3 className="text-solid label mb-3">Postal Address</h3>
             <address className="not-italic text-[17px] leading-relaxed text-ink-900">
               {address.organisation}
               <br />
@@ -145,7 +145,7 @@ export default async function ContactPage({
           </div>
 
           <div>
-            <h3 className="text-solid label mb-3">Find us</h3>
+            <h3 className="text-solid label mb-3">Find Us</h3>
             <div className="rounded-md overflow-hidden border border-rule aspect-[2/1]">
               <iframe
                 src={address.mapsEmbedSrc}
@@ -169,26 +169,40 @@ export default async function ContactPage({
 
       <Section tone="white">
         <h2 className="text-[23px]">Who Handles What</h2>
-        {/* flex-wrap, not tile-grid: 7 departments don't divide evenly into
-            tile-grid's fixed column count, which left the trailing row's
-            empty tracks as a wide blank gap. grow fills a short row; centre
-            it once grow hits the width cap below. */}
-        <ul className="mt-5 flex flex-wrap justify-center gap-3 list-none m-0 p-0">
-          {departments.map((d) => {
-            const contact = departmentContacts[d]
-            return (
+        {/* Tile-grid, not flex-wrap: splitting `testing` into two cards
+            below brought the total to 9, which now divides evenly into 3
+            columns with no trailing-row gap or orphaned last card - the
+            flex-wrap workaround this comment used to describe is no longer
+            needed.
+
+            `testing` expands into two cards here - Environmental and
+            Rubber & polymer are both run by the same RPL/ENV/EV head (see
+            orgChart.ts), but readers scanning this list by lab name expect
+            each lab to get its own entry rather than one merged "Testing"
+            card, so the single department contact is just shown twice. */}
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+          {departments
+            .flatMap((d) =>
+              d === 'testing'
+                ? [
+                    { key: 'environmental', label: 'Environmental Testing', contact: environmentalTestingContact },
+                    { key: 'rubber-polymer', label: 'Rubber & Polymer Testing', contact: departmentContacts.testing },
+                  ]
+                : [{ key: d, label: departmentLabels[d], contact: departmentContacts[d] }],
+            )
+            .map(({ key, label, contact }) => (
               <li
-                key={d}
-                className="grow basis-[13rem] max-w-[17rem] border border-rule rounded-md bg-white p-4"
+                key={key}
+                className="border border-rule rounded-md bg-white p-6"
               >
-                <span className="block font-display font-semibold text-[16px] text-brand-600">
-                  {departmentLabels[d]}
+                <span className="block font-display font-semibold text-[19px] text-brand-600">
+                  {label}
                 </span>
-                <span className="block mt-2 text-[14.5px] text-ink-900">{contact.name}</span>
+                <span className="block mt-3 text-[17px] text-ink-900">{contact.name}</span>
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
+                    className="block mt-1 text-[16px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.email}
                   </a>
@@ -196,14 +210,13 @@ export default async function ContactPage({
                 {contact.phone && (
                   <a
                     href={`tel:+91${contact.phone}`}
-                    className="block mt-0.5 text-[14px] text-brand-800 no-underline hover:underline"
+                    className="block mt-1 text-[16px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.phone}
                   </a>
                 )}
               </li>
-            )
-          })}
+            ))}
         </ul>
       </Section>
     </>

@@ -77,7 +77,7 @@ export const venues: Venue[] = [
     slug: 'exhibition-centre',
     name: 'Exhibition Centre',
     navLabel: 'Exhibition Centre',
-    h1: 'Exhibition Centre in Pune',
+    h1: 'Exhibition Centre In Pune',
     h2: 'Exhibition halls for engineering, consumer and trade shows',
     bookable: true,
     roomType: 'Exhibition Hall',
@@ -92,7 +92,7 @@ export const venues: Venue[] = [
     specs: [
       { label: 'Hall A', value: '2,000 sq m', unit: 'approx.' },
       { label: 'Hall B', value: '1,000 sq m', unit: 'approx.' },
-      { label: 'Open display area', value: '1,000 sq m', unit: 'approx.' },
+      { label: 'Open Display Area', value: '1,000 sq m', unit: 'approx.' },
       { label: 'Total', value: '4,000 sq m' },
       {
         label: 'Rate',
@@ -105,9 +105,9 @@ export const venues: Venue[] = [
     highlights: [
       { label: 'Hall A', value: '2,000 sq m' },
       { label: 'Hall B', value: '1,000 sq m' },
-      { label: 'Open display area', value: '1,000 sq m' },
-      { label: 'Dedicated visitor parking' },
-      { label: 'Both halls air conditioned' },
+      { label: 'Open Display Area', value: '1,000 sq m' },
+      { label: 'Dedicated Visitor Parking' },
+      { label: 'Both Halls Air Conditioned' },
       // Client feedback item 30: the cafeteria is not included by default.
       { label: 'Not included. Additional facility as per requirement.' },
     ],
@@ -125,7 +125,7 @@ export const venues: Venue[] = [
     slug: 'auditorium',
     name: 'Auditorium',
     navLabel: 'Auditorium',
-    h1: 'Auditorium for industrial events',
+    h1: 'Auditorium For Industrial Events',
     h2: 'Seated, air-conditioned auditorium with stage and Green Room',
     bookable: true,
     roomType: 'Auditorium',
@@ -136,7 +136,7 @@ export const venues: Venue[] = [
     ],
     specs: [
       {
-        label: 'Seating capacity',
+        label: 'Seating Capacity',
         value: '175',
         flag: {
           kind: 'corrected',
@@ -154,20 +154,20 @@ export const venues: Venue[] = [
           note: 'The only imperial measurement on an otherwise metric site; metric given first.',
         },
       },
-      { label: 'Air conditioning', value: 'Throughout' },
+      { label: 'Air Conditioning', value: 'Throughout' },
       // "VIP Room & Toilet" replaced with "Green Room" on request (client feedback item 31).
       { label: 'Green Room', value: 'Attached' },
-      { label: 'Power backup', value: 'Yes' },
-      { label: 'Audio system', value: 'Built in' },
+      { label: 'Power Backup', value: 'Yes' },
+      { label: 'Audio System', value: 'Built in' },
       {
-        label: 'Seating configurations',
+        label: 'Seating Configurations',
         flag: {
           kind: 'missing',
           note: 'Theatre / classroom / conference variants requested from ACDRI (CQ-01).',
         },
       },
       {
-        label: 'AV equipment',
+        label: 'AV Equipment',
         flag: {
           kind: 'missing',
           note: 'Projector, lighting and microphone inventory requested from ACDRI.',
@@ -175,11 +175,11 @@ export const venues: Venue[] = [
       },
     ],
     highlights: [
-      { label: 'Seating capacity', value: '175' },
+      { label: 'Seating Capacity', value: '175' },
       { label: 'Stage', value: '10.67 m × 5.06 m' },
-      { label: 'Air conditioned' },
+      { label: 'Air Conditioned' },
       { label: 'Attached Green Room' },
-      { label: 'Power backup' },
+      { label: 'Power Backup' },
     ],
     capacity: 175,
     address: campusAddress,
@@ -190,9 +190,9 @@ export const venues: Venue[] = [
 
   {
     slug: 'training-seminar-hall',
-    name: 'Training and Seminar Hall',
+    name: 'Training And Seminar Hall',
     navLabel: 'Training & Seminar Hall',
-    h1: 'Training and Seminar Halls in Pune',
+    h1: 'Training And Seminar Halls In Pune',
     h2: 'Seminar rooms and a CAD/CAM training centre',
     bookable: true,
     roomType: 'Training Hall',
@@ -211,11 +211,11 @@ export const venues: Venue[] = [
           note: 'Resolved by the signed "Facility Details and Rates" sheet (hall Facility Rate Card.doc.pdf), which gives a single Training Hall with capacity 50 - supersedes the old document\'s conflicting figures (CQ-01/CQ-68).',
         },
       },
-      { label: 'Seating style', value: 'Theatre' },
+      { label: 'Seating Style', value: 'Theatre' },
       // Client feedback item 32.
       { label: 'Facilities', value: 'Centralized A.C. with Projector, White Board & Mic' },
       {
-        label: 'CAD/CAM workstations',
+        label: 'CAD/CAM Workstations',
         value: '30',
         flag: {
           kind: 'corrected',
@@ -224,7 +224,7 @@ export const venues: Venue[] = [
         },
       },
       {
-        label: 'Floor area',
+        label: 'Floor Area',
         flag: {
           kind: 'missing',
           note: 'Checked the live page directly - it gives no floor area figure at all, in the body copy or the "Highlights" list. Not a capture gap; the number simply isn\'t published anywhere (CQ-67).',
@@ -233,8 +233,8 @@ export const venues: Venue[] = [
     ],
     highlights: [
       { label: 'Capacity', value: '50' },
-      { label: 'Air conditioned' },
-      { label: 'Podium, mic and projector' },
+      { label: 'Air Conditioned' },
+      { label: 'Podium, Mic And Projector' },
     ],
     capacity: 50,
     address: campusAddress,
@@ -247,7 +247,7 @@ export const venues: Venue[] = [
     slug: 'meeting-room-1',
     name: 'Meeting Room 1',
     navLabel: 'Meeting Room 1',
-    h1: 'Meeting Room 1 in Pune',
+    h1: 'Meeting Room 1 In Pune',
     h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
     bookable: true,
     roomType: 'Meeting Room',
@@ -259,7 +259,7 @@ export const venues: Venue[] = [
       { label: 'Capacity', value: '10' },
       { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
       {
-        label: 'Floor area',
+        label: 'Floor Area',
         flag: {
           kind: 'missing',
           note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
@@ -269,7 +269,7 @@ export const venues: Venue[] = [
     highlights: [
       { label: 'Capacity', value: '10' },
       { label: 'Centralized AC' },
-      { label: 'Screen and whiteboard' },
+      { label: 'Screen And Whiteboard' },
     ],
     capacity: 10,
     address: campusAddress,
@@ -282,7 +282,7 @@ export const venues: Venue[] = [
     slug: 'meeting-room-2',
     name: 'Meeting Room 2',
     navLabel: 'Meeting Room 2',
-    h1: 'Meeting Room 2 in Pune',
+    h1: 'Meeting Room 2 In Pune',
     h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
     bookable: true,
     roomType: 'Meeting Room',
@@ -294,7 +294,7 @@ export const venues: Venue[] = [
       { label: 'Capacity', value: '10' },
       { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
       {
-        label: 'Floor area',
+        label: 'Floor Area',
         flag: {
           kind: 'missing',
           note: 'Not published in the signed "Facility Details and Rates" sheet or anywhere else on the current site (CQ-67, same gap as Training Hall).',
@@ -304,7 +304,7 @@ export const venues: Venue[] = [
     highlights: [
       { label: 'Capacity', value: '10' },
       { label: 'Centralized AC' },
-      { label: 'Screen and whiteboard' },
+      { label: 'Screen And Whiteboard' },
     ],
     capacity: 10,
     address: campusAddress,
@@ -342,7 +342,7 @@ export function hallTypeFor(roomType: Venue['roomType']): 'exhibition' | 'standa
  */
 export function pickHeadline(venue: Venue): { label: string; value: string } | undefined {
   const totalSpec = venue.specs.find((s) => s.label === 'Total' && s.value)
-  if (totalSpec) return { label: 'Total area', value: totalSpec.value as string }
+  if (totalSpec) return { label: 'Total Area', value: totalSpec.value as string }
   const highlight = venue.highlights.find((h) => h.value)
   return highlight ? { label: highlight.label, value: highlight.value as string } : undefined
 }

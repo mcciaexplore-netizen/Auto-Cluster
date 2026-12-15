@@ -28,7 +28,7 @@ export function RateCardSearch({ groups }: { groups: FilterGroup<RateLine>[] }) 
               <table className="w-full text-[14.5px] border-collapse">
                 <thead>
                   <tr className="border-b border-rule text-left">
-                    <th className="px-4 py-2.5 font-semibold">Machine / process</th>
+                    <th className="px-4 py-2.5 font-semibold">Machine / Process</th>
                     <th className="px-4 py-2.5 font-semibold">Unit</th>
                     <th className="px-4 py-2.5 font-semibold text-right">MSME</th>
                     <th className="px-4 py-2.5 font-semibold text-right">OEM / Tier 1-2</th>

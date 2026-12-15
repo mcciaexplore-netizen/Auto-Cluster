@@ -6,7 +6,7 @@
 export const legalPages = [
   {
     slug: 'terms',
-    title: 'Terms of Use',
+    title: 'Terms Of Use',
     summary: 'The terms under which this website and our services are provided.',
     reason: 'No terms of use page exists on the current site. Copy needs to be supplied or drafted.',
     question: 'CQ-65',

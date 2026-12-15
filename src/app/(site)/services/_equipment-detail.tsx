@@ -107,7 +107,7 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
       )}
 
       <Section tone="accent" compact>
-        <h2 className="text-[27px]">Enquire About the {item.name}</h2>
+        <h2 className="text-[27px]">Enquire About The {item.name}</h2>
         <p className="mt-3 text-[17px] text-ink-700 sm:whitespace-nowrap">
           Tell us about your sample or part and we will confirm suitability, turnaround and{' '}
           {rateCardHref ? (
@@ -120,10 +120,10 @@ export function EquipmentDetail({ item }: { item: Equipment }) {
           .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire about this machine</ButtonLink>
+          <ButtonLink href={`/contact?machine=${item.slug}`}>Enquire About This Machine</ButtonLink>
           {item.isAccredited && (
             <ButtonLink href="/services/nabl-scope" variant="secondary">
-              Download NABL scope
+              Download NABL Scope
             </ButtonLink>
           )}
         </div>

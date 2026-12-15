@@ -55,7 +55,7 @@ for (const slug of ['exhibition-hall-a', 'exhibition-hall-b']) {
     rates: ratesForVenue(slug),
     address: exhibitionCentre.address,
     includedFacilityTags: exhibitionCentre.includedFacilityTags,
-    headline: hallAreaBySlug[slug] ? { label: 'Total area', value: hallAreaBySlug[slug] } : undefined,
+    headline: hallAreaBySlug[slug] ? { label: 'Total Area', value: hallAreaBySlug[slug] } : undefined,
   }
 }
 
@@ -96,7 +96,7 @@ export default async function BookVenuePage({
           a venue and then getting straight into dates. */}
       <Section tone="white" compact>
         <div className={PAGE_WIDTH}>
-          <h2 className="text-[15px] font-mono uppercase tracking-[0.08em] text-ink-500">Choose a hall</h2>
+          <h2 className="text-[15px] font-mono uppercase tracking-[0.08em] text-ink-500">Choose A Hall</h2>
           <ul
             className="mt-3 flex gap-2.5 overflow-x-auto pb-1 list-none m-0 p-0"
             role="tablist"

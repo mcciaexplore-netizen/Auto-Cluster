@@ -219,7 +219,7 @@ export function VenueSummaryCard({
           {info.includedFacilityTags && info.includedFacilityTags.length > 0 && (
             <div>
               <h4 className="m-0 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-700">
-                Included facilities
+                Included Facilities
               </h4>
               <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
                 {info.includedFacilityTags.map((tag) => (

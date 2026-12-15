@@ -76,7 +76,7 @@ export function CustomerDetailsFieldsets({
   return (
     <div className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[15px] font-semibold px-1">Billing address</legend>
+        <legend className="text-[15px] font-semibold px-1">Billing Address</legend>
         <label className={labelClass}>
           <span>
             GSTIN <span className="font-normal text-ink-400">(optional: fills in company details once valid)</span>
@@ -98,7 +98,7 @@ export function CustomerDetailsFieldsets({
         </label>
         <label className={labelClass}>
           <span>
-            Company / organiser name <span className="text-error">*</span>
+            Company / Organiser Name <span className="text-error">*</span>
           </span>
           <input
             value={companyName}
@@ -140,10 +140,10 @@ export function CustomerDetailsFieldsets({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[15px] font-semibold px-1">Contact details</legend>
+        <legend className="text-[15px] font-semibold px-1">Contact Details</legend>
         <label className={labelClass}>
           <span>
-            Your name <span className="text-error">*</span>
+            Your Name <span className="text-error">*</span>
           </span>
           <input
             value={contactName}
@@ -183,10 +183,10 @@ export function CustomerDetailsFieldsets({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
-        <legend className="text-[15px] font-semibold px-1">Event details</legend>
+        <legend className="text-[15px] font-semibold px-1">Event Details</legend>
         <label className={labelClass}>
           <span>
-            Event name / nature of exhibition <span className="text-error">*</span>
+            Event Name / Nature Of Exhibition <span className="text-error">*</span>
           </span>
           <input
             value={eventName}
@@ -198,7 +198,7 @@ export function CustomerDetailsFieldsets({
         </label>
         <label className={labelClass}>
           <span>
-            Short description of proposed programme <span className="font-normal text-ink-400">(optional)</span>
+            Short Description Of Proposed Programme <span className="font-normal text-ink-400">(optional)</span>
           </span>
           <textarea
             value={programmeDescription}

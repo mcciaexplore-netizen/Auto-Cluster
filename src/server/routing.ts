@@ -41,6 +41,7 @@ function defaultEmailFor(service: Service): string {
     training: process.env.EMAIL_TO_TRAINING,
     careers: process.env.EMAIL_TO_CAREERS,
     'incubation-centre': process.env.EMAIL_TO_INCUBATION,
+    'design-centre': process.env.EMAIL_TO_DESIGN,
     general: process.env.EMAIL_TO_GENERAL,
   }
   return byService[service.id] ?? FALLBACK_EMAIL

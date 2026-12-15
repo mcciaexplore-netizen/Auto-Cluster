@@ -75,7 +75,7 @@ export function PayBalanceButton({ bookingId, balance }: { bookingId: string; ba
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <Button type="button" onClick={handlePay} loading={submitting}>
-        Pay {formatRupees(balance)} balance
+        Pay {formatRupees(balance)} Balance
       </Button>
       {error && <p className="mt-2 text-error text-[14px]">{error}</p>}
     </>

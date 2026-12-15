@@ -39,7 +39,7 @@ export function PendingPage({
       {children}
 
       <Section>
-        <h2 className="text-[23px]">In the Meantime</h2>
+        <h2 className="text-[23px]">In The Meantime</h2>
         <p className="mt-4 text-ink-700">
           Call us on{' '}
           <a href={site.phone.href} className="text-brand-800">
@@ -52,9 +52,9 @@ export function PendingPage({
           , or send an enquiry and it will reach the right team.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/contact">Send an enquiry</ButtonLink>
+          <ButtonLink href="/contact">Send An Enquiry</ButtonLink>
           <ButtonLink href="/services" variant="secondary">
-            Browse equipment
+            Browse Equipment
           </ButtonLink>
         </div>
       </Section>

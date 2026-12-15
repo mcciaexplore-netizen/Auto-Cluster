@@ -273,7 +273,7 @@ export function HallListingCard({ venue, photo }: HallListingItem) {
             ) : (
               <div className="h-full flex items-center justify-center">
                 <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink-400">
-                  Photo pending
+                  Photo Pending
                 </span>
               </div>
             )}
@@ -313,7 +313,7 @@ export function HallListingCard({ venue, photo }: HallListingItem) {
           {includedTags.length > 0 && (
             <div>
               <h4 className="m-0 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-700">
-                Included facilities
+                Included Facilities
               </h4>
               <div className="mt-4 flex flex-wrap gap-x-7 gap-y-4">
                 {includedTags.map((tag) => (

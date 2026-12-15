@@ -54,14 +54,14 @@ export function DailyScheduleEditor({
 
   return (
     <div className="rounded-lg border border-rule bg-white p-4">
-      <span className="text-[14px] font-semibold text-ink-900">Daily schedule</span>
+      <span className="text-[14px] font-semibold text-ink-900">Daily Schedule</span>
       <p className="mt-1 text-[13px] text-ink-500">
         Applies to every day by default. Edit a specific day if its hours differ.
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-[13px] text-ink-700">
-          Start (all days)
+          Start (All Days)
           <input
             type="time"
             value={sharedStart}
@@ -70,7 +70,7 @@ export function DailyScheduleEditor({
           />
         </label>
         <label className="flex flex-col gap-1 text-[13px] text-ink-700">
-          End (all days)
+          End (All Days)
           <input
             type="time"
             value={sharedEnd}
