@@ -18,7 +18,7 @@ import type { EnquiryDepartment } from '@/lib/types'
  * form that would pretend to be one.
  */
 
-export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'general'
+export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'design' | 'general'
 
 export interface Service {
   id: string
@@ -95,7 +95,7 @@ export const services: Service[] = [
   {
     id: 'design-centre',
     label: 'Design Centre',
-    kind: 'general',
+    kind: 'design',
     department: 'prototyping',
     description: 'CAD design, 3D-scan reverse engineering and CAE simulation (FEA, CFD, thermal, EMI/EMC) on Ansys and Siemens NX.',
   },

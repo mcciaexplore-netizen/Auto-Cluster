@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { site } from '@/content/site'
-import { departments, departmentLabels } from '@/lib/validation'
+import { departmentLabels } from '@/lib/validation'
 import { getService, serviceIdForCategory, serviceIdForDepartment } from '@/content/services'
 import { getServiceItem } from '@/content/service-catalog'
 import { departmentContacts, environmentalTestingContact } from '@/content/orgChart'
@@ -179,17 +179,27 @@ export default async function ContactPage({
             Rubber & polymer are both run by the same RPL/ENV/EV head (see
             orgChart.ts), but readers scanning this list by lab name expect
             each lab to get its own entry rather than one merged "Testing"
-            card, so the single department contact is just shown twice. */}
+            card, so the single department contact is just shown twice.
+
+            Display order is its own explicit list, not `departments` -
+            the client asked for this specific reading order (prototyping,
+            then the two testing cards, then ev, venue, training,
+            incubation, careers, general); `departments` itself is left
+            untouched since it still drives the enquiry-form dropdown. */}
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
-          {departments
-            .flatMap((d) =>
-              d === 'testing'
-                ? [
-                    { key: 'environmental', label: 'Environmental Testing', contact: environmentalTestingContact },
-                    { key: 'rubber-polymer', label: 'Rubber & Polymer Testing', contact: departmentContacts.testing },
-                  ]
-                : [{ key: d, label: departmentLabels[d], contact: departmentContacts[d] }],
-            )
+          {(
+            [
+              { key: 'prototyping', label: departmentLabels.prototyping, contact: departmentContacts.prototyping },
+              { key: 'rubber-polymer', label: 'Rubber & Polymer Testing', contact: departmentContacts.testing },
+              { key: 'environmental', label: 'Environmental Testing', contact: environmentalTestingContact },
+              { key: 'ev', label: departmentLabels.ev, contact: departmentContacts.ev },
+              { key: 'venue', label: departmentLabels.venue, contact: departmentContacts.venue },
+              { key: 'training', label: departmentLabels.training, contact: departmentContacts.training },
+              { key: 'incubation', label: departmentLabels.incubation, contact: departmentContacts.incubation },
+              { key: 'careers', label: departmentLabels.careers, contact: departmentContacts.careers },
+              { key: 'general', label: departmentLabels.general, contact: departmentContacts.general },
+            ] as const
+          )
             .map(({ key, label, contact }) => (
               <li
                 key={key}

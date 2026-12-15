@@ -88,6 +88,20 @@ function fieldLines(enquiry: EnquiryRecord): string[] {
     solution: 'Solution',
     registrationStatus: 'Registration status',
     companyDetail: 'Startup / company detail',
+    preferredContactMethod: 'Preferred contact method',
+    serviceRequirements: 'Service requirements',
+    fileInputs: 'File inputs / existing data',
+    output2DFormat: '2D output format',
+    output3DFormat: '3D output format',
+    needsAssemblyOutputs: 'Exploded view / BOM / assembly drawings',
+    overallDimensions: 'Overall dimensions / scale',
+    manufacturingTolerances: 'Manufacturing tolerances',
+    units: 'Units required',
+    timeline: 'Deadline / timeline',
+    budgetRange: 'Budget range',
+    msmeType: 'MSME / company type',
+    ndaRequired: 'NDA / confidentiality required',
+    referralSource: 'How they heard about us',
   }
   const display = (key: string, value: string | boolean) =>
     key === 'applicantType'

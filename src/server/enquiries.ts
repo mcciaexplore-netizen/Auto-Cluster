@@ -32,7 +32,7 @@ const FOLLOW_UP_AFTER_MS = 48 * 60 * 60 * 1000
 export interface EnquiryRecord extends Stamped {
   referenceCode: string
   serviceId: string
-  kind: 'manufacturing' | 'testing' | 'careers' | 'incubation' | 'general'
+  kind: 'manufacturing' | 'testing' | 'careers' | 'incubation' | 'design' | 'general'
   department: EnquiryDepartment
   name: string
   company: string
@@ -101,6 +101,23 @@ function extraFields(input: EnquiryInput): Record<string, string | boolean> {
         solution: input.solution,
         registrationStatus: input.registrationStatus,
         companyDetail: input.companyDetail || '',
+      }
+    case 'design':
+      return {
+        preferredContactMethod: input.preferredContactMethod || '',
+        serviceRequirements: input.serviceRequirements,
+        fileInputs: input.fileInputs,
+        output2DFormat: input.output2DFormat,
+        output3DFormat: input.output3DFormat,
+        needsAssemblyOutputs: input.needsAssemblyOutputs,
+        overallDimensions: input.overallDimensions || '',
+        manufacturingTolerances: input.manufacturingTolerances || '',
+        units: input.units || '',
+        timeline: input.timeline || '',
+        budgetRange: input.budgetRange,
+        msmeType: input.msmeType,
+        ndaRequired: input.ndaRequired,
+        referralSource: input.referralSource || '',
       }
     case 'general':
       return {}
