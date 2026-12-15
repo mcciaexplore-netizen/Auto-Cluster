@@ -1166,6 +1166,11 @@ export function EnquiryForm({
         // however many columns the now-flexible width holds, so it stays
         // short and wide instead of tall and narrow. `sticky` still follows
         // the page for whatever height it does end up at.
+        //
+        // No internal max-height/scroll on the grid below - with ten
+        // services (including Design Centre) it can run a little taller
+        // than one screen, but that's the page's own scroll to take, not a
+        // second, nested scrollbar boxed inside the sidebar.
         <nav aria-label="Choose a service" className="lg:sticky lg:top-24">
           <p className="font-mono text-[12px] tracking-[0.1em] uppercase text-ink-400 mb-3">
             Choose A Category
@@ -1176,7 +1181,7 @@ export function EnquiryForm({
           <Reveal
             as="div"
             stagger
-            className="grid items-stretch grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:pr-1"
+            className="grid items-stretch grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2"
           >
             {services.map((s) => {
               const icon = SERVICE_ICON[s.id]
