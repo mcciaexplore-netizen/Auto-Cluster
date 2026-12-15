@@ -48,7 +48,7 @@ export default function AchievementsPage() {
                 {fy}
                 {fy === 'FY 2026-27' && ' (Ongoing)'}
               </span>
-              <div className="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-5">
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {credentials
                   .filter((c) => c.fy === fy)
                   .map((c) => (

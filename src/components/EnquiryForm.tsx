@@ -42,14 +42,14 @@ const SERVICE_ICON = Object.fromEntries(
  * exist. 24x24 viewBox, stroke-only, sized to match the same 40px slot. */
 const SIMPLE_SERVICE_ICON: Record<string, React.ReactNode> = {
   'ev-battery-testing': (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <rect x="2" y="8" width="18" height="10" rx="2" />
       <path d="M22 11v4" />
       <path d="m11 10-2.5 4H12L9.5 18" />
     </svg>
   ),
   'venue-hire': (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <path d="M4 21V7l8-4 8 4v14" />
       <path d="M4 21h16" />
       <path d="M9 21v-6h6v6" />
@@ -57,34 +57,34 @@ const SIMPLE_SERVICE_ICON: Record<string, React.ReactNode> = {
     </svg>
   ),
   training: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <path d="M2 9.5 12 5l10 4.5-10 4.5-10-4.5Z" />
       <path d="M6 11.5V17c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-5.5" />
       <path d="M21 9.5v6" />
     </svg>
   ),
   careers: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <rect x="3" y="7" width="18" height="13" rx="2" />
       <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
       <path d="M3 12h18" />
     </svg>
   ),
   'incubation-centre': (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <path d="M12 21c-4-2-6-5-6-9a6 6 0 0 1 12 0c0 4-2 7-6 9Z" />
       <path d="M12 12v9" />
       <path d="M9 9c0-1.7 1.3-3 3-3" />
     </svg>
   ),
   'design-centre': (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <path d="m14 4 6 6-9 9H5v-6l9-9Z" />
       <path d="m13 5 6 6" />
     </svg>
   ),
   general: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-6">
       <circle cx="12" cy="12" r="9" />
       <path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.4c0 1.6-2.1 1.9-2.1 3.6" />
       <path d="M12 17.5h.01" />
