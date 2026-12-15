@@ -37,6 +37,16 @@ const amolJoshi = leadership.find((p) => p.name === 'Mr. Amol Joshi')!
  * line of their own, rather than fabricating one. */
 const tableSections: DirectorySection[] = [
   {
+    id: 'leadership',
+    title: 'Leadership',
+    shortLabel: 'Leadership',
+    seniorContact: managingDirector,
+    // Its own tab, split out of RPT (where the MD's row previously sat) so
+    // the institute's top leadership reads as a section of its own instead
+    // of inside a department.
+    people: [managingDirector],
+  },
+  {
     id: 'rpt',
     title: 'Rapid Prototyping (RPT)',
     shortLabel: 'RPT',
@@ -44,9 +54,7 @@ const tableSections: DirectorySection[] = [
     // department head - the fallback contact for anyone here with no
     // direct line of their own, on request.
     seniorContact: teamOf('Rapid Prototyping (RPT)').members[0],
-    // The Managing Director's own row, added before RPT on request (client
-    // feedback item 5) - same card/row format as every other team member.
-    people: [managingDirector, amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
+    people: [amitDesai, kiranGojare, ...teamOf('Rapid Prototyping (RPT)').members],
   },
   {
     id: 'ppf',
