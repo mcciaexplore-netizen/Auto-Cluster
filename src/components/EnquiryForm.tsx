@@ -18,6 +18,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
+import { uploadFile, UploadError, UPLOAD_FAILED } from '@/lib/upload-parts'
 
 /** service.id -> its category's isometric illustration, for the five services
  * that are also an equipment category. The other four (venue hire, training,
@@ -45,7 +46,7 @@ const PROCESS_OPTIONS: Record<string, string[]> = {
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type UploadState =
   | { status: 'idle' }
-  | { status: 'uploading'; name: string }
+  | { status: 'uploading'; name: string; progress?: number }
   | { status: 'done'; name: string; token: string }
   | { status: 'error'; name: string; message: string }
 
@@ -145,19 +146,15 @@ export function EnquiryForm({
     if (!file) return
 
     setUpload({ status: 'uploading', name: file.name })
-    const body = new FormData()
-    body.append('file', file)
 
     try {
-      const res = await fetch('/api/upload', { method: 'POST', body })
-      const json = await res.json()
-      if (!res.ok) {
-        setUpload({ status: 'error', name: file.name, message: json.message ?? 'Upload failed.' })
-        return
-      }
-      setUpload({ status: 'done', name: json.name, token: json.token })
-    } catch {
-      setUpload({ status: 'error', name: file.name, message: 'Could not reach the server.' })
+      // In parts of 2.5 MB through this website's server, which passes them to the ERP's storage.
+      const token = await uploadFile(file, {
+        onProgress: (done) => setUpload((u) => (u.status === 'uploading' && u.name === file.name ? { ...u, progress: done } : u)),
+      })
+      setUpload({ status: 'done', name: file.name, token })
+    } catch (e) {
+      setUpload({ status: 'error', name: file.name, message: e instanceof UploadError ? e.message : UPLOAD_FAILED })
     }
   }
 
@@ -911,7 +908,9 @@ function FileField({
         className="text-[14.5px] file:mr-3 file:min-h-11 file:px-4 file:rounded-md file:border file:border-rule-strong file:bg-white file:text-[14.5px] file:font-semibold file:cursor-pointer"
       />
       {upload.status === 'uploading' && (
-        <p className="text-[14px] text-ink-500 m-0">Uploading {upload.name}…</p>
+        <p className="text-[14px] text-ink-500 m-0">
+          Uploading {upload.name}…{upload.progress && upload.progress < 1 ? ` ${Math.round(upload.progress * 100)}%` : ''}
+        </p>
       )}
       {upload.status === 'done' && (
         <p className="text-[14px] text-success m-0">Uploaded: {upload.name}</p>

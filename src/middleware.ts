@@ -14,6 +14,19 @@ import { resolveLegacy } from '../redirects.mjs'
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
 
+  // 0. The staff back office lives in the ERP: send /staff and /staff/* to its sign-in page.
+  if (pathname === '/staff' || pathname.startsWith('/staff/')) {
+    const erpUrl = process.env.ERP_API_URL?.trim()
+    let origin: string | null = null
+    try {
+      origin = erpUrl ? new URL(erpUrl).origin : null
+    } catch {
+      origin = null
+    }
+    if (origin) return NextResponse.redirect(`${origin}/sign-in`, 307)
+    return new NextResponse('The staff area has moved to the ERP.', { status: 404 })
+  }
+
   // 1. Legacy URL - one 301 straight to the destination, slash or no slash.
   const destination = resolveLegacy(pathname) as string | null
   if (destination) {
