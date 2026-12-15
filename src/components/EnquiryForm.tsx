@@ -12,6 +12,13 @@ import {
   cadFileFormats,
   gstinSchema,
   startupStages,
+  preferredContactMethods,
+  serviceRequirementOptions,
+  fileInputOptions,
+  output2DFormats,
+  output3DFormats,
+  timelineOptions,
+  msmeTypeOptions,
 } from '@/lib/validation'
 import { services, getService, CATEGORY_TO_SERVICE } from '@/content/services'
 import { categories as equipmentCategories } from '@/content/equipment'
@@ -143,6 +150,20 @@ export function EnquiryForm({
   const [gstin, setGstin] = useState('')
   const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
   const [processChecks, setProcessChecks] = useState<Record<string, boolean>>({})
+  // Design Centre form state - mirrors the client's own Google Form (see
+  // validation.ts's designSchema): checkbox groups and "Other" selects are
+  // joined into plain text client-side before the shared schema sees them.
+  const [designServiceChecks, setDesignServiceChecks] = useState<Record<string, boolean>>({})
+  const [designServiceOther, setDesignServiceOther] = useState('')
+  const [designFileChecks, setDesignFileChecks] = useState<Record<string, boolean>>({})
+  const [designFileOther, setDesignFileOther] = useState('')
+  const [designMsmeChecks, setDesignMsmeChecks] = useState<Record<string, boolean>>({})
+  const [designTimeline, setDesignTimeline] = useState('')
+  const [designTimelineOther, setDesignTimelineOther] = useState('')
+  const [output2D, setOutput2D] = useState('')
+  const [output2DOther, setOutput2DOther] = useState('')
+  const [output3D, setOutput3D] = useState('')
+  const [output3DOther, setOutput3DOther] = useState('')
   const companyInputRef = useRef<HTMLInputElement>(null)
   const companyAddressRef = useRef<HTMLInputElement>(null)
   // Captured once, on first render, for the server's timing check.
@@ -150,6 +171,17 @@ export function EnquiryForm({
 
   useEffect(() => {
     setProcessChecks({})
+    setDesignServiceChecks({})
+    setDesignServiceOther('')
+    setDesignFileChecks({})
+    setDesignFileOther('')
+    setDesignMsmeChecks({})
+    setDesignTimeline('')
+    setDesignTimelineOther('')
+    setOutput2D('')
+    setOutput2DOther('')
+    setOutput3D('')
+    setOutput3DOther('')
   }, [serviceId])
 
   const lastLookedUpGstin = useRef('')
@@ -192,7 +224,8 @@ export function EnquiryForm({
     service.kind === 'manufacturing' ||
     service.kind === 'testing' ||
     service.kind === 'careers' ||
-    service.kind === 'incubation'
+    service.kind === 'incubation' ||
+    service.kind === 'design'
       ? service.kind
       : 'general'
 
@@ -243,8 +276,26 @@ export function EnquiryForm({
         .join(', ')
       payload.cmmReportRequired = data.cmmReportRequired === 'on'
     }
-    if ((formKind === 'manufacturing' || formKind === 'testing') && upload.status === 'done') {
+    if ((formKind === 'manufacturing' || formKind === 'testing' || formKind === 'design') && upload.status === 'done') {
       payload.cadFileToken = upload.token
+    }
+    if (formKind === 'design') {
+      payload.serviceRequirements = [
+        ...Object.entries(designServiceChecks).filter(([, checked]) => checked).map(([option]) => option),
+        ...(designServiceOther.trim() ? [`Other: ${designServiceOther.trim()}`] : []),
+      ].join(', ')
+      payload.fileInputs = [
+        ...Object.entries(designFileChecks).filter(([, checked]) => checked).map(([option]) => option),
+        ...(designFileOther.trim() ? [`Other: ${designFileOther.trim()}`] : []),
+      ].join(', ')
+      payload.msmeType = Object.entries(designMsmeChecks)
+        .filter(([, checked]) => checked)
+        .map(([option]) => option)
+        .join(', ')
+      payload.output2DFormat = output2D === 'Other' ? `Other: ${output2DOther.trim()}` : output2D
+      payload.output3DFormat = output3D === 'Other' ? `Other: ${output3DOther.trim()}` : output3D
+      payload.timeline = designTimeline === 'Other' ? `Other: ${designTimelineOther.trim()}` : designTimeline
+      payload.needsAssemblyOutputs = data.needsAssemblyOutputs === 'on'
     }
     if (formKind === 'careers') {
       // Always a string, even unset - resumeFileToken is required, and a
@@ -385,11 +436,13 @@ export function EnquiryForm({
                   ? 'College / Current Employer'
                   : formKind === 'incubation'
                     ? 'Startup Organisation Name'
-                    : 'Company'
+                    : formKind === 'design'
+                      ? 'Company Name'
+                      : 'Company'
               }
               error={errors.company}
-              required={formKind === 'incubation'}
-              hint={formKind === 'incubation' ? undefined : 'Optional'}
+              required={formKind === 'incubation' || formKind === 'design'}
+              hint={formKind === 'incubation' || formKind === 'design' ? undefined : 'Optional'}
             >
               <input
                 ref={companyInputRef}
@@ -401,13 +454,13 @@ export function EnquiryForm({
               />
             </Field>
 
-            {(formKind === 'manufacturing' || formKind === 'testing' || formKind === 'incubation') && (
+            {(formKind === 'manufacturing' || formKind === 'testing' || formKind === 'incubation' || formKind === 'design') && (
               <Field
                 id="companyAddress"
-                label="Address"
+                label={formKind === 'design' ? 'Company Address' : 'Address'}
                 error={errors.companyAddress}
-                required={formKind === 'incubation'}
-                hint={formKind === 'incubation' ? undefined : 'Optional'}
+                required={formKind === 'incubation' || formKind === 'design'}
+                hint={formKind === 'incubation' || formKind === 'design' ? undefined : 'Optional'}
               >
                 <input
                   ref={companyAddressRef}
@@ -442,9 +495,14 @@ export function EnquiryForm({
               <>
                 <Field
                   id="gstin"
-                  label="GSTIN"
+                  label={formKind === 'design' ? 'GST No.' : 'GSTIN'}
                   error={errors.gstin}
-                  hint="Optional: company details fill in automatically once it's valid"
+                  required={formKind === 'design'}
+                  hint={
+                    formKind === 'design'
+                      ? "Company details fill in automatically once it's valid"
+                      : "Optional: company details fill in automatically once it's valid"
+                  }
                 >
                   <input
                     id="gstin"
@@ -465,16 +523,39 @@ export function EnquiryForm({
                     <span className="text-[13.5px] text-warning">Could not find that GSTIN.</span>
                   )}
                 </Field>
-                <Field id="companyType" label="Type Of Company" error={errors.companyType} hint="Optional">
-                  <select id="companyType" name="companyType" defaultValue="" className={inputCls(errors.companyType)}>
-                    <option value="">Not Specified</option>
-                    {companyTypes.map((t) => (
-                      <option key={t} value={t}>
-                        {companyTypeLabels[t]}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
+                {formKind === 'design' ? (
+                  <Field
+                    id="preferredContactMethod"
+                    label="Preferred Contact Method"
+                    error={errors.preferredContactMethod}
+                    hint="Optional"
+                  >
+                    <select
+                      id="preferredContactMethod"
+                      name="preferredContactMethod"
+                      defaultValue=""
+                      className={inputCls(errors.preferredContactMethod)}
+                    >
+                      <option value="">Not Specified</option>
+                      {preferredContactMethods.map((m) => (
+                        <option key={m} value={m}>
+                          {m}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                ) : (
+                  <Field id="companyType" label="Type Of Company" error={errors.companyType} hint="Optional">
+                    <select id="companyType" name="companyType" defaultValue="" className={inputCls(errors.companyType)}>
+                      <option value="">Not Specified</option>
+                      {companyTypes.map((t) => (
+                        <option key={t} value={t}>
+                          {companyTypeLabels[t]}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                )}
               </>
             )}
           </div>
@@ -636,6 +717,258 @@ export function EnquiryForm({
             </div>
           )}
 
+          {formKind === 'design' && (
+            <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
+              <div className="sm:col-span-2">
+                <span className="text-[15px] font-semibold text-ink-900 block mb-2">
+                  Service Requirements<span className="text-error"> *</span>
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {serviceRequirementOptions.map((option) => (
+                    <label key={option} className="flex items-center gap-2 text-[15px] text-ink-700">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(designServiceChecks[option])}
+                        onChange={(e) =>
+                          setDesignServiceChecks((prev) => ({ ...prev, [option]: e.target.checked }))
+                        }
+                        className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={designServiceOther}
+                  onChange={(e) => setDesignServiceOther(e.target.value)}
+                  placeholder="Other"
+                  className={cn(inputCls(errors.serviceRequirements), 'mt-2')}
+                />
+                {errors.serviceRequirements && (
+                  <p className="text-[14px] text-error mt-1 mb-0" role="alert">
+                    {errors.serviceRequirements}
+                  </p>
+                )}
+              </div>
+
+              <div className="sm:col-span-2">
+                <span className="text-[15px] font-semibold text-ink-900 block mb-2">
+                  File Inputs / Existing Data<span className="text-error"> *</span>
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {fileInputOptions.map((option) => (
+                    <label key={option} className="flex items-center gap-2 text-[15px] text-ink-700">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(designFileChecks[option])}
+                        onChange={(e) =>
+                          setDesignFileChecks((prev) => ({ ...prev, [option]: e.target.checked }))
+                        }
+                        className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={designFileOther}
+                  onChange={(e) => setDesignFileOther(e.target.value)}
+                  placeholder="Other"
+                  className={cn(inputCls(errors.fileInputs), 'mt-2')}
+                />
+                {errors.fileInputs && (
+                  <p className="text-[14px] text-error mt-1 mb-0" role="alert">
+                    {errors.fileInputs}
+                  </p>
+                )}
+              </div>
+
+              <Field id="output2DFormatSelect" label="2D Output Format" error={errors.output2DFormat} required>
+                <select
+                  id="output2DFormatSelect"
+                  value={output2D}
+                  onChange={(e) => setOutput2D(e.target.value)}
+                  className={inputCls(errors.output2DFormat)}
+                >
+                  <option value="" disabled>
+                    Choose One
+                  </option>
+                  {output2DFormats.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+                {output2D === 'Other' && (
+                  <input
+                    type="text"
+                    value={output2DOther}
+                    onChange={(e) => setOutput2DOther(e.target.value)}
+                    placeholder="Specify the format"
+                    className={cn(inputCls(), 'mt-2')}
+                  />
+                )}
+              </Field>
+
+              <Field id="output3DFormatSelect" label="3D Output Format" error={errors.output3DFormat} required>
+                <select
+                  id="output3DFormatSelect"
+                  value={output3D}
+                  onChange={(e) => setOutput3D(e.target.value)}
+                  className={inputCls(errors.output3DFormat)}
+                >
+                  <option value="" disabled>
+                    Choose One
+                  </option>
+                  {output3DFormats.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+                {output3D === 'Other' && (
+                  <input
+                    type="text"
+                    value={output3DOther}
+                    onChange={(e) => setOutput3DOther(e.target.value)}
+                    placeholder="Specify the format"
+                    className={cn(inputCls(), 'mt-2')}
+                  />
+                )}
+              </Field>
+
+              <label
+                htmlFor="needsAssemblyOutputs"
+                className="flex items-start gap-3 text-[15.5px] text-ink-700 sm:col-span-2"
+              >
+                <input
+                  id="needsAssemblyOutputs"
+                  name="needsAssemblyOutputs"
+                  type="checkbox"
+                  className="mt-1 size-4 shrink-0 accent-[var(--color-accent-700)]"
+                />
+                <span>We need an exploded view, BOM and/or assembly drawings.</span>
+              </label>
+
+              <Field
+                id="overallDimensions"
+                label="Overall Dimensions / Scale"
+                error={errors.overallDimensions}
+                hint="Optional"
+              >
+                <input id="overallDimensions" name="overallDimensions" type="text" className={inputCls(errors.overallDimensions)} />
+              </Field>
+              <Field
+                id="manufacturingTolerances"
+                label="Manufacturing Tolerances"
+                error={errors.manufacturingTolerances}
+                hint="Optional"
+              >
+                <input
+                  id="manufacturingTolerances"
+                  name="manufacturingTolerances"
+                  type="text"
+                  className={inputCls(errors.manufacturingTolerances)}
+                />
+              </Field>
+              <Field id="units" label="Units Required" error={errors.units} hint="e.g. mm, cm, inches, feet. Optional">
+                <input id="units" name="units" type="text" className={inputCls(errors.units)} />
+              </Field>
+
+              <div>
+                <span className="text-[15px] font-semibold text-ink-900 block mb-2">Deadline / Timeline</span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {timelineOptions.map((option) => (
+                    <label key={option} className="flex items-center gap-2 text-[15px] text-ink-700">
+                      <input
+                        type="radio"
+                        name="timelineRadio"
+                        checked={designTimeline === option}
+                        onChange={() => setDesignTimeline(option)}
+                        className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+                {designTimeline === 'Other' && (
+                  <input
+                    type="text"
+                    value={designTimelineOther}
+                    onChange={(e) => setDesignTimelineOther(e.target.value)}
+                    placeholder="Describe your timeline"
+                    className={cn(inputCls(), 'mt-2')}
+                  />
+                )}
+              </div>
+
+              <Field id="budgetRange" label="Budget Range" error={errors.budgetRange} required>
+                <input id="budgetRange" name="budgetRange" type="text" className={inputCls(errors.budgetRange)} />
+              </Field>
+
+              <div className="sm:col-span-2">
+                <span className="text-[15px] font-semibold text-ink-900 block mb-2">
+                  MSME Type<span className="text-error"> *</span>
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {msmeTypeOptions.map((option) => (
+                    <label key={option} className="flex items-center gap-2 text-[15px] text-ink-700">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(designMsmeChecks[option])}
+                        onChange={(e) =>
+                          setDesignMsmeChecks((prev) => ({ ...prev, [option]: e.target.checked }))
+                        }
+                        className="size-4 shrink-0 accent-[var(--color-accent-700)]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+                {errors.msmeType && (
+                  <p className="text-[14px] text-error mt-1 mb-0" role="alert">
+                    {errors.msmeType}
+                  </p>
+                )}
+              </div>
+
+              <Field id="ndaRequired" label="NDA / Confidentiality Required?" error={errors.ndaRequired} required>
+                <select id="ndaRequired" name="ndaRequired" defaultValue="" className={inputCls(errors.ndaRequired)}>
+                  <option value="" disabled>
+                    Choose One
+                  </option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </Field>
+
+              <Field
+                id="referralSource"
+                label="How Did You Hear About Us?"
+                error={errors.referralSource}
+                hint="Optional"
+              >
+                <input
+                  id="referralSource"
+                  name="referralSource"
+                  type="text"
+                  placeholder="Google, referral, social media, etc."
+                  className={inputCls(errors.referralSource)}
+                />
+              </Field>
+
+              <FileField
+                label="Sketches / Drawings / Photos"
+                hint="PDF, image, DWG, DXF, STEP, IGES or ZIP, up to 25MB. Optional."
+                upload={upload}
+                onChange={onFileChange}
+                className="sm:col-span-2"
+              />
+            </div>
+          )}
+
           {formKind === 'incubation' && (
             <div className="grid gap-5 sm:grid-cols-2 border-t border-rule pt-5">
               <Field
@@ -772,13 +1105,15 @@ export function EnquiryForm({
                 ? 'Cover Letter'
                 : formKind === 'incubation'
                   ? 'What Kind Of Assistance And Support Are You Looking To Receive From The Incubation Centre?'
-                  : 'What Do You Need?'
+                  : formKind === 'design'
+                    ? 'Project Description In Details'
+                    : 'What Do You Need?'
             }
             error={errors.message}
             hint={
               formKind === 'careers'
                 ? "Why you'd be a good fit, your availability, and a portfolio or LinkedIn link if you have one."
-                : formKind === 'incubation'
+                : formKind === 'incubation' || formKind === 'design'
                   ? undefined
                   : "Anything above doesn't cover: deadline, budget, or context that helps us answer quickly."
             }
