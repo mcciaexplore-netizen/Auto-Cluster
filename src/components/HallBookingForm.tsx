@@ -66,6 +66,8 @@ interface HallOption {
   name: string
   /** From the ERP (all optional so a plain list still works). */
   hallType?: 'exhibition' | 'standard'
+  /** Seating layouts the ERP lists for this hall. */
+  layouts?: string[]
   pencilAllowed?: boolean
   openFrom?: string
   openTo?: string
@@ -228,6 +230,9 @@ export function HallBookingForm({
 
   const [eventName, setEventName] = useState('')
   const [programmeDescription, setProgrammeDescription] = useState('')
+  const [guests, setGuests] = useState('')
+  const [layout, setLayout] = useState('')
+  const [needs, setNeeds] = useState('')
   const [guidelinesAgreed, setGuidelinesAgreed] = useState(false)
 
   const [submitting, setSubmitting] = useState(false)
@@ -499,6 +504,9 @@ export function HallBookingForm({
             company: { name: companyName, gstin, address, state, pincode },
             contact: { name: contactName, email, phone },
             event: { name: eventName, description: programmeDescription },
+            ...(guests.trim() ? { guests: Number(guests) } : {}),
+            ...(layout ? { layout } : {}),
+            ...(needs.trim() ? { needs: needs.trim() } : {}),
             expoType: initialExpoType || '',
           }),
         })
@@ -793,6 +801,13 @@ export function HallBookingForm({
                 onEventNameChange={setEventName}
                 programmeDescription={programmeDescription}
                 onProgrammeDescriptionChange={setProgrammeDescription}
+                guests={guests}
+                onGuestsChange={setGuests}
+                layout={layout}
+                onLayoutChange={setLayout}
+                layouts={hall?.layouts ?? []}
+                needs={needs}
+                onNeedsChange={setNeeds}
                 errors={fieldErrors}
               />
 

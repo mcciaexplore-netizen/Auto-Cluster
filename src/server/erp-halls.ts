@@ -16,6 +16,8 @@ export interface Hall {
   basePricePerDay: number | null
   hourlyTiers: HourlyTier[]
   hallType: 'exhibition' | 'standard'
+  /** Seating layouts the ERP lists for this hall (may be empty). */
+  layouts: string[]
   setupDayPrice: number | null
   eventDayPrice: number | null
   /** "Pay Later" / "Pay Part Now" allowed for this hall (ERP Venues > Halls). */
@@ -40,6 +42,7 @@ interface ErpHall {
   name: string
   capacity: number | null
   hallType: string
+  layouts?: string[]
   pricingMode: 'day' | 'hourly'
   dayPricePaise: number | null
   setupDayPricePaise: number | null
@@ -63,6 +66,7 @@ function toHall(h: ErpHall): Hall {
     basePricePerDay: h.hallType === 'exhibition' ? null : rupees(h.dayPricePaise),
     hourlyTiers: tiers(h.hourlyTiers),
     hallType: h.hallType === 'exhibition' ? 'exhibition' : 'standard',
+    layouts: h.layouts ?? [],
     setupDayPrice: h.hallType === 'exhibition' ? rupees(h.setupDayPricePaise) : null,
     eventDayPrice: h.hallType === 'exhibition' ? rupees(h.dayPricePaise) : null,
     pencilAllowed: h.pencilAllowed,

@@ -190,6 +190,7 @@ export default async function BookVenuePage({
                   slug: h.slug,
                   name: h.name,
                   hallType: h.hallType,
+                  layouts: h.layouts,
                   pencilAllowed: h.pencilAllowed,
                   openFrom: h.openFrom,
                   openTo: h.openTo,

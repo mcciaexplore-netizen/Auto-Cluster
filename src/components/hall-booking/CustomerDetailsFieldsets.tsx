@@ -47,6 +47,13 @@ export function CustomerDetailsFieldsets({
   onEventNameChange,
   programmeDescription,
   onProgrammeDescriptionChange,
+  guests = '',
+  onGuestsChange,
+  layout = '',
+  onLayoutChange,
+  layouts = [],
+  needs = '',
+  onNeedsChange,
   errors = {},
 }: {
   gstin: string
@@ -70,6 +77,15 @@ export function CustomerDetailsFieldsets({
   onEventNameChange: (v: string) => void
   programmeDescription: string
   onProgrammeDescriptionChange: (v: string) => void
+  /** Optional, sent to the ERP with the booking (shown on its booking and confirmation). Hidden when no handler is given. */
+  guests?: string
+  onGuestsChange?: (v: string) => void
+  layout?: string
+  onLayoutChange?: (v: string) => void
+  /** The hall's seating layouts from the ERP; free text when it lists none. */
+  layouts?: string[]
+  needs?: string
+  onNeedsChange?: (v: string) => void
   /** Keyed by the server's dot-joined Zod path, e.g. "company.gstin" - see `fieldErrors()` in lib/validation.ts. */
   errors?: Record<string, string>
 }) {
@@ -207,6 +223,50 @@ export function CustomerDetailsFieldsets({
             className={inputClass}
           />
         </label>
+        {onGuestsChange && onLayoutChange ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              <span>
+                Expected guests <span className="font-normal text-ink-400">(optional)</span>
+              </span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={100000}
+                value={guests}
+                onChange={(e) => onGuestsChange(e.target.value)}
+                className={fieldInputClass(errors['guests'])}
+              />
+              <FieldError message={errors['guests']} />
+            </label>
+            <label className={labelClass}>
+              <span>
+                Layout <span className="font-normal text-ink-400">(optional)</span>
+              </span>
+              {layouts.length ? (
+                <select value={layout} onChange={(e) => onLayoutChange(e.target.value)} className={inputClass}>
+                  <option value="">No preference</option>
+                  {layouts.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input value={layout} onChange={(e) => onLayoutChange(e.target.value)} maxLength={60} className={inputClass} />
+              )}
+            </label>
+          </div>
+        ) : null}
+        {onNeedsChange ? (
+          <label className={labelClass}>
+            <span>
+              Special needs <span className="font-normal text-ink-400">(optional: accessibility, equipment, catering, power)</span>
+            </span>
+            <textarea value={needs} onChange={(e) => onNeedsChange(e.target.value)} rows={2} maxLength={1000} className={inputClass} />
+          </label>
+        ) : null}
       </fieldset>
     </div>
   )
