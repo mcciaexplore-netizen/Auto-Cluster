@@ -309,7 +309,7 @@ export default function HomePage() {
                 <span className="inline-block font-mono text-[16px] font-semibold tracking-[0.1em] uppercase text-white bg-brand-600 rounded-full px-4 py-1.5">
                   {fy}
                 </span>
-                <div className="mt-5 grid grid-cols-1 xs:grid-cols-3 gap-5">
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
                   {credentials
                     .filter((c) => c.fy === fy)
                     .map((c) => (
