@@ -14,8 +14,9 @@ import { resolveLegacy } from '../redirects.mjs'
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
 
-  // 0. The staff back office lives in the ERP: send /staff and /staff/* to its sign-in page.
-  if (pathname === '/staff' || pathname.startsWith('/staff/')) {
+  // 0. The staff back office lives in the ERP (https://erp.autoclusterpune.org once live): send /staff,
+  //    /erp and anything under them to its sign-in page.
+  if (pathname === '/staff' || pathname.startsWith('/staff/') || pathname === '/erp' || pathname.startsWith('/erp/')) {
     const erpUrl = process.env.ERP_API_URL?.trim()
     let origin: string | null = null
     try {
