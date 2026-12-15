@@ -6,7 +6,8 @@ import { ratesForVenue } from '@/content/rates'
 import { venuePhotos } from '@/content/images'
 import { PageHero, Section } from '@/components/ui/Section'
 import { HallBookingForm, type HallBookingInfo } from '@/components/HallBookingForm'
-import { listHalls } from '@/server/halls'
+import { listHalls, type Hall } from '@/server/erp-halls'
+import { getBookingRules } from '@/server/erp-bookings'
 import { cn } from '@/lib/cn'
 
 /** Widened from a local `max-w-[1360px]` cap, on request, to match the rest
@@ -79,14 +80,42 @@ export default async function BookVenuePage({
   searchParams: Promise<{ venue?: string; expo?: string }>
 }) {
   const { venue, expo } = await searchParams
-  const halls = await listHalls()
+  // Halls (only those with "Show on website" on in the ERP), prices and the
+  // booking rules come from the ERP; if it can't be reached, the page says so.
+  let erpDown = false
+  const [halls, rules] = await Promise.all([
+    listHalls().catch((e: { digest?: unknown }): Hall[] => {
+      if (typeof e?.digest === 'string') throw e
+      erpDown = true
+      return []
+    }),
+    // Request only (no payment now) when online payments are off in the ERP.
+    getBookingRules(),
+  ])
+  const online = new Set(halls.map((h) => h.slug))
+  // Hall A / Hall B are configurations of the Exhibition Centre's card.
+  const onlineVenue = (slug: string) =>
+    slug === 'exhibition-centre' ? ['exhibition-centre', 'exhibition-hall-a', 'exhibition-hall-b'].some((s) => online.has(s)) : online.has(slug)
+  const bookableVenues = venues.filter((v) => onlineVenue(v.slug))
+  // A hall the ERP doesn't show online (e.g. the meeting rooms): say so, and start on the first one that is.
+  const notOnline = venue && halls.length > 0 && !online.has(venue) ? venues.find((v) => v.slug === venue) : undefined
+  const startHall =
+    venue && online.has(venue)
+      ? venue
+      : venue === 'exhibition-centre'
+        ? halls.find((h) => h.hallType === 'exhibition')?.slug
+        : undefined
 
   return (
     <>
       <PageHero
         eyebrow="Hall Booking"
         title="Book Your Event Space"
-        subtitle="Select your preferred dates, review your venue pricing and complete your booking securely online."
+        subtitle={
+          rules.requestOnly
+            ? 'Select your preferred dates, review your venue pricing and send us a booking request. We hold your dates while we confirm it.'
+            : 'Select your preferred dates, review your venue pricing and complete your booking securely online.'
+        }
       />
 
       {/* Condensed from a full card grid (name + summary paragraph per
@@ -102,7 +131,7 @@ export default async function BookVenuePage({
             role="tablist"
             aria-label="Choose a hall"
           >
-            {venues.map((v) => {
+            {bookableVenues.map((v) => {
               const photo = venuePhotos[v.slug]
               const active = v.slug === venue
               return (
@@ -138,14 +167,41 @@ export default async function BookVenuePage({
       <Section tone="white">
         <div className={PAGE_WIDTH}>
           <div>
-            <HallBookingForm
-              key={venue}
-              halls={halls.map((h) => ({ slug: h.slug, name: h.name }))}
-              hallInfo={hallInfo}
-              venuePhotos={venuePhotos}
-              initialHallSlug={venue}
-              initialExpoType={expo}
-            />
+            {(erpDown || halls.length === 0) && (
+              <p role="alert" className="mb-6 rounded-md border border-warning/40 bg-warning/10 p-4 text-[15px] text-ink-900">
+                {erpDown
+                  ? 'Online booking is not available just now: we could not reach our booking system. Please try again in a few minutes, or call +91 20 6633 3700 to book.'
+                  : 'No halls are open for online booking at the moment. Please call +91 20 6633 3700 to book.'}
+              </p>
+            )}
+            {notOnline && (
+              <p role="status" className="mb-6 rounded-md border border-rule bg-paper-2 p-4 text-[15px] text-ink-900">
+                {notOnline.name} is not open for online booking. Please{' '}
+                <Link href={`/contact?department=venue`} className="text-brand-800 underline underline-offset-2">
+                  send an enquiry
+                </Link>{' '}
+                or call +91 20 6633 3700 to book it.
+              </p>
+            )}
+            {halls.length > 0 && (
+              <HallBookingForm
+                key={venue}
+                halls={halls.map((h) => ({
+                  slug: h.slug,
+                  name: h.name,
+                  hallType: h.hallType,
+                  pencilAllowed: h.pencilAllowed,
+                  openFrom: h.openFrom,
+                  openTo: h.openTo,
+                  gstPct: h.gstPct,
+                }))}
+                hallInfo={hallInfo}
+                venuePhotos={venuePhotos}
+                initialHallSlug={startHall}
+                initialExpoType={expo}
+                rules={rules}
+              />
+            )}
             <p className="mt-6 text-[14.5px] text-ink-500">
               Negotiating an MSME, MCCIA-member or multi-day rate instead?{' '}
               <Link href={`/contact?department=venue`} className="text-brand-800 underline underline-offset-2">

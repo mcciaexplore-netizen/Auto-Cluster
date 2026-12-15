@@ -7,7 +7,6 @@ import { cn } from '@/lib/cn'
 import { gstinSchema } from '@/lib/validation'
 import { guidelinesDocument } from '@/content/venues'
 import { formatRupees, type HallRateLine } from '@/content/rates'
-import { PENCIL_MIN_DEPOSIT_PCT } from '@/content/booking-policy'
 import type { ImageRef } from '@/lib/types'
 import { VenueSummaryCard } from '@/components/hall-booking/VenueSummaryCard'
 import {
@@ -24,6 +23,7 @@ import { CustomerDetailsFieldsets } from '@/components/hall-booking/CustomerDeta
 import { BookingSummarySidebar } from '@/components/hall-booking/BookingSummarySidebar'
 import { BookingConfirmation } from '@/components/hall-booking/BookingConfirmation'
 import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
+import { PAY_ONLINE_RULES, type BookingRules } from '@/lib/hall-booking-rules'
 
 /**
  * The real hall-booking flow. A visitor picks a hall and open date(s), sees
@@ -47,6 +47,15 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
  *   'hourly' - a single date, a duration tier (2/4/8 hrs) and a start time
  *              within business hours (08:00–20:00).
  *
+ * Halls, prices, availability and the rules all come from the ERP (through
+ * this site's /api/hall-booking/* routes). "Pay Later" / "Pay Part Now" are
+ * offered only for halls the ERP allows them on (Venues > Halls, "pencil
+ * allowed"). Request only (rules.requestOnly: online payments off, the
+ * go-live default, or bookings need approval): no payment choice and no
+ * Razorpay; the button reads "Request booking" and the ERP holds the dates
+ * while staff check the request. After approval the visitor pays from their
+ * booking page (bank details there while online payments are off).
+ *
  * The JSX below is a two-column layout (main column + a sticky booking
  * summary sidebar) built from presentational components in
  * components/hall-booking/.
@@ -55,6 +64,12 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 interface HallOption {
   slug: string
   name: string
+  /** From the ERP (all optional so a plain list still works). */
+  hallType?: 'exhibition' | 'standard'
+  pencilAllowed?: boolean
+  openFrom?: string
+  openTo?: string
+  gstPct?: number
 }
 
 export interface HallBookingInfo {
@@ -79,13 +94,19 @@ type RangeCheck = {
   blockedEndDate: string
   status: 'available' | 'pencilled' | 'booked'
   conflicts?: { date: string; role: 'preparation' | 'exhibition' | 'dismantling' }[]
-  quote: { subtotal: number; gstAmount: number; totalAmount: number } | null
+  quote: { subtotal: number; gstAmount: number; securityDeposit?: number; totalAmount: number } | null
 }
 
 type PaymentChoice = 'later' | 'part' | 'full'
 
 const BUSINESS_START_MIN = 8 * 60
 const BUSINESS_END_MIN = 20 * 60
+const toMin = (hhmm: string | undefined, fallback: number) => {
+  const m = hhmm?.match(/^(\d{2}):(\d{2})$/)
+  return m ? Number(m[1]) * 60 + Number(m[2]) : fallback
+}
+
+const AVAIL_DOWN = 'We could not load the free dates just now. Please try again in a minute, or call +91 20 6633 3700.'
 
 declare global {
   interface Window {
@@ -134,9 +155,12 @@ const EXHIBITION_HALL_OPTIONS = [
 ] as const
 const EXHIBITION_HALL_SLUGS = new Set<string>(EXHIBITION_HALL_OPTIONS.map((o) => o.slug))
 
-function startTimeOptions(durationHours: number): string[] {
+/** Start times on the hour that end by closing time (the hall's own hours from the ERP, else 08:00-20:00). */
+function startTimeOptions(durationHours: number, openFrom?: string, openTo?: string): string[] {
   const options: string[] = []
-  for (let mins = BUSINESS_START_MIN; mins + durationHours * 60 <= BUSINESS_END_MIN; mins += 60) {
+  const from = toMin(openFrom, BUSINESS_START_MIN)
+  const to = toMin(openTo, BUSINESS_END_MIN)
+  for (let mins = Math.ceil(from / 60) * 60; mins + durationHours * 60 <= to; mins += 60) {
     options.push(minutesToHHMM(mins))
   }
   return options
@@ -148,6 +172,7 @@ export function HallBookingForm({
   venuePhotos = {},
   initialHallSlug,
   initialExpoType,
+  rules = PAY_ONLINE_RULES,
 }: {
   halls: HallOption[]
   /** Keyed by hall slug - the summary/facilities/rates card shown above the calendar. */
@@ -156,7 +181,10 @@ export function HallBookingForm({
   venuePhotos?: Record<string, ImageRef>
   initialHallSlug?: string
   initialExpoType?: string
+  /** From the ERP: request only (no payment now), or the pay-online flow, and the pencil numbers. */
+  rules?: BookingRules
 }) {
+  const requestOnly = rules.requestOnly
   const [hallSlug, setHallSlug] = useState(initialHallSlug || halls[0]?.slug || '')
   const [month, setMonth] = useState(currentMonth())
   const [days, setDays] = useState<DayAvailability[]>([])
@@ -165,6 +193,7 @@ export function HallBookingForm({
   const [tierHours, setTierHours] = useState<number | ''>('')
   const [startTime, setStartTime] = useState('')
   const [loadingDays, setLoadingDays] = useState(false)
+  const [availError, setAvailError] = useState('')
 
   // Hourly halls pick one date; day-priced halls pick a range (start, then end).
   const [date, setDate] = useState('')
@@ -208,6 +237,7 @@ export function HallBookingForm({
     referenceCode: string
     status: string
     pencilExpiresAt?: string | null
+    offlinePayment?: boolean
   } | null>(null)
 
   const info = hallInfo[hallSlug]
@@ -224,7 +254,12 @@ export function HallBookingForm({
     if (hallSlug === 'exhibition-hall-b') return info.facilities.filter((f) => !f.startsWith('Hall A'))
     return info.facilities
   }, [info, hallSlug])
-  const hallName = halls.find((h) => h.slug === hallSlug)?.name
+  const hall = halls.find((h) => h.slug === hallSlug)
+  const hallName = hall?.name
+  // Only the configurations the ERP actually offers (Hall A / Hall B appear once they are set up there).
+  const exhibitionOptions = EXHIBITION_HALL_OPTIONS.filter((o) => halls.some((h) => h.slug === o.slug))
+  // "Pay Later" / "Pay Part Now": only where the ERP allows a pencil for this hall, and never for a request.
+  const pencilOffered = !requestOnly && hall?.pencilAllowed === true
 
   useEffect(() => {
     if (!hallSlug) return
@@ -239,12 +274,18 @@ export function HallBookingForm({
     setBookingKind('confirmed')
     setPaymentChoice('full')
     setStep('dates')
+    setAvailError('')
     fetch(`/api/hall-booking/availability?hall=${hallSlug}&month=${month}`)
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.message || AVAIL_DOWN)
         setDays(data.days ?? [])
         setPricingMode(data.hall?.pricingMode ?? 'day')
         setHourlyTiers(data.hall?.hourlyTiers ?? [])
+      })
+      .catch((e: Error) => {
+        setDays([])
+        setAvailError(e.message && e.message !== 'Failed to fetch' ? e.message : AVAIL_DOWN)
       })
       .finally(() => setLoadingDays(false))
   }, [hallSlug, month])
@@ -262,10 +303,20 @@ export function HallBookingForm({
     }
     let cancelled = false
     setCheckingRange(true)
-    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (!cancelled) setRangeCheck(data)
+    // Hourly halls send the chosen duration too, so the ERP prices it (GST included).
+    fetch(`/api/hall-booking/pencil-availability?hall=${hallSlug}&start=${start}&end=${end}${pricingMode === 'hourly' && tierHours ? `&tierHours=${tierHours}` : ''}`)
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (cancelled) return
+        if (!res.ok) {
+          setRangeCheck(null)
+          setAvailError(data.message || AVAIL_DOWN)
+          return
+        }
+        setRangeCheck(data)
+      })
+      .catch(() => {
+        if (!cancelled) setAvailError(AVAIL_DOWN)
       })
       .finally(() => {
         if (!cancelled) setCheckingRange(false)
@@ -273,7 +324,7 @@ export function HallBookingForm({
     return () => {
       cancelled = true
     }
-  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd])
+  }, [hallSlug, pricingMode, date, rangeStart, rangeEnd, tierHours])
 
   const isExhibition = info?.hallType === 'exhibition'
 
@@ -290,14 +341,20 @@ export function HallBookingForm({
 
   const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
 
-  // Amount before GST: for a day-priced hall this is the range's own quote;
-  // for an hourly hall it's the chosen tier's price (independent of the
-  // range check, which only reports the date's own status).
-  const subtotal = pricingMode === 'hourly' ? selectedTier?.price : rangeCheck?.quote?.subtotal
-  const gstAmount = pricingMode === 'hourly' ? (subtotal ? Math.round(subtotal * 0.18) : undefined) : rangeCheck?.quote?.gstAmount
-  const totalAmount = subtotal !== undefined && gstAmount !== undefined ? subtotal + gstAmount : undefined
+  // The ERP's quote for these dates (and, for an hourly hall, the chosen
+  // duration): amount before GST, GST and any security deposit. Until it
+  // arrives an hourly hall shows the tier's price with the hall's GST.
+  const gstPct = hall?.gstPct ?? 18
+  const subtotal = pricingMode === 'hourly' ? (rangeCheck?.quote?.subtotal ?? selectedTier?.price) : rangeCheck?.quote?.subtotal
+  const gstAmount =
+    pricingMode === 'hourly'
+      ? (rangeCheck?.quote?.gstAmount ?? (subtotal ? Math.round((subtotal * gstPct) / 100) : undefined))
+      : rangeCheck?.quote?.gstAmount
+  const securityDeposit = rangeCheck?.quote?.securityDeposit ?? 0
+  const totalAmount =
+    rangeCheck?.quote?.totalAmount ?? (subtotal !== undefined && gstAmount !== undefined ? subtotal + gstAmount : undefined)
 
-  const minDeposit = totalAmount ? Math.ceil(totalAmount * PENCIL_MIN_DEPOSIT_PCT) : undefined
+  const minDeposit = totalAmount ? Math.ceil(totalAmount * rules.depositMinPct) : undefined
 
   const datesChosen = pricingMode === 'hourly' ? Boolean(date) : Boolean(rangeStart && rangeEnd)
   const isBookable = rangeCheck?.status === 'available' || rangeCheck?.status === 'pencilled'
@@ -444,24 +501,47 @@ export function HallBookingForm({
         return
       }
 
-      // "Pay Later" never opens Razorpay - the booking is already a pencil.
+      // "Pay Later" and requests never open Razorpay - the booking is already a pencil or a request.
       if (order.razorpayOrderId === null) {
         setConfirmed({
           referenceCode: order.referenceCode,
           status: order.bookingStatus,
-          pencilExpiresAt: order.pencilExpiresAt,
+          pencilExpiresAt: order.pencilExpiresAt ?? order.payBy,
+          offlinePayment: rules.offlinePayment,
         })
         setSubmitting(false)
         return
       }
 
-      const purpose = paymentChoice === 'part' ? 'deposit' : 'full'
+      const done = (v: { referenceCode: string; status: string; pencilExpiresAt?: string | null }) =>
+        setConfirmed({ referenceCode: v.referenceCode, status: v.status, pencilExpiresAt: v.pencilExpiresAt })
+
+      // Test copy only (no real Razorpay keys on the ERP): a pretend payment, checked by the ERP like a real one.
+      if (order.simulated) {
+        const ok = window.confirm(`Test copy: no real money is taken.\n\nPretend to pay ${formatRupees(Number(order.amount))} now?`)
+        if (!ok) {
+          setError(`Your booking ${order.referenceCode} is waiting for payment. It is held for a short while; you can pay from the booking page.`)
+          setSubmitting(false)
+          return
+        }
+        const simRes = await fetch('/api/hall-booking/simulate-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ referenceCode: order.referenceCode, orderId: order.razorpayOrderId }),
+        })
+        const sim = await simRes.json()
+        if (simRes.ok) done(sim)
+        else setError(sim.message || 'The test payment did not go through.')
+        setSubmitting(false)
+        return
+      }
+
       const razorpay = new window.Razorpay({
         key: order.keyId,
-        amount: order.amount * 100,
+        amount: Math.round(order.amount * 100),
         currency: 'INR',
         name: 'Auto Cluster Development and Research Institute',
-        description: `Hall booking: ${hallSlug}, ${eventStartDate} to ${eventEndDate}`,
+        description: `Hall booking ${order.bookingNo ?? order.referenceCode}`,
         order_id: order.razorpayOrderId,
         prefill: { name: contactName, email, contact: phone },
         handler: async (response: {
@@ -472,15 +552,11 @@ export function HallBookingForm({
           const verifyRes = await fetch('/api/hall-booking/pencil-verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ bookingId: order.bookingId, purpose, ...response }),
+            body: JSON.stringify({ referenceCode: order.referenceCode, ...response }),
           })
           const verify = await verifyRes.json()
           if (verifyRes.ok) {
-            setConfirmed({
-              referenceCode: verify.referenceCode,
-              status: verify.status,
-              pencilExpiresAt: verify.pencilExpiresAt,
-            })
+            done(verify)
           } else {
             setError(verify.message || 'Payment went through but we could not confirm the booking. Call us with your payment reference.')
           }
@@ -503,13 +579,14 @@ export function HallBookingForm({
         referenceCode={confirmed.referenceCode}
         status={confirmed.status}
         pencilExpiresAt={confirmed.pencilExpiresAt ?? undefined}
+        offlinePayment={confirmed.offlinePayment}
       />
     )
   }
 
-  // The type selector (Confirmed vs Pencil) appears for every bookable
-  // hall, once a non-booked date (or range) is chosen.
-  const showTypeSelector = datesChosen && rangeCheck !== null && rangeCheck.status !== 'booked'
+  // The type selector (Confirmed vs Pencil) appears for every hall the ERP
+  // allows a pencil on, once a non-booked date (or range) is chosen.
+  const showTypeSelector = pencilOffered && datesChosen && rangeCheck !== null && rangeCheck.status !== 'booked'
   const showPaymentOptions = showTypeSelector && bookingKind === 'pencil'
   const availableChoices = showPaymentOptions
     ? (['later', 'part'] as const).filter(() => rangeCheck!.status === 'available')
@@ -517,7 +594,7 @@ export function HallBookingForm({
 
   return (
     <>
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+      {!requestOnly && <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />}
       <div className="grid gap-8 lg:grid-cols-[1fr_360px] items-start">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 min-w-0">
           {step === 'dates' && (
@@ -536,7 +613,8 @@ export function HallBookingForm({
                   info={{ ...info, facilities: displayedFacilities }}
                   photo={EXHIBITION_HALL_SLUGS.has(hallSlug) ? venuePhotos['exhibition-centre'] : venuePhotos[hallSlug]}
                   selector={
-                    EXHIBITION_HALL_SLUGS.has(hallSlug) && (
+                    EXHIBITION_HALL_SLUGS.has(hallSlug) &&
+                    exhibitionOptions.length > 1 && (
                       // A single connected segmented control (one bordered
                       // track, the active segment filled), not three
                       // separate pill buttons - those read too close to the
@@ -547,7 +625,7 @@ export function HallBookingForm({
                         role="radiogroup"
                         aria-label="Hall configuration"
                       >
-                        {EXHIBITION_HALL_OPTIONS.map((opt) => (
+                        {exhibitionOptions.map((opt) => (
                           <button
                             key={opt.slug}
                             type="button"
@@ -570,6 +648,12 @@ export function HallBookingForm({
                 />
               )}
 
+              {availError && (
+                <p role="alert" className="rounded-md border border-warning/40 bg-warning/10 p-4 text-[15px] text-ink-900 m-0">
+                  {availError}
+                </p>
+              )}
+
               <BookingCalendar
                 month={month}
                 monthLabel={monthLabel(month)}
@@ -586,7 +670,7 @@ export function HallBookingForm({
                 hourlyTiers={hourlyTiers}
                 tierHours={tierHours}
                 startTime={startTime}
-                startTimeOptions={startTimeOptions}
+                startTimeOptions={(hours) => startTimeOptions(hours, hall?.openFrom, hall?.openTo)}
                 onPrevMonth={() => setMonth((m) => shiftMonth(m, -1))}
                 onNextMonth={() => setMonth((m) => shiftMonth(m, 1))}
                 onDayClick={handleDayClick}
@@ -620,10 +704,20 @@ export function HallBookingForm({
                   minDeposit={minDeposit}
                   depositAmount={depositAmount}
                   onDepositChange={setDepositAmount}
+                  holdHours={rules.pencilHoldHours}
+                  depositMinPct={rules.depositMinPct}
+                  balanceDueDays={rules.balanceDueDays}
                 />
               )}
 
-              {showPaymentOptions && <PencilPolicyNotice paymentChoice={paymentChoice} />}
+              {showPaymentOptions && (
+                <PencilPolicyNotice
+                  paymentChoice={paymentChoice}
+                  holdHours={rules.pencilHoldHours}
+                  depositMinPct={rules.depositMinPct}
+                  balanceDueDays={rules.balanceDueDays}
+                />
+              )}
 
               {/* Shown at every invalid state now, not only once dates/a
                   tier are already chosen - the button's disabled state had
@@ -707,7 +801,7 @@ export function HallBookingForm({
                   >
                     Auto Cluster Guidelines
                   </a>
-                  . Agreement is required before payment.
+                  . Agreement is required before {requestOnly ? 'sending a request' : 'payment'}.
                 </span>
               </label>
 
@@ -717,14 +811,27 @@ export function HallBookingForm({
                 </p>
               )}
 
+              {requestOnly && (
+                <p className="m-0 rounded-md border border-rule bg-paper-2 p-4 text-[14px] leading-relaxed text-ink-700">
+                  No payment now. We hold these dates for you
+                  {rules.requestHoldDays ? ` for ${rules.requestHoldDays} day${rules.requestHoldDays === 1 ? '' : 's'}` : ''} while our
+                  team checks your request.{' '}
+                  {rules.offlinePayment
+                    ? 'Once it is approved, we email you the amount and our bank details; you pay by bank transfer, UPI or cheque to confirm the booking.'
+                    : 'Once it is approved, you can pay online from your booking page to confirm it.'}
+                </p>
+              )}
+
               <Button type="submit" loading={submitting} disabled={!canSubmit} className="w-full sm:w-auto">
-                {paymentChoice === 'later'
-                  ? 'Hold these dates'
-                  : paymentChoice === 'part' && depositAmount !== ''
-                    ? `Pay ${formatRupees(depositAmount)} deposit`
-                    : totalAmount
-                      ? `Pay ${formatRupees(totalAmount)} and confirm`
-                      : 'Pay and confirm'}
+                {requestOnly
+                  ? 'Request booking'
+                  : paymentChoice === 'later'
+                    ? 'Hold these dates'
+                    : paymentChoice === 'part' && depositAmount !== ''
+                      ? `Pay ${formatRupees(depositAmount)} deposit`
+                      : totalAmount
+                        ? `Pay ${formatRupees(totalAmount)} and confirm`
+                        : 'Pay and confirm'}
               </Button>
             </>
           )}
@@ -743,7 +850,7 @@ export function HallBookingForm({
                 ? EXHIBITION_HALL_OPTIONS.find((o) => o.slug === hallSlug)?.label
                 : info?.roomType
             }
-            bookingType={datesChosen ? (paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
+            bookingType={datesChosen ? (requestOnly ? 'request' : paymentChoice === 'full' ? 'confirmed' : 'pencil') : undefined}
             eventStartDate={eventStartDate}
             eventEndDate={eventEndDate}
             startTime={pricingMode === 'hourly' && startTime ? to12Hour(startTime) : undefined}
@@ -760,6 +867,9 @@ export function HallBookingForm({
             totalAmount={totalAmount}
             paymentChoice={paymentChoice}
             depositAmount={depositAmount}
+            requestOnly={requestOnly}
+            gstPct={gstPct}
+            securityDeposit={securityDeposit}
           />
         </div>
       </div>
