@@ -300,35 +300,37 @@ describe('pencil-bookings', () => {
     expect(booking.subtotal).toBe(5000 * 3)
   })
 
-  it('11. pencil booking is rejected for a non-exhibition day-priced hall', async () => {
-    const { createPencilBooking, PencilNotAllowedForHallError } = await import('@/server/pencil-bookings')
+  it('11. pencil booking succeeds for a non-exhibition day-priced hall', async () => {
+    const { createPencilBooking } = await import('@/server/pencil-bookings')
     const hall = standardDayHall()
 
-    await expect(
-      createPencilBooking(
-        makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-03-10', eventEndDate: '2027-03-12' }),
-        hall,
-      ),
-    ).rejects.toBeInstanceOf(PencilNotAllowedForHallError)
+    const { booking } = await createPencilBooking(
+      makeInput({ hallSlug: hall.slug, paymentChoice: 'later', eventStartDate: '2027-03-10', eventEndDate: '2027-03-12' }),
+      hall,
+    )
+
+    expect(booking.status).toBe('pencil')
+    expect(booking.blockedStartDate).toBe(booking.eventStartDate)
+    expect(booking.blockedEndDate).toBe(booking.eventEndDate)
   })
 
-  it('12. pencil booking is rejected for an hourly hall', async () => {
-    const { createPencilBooking, PencilNotAllowedForHallError } = await import('@/server/pencil-bookings')
+  it('12. pencil booking succeeds for an hourly hall', async () => {
+    const { createPencilBooking } = await import('@/server/pencil-bookings')
     const hall = hourlyHall()
 
-    await expect(
-      createPencilBooking(
-        makeInput({
-          hallSlug: hall.slug,
-          paymentChoice: 'part',
-          eventStartDate: '2027-02-15',
-          eventEndDate: '2027-02-15',
-          tierHours: 4,
-          startTime: '10:00',
-        }),
-        hall,
-      ),
-    ).rejects.toBeInstanceOf(PencilNotAllowedForHallError)
+    const { booking } = await createPencilBooking(
+      makeInput({
+        hallSlug: hall.slug,
+        paymentChoice: 'part',
+        eventStartDate: '2027-02-15',
+        eventEndDate: '2027-02-15',
+        tierHours: 4,
+        startTime: '10:00',
+      }),
+      hall,
+    )
+
+    expect(booking.status).toBe('pending-payment')
   })
 
   it("10. a booking overlapping only an exhibition hall's pre/post day is blocked", async () => {

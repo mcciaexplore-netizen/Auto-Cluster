@@ -59,13 +59,6 @@ export class PastDateError extends Error {
   }
 }
 
-/** Tentative holds are an Exhibition Centre-only feature - every other hall only offers full payment. */
-export class PencilNotAllowedForHallError extends Error {
-  constructor() {
-    super('Tentative (pencil) booking is only available for the Exhibition Centre.')
-  }
-}
-
 export type RangeAvailabilityStatus = 'available' | 'pencilled' | 'booked'
 
 /** Exhibition-type halls block one extra day before and after the event; every other hall type blocks exactly the event dates. */
@@ -193,9 +186,6 @@ interface CreateResult {
 export async function createPencilBooking(input: PencilBookingInput, hall: Hall): Promise<CreateResult> {
   if (input.paymentChoice === 'full') {
     throw new Error('createPencilBooking only handles "later"/"part" - use createFullPaymentBooking for full payment.')
-  }
-  if (hall.hallType !== 'exhibition') {
-    throw new PencilNotAllowedForHallError()
   }
   const keyId = input.paymentChoice === 'part' ? publicKeyId() : null
 

@@ -3,10 +3,9 @@ import { cn } from '@/lib/cn'
 export type BookingKind = 'confirmed' | 'pencil'
 
 /**
- * Exhibition-Centre-only choice between a normal confirmed booking and a
- * tentative pencil hold. Rendered only when the parent has already
- * confirmed `hallType === 'exhibition'` - every other hall skips this
- * entirely and goes straight to the confirmed-booking flow.
+ * Choice between a normal confirmed booking and a tentative pencil hold,
+ * for any bookable hall. Rendered once the parent has a non-booked date
+ * (or range) chosen.
  */
 export function BookingTypeSelector({
   value,

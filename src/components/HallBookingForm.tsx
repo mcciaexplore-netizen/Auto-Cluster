@@ -31,15 +31,13 @@ import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
  * immediately. Submits through /api/hall-booking/pencil-order +
  * /api/hall-booking/pencil-verify (src/server/pencil-bookings.ts).
  *
- * The backend still supports tentative ("pencil") holds - "Pay Later"/"Pay
- * Part Now", Exhibition-Centre-only - via `createPencilBooking` and
- * `PencilNotAllowedForHallError`, but that choice is currently removed from
- * this UI on request (`showTypeSelector`/`showPaymentOptions` below are
- * hard-coded `false`): `paymentChoice` is always `'full'`, so only the
- * confirmed/full-payment path ever runs. The components for it
- * (`BookingTypeSelector`, `PaymentOptionsFieldset`, `PencilPolicyNotice`)
- * are kept, not deleted, so re-enabling it later is a matter of flipping
- * those two booleans back to real conditions rather than rebuilding them.
+ * The backend also supports tentative ("pencil") holds - "Pay Later"/"Pay
+ * Part Now" - for every bookable hall, via `createPencilBooking`. Once a
+ * bookable date is chosen, `BookingTypeSelector` offers Confirmed vs.
+ * Pencil; picking Pencil then shows `PaymentOptionsFieldset` (Pay
+ * Later/Pay Part Now, gated to `rangeCheck.status === 'available'` -
+ * someone else's pencil hold only accepts a full payment that takes it
+ * over) and `PencilPolicyNotice`.
  *
  * Two pricing modes:
  *   'day'    - a date RANGE (Exhibition Centre, Open Space). Exhibition
@@ -279,23 +277,16 @@ export function HallBookingForm({
 
   const isExhibition = info?.hallType === 'exhibition'
 
-  // Keep paymentChoice valid as rangeCheck's status changes, and enforce the
-  // Exhibition-Centre-only restriction defensively here too (the server
-  // rejects a non-exhibition pencil attempt regardless - see
-  // PencilNotAllowedForHallError - this just keeps the UI from ever
-  // presenting an option that would be rejected).
+  // Keep paymentChoice valid as rangeCheck's status changes - a slot
+  // someone else already pencilled only accepts a full payment that takes
+  // over the hold, for any hall.
   useEffect(() => {
-    if (!isExhibition) {
-      if (bookingKind !== 'confirmed') setBookingKind('confirmed')
-      if (paymentChoice !== 'full') setPaymentChoice('full')
-      return
-    }
     if (!rangeCheck) return
     if (rangeCheck.status === 'pencilled' && paymentChoice !== 'full') {
       setPaymentChoice('full')
       setBookingKind('confirmed')
     }
-  }, [isExhibition, rangeCheck, paymentChoice, bookingKind])
+  }, [rangeCheck, paymentChoice, bookingKind])
 
   const selectedTier = useMemo(() => hourlyTiers.find((t) => t.hours === tierHours), [hourlyTiers, tierHours])
 
@@ -516,17 +507,13 @@ export function HallBookingForm({
     )
   }
 
-  // Confirmed-vs-Pencil choice, the payment-option pills and the pencil
-  // policy notice are removed from the UI on request - every hall (including
-  // the Exhibition Centre) goes straight from the calendar to the
-  // customer-details form as a plain, full-payment confirmed booking now.
-  // `bookingKind`/`paymentChoice` are still forced to 'confirmed'/'full' by
-  // the effect above (it already did this for non-exhibition halls; the
-  // backend pencil-booking logic stays in place, just unreachable via the
-  // UI, rather than being deleted, so it's easy to re-expose later).
-  const showTypeSelector = false
-  const showPaymentOptions = false
-  const availableChoices: ('later' | 'part')[] = []
+  // The type selector (Confirmed vs Pencil) appears for every bookable
+  // hall, once a non-booked date (or range) is chosen.
+  const showTypeSelector = datesChosen && rangeCheck !== null && rangeCheck.status !== 'booked'
+  const showPaymentOptions = showTypeSelector && bookingKind === 'pencil'
+  const availableChoices = showPaymentOptions
+    ? (['later', 'part'] as const).filter(() => rangeCheck!.status === 'available')
+    : []
 
   return (
     <>
