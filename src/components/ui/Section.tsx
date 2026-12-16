@@ -228,7 +228,7 @@ export function Stat({
     'font-display font-semibold text-[clamp(27px,2vw,35px)] leading-tight tabular-nums text-brand-800'
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-mono text-[12px] font-semibold tracking-[0.14em] uppercase text-ink-400">
+      <span className="min-h-[2lh] font-mono text-[12px] font-semibold tracking-[0.14em] uppercase text-ink-400">
         {label}
       </span>
       {count ? (

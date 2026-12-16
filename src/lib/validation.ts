@@ -1,4 +1,11 @@
 import { z } from 'zod'
+import { gstinProblem, type GstinProblem } from './gstin'
+
+const GSTIN_MESSAGES: Record<GstinProblem, string> = {
+  format: 'Enter a valid 15-character GSTIN.',
+  state: 'This GSTIN has an unknown state code. Please check the first two digits.',
+  checksum: 'This GSTIN looks mistyped (the check character does not match). Please re-check it.',
+}
 
 /**
  * Enquiry schema. Used on the client and re-validated on the server.
@@ -287,10 +294,10 @@ export const gstinSchema = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(
-    /^\d{2}[A-Z]{5}\d{4}[A-Z]\dZ[A-Z\d]$/,
-    'Enter a valid 15-character GSTIN.',
-  )
+  .superRefine((value, ctx) => {
+    const problem = gstinProblem(value)
+    if (problem) ctx.addIssue({ code: 'custom', message: GSTIN_MESSAGES[problem] })
+  })
 
 export const hallBookingSchema = z.object({
   hallSlug: z.string().min(1, 'Choose a hall.'),

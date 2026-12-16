@@ -150,7 +150,7 @@ export function Header() {
           dropdown was open. z-50 here lifts this whole block above it again. */}
       <Container
         className={cn(
-          'relative z-50 flex items-center gap-6 py-5 transition-[padding] duration-200',
+          'relative z-50 flex items-center gap-3 xs:gap-6 py-5 transition-[padding] duration-200',
           isStuck && 'py-3.5',
         )}
       >
@@ -225,7 +225,7 @@ export function Header() {
                       // px-2 -mx-2: room for the open-state tint below without
                       // nudging where each link actually sits in the row - the
                       // negative margin cancels the padding back out spacing-wise.
-                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 rounded-md text-[15px] xl:text-[17px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
+                      'flex items-center gap-1.5 px-2 -mx-2 py-1.5 text-[15px] xl:text-[17px] font-bold uppercase tracking-wide no-underline border-b-2 transition-colors',
                       active
                         ? 'text-brand-600 border-brand-600'
                         : 'text-brand-800 border-transparent hover:text-brand-600',

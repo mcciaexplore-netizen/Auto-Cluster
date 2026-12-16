@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getBookingByReferenceCode } from '@/server/bookings'
+import { getBookingByAccessToken } from '@/server/bookings'
 import { PageHero, Section } from '@/components/ui/Section'
 import { formatRupees } from '@/content/rates'
+import { formatIST } from '@/lib/datetime'
 import { PayBalanceButton } from '@/components/PayBalanceButton'
 
 export const metadata: Metadata = { title: 'Manage your booking', robots: { index: false, follow: false } }
@@ -20,10 +21,10 @@ const STATUS_LABEL: Record<string, string> = {
 export default async function ManageBookingPage({
   params,
 }: {
-  params: Promise<{ referenceCode: string }>
+  params: Promise<{ token: string }>
 }) {
-  const { referenceCode } = await params
-  const booking = await getBookingByReferenceCode(referenceCode)
+  const { token } = await params
+  const booking = await getBookingByAccessToken(token)
   if (!booking) notFound()
 
   const balance = booking.totalAmount - booking.amountPaid
@@ -58,7 +59,7 @@ export default async function ManageBookingPage({
               {booking.pencilExpiresAt && (
                 <>
                   <dt className="text-ink-500">Pay by</dt>
-                  <dd className="m-0 text-right">{new Date(booking.pencilExpiresAt).toLocaleString('en-IN')}</dd>
+                  <dd className="m-0 text-right">{formatIST(booking.pencilExpiresAt)}</dd>
                 </>
               )}
             </dl>
@@ -83,6 +84,14 @@ export default async function ManageBookingPage({
               </p>
             )}
           </div>
+
+          <a
+            href={`/api/hall-booking/receipt/${token}`}
+            download
+            className="inline-flex w-fit items-center text-[14.5px] font-semibold text-brand-800 underline underline-offset-2"
+          >
+            Download booking details (PDF)
+          </a>
 
           <p className="text-[14px] text-ink-500">
             Questions about this booking? Call +91 20 6633 3700 and quote reference {booking.referenceCode}.

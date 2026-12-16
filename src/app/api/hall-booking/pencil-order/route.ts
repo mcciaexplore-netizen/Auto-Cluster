@@ -75,6 +75,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       bookingId: result.booking.id,
       referenceCode: result.booking.referenceCode,
+      accessToken: result.booking.accessToken ?? result.booking.referenceCode,
       bookingStatus: result.booking.status,
       razorpayOrderId: result.razorpayOrderId,
       subtotal: result.booking.subtotal,

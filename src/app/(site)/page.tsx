@@ -252,7 +252,7 @@ export default function HomePage() {
         <Reveal
           as="ul"
           stagger
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 list-none m-0 p-0"
         >
           {primaryFacilities
             .filter((f) => f.category)
@@ -368,7 +368,7 @@ export default function HomePage() {
         <Reveal
           as="ul"
           stagger
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 list-none m-0 p-0"
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 list-none m-0 p-0"
         >
           {venues.map((v) => {
             const headline = pickHeadline(v)

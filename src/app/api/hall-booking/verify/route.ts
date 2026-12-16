@@ -57,5 +57,9 @@ export async function POST(request: Request) {
     console.error('[hall-booking/verify] confirmation email failed', error)
   }
 
-  return NextResponse.json({ ok: true, referenceCode: confirmed.referenceCode })
+  return NextResponse.json({
+    ok: true,
+    referenceCode: confirmed.referenceCode,
+    accessToken: confirmed.accessToken ?? confirmed.referenceCode,
+  })
 }

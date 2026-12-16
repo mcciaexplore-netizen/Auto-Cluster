@@ -99,7 +99,7 @@ export default function EventsPage() {
                       </a>
                       <a
                         href={`mailto:${site.email.admin2}`}
-                        className="flex items-center gap-1.5 text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
+                        className="flex min-w-0 items-center gap-1.5 break-all text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
                       >
                         <MailIcon />
                         {site.email.admin2}

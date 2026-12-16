@@ -5,6 +5,7 @@ import Script from 'next/script'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { gstinSchema } from '@/lib/validation'
+import { gstLookupFailureState, type GstLookupState } from '@/lib/gst-lookup-state'
 import { guidelinesDocument } from '@/content/venues'
 import { formatRupees, type HallRateLine } from '@/content/rates'
 import { PENCIL_MIN_DEPOSIT_PCT } from '@/content/booking-policy'
@@ -186,7 +187,7 @@ export function HallBookingForm({
   const [address, setAddress] = useState('')
   const [state, setState] = useState('')
   const [pincode, setPincode] = useState('')
-  const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
+  const [gstLookupState, setGstLookupState] = useState<GstLookupState>('idle')
 
   // Two steps on one form: pick dates/time first, then billing/contact/event
   // details. `canSubmit` below still gates the final submit button; this only
@@ -206,6 +207,7 @@ export function HallBookingForm({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [confirmed, setConfirmed] = useState<{
     referenceCode: string
+    accessToken: string
     status: string
     pencilExpiresAt?: string | null
   } | null>(null)
@@ -347,7 +349,7 @@ export function HallBookingForm({
         const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
         if (cancelled) return
         if (!res.ok) {
-          setGstLookupState('not-found')
+          setGstLookupState(gstLookupFailureState(res.status))
           return
         }
         const data = await res.json()
@@ -357,7 +359,7 @@ export function HallBookingForm({
         setPincode(data.pincode || '')
         setGstLookupState('found')
       } catch {
-        if (!cancelled) setGstLookupState('not-found')
+        if (!cancelled) setGstLookupState(gstLookupFailureState(null))
       }
     })()
 
@@ -448,6 +450,7 @@ export function HallBookingForm({
       if (order.razorpayOrderId === null) {
         setConfirmed({
           referenceCode: order.referenceCode,
+          accessToken: order.accessToken,
           status: order.bookingStatus,
           pencilExpiresAt: order.pencilExpiresAt,
         })
@@ -478,6 +481,7 @@ export function HallBookingForm({
           if (verifyRes.ok) {
             setConfirmed({
               referenceCode: verify.referenceCode,
+              accessToken: verify.accessToken,
               status: verify.status,
               pencilExpiresAt: verify.pencilExpiresAt,
             })
@@ -501,6 +505,7 @@ export function HallBookingForm({
     return (
       <BookingConfirmation
         referenceCode={confirmed.referenceCode}
+        accessToken={confirmed.accessToken}
         status={confirmed.status}
         pencilExpiresAt={confirmed.pencilExpiresAt ?? undefined}
       />

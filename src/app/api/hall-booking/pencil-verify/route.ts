@@ -58,6 +58,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     ok: true,
     referenceCode: confirmed.referenceCode,
+    accessToken: confirmed.accessToken ?? confirmed.referenceCode,
     status: confirmed.status,
     bookingType: confirmed.bookingType,
     pencilExpiresAt: confirmed.pencilExpiresAt,

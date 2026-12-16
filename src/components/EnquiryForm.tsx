@@ -25,6 +25,7 @@ import { categories as equipmentCategories } from '@/content/equipment'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
+import { GST_LOOKUP_MESSAGES, gstLookupFailureState, type GstLookupState } from '@/lib/gst-lookup-state'
 
 /** service.id -> its category's isometric illustration, for the five services
  * that are also an equipment category. */
@@ -148,7 +149,7 @@ export function EnquiryForm({
   const [referenceCode, setReferenceCode] = useState<string | null>(null)
   const [upload, setUpload] = useState<UploadState>({ status: 'idle' })
   const [gstin, setGstin] = useState('')
-  const [gstLookupState, setGstLookupState] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle')
+  const [gstLookupState, setGstLookupState] = useState<GstLookupState>('idle')
   const [processChecks, setProcessChecks] = useState<Record<string, boolean>>({})
   // Design Centre form state - mirrors the client's own Google Form (see
   // validation.ts's designSchema): checkbox groups and "Other" selects are
@@ -198,7 +199,7 @@ export function EnquiryForm({
         const res = await fetch(`/api/gst/${encodeURIComponent(gstin)}`)
         if (cancelled) return
         if (!res.ok) {
-          setGstLookupState('not-found')
+          setGstLookupState(gstLookupFailureState(res.status))
           return
         }
         const data = await res.json()
@@ -210,7 +211,7 @@ export function EnquiryForm({
         }
         setGstLookupState('found')
       } catch {
-        if (!cancelled) setGstLookupState('not-found')
+        if (!cancelled) setGstLookupState(gstLookupFailureState(null))
       }
     })()
 
@@ -519,8 +520,8 @@ export function EnquiryForm({
                   {gstLookupState === 'found' && (
                     <span className="text-[13.5px] text-success">Found: company details filled in.</span>
                   )}
-                  {gstLookupState === 'not-found' && (
-                    <span className="text-[13.5px] text-warning">Could not find that GSTIN.</span>
+                  {GST_LOOKUP_MESSAGES[gstLookupState] && (
+                    <span className="text-[13.5px] text-warning">{GST_LOOKUP_MESSAGES[gstLookupState]}</span>
                   )}
                 </Field>
                 {formKind === 'design' ? (

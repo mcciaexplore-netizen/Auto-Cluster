@@ -1,4 +1,5 @@
 import { formatRupees } from '@/content/rates'
+import { formatIST } from '@/lib/datetime'
 import { BookingStatusBadge } from '@/components/hall-booking/BookingStatusBadge'
 import type { DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 
@@ -87,7 +88,7 @@ export function BookingSummarySidebar({
                 <Row label="Total Reserved Duration" value={`${totalReservedDays} day${totalReservedDays === 1 ? '' : 's'}`} />
               )}
               {pencilExpiresAt && (
-                <Row label="Hold Expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+                <Row label="Hold Expires" value={formatIST(pencilExpiresAt)} />
               )}
             </>
           ) : (
@@ -99,7 +100,7 @@ export function BookingSummarySidebar({
               {durationHours !== undefined && <Row label="Total Duration" value={`${durationHours} Hours`} />}
               {totalReservedDays !== undefined && <Row label="Total Reserved Days" value={String(totalReservedDays)} />}
               {pencilExpiresAt && (
-                <Row label="Hold Expires" value={new Date(pencilExpiresAt).toLocaleString('en-IN')} />
+                <Row label="Hold Expires" value={formatIST(pencilExpiresAt)} />
               )}
             </>
           )

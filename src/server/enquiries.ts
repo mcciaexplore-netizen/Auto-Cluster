@@ -1,7 +1,7 @@
 import type { EnquiryDepartment } from '@/lib/types'
 import type { EnquiryInput } from '@/lib/validation'
 import { getService } from '@/content/services'
-import { generateUniqueReferenceCode } from './ids'
+import { departmentTypeCode, nextReferenceCode } from './ids'
 import { resolveRouting } from './routing'
 import { findAll, findById, insert, update, type Stamped } from './store'
 import { logAudit } from './audit'
@@ -132,11 +132,7 @@ export async function createEnquiry(
   if (!service) throw new Error(`Unknown service id: ${input.serviceId}`)
 
   const { email: routedTo, needsReview } = await resolveRouting(input.serviceId)
-  const referenceCode = await generateUniqueReferenceCode<EnquiryRecord>(
-    'AC',
-    COLLECTION,
-    'referenceCode',
-  )
+  const referenceCode = await nextReferenceCode(departmentTypeCode(service.department))
   const now = Date.now()
 
   const record = await insert<EnquiryRecord>(COLLECTION, {

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { HallBookingInput } from '@/lib/validation'
 import { gstAmountFor } from '@/content/rates'
 import { findAll, findById, insert, transaction, update, type Stamped } from './store'
-import { generateUniqueReferenceCode } from './ids'
+import { hallTypeCode, nextReferenceCode, newAccessToken } from './ids'
 import { logAudit } from './audit'
 import { razorpayClient, publicKeyId } from './razorpay'
 import { FULL_DAY_START, FULL_DAY_END, type Slot } from './slots'
@@ -51,7 +51,10 @@ export interface BookingPayment {
 }
 
 export interface Booking extends Stamped {
+  /** Shown to the customer, e.g. "ACDRI/EXH/2026-27/0003". */
   referenceCode: string
+  /** Secret key for the manage-booking link. Absent on bookings made before tokens existed. */
+  accessToken?: string
   hallId: string
   hallSlug: string
   date: string
@@ -215,10 +218,11 @@ export async function createBookingOrder(
   const gstAmount = gstAmountFor(subtotal)
   const total = subtotal + gstAmount
 
-  const referenceCode = await generateUniqueReferenceCode<Booking>('HB', COLLECTION, 'referenceCode')
+  const referenceCode = await nextReferenceCode(hallTypeCode(hall.slug))
 
   const booking = await insert<Booking>(COLLECTION, {
     referenceCode,
+    accessToken: newAccessToken(),
     hallId: hall.id,
     hallSlug: hall.slug,
     date: input.date,
@@ -368,10 +372,16 @@ export async function getBooking(id: string): Promise<Booking | undefined> {
   return findById<Booking>(COLLECTION, id)
 }
 
-/** For the "manage booking" page - reached only via the booking's own reference-code link, no customer login exists. */
-export async function getBookingByReferenceCode(referenceCode: string): Promise<Booking | undefined> {
+/**
+ * For the "manage booking" page - reached only via the booking's own link, no
+ * customer login exists. The link carries the secret access token, not the
+ * reference number, which is printed on invoices and shared over the phone.
+ * Bookings made before tokens existed fall back to their reference number, so
+ * links already sent out keep working.
+ */
+export async function getBookingByAccessToken(token: string): Promise<Booking | undefined> {
   const all = await findAll<Booking>(COLLECTION)
-  return all.find((b) => b.referenceCode === referenceCode)
+  return all.find((b) => (b.accessToken ? b.accessToken === token : !b.accessToken && b.referenceCode === token))
 }
 
 export async function listBookings(): Promise<Booking[]> {
