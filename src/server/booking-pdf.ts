@@ -1,6 +1,8 @@
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, degrees, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from 'pdf-lib'
 import type { Booking } from './bookings'
+import { qrMatrix } from './qr-matrix'
+import { verificationUrl } from './booking-verification'
 import { buildDocument, documentStatus, type Box, type BoxLine, type DocumentContent } from './booking-pdf-content'
 import {
   ACDRI_LOGO_PNG_B64,
@@ -49,7 +51,10 @@ const GRID_GAP = 1 * PX
 const LOGO_HEIGHT = 52 * PX
 const LOGO_MAX_WIDTH = 100 * PX
 const HEADER_SIDE = 110 * PX + 10 * PX
+/** Fits inside the header's text height, so the QR adds nothing to the page's height. */
+const QR_SIZE = 58
 const WATERMARK_SIZE = 96 * PX
+const WATERMARK_MAX_WIDTH = 400
 
 const INK = rgb(0, 0, 0)
 const OVERFLOW_MESSAGE = 'Hall booking confirmation no longer fits on one A4 page.'
@@ -262,18 +267,31 @@ function gridItem(pdf: Pdf, boxes: Box[]): Item {
   }
 }
 
-/** Logo at the left; institute name, address, GSTIN and the document heading centred. */
-function headerItem(pdf: Pdf, logo: PDFImage, content: DocumentContent): Item {
+/** Draws the QR code as vector squares, its top-right corner at (`right`, `top`). */
+function drawQr(pdf: Pdf, modules: boolean[][], right: number, top: number) {
+  const cell = QR_SIZE / modules.length
+  const left = right - QR_SIZE
+  modules.forEach((row, r) =>
+    row.forEach((dark, c) => {
+      // Overlap neighbours by a hair so no seams show between squares.
+      if (dark) pdf.fill(left + c * cell, top - r * cell, cell + 0.15, cell + 0.15, INK)
+    }),
+  )
+}
+
+/** Logo at the left, QR code at the right; institute name, address, GSTIN and the document heading centred. */
+function headerItem(pdf: Pdf, logo: PDFImage, content: DocumentContent, modules: boolean[][] | null): Item {
   const centreWidth = CONTENT_WIDTH - 2 * HEADER_SIDE
   const detail = content.headerLines.flatMap((line) => pdf.wrapFlat(line, SMALL, centreWidth))
   const headingGap = 6 * PX
   const textHeight = lineHeight(NAME_SIZE) + detail.length * lineHeight(SMALL) + headingGap + lineHeight(HEADING_SIZE)
-  const height = Math.max(textHeight, LOGO_HEIGHT)
+  const qrHeight = modules ? QR_SIZE : 0
+  const height = Math.max(textHeight, LOGO_HEIGHT, qrHeight)
   return {
     height,
     draw: (top) => {
-      const mark = pdf.logo(logo, PAD_X, top - (height - LOGO_HEIGHT) / 2, LOGO_MAX_WIDTH, LOGO_HEIGHT)
-      void mark
+      pdf.logo(logo, PAD_X, top - (height - LOGO_HEIGHT) / 2, LOGO_MAX_WIDTH, LOGO_HEIGHT)
+      if (modules) drawQr(pdf, modules, PAGE_WIDTH - PAD_X, top - (height - qrHeight) / 2)
       const centre = PAGE_WIDTH / 2
       let y = top - (height - textHeight) / 2
       pdf.text('AUTO CLUSTER DEVELOPMENT AND RESEARCH INSTITUTE', centre, y - baselineOffset(NAME_SIZE), NAME_SIZE, { bold: true, align: 'center' })
@@ -413,11 +431,12 @@ export async function renderBookingPdf(booking: Booking, generatedAt: Date = new
 
   const pdf = new Pdf(doc, regular, bold, rupee)
   pdf.newPage()
-  if (content.status === 'cancelled') {
-    pdf.watermark('CANCELLED', { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, WATERMARK_SIZE, 30, content.color, 0.12)
-  }
+  // A faint status mark behind everything, sized so even "AWAITING PAYMENT" stays on the page.
+  const mark = content.statusLabel.toUpperCase()
+  const markSize = Math.min(WATERMARK_SIZE, (WATERMARK_MAX_WIDTH / pdf.width(mark, WATERMARK_SIZE, true)) * WATERMARK_SIZE)
+  pdf.watermark(mark, { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, markSize, 30, content.color, 0.12)
   flow(
-    [headerItem(pdf, logo, content), statusItem(pdf, content), metaItem(pdf, content), gridItem(pdf, content.boxes)],
+    [headerItem(pdf, logo, content, booking.accessToken ? qrMatrix(verificationUrl(booking.accessToken)) : null), statusItem(pdf, content), metaItem(pdf, content), gridItem(pdf, content.boxes)],
     [visitorItem(pdf, content), footerItem(pdf, content)],
   )
 
