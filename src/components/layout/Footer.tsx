@@ -5,13 +5,6 @@ import { legalNav, logo, site } from '@/content/site'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/cn'
 
-const quickLinks = [
-  { label: 'Testing Labs', href: '/services/environmental-testing' },
-  { label: 'Prototyping', href: '/services/prototype-production-facility' },
-  { label: 'Book A Hall', href: '/hall-booking/book' },
-  { label: 'Send An Enquiry', href: '/contact' },
-]
-
 const iconCommon = {
   viewBox: '0 0 24 24',
   fill: 'none' as const,
@@ -53,17 +46,7 @@ function MailIcon({ className }: { className?: string }) {
   )
 }
 
-function ArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg {...iconCommon} className={className}>
-      <path d="M5 12h14M13 6l6 6-6 6" {...iconStroke} />
-    </svg>
-  )
-}
-
-/** ACDRI's social channels (client feedback item 34) - moved here from the
- * Contact page's own "Follow us" block so they show on every page, not just
- * /contact. */
+/** ACDRI's social channels (client feedback item 34). */
 function SocialLinks() {
   return (
     <div className="flex items-center gap-3">
@@ -106,42 +89,18 @@ function SocialLinks() {
   )
 }
 
-/** A compact accreditation badge - a small check mark plus the certification label. */
-function CertBadge({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3.5 py-1.5 font-mono text-[13.5px] tracking-[0.05em] text-brand-700">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden className="size-3 shrink-0 text-accent-700">
-        <path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {label}
-    </span>
-  )
-}
-
-/** A nav column heading - small, uppercase, deep-teal label with restrained tracking. */
-function ColumnHeading({ children }: { children: ReactNode }) {
-  return (
-    <h2 className="text-solid font-mono text-[15px] font-semibold tracking-[0.14em] uppercase text-brand-800 mb-3">
-      {children}
-    </h2>
-  )
-}
-
-/** A footer nav link. `arrow` adds the quiet directional-arrow hover used by Quick Links. */
-function FooterLink({ href, children, arrow }: { href: string; children: ReactNode; arrow?: boolean }) {
+/** A footer nav link. */
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
       className={cn(
-        'group/link inline-flex items-center gap-1 text-ink-700 no-underline',
-        'hover:text-brand-800 focus-visible:text-brand-800',
+        'inline-flex items-center gap-1 text-ink-700 no-underline',
+        'hover:text-brand-800 hover:underline underline-offset-4',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 rounded-sm',
       )}
     >
       {children}
-      {arrow && (
-        <ArrowIcon className="size-3.5 shrink-0 -translate-x-1 opacity-0 transition-[transform,opacity] duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100 motion-reduce:transition-none" />
-      )}
     </Link>
   )
 }
@@ -149,10 +108,10 @@ function FooterLink({ href, children, arrow }: { href: string; children: ReactNo
 /**
  * Site footer.
  *
- * A CTA strip ("Planning an event…") sits above the four-column body -
- * Brand, Explore, Quick links, Contact - followed by a legal/copyright bar.
- * All existing links, contact destinations and certifications are unchanged;
- * only the presentation (hierarchy, icons, hover states) is new.
+ * Three zones on desktop, in reading order: the logo and copyright; the
+ * address, contact details and legal links; then "Follow Us" with the social
+ * channels. Stacks to one column below `lg`. Colours and text styles are the
+ * site's own.
  */
 export function Footer() {
   const { address } = site
@@ -160,123 +119,80 @@ export function Footer() {
 
   return (
     <footer className="bg-paper-2 border-t border-rule text-ink-700">
-      {/* py-5/lg:py-6, not the old py-5.5/lg:py-6.5: every text size in this
-          footer went up a notch on request, without changing the footer's
-          overall height - trimming a little padding and a few of the
-          internal gaps below is what pays for the extra line-height. */}
       <Container className="py-4 lg:py-5">
-        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.75fr_1.25fr]">
-          {/* Brand & Accreditation */}
-          <div className="flex flex-col items-start gap-2.5 sm:col-span-2 lg:col-span-1">
+        <div className="grid gap-y-5 lg:grid-cols-[1fr_1.4fr_1fr] lg:gap-y-0">
+          {/* Logo & copyright */}
+          <div className="flex flex-col items-start gap-3 lg:pr-10">
             <Link href="/" className="inline-block" aria-label={`${site.name}: home`}>
-              <Image
-                src={logo.src}
-                alt={site.name}
-                width={logo.width}
-                height={logo.height}
-                className="h-11 w-auto"
-              />
+              <Image src={logo.src} alt={site.name} width={logo.width} height={logo.height} className="h-14 w-auto sm:h-20" />
             </Link>
-            <p className="text-[16px] leading-relaxed text-ink-600 m-0 max-w-[36ch] text-left">{site.tagline}</p>
-            <div className="flex flex-wrap gap-3">
-              <CertBadge label={site.accreditation.nabl} />
-              <CertBadge label={site.accreditation.iso} />
-            </div>
-            <div className="flex w-full flex-col gap-2 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-4">
-              <div>
-                <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500 mb-2">
-                  Follow Us
-                </span>
-                <SocialLinks />
+            <p className="m-0 text-left text-[16px] leading-snug font-semibold text-ink-700 lg:text-justify lg:[text-align-last:justify]">
+              {site.name}
+            </p>
+          </div>
+
+          {/* Address, contact & legal */}
+          <div className="flex flex-col gap-5 lg:px-10">
+            <div>
+              <div className="flex gap-3">
+                <LocationIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
+                <address className="not-italic text-[14.5px] leading-snug text-ink-700">
+                  {address.lines.join(', ')}
+                  <br />
+                  {address.city} – {address.postalCode}, {address.region}, {address.country}
+                </address>
               </div>
-              <p className="m-0 max-w-none whitespace-nowrap text-[14px] text-ink-500 2xl:text-right">
-                © {year} {site.name}
-              </p>
-            </div>
-          </div>
 
-          {/* Quick links */}
-          <div>
-            <ColumnHeading>Quick Links</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
-              {quickLinks.map((item) => (
-                <li key={item.href}>
-                  <FooterLink href={item.href} arrow>
-                    {item.label}
-                  </FooterLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="mt-2 flex flex-col gap-1.5 text-[14.5px]">
+                <div className="flex items-center gap-3">
+                  <PhoneIcon className="size-4.5 shrink-0 text-brand-600" />
+                  <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline underline-offset-2">
+                    {site.phone.display}
+                  </a>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
+                  <div className="min-w-0">
+                    <a
+                      href={`mailto:${site.email.marketing}`}
+                      className="text-ink-700 no-underline hover:text-brand-800 hover:underline underline-offset-2 break-all"
+                    >
+                      {site.email.marketing}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
+                  <div className="min-w-0">
+                    <a
+                      href={`mailto:${site.email.customerSupport}`}
+                      className="text-ink-700 no-underline hover:text-brand-800 hover:underline underline-offset-2 break-all"
+                    >
+                      {site.email.customerSupport}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>          </div>
 
-          {/* Legal */}
-          <div>
-            <ColumnHeading>Legal</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
+          {/* Follow us */}
+          <div className="flex flex-col items-start gap-3 lg:pl-10">
+            <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1.5 p-0 text-[14px] sm:gap-x-4">
               {legalNav.map((item) => (
                 <li key={item.href}>
                   <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <ColumnHeading>Contact</ColumnHeading>
-
-            <div className="flex gap-3">
-              <LocationIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
-              <div className="min-w-0">
-                <address className="not-italic text-[14.5px] leading-snug text-ink-700">
-                  {address.organisation}
-                  <br />
-                  {address.lines.join(', ')}
-                  <br />
-                  {address.city} – {address.postalCode}, {address.region}, {address.country}
-                </address>
-              </div>
-            </div>
-
-            <div className="mt-2 flex flex-col gap-1.5 text-[14.5px]">
-              <div className="flex items-center gap-3">
-                <PhoneIcon className="size-4.5 shrink-0 text-brand-600" />
-                <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline underline-offset-2">
-                  {site.phone.display}
-                </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
-                <div className="min-w-0">
-                  <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500">
-                    General / Marketing
-                  </span>
-                  <a
-                    href={`mailto:${site.email.marketing}`}
-                    className="text-ink-700 no-underline hover:text-brand-800 hover:underline underline-offset-2 break-all"
-                  >
-                    {site.email.marketing}
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <MailIcon className="size-4.5 shrink-0 mt-0.5 text-brand-600" />
-                <div className="min-w-0">
-                  <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500">
-                    Support
-                  </span>
-                  <a
-                    href={`mailto:${site.email.customerSupport}`}
-                    className="text-ink-700 no-underline hover:text-brand-800 hover:underline underline-offset-2 break-all"
-                  >
-                    {site.email.customerSupport}
-                  </a>
-                </div>
-              </div>
+            <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500">Follow Us</span>
+            <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <SocialLinks />
+              <p className="m-0 text-[14px] text-ink-500">
+                © {year} {site.name}
+              </p>
             </div>
           </div>
         </div>
-
       </Container>
     </footer>
   )
