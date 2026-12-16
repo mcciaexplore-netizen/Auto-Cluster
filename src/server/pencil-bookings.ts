@@ -14,8 +14,9 @@ import {
   sendBookingConfirmation,
 } from '@/lib/email'
 import { sendSms } from '@/lib/sms'
+import { formatIST } from '@/lib/datetime'
 import { findAll, findById, insertWithId, update, transaction } from './store'
-import { generateUniqueReferenceCode } from './ids'
+import { hallTypeCode, nextReferenceCode, newAccessToken } from './ids'
 import { logAudit } from './audit'
 import { razorpayClient, publicKeyId, refundPayment } from './razorpay'
 import { FULL_DAY_START, FULL_DAY_END, type Slot } from './slots'
@@ -245,11 +246,12 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
 
   if (!held) throw new SlotUnavailableError()
 
-  const referenceCode = await generateUniqueReferenceCode<Booking>('HB', BOOKINGS_COLLECTION, 'referenceCode')
+  const referenceCode = await nextReferenceCode(hallTypeCode(hall.slug))
   const now = new Date().toISOString()
 
   const base: Omit<Booking, 'id' | 'createdAt' | 'updatedAt'> = {
     referenceCode,
+    accessToken: newAccessToken(),
     hallId: hall.id,
     hallSlug: hall.slug,
     date: input.eventStartDate,
@@ -310,7 +312,7 @@ export async function createPencilBooking(input: PencilBookingInput, hall: Hall)
     await notify(
       sendPencilConfirmation(booking),
       booking.contact.phone,
-      `Your tentative booking ${booking.referenceCode} is held. Pay by ${new Date(pencilExpiresAt).toLocaleString('en-IN')} or it releases.`,
+      `Your tentative booking ${booking.referenceCode} is held. Pay by ${formatIST(pencilExpiresAt)} or it releases.`,
     )
 
     return { booking, razorpayOrderId: null, amount: 0, keyId: null }
@@ -420,10 +422,11 @@ export async function createFullPaymentBooking(input: PencilBookingInput, hall: 
 
   if (!held) throw new SlotUnavailableError()
 
-  const referenceCode = await generateUniqueReferenceCode<Booking>('HB', BOOKINGS_COLLECTION, 'referenceCode')
+  const referenceCode = await nextReferenceCode(hallTypeCode(hall.slug))
 
   const booking = await insertWithId<Booking>(BOOKINGS_COLLECTION, bookingId, {
     referenceCode,
+    accessToken: newAccessToken(),
     hallId: hall.id,
     hallSlug: hall.slug,
     date: input.eventStartDate,
@@ -574,7 +577,7 @@ export async function confirmPencilPayment(
     await notify(
       sendPencilConfirmation(final),
       final.contact.phone,
-      `Deposit received for ${final.referenceCode}. Pay the balance by ${new Date(pencilExpiresAt).toLocaleString('en-IN')}.`,
+      `Deposit received for ${final.referenceCode}. Pay the balance by ${formatIST(pencilExpiresAt)}.`,
     )
     return final
   }

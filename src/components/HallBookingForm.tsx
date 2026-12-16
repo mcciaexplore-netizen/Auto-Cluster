@@ -206,6 +206,7 @@ export function HallBookingForm({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [confirmed, setConfirmed] = useState<{
     referenceCode: string
+    accessToken: string
     status: string
     pencilExpiresAt?: string | null
   } | null>(null)
@@ -448,6 +449,7 @@ export function HallBookingForm({
       if (order.razorpayOrderId === null) {
         setConfirmed({
           referenceCode: order.referenceCode,
+          accessToken: order.accessToken,
           status: order.bookingStatus,
           pencilExpiresAt: order.pencilExpiresAt,
         })
@@ -478,6 +480,7 @@ export function HallBookingForm({
           if (verifyRes.ok) {
             setConfirmed({
               referenceCode: verify.referenceCode,
+              accessToken: verify.accessToken,
               status: verify.status,
               pencilExpiresAt: verify.pencilExpiresAt,
             })
@@ -501,6 +504,7 @@ export function HallBookingForm({
     return (
       <BookingConfirmation
         referenceCode={confirmed.referenceCode}
+        accessToken={confirmed.accessToken}
         status={confirmed.status}
         pencilExpiresAt={confirmed.pencilExpiresAt ?? undefined}
       />

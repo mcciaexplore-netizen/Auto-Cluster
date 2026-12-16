@@ -1,5 +1,6 @@
 import { departmentLabels, applicantTypeLabels, type ApplicantType } from './validation'
 import { getService } from '@/content/services'
+import { formatIST } from '@/lib/datetime'
 import type { EnquiryRecord } from '@/server/enquiries'
 import type { Booking } from '@/server/bookings'
 
@@ -240,7 +241,7 @@ export async function sendPencilConfirmation(booking: Booking): Promise<void> {
       `Dates:    ${booking.blockedStartDate} to ${booking.blockedEndDate}`,
       `Paid:     ₹${booking.amountPaid.toLocaleString('en-IN')} of ₹${booking.totalAmount.toLocaleString('en-IN')}`,
       booking.pencilExpiresAt
-        ? `Deadline: pay the balance by ${new Date(booking.pencilExpiresAt).toLocaleString('en-IN')}, or this hold is released.`
+        ? `Deadline: pay the balance by ${formatIST(booking.pencilExpiresAt)}, or this hold is released.`
         : '',
       '',
       'This is a tentative booking. If someone else pays in full before you complete payment, your booking will be released and any amount you paid refunded.',
@@ -305,7 +306,7 @@ export async function sendBalanceReminder(booking: Booking): Promise<void> {
       '',
       `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has a balance of ₹${(booking.totalAmount - booking.amountPaid).toLocaleString('en-IN')} due.`,
       booking.pencilExpiresAt
-        ? `Pay by ${new Date(booking.pencilExpiresAt).toLocaleString('en-IN')} or this hold will be released.`
+        ? `Pay by ${formatIST(booking.pencilExpiresAt)} or this hold will be released.`
         : '',
       '',
       'Auto Cluster Development and Research Institute',
