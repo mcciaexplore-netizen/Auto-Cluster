@@ -165,7 +165,7 @@ export function Footer() {
           overall height - trimming a little padding and a few of the
           internal gaps below is what pays for the extra line-height. */}
       <Container className="py-4 lg:py-5">
-        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.05fr]">
+        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.75fr_1.05fr]">
           {/* Brand & Accreditation */}
           <div className="flex flex-col items-start gap-2.5 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block" aria-label={`${site.name}: home`}>
@@ -199,6 +199,18 @@ export function Footer() {
                   <FooterLink href={item.href} arrow>
                     {item.label}
                   </FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <ColumnHeading>Legal</ColumnHeading>
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
+              {legalNav.map((item) => (
+                <li key={item.href}>
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
             </ul>
@@ -260,28 +272,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Legal & copyright row */}
-        <nav
-          aria-label="Legal"
-          className="mt-3 pt-3 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5"
-        >
-          <ul className="list-none m-0 p-0 flex flex-wrap gap-x-4.5 gap-y-2">
-            {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-[14px] text-ink-500 no-underline hover:text-brand-800 hover:underline underline-offset-4"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <p className="m-0 max-w-none text-[14px] text-ink-500">
-            © {year} {site.name}
-          </p>
-        </nav>
+        <p className="m-0 mt-4 max-w-none text-center text-[14px] text-ink-500">
+          © {year} {site.name}
+        </p>
       </Container>
     </footer>
   )
