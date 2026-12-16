@@ -133,13 +133,13 @@ export default function BoardOfDirectorsPage() {
             <BoardBox member={chairman} />
           </ul>
 
-          <ul className="grid w-full grid-cols-2 gap-5 sm:grid-cols-4 list-none m-0 p-0">
+          <ul className="grid w-full grid-cols-2 gap-5 md:grid-cols-4 list-none m-0 p-0">
             {secondRow.map((member) => (
               <BoardBox key={member.slug} member={member} />
             ))}
           </ul>
 
-          <ul className="grid w-full grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5 list-none m-0 p-0">
+          <ul className="grid w-full grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-5 list-none m-0 p-0">
             {thirdRow.map((member) => (
               <BoardBox key={member.slug} member={member} />
             ))}
