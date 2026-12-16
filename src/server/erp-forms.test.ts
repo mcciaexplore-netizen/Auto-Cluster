@@ -72,6 +72,18 @@ describe('every form goes to the ERP', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
+  it('careers: "Apply for this role" sends the opening\'s ERP id; a general application sends none; a bad id is refused', async () => {
+    fetchMock.mockResolvedValue(json(201, { reference: 'ACDRI/JA/2026-27/0007' }))
+    const id = '3f2b8c1e-4d5a-4b6c-9d7e-8f9a0b1c2d3e'
+    const careers = { ...BASE, kind: 'careers', serviceId: 'careers', subject: 'Job application', message: 'Two years in quotations.', applicantType: 'graduate', position: 'BDCO: Quotation & ERP Executive', resumeFileToken: 'tok-cv' }
+    expect((await postEnquiry(req('https://site.example/api/enquiry', { ...careers, openingId: id }))).status).toBe(200)
+    expect(sent(fetchMock, 0).fields).toEqual({ applicantType: 'graduate', position: 'BDCO: Quotation & ERP Executive', openingId: id })
+    expect((await postEnquiry(req('https://site.example/api/enquiry', { ...careers, position: 'Graduate trainee', openingId: '' }))).status).toBe(200)
+    expect(sent(fetchMock, 1).fields).toEqual({ applicantType: 'graduate', position: 'Graduate trainee' })
+    expect((await postEnquiry(req('https://site.example/api/enquiry', { ...careers, openingId: 'drop table' }))).status).toBe(422)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
   it('Design Centre enquiry: service id "design-centre", its answers as fields, the CAD file token', async () => {
     fetchMock.mockResolvedValueOnce(json(201, { reference: 'ENQ-0044' }))
     const design = {

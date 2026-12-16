@@ -234,6 +234,8 @@ const careersSchema = z.object({
     message: 'Tell us which of these best describes you.',
   }),
   position: z.string().trim().min(2, 'Enter the role you are applying for.').max(200),
+  /** The ERP's id of the opening, set by "Apply for this role" so the application files under it even if its title changes. Empty for a general application. */
+  openingId: z.string().trim().uuid().optional().or(z.literal('')),
   education: z.string().trim().max(200).optional().or(z.literal('')),
   /** Token from a prior POST /api/upload. Required - a job application without a résumé isn't one. */
   resumeFileToken: z.string().min(1, 'Attach your résumé.'),

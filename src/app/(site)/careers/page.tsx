@@ -13,8 +13,11 @@ export const metadata: Metadata = {
 /** The openings come from the ERP (Settings > Job openings) on each visit, so a newly published role shows at once. */
 export const dynamic = 'force-dynamic'
 
-export default async function CareersPage() {
+export default async function CareersPage({ searchParams }: { searchParams: Promise<{ opening?: string | string[] }> }) {
   const openings = await listActiveOpenings()
+  // "Apply for this role" links here with ?opening=<ERP id>: the form starts with that role filled in.
+  const wanted = (await searchParams).opening
+  const chosen = openings.find((o) => o.id === (Array.isArray(wanted) ? wanted[0] : wanted))
 
   return (
     <>
@@ -28,7 +31,8 @@ export default async function CareersPage() {
         <Section tone="white">
           <h2>Current Openings</h2>
           <p className="mt-4 text-ink-700">
-            Enter the role title exactly as listed here in the application form below.
+            Use Apply For This Role to fill in the form below for that opening, or type any role there for a general
+            application.
           </p>
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 list-none m-0 p-0">
             {openings.map((o) => (
@@ -45,7 +49,7 @@ export default async function CareersPage() {
                   <p className="mt-2.5 text-[16px] text-ink-500 m-0">{[o.qualification, o.experience].filter(Boolean).join(' · ')}</p>
                 )}
                 <p className="mt-3.5 text-[17px] text-ink-700 m-0">{o.summary}</p>
-                <a href="#apply" className="mt-3.5 inline-block text-[16px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
+                <a href={`?opening=${encodeURIComponent(o.id)}#apply`} className="mt-3.5 inline-block text-[16px] font-semibold text-brand-800 no-underline hover:underline underline-offset-4">
                   Apply for this role →
                 </a>
               </li>
@@ -100,7 +104,7 @@ export default async function CareersPage() {
             the page runs edge to edge, so a centred wrapper here floats away
             from the heading above it on anything wider than ~1600px. */}
         <div className="mt-8 max-w-[680px]">
-          <EnquiryForm lockedServiceId="careers" />
+          <EnquiryForm key={chosen?.id ?? 'general'} lockedServiceId="careers" opening={chosen ? { id: chosen.id, title: chosen.title } : undefined} />
         </div>
       </Section>
 

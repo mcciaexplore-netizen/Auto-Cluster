@@ -136,13 +136,20 @@ export function EnquiryForm({
   defaultSubject = '',
   lockedServiceId,
   categoryPicker = false,
+  opening,
 }: {
   defaultServiceId?: string
   defaultSubject?: string
   lockedServiceId?: string
   categoryPicker?: boolean
+  /** Careers: the opening chosen with "Apply for this role" (its ERP id and title). */
+  opening?: { id: string; title: string }
 }) {
   const [serviceId, setServiceId] = useState(lockedServiceId ?? defaultServiceId)
+  // Careers: the role starts as the chosen opening's title. Changing it makes this a general application, so the
+  // opening's id is only sent while the role still reads as that opening.
+  const [position, setPosition] = useState(opening?.title ?? '')
+  const openingId = opening && position.trim() === opening.title.trim() ? opening.id : ''
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
@@ -1069,9 +1076,12 @@ export function EnquiryForm({
                   id="position"
                   name="position"
                   type="text"
+                  value={position}
+                  onChange={(e) => setPosition(e.target.value)}
                   placeholder="e.g. NABL test engineer, machine operator, graduate trainee"
                   className={inputCls(errors.position)}
                 />
+                <input type="hidden" name="openingId" value={openingId} />
               </Field>
               <Field
                 id="education"
