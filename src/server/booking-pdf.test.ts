@@ -50,7 +50,7 @@ describe('renderBookingPdf', () => {
 
     expect(Buffer.from(bytes).subarray(0, 5).toString()).toBe('%PDF-')
     const doc = await PDFDocument.load(bytes)
-    expect(doc.getTitle()).toBe('ACDRI Provisional Booking ACDRI/AUD/2026-27/0003')
+    expect(doc.getTitle()).toBe('ACDRI Provisional Hall Booking ACDRI/AUD/2026-27/0003')
     expect(doc.getPageCount()).toBe(1)
   })
 

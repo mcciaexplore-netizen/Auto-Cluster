@@ -1,19 +1,7 @@
 import fontkit from '@pdf-lib/fontkit'
-import { PDFDocument, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from 'pdf-lib'
+import { PDFDocument, degrees, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from 'pdf-lib'
 import type { Booking } from './bookings'
-import {
-  HIGHLIGHT,
-  STATUS_VIEW,
-  buildDocument,
-  documentStatus,
-  formatDay,
-  type Band,
-  type DocumentContent,
-  type Pane,
-  type Row,
-  type Section,
-  type SummaryItem,
-} from './booking-pdf-content'
+import { buildDocument, documentStatus, type Box, type BoxLine, type DocumentContent } from './booking-pdf-content'
 import {
   ACDRI_LOGO_PNG_B64,
   PDF_FONT_BOLD_B64,
@@ -24,40 +12,46 @@ import {
 export { documentStatus }
 
 /**
- * The ACDRI Hall Booking Confirmation: one A4 portrait page built from the
- * stored booking. Content comes from booking-pdf-content.ts; this file only
- * draws it. Every block is measured first, spare height is shared between the
- * blocks as even gaps, and content that cannot fit one page is an error,
- * never a silent overflow.
+ * The ACDRI Hall Booking document: one A4 portrait page built from the stored
+ * booking, following the approved design (plain black page, thin black boxes
+ * with bold titles, one status colour). Content comes from
+ * booking-pdf-content.ts; this file only draws it. Everything is measured
+ * first, and content that cannot fit one page is an error, never a silent
+ * overflow.
  */
 
+const PX = 0.75 // the design is drawn in CSS pixels; the page is in points
 const PAGE_WIDTH = 595.28 // A4
 const PAGE_HEIGHT = 841.89
-const MARGIN = 34
-const CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
-const TOP = PAGE_HEIGHT - MARGIN
-/** Lowest y that content may reach; the footer lives below it. */
-const CONTENT_FLOOR = 62
-const MIN_GAP = 5
-const MAX_GAP = 14
+const PAD_X = 40 * PX
+const PAD_Y = 28 * PX
+const CONTENT_WIDTH = PAGE_WIDTH - 2 * PAD_X
+const FLOW_GAP = 8 * PX
 
-const HEADING_HEIGHT = 17
-const BOX_PAD = 6
-const BOX_PAD_BOTTOM = 3
-const PANE_GUTTER = 16
-const LINE_HEIGHT = 11
-const CELL_PAD_Y = 4
-const MIN_LINE_HEIGHT = 14
-const CELL_PAD_X = 4
-const COLUMN_GUTTER = 14
-const BAND_GUTTER = 18
-const LABEL_SHARE: Record<1 | 2 | 3, number> = { 1: 0.4, 2: 0.36, 3: 0.3 }
-const BODY_SIZE = 9
-const LABEL_SIZE = 8.5
+const BODY = 12.5 * PX
+const SMALL = 11.5 * PX
+const NAME_SIZE = 14 * PX
+const HEADING_SIZE = 20 * PX
+const AMOUNT_SIZE = 13 * PX
+const VISITOR_SIZE = 12 * PX
+const LINE_RATIO = 1.35
+
+const BOX_BORDER = 1 * PX
+const BOX_PAD_X = 9 * PX
+const BOX_PAD_BOTTOM = 5 * PX
+const STRIP_PAD_Y = 3 * PX
+/** Gap below the title strip: its 2px margin plus the 3px gap between a box's children. */
+const AFTER_STRIP = 5 * PX
+const LINE_GAP = 3 * PX
+const RULE_SPACE = 4 * PX
+const GRID_GAP = 1 * PX
+
+const LOGO_HEIGHT = 52 * PX
+const LOGO_MAX_WIDTH = 100 * PX
+const HEADER_SIDE = 110 * PX + 10 * PX
+const WATERMARK_SIZE = 96 * PX
 
 const INK = rgb(0, 0, 0)
-const BORDER = rgb(0.72, 0.72, 0.72)
-const WHITE = rgb(1, 1, 1)
 const OVERFLOW_MESSAGE = 'Hall booking confirmation no longer fits on one A4 page.'
 
 type Align = 'left' | 'center' | 'right'
@@ -65,8 +59,9 @@ type Align = 'left' | 'center' | 'right'
 /** A piece of the page with a known height, drawn from its top edge. */
 type Item = { height: number; draw: (top: number) => void }
 
-type MeasuredCell = { row: Row; lines: string[] }
-type MeasuredLine = { cells: MeasuredCell[]; height: number }
+const lineHeight = (size: number) => size * LINE_RATIO
+/** Distance from the top of a line box to its text baseline. */
+const baselineOffset = (size: number) => (lineHeight(size) - 1.36 * size) / 2 + 1.07 * size
 
 /** Control characters have no glyph, so they become spaces before drawing. */
 function clean(text: string): string {
@@ -110,239 +105,296 @@ class Pdf {
     }
   }
 
-  /** Wraps `value` into lines that fit `maxWidth`. */
-  wrap(value: string, size: number, maxWidth: number, bold = false): string[] {
+  /** Wraps `value` into lines; line `n` may be at most `widthOf(n)` wide. A first line that is empty means nothing fits beside a label. */
+  wrap(value: string, size: number, widthOf: (line: number) => number, bold = false): string[] {
     const words = clean(value).split(/\s+/).filter(Boolean)
     const lines: string[] = []
     let current = ''
     for (const word of words) {
       const candidate = current ? `${current} ${word}` : word
-      if (this.width(candidate, size, bold) <= maxWidth) {
+      if (this.width(candidate, size, bold) <= widthOf(lines.length)) {
         current = candidate
       } else {
-        if (current) lines.push(current)
+        lines.push(current)
         current = word
       }
     }
-    if (current) lines.push(current)
-    return lines.length ? lines : ['']
+    lines.push(current)
+    return lines
+  }
+
+  wrapFlat(value: string, size: number, maxWidth: number, bold = false): string[] {
+    return this.wrap(value, size, () => maxWidth, bold)
   }
 
   fill(x: number, top: number, width: number, height: number, color: RGB) {
     this.page.drawRectangle({ x, y: top - height, width, height, color })
   }
 
-  border(x: number, top: number, width: number, height: number) {
-    this.page.drawRectangle({ x, y: top - height, width, height, borderColor: BORDER, borderWidth: 0.6 })
+  outline(x: number, top: number, width: number, height: number, thickness: number, color: RGB = INK) {
+    this.page.drawRectangle({ x, y: top - height, width, height, borderColor: color, borderWidth: thickness })
   }
 
-  line(x1: number, x2: number, y: number, thickness: number, color: RGB) {
+  line(x1: number, x2: number, y: number, thickness: number, color: RGB = INK) {
     this.page.drawLine({ start: { x: x1, y }, end: { x: x2, y }, thickness, color })
   }
 
-  dashedBox(x: number, top: number, size: number) {
-    this.page.drawRectangle({
-      x,
-      y: top - size,
-      width: size,
-      height: size,
-      borderColor: INK,
-      borderWidth: 0.7,
-      borderDashArray: [3, 2],
-    })
-  }
-
-  logo(image: PDFImage, x: number, top: number, height: number): number {
-    const width = (image.width / image.height) * height
+  logo(image: PDFImage, x: number, top: number, maxWidth: number, maxHeight: number): { width: number; height: number } {
+    const scale = Math.min(maxWidth / image.width, maxHeight / image.height)
+    const width = image.width * scale
+    const height = image.height * scale
     this.page.drawImage(image, { x, y: top - height, width, height })
-    return width
+    return { width, height }
   }
-}
 
-/** Splits a pane's rows into lines of up to `columns` cells (a wide row always gets a line of its own), and measures each. */
-function measureLines(pdf: Pdf, pane: Pane, width: number): MeasuredLine[] {
-  const cellWidth = (width - COLUMN_GUTTER * (pane.columns - 1)) / pane.columns
-  const labelWidth = cellWidth * LABEL_SHARE[pane.columns]
-  const valueWidth = (row: Row) => (row.wide ? width : cellWidth) - labelWidth - CELL_PAD_X
-
-  const groups: Row[][] = []
-  for (const row of pane.rows) {
-    const open = groups.at(-1)
-    const canJoin = open && !row.wide && !open[0].wide && open.length < pane.columns
-    if (canJoin) open.push(row)
-    else groups.push([row])
-  }
-  return groups.map((group) => {
-    const cells = group.map((row) => ({
-      row,
-      lines: row.right ? [row.value] : pdf.wrap(row.value, BODY_SIZE, valueWidth(row), row.bold),
-    }))
-    const tallest = Math.max(...cells.map((cell) => cell.lines.length))
-    return { cells, height: Math.max(MIN_LINE_HEIGHT, tallest * LINE_HEIGHT + CELL_PAD_Y) }
-  })
-}
-
-function drawCell(pdf: Pdf, cell: MeasuredCell, x: number, top: number, cellWidth: number, labelWidth: number, height: number) {
-  const { row, lines } = cell
-  if (row.fill) pdf.fill(x, top, cellWidth, height, row.fill)
-  const first = top - CELL_PAD_Y / 2 - 7.2
-  pdf.text(row.label, x + CELL_PAD_X, first, LABEL_SIZE)
-  lines.forEach((value, n) => {
-    const y = first - n * LINE_HEIGHT
-    const style = { bold: row.bold }
-    if (row.right) pdf.text(value, x + cellWidth - CELL_PAD_X, y, BODY_SIZE, { ...style, align: 'right' })
-    else pdf.text(value, x + labelWidth, y, BODY_SIZE, style)
-  })
-}
-
-/** Label/value rows with no row lines: alignment and a light highlight do the work. */
-function drawPane(pdf: Pdf, pane: Pane, lines: MeasuredLine[], x: number, top: number, width: number) {
-  const cellWidth = (width - COLUMN_GUTTER * (pane.columns - 1)) / pane.columns
-  const labelWidth = cellWidth * LABEL_SHARE[pane.columns]
-  let y = top
-  for (const line of lines) {
-    line.cells.forEach((cell, k) => {
-      const cx = x + k * (cellWidth + COLUMN_GUTTER)
-      drawCell(pdf, cell, cx, y, cell.row.wide ? width : cellWidth, labelWidth, line.height)
+  /** Large faint text, centred on a point and rotated anti-clockwise by `angle` degrees. */
+  watermark(value: string, centre: { x: number; y: number }, size: number, angle: number, color: RGB, opacity: number) {
+    const width = this.bold.widthOfTextAtSize(value, size)
+    const rad = (angle * Math.PI) / 180
+    const halfX = width / 2
+    const halfY = size * 0.36
+    this.page.drawText(value, {
+      x: centre.x - (halfX * Math.cos(rad) - halfY * Math.sin(rad)),
+      y: centre.y - (halfX * Math.sin(rad) + halfY * Math.cos(rad)),
+      size,
+      font: this.bold,
+      color,
+      opacity,
+      rotate: degrees(angle),
     })
-    y -= line.height
   }
 }
 
-type MeasuredSection = { section: Section; widths: number[]; lines: MeasuredLine[][]; height: number }
+/** One line of a box, wrapped and measured. */
+type LaidLine = { line: BoxLine; lines: string[]; size: number; gap: number; height: number; labelWidth: number }
+type LaidBox = { box: Box; laid: LaidLine[]; height: number }
 
-function measureSection(pdf: Pdf, section: Section, width: number): MeasuredSection {
-  const inner = width - 2 * BOX_PAD
-  const usable = inner - PANE_GUTTER * (section.panes.length - 1)
-  const widths = section.weights.map((weight) => usable * weight)
-  const lines = section.panes.map((pane, i) => measureLines(pdf, pane, widths[i]))
-  const content = Math.max(...lines.map((paneLines) => paneLines.reduce((sum, line) => sum + line.height, 0)))
-  return { section, widths, lines, height: HEADING_HEIGHT + content + BOX_PAD_BOTTOM }
+function stripHeight(): number {
+  return 2 * STRIP_PAD_Y + lineHeight(BODY)
 }
 
-/** A thin grey box with a light-grey heading strip. */
-function drawSection(pdf: Pdf, m: MeasuredSection, x: number, top: number, width: number) {
-  pdf.fill(x, top, width, HEADING_HEIGHT, HIGHLIGHT)
-  pdf.border(x, top, width, m.height)
-  pdf.text(m.section.title.toUpperCase(), x + BOX_PAD, top - 11.5, 9, { bold: true })
-  let paneX = x + BOX_PAD
-  m.section.panes.forEach((pane, i) => {
-    drawPane(pdf, pane, m.lines[i], paneX, top - HEADING_HEIGHT, m.widths[i])
-    paneX += m.widths[i] + PANE_GUTTER
+function layoutLine(pdf: Pdf, line: BoxLine, index: number, inner: number): LaidLine {
+  const size = line.kind === 'split' && line.large ? AMOUNT_SIZE : BODY
+  const gap = index === 0 || line.kind === 'split' || line.joined ? 0 : LINE_GAP
+  if (line.kind === 'text') {
+    const lines = pdf.wrapFlat(line.value, size, inner)
+    return { line, lines, size, gap, height: lines.length * lineHeight(size), labelWidth: 0 }
+  }
+  if (line.kind === 'field') {
+    const labelWidth = pdf.width(`${line.label} :`, size, true) + pdf.width(' ', size)
+    const lines = pdf.wrap(line.value, size, (n) => (n === 0 ? inner - labelWidth : inner))
+    return { line, lines, size, gap, height: lines.length * lineHeight(size), labelWidth }
+  }
+  const labelWidth = pdf.width(line.label, size, line.bold)
+  const lines = pdf.wrapFlat(line.value, size, inner - labelWidth - 12, line.bold)
+  const rule = line.ruleAbove ? RULE_SPACE + BOX_BORDER + RULE_SPACE : 0
+  return { line, lines, size, gap, height: lines.length * lineHeight(size) + rule, labelWidth }
+}
+
+function layoutBox(pdf: Pdf, box: Box, width: number): LaidBox {
+  const inner = width - 2 * (BOX_BORDER + BOX_PAD_X)
+  const laid = box.lines.map((line, index) => layoutLine(pdf, line, index, inner))
+  const content = laid.reduce((sum, item) => sum + item.gap + item.height, 0)
+  return { box, laid, height: 2 * BOX_BORDER + stripHeight() + AFTER_STRIP + content + BOX_PAD_BOTTOM }
+}
+
+function drawLaidLine(pdf: Pdf, item: LaidLine, x: number, top: number, inner: number) {
+  const { line, lines, size } = item
+  const lh = lineHeight(size)
+  if (line.kind === 'split') {
+    const ruleSpace = line.ruleAbove ? RULE_SPACE + BOX_BORDER + RULE_SPACE : 0
+    if (line.ruleAbove) pdf.line(x, x + inner, top - RULE_SPACE, BOX_BORDER)
+    const first = top - ruleSpace - baselineOffset(size)
+    pdf.text(line.label, x, first, size, { bold: line.bold })
+    lines.forEach((value, n) => pdf.text(value, x + inner, first - n * lh, size, { bold: line.bold, align: 'right' }))
+    return
+  }
+  const first = top - baselineOffset(size)
+  lines.forEach((value, n) => {
+    if (line.kind === 'field' && n === 0) {
+      pdf.text(`${line.label} :`, x, first, size, { bold: true })
+      pdf.text(value, x + item.labelWidth, first, size)
+    } else {
+      pdf.text(value, x, first - n * lh, size)
+    }
   })
 }
 
-/** Boxes side by side; the band is as tall as its tallest box, and every box is stretched to match. */
-function bandItem(pdf: Pdf, band: Band): Item {
-  const usable = CONTENT_WIDTH - BAND_GUTTER * (band.sections.length - 1)
-  const widths = band.weights.map((weight) => usable * weight)
-  const measured = band.sections.map((section, i) => measureSection(pdf, section, widths[i]))
-  const height = Math.max(...measured.map((m) => m.height))
+/** A thin black box with a bold title; stretched to `height` when it shares a row with a taller box. */
+function drawBox(pdf: Pdf, laidBox: LaidBox, x: number, top: number, width: number, height: number) {
+  pdf.outline(x, top, width, height, BOX_BORDER)
+  const textX = x + BOX_BORDER + BOX_PAD_X
+  pdf.text(laidBox.box.title, textX, top - BOX_BORDER - STRIP_PAD_Y - baselineOffset(BODY), BODY, { bold: true })
+
+  const inner = width - 2 * (BOX_BORDER + BOX_PAD_X)
+  let y = top - BOX_BORDER - stripHeight() - AFTER_STRIP
+  for (const item of laidBox.laid) {
+    y -= item.gap
+    drawLaidLine(pdf, item, textX, y, inner)
+    y -= item.height
+  }
+}
+
+/** Boxes in a two-column grid; a wide box takes a whole row. Boxes in a row are as tall as the tallest. */
+function gridItem(pdf: Pdf, boxes: Box[]): Item {
+  const half = (CONTENT_WIDTH - GRID_GAP) / 2
+  const rows: Box[][] = []
+  for (const box of boxes) {
+    const open = rows.at(-1)
+    if (!box.wide && open && !open[0].wide && open.length < 2) open.push(box)
+    else rows.push([box])
+  }
+  const laidRows = rows.map((row) => {
+    const width = row.length === 1 ? CONTENT_WIDTH : half
+    const laid = row.map((box) => layoutBox(pdf, box, width))
+    return { laid, width, height: Math.max(...laid.map((item) => item.height)) }
+  })
+  const height = laidRows.reduce((sum, row) => sum + row.height, 0) + GRID_GAP * (laidRows.length - 1)
   return {
     height,
     draw: (top) => {
-      let x = MARGIN
-      measured.forEach((m, i) => {
-        drawSection(pdf, { ...m, height }, x, top, widths[i])
-        x += widths[i] + BAND_GUTTER
+      let y = top
+      for (const row of laidRows) {
+        row.laid.forEach((item, i) => drawBox(pdf, item, PAD_X + i * (half + GRID_GAP), y, row.width, row.height))
+        y -= row.height + GRID_GAP
+      }
+    },
+  }
+}
+
+/** Logo at the left; institute name, address, GSTIN and the document heading centred. */
+function headerItem(pdf: Pdf, logo: PDFImage, content: DocumentContent): Item {
+  const centreWidth = CONTENT_WIDTH - 2 * HEADER_SIDE
+  const detail = content.headerLines.flatMap((line) => pdf.wrapFlat(line, SMALL, centreWidth))
+  const headingGap = 6 * PX
+  const textHeight = lineHeight(NAME_SIZE) + detail.length * lineHeight(SMALL) + headingGap + lineHeight(HEADING_SIZE)
+  const height = Math.max(textHeight, LOGO_HEIGHT)
+  return {
+    height,
+    draw: (top) => {
+      const mark = pdf.logo(logo, PAD_X, top - (height - LOGO_HEIGHT) / 2, LOGO_MAX_WIDTH, LOGO_HEIGHT)
+      void mark
+      const centre = PAGE_WIDTH / 2
+      let y = top - (height - textHeight) / 2
+      pdf.text('AUTO CLUSTER DEVELOPMENT AND RESEARCH INSTITUTE', centre, y - baselineOffset(NAME_SIZE), NAME_SIZE, { bold: true, align: 'center' })
+      y -= lineHeight(NAME_SIZE)
+      for (const line of detail) {
+        pdf.text(line, centre, y - baselineOffset(SMALL), SMALL, { align: 'center' })
+        y -= lineHeight(SMALL)
+      }
+      y -= headingGap
+      pdf.text(content.heading.toUpperCase(), centre, y - baselineOffset(HEADING_SIZE), HEADING_SIZE, { bold: true, align: 'center' })
+    },
+  }
+}
+
+const RIGHT_BLOCK_GAP = 5 * PX
+const BADGE_BORDER = 2 * PX
+const BADGE_PAD_X = 12 * PX
+const BADGE_PAD_Y = 3 * PX
+
+/** Reference number, status badge and the amount and deadline that matter, right-aligned. */
+function statusItem(pdf: Pdf, content: DocumentContent): Item {
+  const right = PAGE_WIDTH - PAD_X
+  const badgeText = content.statusLabel.toUpperCase()
+  const badgeWidth = pdf.width(badgeText, BODY, true) + 2 * (BADGE_PAD_X + BADGE_BORDER)
+  const badgeHeight = lineHeight(BODY) + 2 * (BADGE_PAD_Y + BADGE_BORDER)
+  const rows = [lineHeight(NAME_SIZE), badgeHeight, lineHeight(AMOUNT_SIZE), ...(content.deadline ? [lineHeight(AMOUNT_SIZE)] : [])]
+  const height = rows.reduce((sum, h) => sum + h, 0) + RIGHT_BLOCK_GAP * (rows.length - 1)
+  return {
+    height,
+    draw: (top) => {
+      let y = top
+      pdf.text(content.reference, right, y - baselineOffset(NAME_SIZE), NAME_SIZE, { bold: true, align: 'right' })
+      y -= lineHeight(NAME_SIZE) + RIGHT_BLOCK_GAP
+
+      pdf.outline(right - badgeWidth + BADGE_BORDER / 2, y - BADGE_BORDER / 2, badgeWidth - BADGE_BORDER, badgeHeight - BADGE_BORDER, BADGE_BORDER, content.color)
+      pdf.text(badgeText, right - badgeWidth / 2, y - BADGE_BORDER - BADGE_PAD_Y - baselineOffset(BODY), BODY, { bold: true, color: content.color, align: 'center' })
+      y -= badgeHeight + RIGHT_BLOCK_GAP
+
+      const amountY = y - baselineOffset(AMOUNT_SIZE)
+      pdf.text(content.due.value, right, amountY, AMOUNT_SIZE, { bold: true, align: 'right' })
+      pdf.text(`${content.due.label}: `, right - pdf.width(content.due.value, AMOUNT_SIZE, true), amountY, AMOUNT_SIZE, { align: 'right' })
+      y -= lineHeight(AMOUNT_SIZE) + RIGHT_BLOCK_GAP
+
+      if (content.deadline) {
+        const text = `${content.deadline.label}: ${content.deadline.value}`
+        pdf.text(text, right, y - baselineOffset(AMOUNT_SIZE), AMOUNT_SIZE, { bold: true, align: 'right' })
+      }
+    },
+  }
+}
+
+/** Generated date at the left, revision note in the middle, confirmation date at the right. */
+function metaItem(pdf: Pdf, content: DocumentContent): Item {
+  const spans = [
+    `Generated on : ${content.generatedOn}`,
+    content.revision,
+    content.confirmedOn ? `Confirmed on : ${content.confirmedOn}` : '',
+  ]
+  const widths = spans.map((span) => pdf.width(span, BODY))
+  const space = (CONTENT_WIDTH - widths.reduce((sum, w) => sum + w, 0)) / (spans.length - 1)
+  return {
+    height: lineHeight(BODY),
+    draw: (top) => {
+      let x = PAD_X
+      spans.forEach((span, i) => {
+        if (span) pdf.text(span, x, top - baselineOffset(BODY), BODY)
+        x += widths[i] + space
       })
     },
   }
 }
 
-function headerItem(pdf: Pdf, logo: PDFImage, lines: string[]): Item {
-  const logoHeight = 42
-  return {
-    height: logoHeight + 6,
-    draw: (top) => {
-      const logoWidth = pdf.logo(logo, MARGIN, top, logoHeight)
-      const textX = MARGIN + logoWidth + 12
-      pdf.text('AUTO CLUSTER DEVELOPMENT AND RESEARCH INSTITUTE', textX, top - 14, 12, { bold: true })
-      lines.forEach((line, n) => pdf.text(line, textX, top - 27 - n * 11.5, 8.5))
-      pdf.line(MARGIN, PAGE_WIDTH - MARGIN, top - logoHeight - 5, 1, INK)
-    },
-  }
-}
+const VISITOR_PAD_Y = 6 * PX
 
-const QR_SIZE = 46
-const TITLE_HEIGHT = 50
-
-/** Title with the confirmation number and issue date, and a QR code placeholder at the right. */
-function titleItem(pdf: Pdf, title: string, reference: string, issued: string): Item {
-  return {
-    height: TITLE_HEIGHT,
-    draw: (top) => {
-      pdf.text(title, MARGIN, top - 20, 19, { bold: true })
-      pdf.text('Reference No.', MARGIN, top - 37, 8.5)
-      pdf.text(reference, MARGIN + 74, top - 37, 10, { bold: true })
-      pdf.text('Generated on', MARGIN, top - 49, 8.5)
-      pdf.text(issued, MARGIN + 74, top - 49, 10, { bold: true })
-
-      const qrX = PAGE_WIDTH - MARGIN - QR_SIZE
-      pdf.dashedBox(qrX, top, QR_SIZE)
-      pdf.text('[QR CODE]', qrX + QR_SIZE / 2, top - QR_SIZE / 2 - 2, 7, { align: 'center' })
-    },
-  }
-}
-
-/** Status colour block with its name, and the one-line message beside it. */
-function bannerItem(pdf: Pdf, content: DocumentContent): Item {
-  const view = STATUS_VIEW[content.status]
-  const labelWidth = pdf.width(view.label, 10, true) + 26
-  const noteLines = pdf.wrap(content.note, 9, CONTENT_WIDTH - labelWidth - 20)
-  const height = Math.max(26, noteLines.length * 12 + 12)
+/** The visitor information box at the foot of the page. */
+function visitorItem(pdf: Pdf, content: DocumentContent): Item {
+  const x0 = PAD_X + BOX_BORDER + BOX_PAD_X
+  const inner = CONTENT_WIDTH - 2 * (BOX_BORDER + BOX_PAD_X)
+  const label = `${content.visitor.label} :`
+  const labelWidth = pdf.width(label, VISITOR_SIZE, true) + pdf.width(' ', VISITOR_SIZE)
+  const lines = pdf.wrap(content.visitor.value, VISITOR_SIZE, (n) => (n === 0 ? inner - labelWidth : inner))
+  const lh = lineHeight(VISITOR_SIZE)
+  const height = 2 * (BOX_BORDER + VISITOR_PAD_Y) + lines.length * lh
   return {
     height,
     draw: (top) => {
-      pdf.fill(MARGIN, top, CONTENT_WIDTH, height, view.tint)
-      pdf.fill(MARGIN, top, labelWidth, height, view.fill)
-      pdf.text(view.label, MARGIN + labelWidth / 2, top - height / 2 - 3.5, 10, { bold: true, color: WHITE, align: 'center' })
-      const first = top - height / 2 + ((noteLines.length - 1) * 12) / 2 - 3.2
-      noteLines.forEach((line, n) => pdf.text(line, MARGIN + labelWidth + 12, first - n * 12, 9, { color: INK }))
+      pdf.outline(PAD_X, top, CONTENT_WIDTH, height, BOX_BORDER)
+      const first = top - BOX_BORDER - VISITOR_PAD_Y - baselineOffset(VISITOR_SIZE)
+      pdf.text(label, x0, first, VISITOR_SIZE, { bold: true })
+      lines.forEach((line, n) => pdf.text(line, n === 0 ? x0 + labelWidth : x0, first - n * lh, VISITOR_SIZE))
     },
   }
 }
 
-/** Hall, date, timing and amount due in one glance. */
-function summaryItem(pdf: Pdf, items: SummaryItem[]): Item {
-  const cellWidth = CONTENT_WIDTH / items.length
-  const wrapped = items.map((item) => pdf.wrap(item.value, 10, cellWidth - 2 * CELL_PAD_X - 4, true))
-  const height = 22 + Math.max(...wrapped.map((lines) => lines.length)) * 12
+function footerItem(pdf: Pdf, content: DocumentContent): Item {
   return {
-    height,
-    draw: (top) => {
-      pdf.fill(MARGIN, top, CONTENT_WIDTH, height, HIGHLIGHT)
-      items.forEach((item, i) => {
-        const x = MARGIN + i * cellWidth + CELL_PAD_X + 4
-        pdf.text(item.label, x, top - 11, 7.5, { bold: true })
-        wrapped[i].forEach((line, n) => pdf.text(line, x, top - 23 - n * 12, 10, { bold: true }))
-      })
-    },
+    height: lineHeight(SMALL),
+    draw: (top) => pdf.text(content.footer, PAGE_WIDTH / 2, top - baselineOffset(SMALL), SMALL, { align: 'center' }),
   }
 }
 
-function footerItem(pdf: Pdf, closing: string, contact: string): Item {
-  return {
-    height: 0,
-    draw: () => {
-      pdf.text(closing, PAGE_WIDTH / 2, 50, 8, { align: 'center' })
-      pdf.line(MARGIN, PAGE_WIDTH - MARGIN, 40, 0.8, INK)
-      pdf.text(contact, PAGE_WIDTH / 2, 27, 8.5, { align: 'center' })
-    },
-  }
-}
+/**
+ * The top items are placed from the top edge with even gaps; the visitor box and
+ * footer sit at the bottom, and any spare height opens up between the two.
+ * Refuses content that cannot fit.
+ */
+function flow(topItems: Item[], bottomItems: Item[]) {
+  const all = [...topItems, ...bottomItems]
+  const total = all.reduce((sum, item) => sum + item.height, 0) + FLOW_GAP * (all.length - 1)
+  if (total > PAGE_HEIGHT - 2 * PAD_Y) throw new Error(OVERFLOW_MESSAGE)
 
-/** Places the items top to bottom with even gaps; refuses content that cannot fit. */
-function flow(items: Item[]) {
-  const total = items.reduce((sum, item) => sum + item.height, 0)
-  const available = TOP - CONTENT_FLOOR
-  const gaps = items.length - 1
-  if (total + gaps * MIN_GAP > available) throw new Error(OVERFLOW_MESSAGE)
-  const gap = Math.min((available - total) / gaps, MAX_GAP)
-  let top = TOP
-  for (const item of items) {
-    item.draw(top)
-    top -= item.height + gap
+  let y = PAGE_HEIGHT - PAD_Y
+  for (const item of topItems) {
+    item.draw(y)
+    y -= item.height + FLOW_GAP
+  }
+  const bottomHeight = bottomItems.reduce((sum, item) => sum + item.height, 0) + FLOW_GAP * (bottomItems.length - 1)
+  y = PAD_Y + bottomHeight
+  for (const item of bottomItems) {
+    item.draw(y)
+    y -= item.height + FLOW_GAP
   }
 }
 
@@ -353,21 +405,21 @@ export async function renderBookingPdf(booking: Booking, generatedAt: Date = new
   const bold = await doc.embedFont(Buffer.from(PDF_FONT_BOLD_B64, 'base64'), { subset: true })
   const rupee = await doc.embedFont(Buffer.from(PDF_FONT_RUPEE_B64, 'base64'), { subset: true })
   const logo = await doc.embedPng(Buffer.from(ACDRI_LOGO_PNG_B64, 'base64'))
+
+  const content = buildDocument(booking, documentStatus(booking.status), generatedAt)
+  doc.setTitle(`ACDRI ${content.heading} ${booking.referenceCode}`)
   doc.setAuthor('Auto Cluster Development and Research Institute')
   doc.setCreationDate(generatedAt)
 
-  const content = buildDocument(booking, documentStatus(booking.status))
-  doc.setTitle(`ACDRI ${content.title} ${booking.referenceCode}`)
   const pdf = new Pdf(doc, regular, bold, rupee)
   pdf.newPage()
-  flow([
-    headerItem(pdf, logo, content.headerLines),
-    titleItem(pdf, content.title, booking.referenceCode, formatDay(generatedAt)),
-    bannerItem(pdf, content),
-    summaryItem(pdf, content.summary),
-    ...content.bands.map((band) => bandItem(pdf, band)),
-  ])
-  footerItem(pdf, content.closing, content.footer).draw(0)
+  if (content.status === 'cancelled') {
+    pdf.watermark('CANCELLED', { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, WATERMARK_SIZE, 30, content.color, 0.12)
+  }
+  flow(
+    [headerItem(pdf, logo, content), statusItem(pdf, content), metaItem(pdf, content), gridItem(pdf, content.boxes)],
+    [visitorItem(pdf, content), footerItem(pdf, content)],
+  )
 
   return doc.save()
 }
