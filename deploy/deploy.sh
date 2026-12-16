@@ -2,10 +2,11 @@
 # -----------------------------------------------------------------------------
 # Deploy the AutoCluster website to the Hostinger VPS.
 #
-#   deploy/deploy.sh user@host [git-ref]
+#   deploy/deploy.sh [user@host] [git-ref]
 #
-#   user@host  the deploy user on the VPS, e.g. deploy@203.0.113.10
-#              (or an alias from ~/.ssh/config, e.g. "autocluster")
+#   user@host  the deploy user on the VPS. Default: deploy@autoclusterpune.org
+#              (an unprivileged user: no sudo; PM2 runs the site as this user).
+#              root@ is refused: the site never needs root to update.
 #   git-ref    branch, tag or commit to deploy. Default: main
 #
 # Run it from the Mac, from anywhere inside the website repo. It:
@@ -14,8 +15,11 @@
 #      ~/autocluster-site/releases/<timestamp>-<sha>/, links the private env
 #      file in, runs `npm ci` and `npm run build`
 #   3. points ~/autocluster-site/current at the new release, `pm2 reload`
-#      (or `pm2 start` the first time), and checks http://127.0.0.1:3000/
-#      answers 200
+#      (or `pm2 start` the first time), and checks http://127.0.0.1:3001/
+#      (the port nginx sends autoclusterpune.org to) answers 200. The first
+#      time, it stops the old in-place app "autocluster-erp" (~/autocluster-erp,
+#      same port) just before starting, and starts it again if the new release
+#      does not answer; that folder is left as it is.
 #   4. if that check fails, points `current` back at the previous release
 #      and reloads again (automatic rollback), then exits with an error
 #   5. keeps the newest 3 releases and deletes older ones
@@ -36,14 +40,17 @@
 set -Eeuo pipefail
 
 usage() {
-  echo "Usage: $0 user@host [git-ref]" >&2
-  echo "       e.g. $0 deploy@203.0.113.10 main" >&2
+  echo "Usage: $0 [user@host] [git-ref]" >&2
+  echo "       e.g. $0 deploy@autoclusterpune.org erp-connect-v2" >&2
   exit 2
 }
 
-[ $# -ge 1 ] && [ $# -le 2 ] || usage
-TARGET="$1"
+[ $# -le 2 ] || usage
+TARGET="${1:-deploy@autoclusterpune.org}"
 REF="${2:-main}"
+case "$TARGET" in
+  root@*|root) echo "Refusing to deploy as root: use the deploy user (deploy@autoclusterpune.org)." >&2; exit 2 ;;
+esac
 REPO_URL="${REPO_URL:-https://github.com/mcciaexplore-netizen/Auto-Cluster.git}"
 
 # Only plain ref and URL characters: these are passed to the remote shell.
@@ -82,7 +89,10 @@ CURRENT="$BASE/current"
 ENV_FILE="$SHARED/.env.production"
 ECOSYSTEM="$SHARED/ecosystem.config.cjs"
 KEEP=3
-HEALTH_URL="http://127.0.0.1:3000/"
+PORT=3001
+HEALTH_URL="http://127.0.0.1:$PORT/"
+# The site as it ran before releases: a plain checkout in ~/autocluster-erp, PM2 app "autocluster-erp", same port.
+LEGACY_APP="autocluster-erp"
 
 say()  { printf '    %s\n' "$*"; }
 fail() { printf '!!  %s\n' "$*" >&2; exit 1; }
@@ -162,7 +172,15 @@ switch_to() {
   ln -sfn "$1" "$BASE/current.tmp"
   mv -Tf "$BASE/current.tmp" "$CURRENT"
 }
+legacy_online() { pm2 jlist 2>/dev/null | node -e 'const a=JSON.parse(require("fs").readFileSync(0,"utf8")).find(p=>p.name===process.argv[1]);process.exit(a&&a.pm2_env.status==="online"?0:1)' "$LEGACY_APP"; }
+LEGACY_STOPPED=0
 start_or_reload() {
+  # First release: the old app holds the port. Stop it just before starting (a few seconds without the site).
+  if ! pm2 describe "$APP_NAME" >/dev/null 2>&1 && legacy_online; then
+    say "Stopping the old app '$LEGACY_APP' (it holds port $PORT); it stays in PM2 for a rollback"
+    pm2 stop "$LEGACY_APP" >/dev/null
+    LEGACY_STOPPED=1
+  fi
   if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
     pm2 reload "$ECOSYSTEM" --update-env >/dev/null
   else
@@ -199,6 +217,13 @@ else
     else
       say "Previous version is not answering either; check: pm2 logs $APP_NAME"
     fi
+    rm -rf "$RELEASE"
+  elif [ "$LEGACY_STOPPED" -eq 1 ]; then
+    printf '!!  First release is not answering. Starting the old app %s again.\n' "$LEGACY_APP" >&2
+    pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
+    rm -f "$CURRENT"
+    pm2 start "$LEGACY_APP" >/dev/null && pm2 save >/dev/null
+    if healthy; then say "The old app is live again."; else say "The old app is not answering either; check: pm2 logs $LEGACY_APP"; fi
     rm -rf "$RELEASE"
   else
     printf '!!  First deploy is not answering; nothing to roll back to. Check: pm2 logs %s\n' "$APP_NAME" >&2
