@@ -1,6 +1,5 @@
 import { cn } from '@/lib/cn'
-
-type GstLookupState = 'idle' | 'loading' | 'found' | 'not-found'
+import { GST_LOOKUP_MESSAGES, type GstLookupState } from '@/lib/gst-lookup-state'
 
 const inputClass =
   'border border-rule rounded-md px-3 py-2.5 text-[15px] transition-colors focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
@@ -91,8 +90,8 @@ export function CustomerDetailsFieldsets({
           {gstLookupState === 'found' && (
             <span className="text-success text-[13.5px]">Found: company details filled in.</span>
           )}
-          {gstLookupState === 'not-found' && (
-            <span className="text-warning text-[13.5px]">Could not find that GSTIN. Fill details in manually.</span>
+          {GST_LOOKUP_MESSAGES[gstLookupState] && (
+            <span className="text-warning text-[13.5px]">{GST_LOOKUP_MESSAGES[gstLookupState]}</span>
           )}
           <FieldError message={errors['company.gstin']} />
         </label>
