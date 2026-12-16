@@ -54,6 +54,7 @@ const HEADER_SIDE = 110 * PX + 10 * PX
 /** Fits inside the header's text height, so the QR adds nothing to the page's height. */
 const QR_SIZE = 58
 const WATERMARK_SIZE = 96 * PX
+const WATERMARK_MAX_WIDTH = 400
 
 const INK = rgb(0, 0, 0)
 const OVERFLOW_MESSAGE = 'Hall booking confirmation no longer fits on one A4 page.'
@@ -430,9 +431,10 @@ export async function renderBookingPdf(booking: Booking, generatedAt: Date = new
 
   const pdf = new Pdf(doc, regular, bold, rupee)
   pdf.newPage()
-  if (content.status === 'cancelled') {
-    pdf.watermark('CANCELLED', { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, WATERMARK_SIZE, 30, content.color, 0.12)
-  }
+  // A faint status mark behind everything, sized so even "AWAITING PAYMENT" stays on the page.
+  const mark = content.statusLabel.toUpperCase()
+  const markSize = Math.min(WATERMARK_SIZE, (WATERMARK_MAX_WIDTH / pdf.width(mark, WATERMARK_SIZE, true)) * WATERMARK_SIZE)
+  pdf.watermark(mark, { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, markSize, 30, content.color, 0.12)
   flow(
     [headerItem(pdf, logo, content, booking.accessToken ? qrMatrix(verificationUrl(booking.accessToken)) : null), statusItem(pdf, content), metaItem(pdf, content), gridItem(pdf, content.boxes)],
     [visitorItem(pdf, content), footerItem(pdf, content)],
