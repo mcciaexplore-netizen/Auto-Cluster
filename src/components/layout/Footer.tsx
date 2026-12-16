@@ -165,7 +165,7 @@ export function Footer() {
           overall height - trimming a little padding and a few of the
           internal gaps below is what pays for the extra line-height. */}
       <Container className="py-4 lg:py-5">
-        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.75fr_1.05fr]">
+        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.75fr_1.25fr]">
           {/* Brand & Accreditation */}
           <div className="flex flex-col items-start gap-2.5 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block" aria-label={`${site.name}: home`}>
@@ -177,16 +177,21 @@ export function Footer() {
                 className="h-11 w-auto"
               />
             </Link>
-            <p className="text-[16px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
+            <p className="text-[16px] leading-relaxed text-ink-600 m-0 max-w-[36ch] text-left">{site.tagline}</p>
             <div className="flex flex-wrap gap-3">
               <CertBadge label={site.accreditation.nabl} />
               <CertBadge label={site.accreditation.iso} />
             </div>
-            <div>
-              <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500 mb-2">
-                Follow Us
-              </span>
-              <SocialLinks />
+            <div className="flex w-full flex-col gap-2 2xl:flex-row 2xl:items-center 2xl:justify-between 2xl:gap-4">
+              <div>
+                <span className="block font-mono text-[13px] uppercase tracking-[0.08em] text-ink-500 mb-2">
+                  Follow Us
+                </span>
+                <SocialLinks />
+              </div>
+              <p className="m-0 max-w-none whitespace-nowrap text-[14px] text-ink-500 2xl:text-right">
+                © {year} {site.name}
+              </p>
             </div>
           </div>
 
@@ -272,9 +277,6 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="m-0 mt-4 max-w-none text-center text-[14px] text-ink-500">
-          © {year} {site.name}
-        </p>
       </Container>
     </footer>
   )
