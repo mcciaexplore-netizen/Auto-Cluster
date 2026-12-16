@@ -45,12 +45,12 @@ function sampleBooking(overrides: Partial<Booking> = {}): Booking {
 }
 
 describe('renderBookingPdf', () => {
-  it('produces a PDF with the reference number as its title', async () => {
+  it('produces a PDF titled with the document type and the reference number', async () => {
     const bytes = await renderBookingPdf(sampleBooking(), new Date('2026-12-16T06:00:00Z'))
 
     expect(Buffer.from(bytes).subarray(0, 5).toString()).toBe('%PDF-')
     const doc = await PDFDocument.load(bytes)
-    expect(doc.getTitle()).toBe('ACDRI Hall Booking Confirmation ACDRI/AUD/2026-27/0003')
+    expect(doc.getTitle()).toBe('ACDRI Provisional Booking ACDRI/AUD/2026-27/0003')
     expect(doc.getPageCount()).toBe(1)
   })
 

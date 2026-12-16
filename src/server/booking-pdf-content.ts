@@ -1,17 +1,18 @@
 import { rgb, type RGB } from 'pdf-lib'
 import { getVenue } from '@/content/venues'
 import { site } from '@/content/site'
+import { rupeesInWords } from '@/lib/amount-in-words'
 import type { Booking, BookingStatus, PaymentStatus } from './bookings'
 
 /**
  * What the Hall Booking Confirmation says, as plain data. Built from the stored
- * booking only: nothing is invented, optional fields without a value are left
- * out, and each of the four customer-facing statuses adapts the same template.
- * Drawing lives in booking-pdf.ts.
+ * booking only. Anything the booking does not hold (designation, seating, bank
+ * details, policy terms...) becomes a [BRACKETED] placeholder for ACDRI to fill
+ * in - nothing is invented. Drawing lives in booking-pdf.ts.
  */
 
-export const NAVY = rgb(0x17 / 255, 0x3d / 255, 0x60 / 255) // #173D60
-export const LIGHT_BLUE = rgb(0xea / 255, 0xf1 / 255, 0xf6 / 255) // #EAF1F6
+/** Light grey used for every highlight; the status banner is the only coloured element. */
+export const HIGHLIGHT = rgb(0.93, 0.93, 0.93)
 const TINT_AMBER = rgb(1, 0.95, 0.84)
 const TINT_GREEN = rgb(0.9, 0.96, 0.91)
 const TINT_BLUE = rgb(0.89, 0.93, 0.99)
@@ -25,17 +26,37 @@ export type Row = {
   bold?: boolean
   /** Right-aligned values (amounts) so figures line up in a column. */
   right?: boolean
+  /** Takes the whole width of a multi-column section. */
+  wide?: boolean
 }
-/** A numbered section: label/value rows, then optional bulleted notes. */
-export type Block = { title: string; rows: Row[]; notes?: string[] }
+/** Label/value rows laid out in `columns` columns. */
+export type Pane = { rows: Row[]; columns: 1 | 2 | 3 }
+/** A bordered, titled box holding one pane, or several side by side (`weights` share the width). */
+export type Section = { title: string; panes: Pane[]; weights: number[] }
+/** Sections drawn side by side; `weights` say how the width is shared. */
+export type Band = { sections: Section[]; weights: number[] }
+export type SummaryItem = { label: string; value: string }
 
 export type DocumentStatus = 'tentative' | 'awaiting-payment' | 'confirmed' | 'cancelled'
 
-export const STATUS_VIEW: Record<DocumentStatus, { label: string; fill: RGB; tint: RGB }> = {
-  tentative: { label: 'Tentative / On Hold', fill: rgb(0.85, 0.55, 0.02), tint: TINT_AMBER },
-  'awaiting-payment': { label: 'Awaiting Payment', fill: rgb(0.12, 0.39, 0.71), tint: TINT_BLUE },
-  confirmed: { label: 'Confirmed', fill: rgb(0x2e / 255, 0x7d / 255, 0x32 / 255), tint: TINT_GREEN },
-  cancelled: { label: 'Cancelled', fill: rgb(0.78, 0.16, 0.16), tint: TINT_RED },
+export type DocumentContent = {
+  status: DocumentStatus
+  title: string
+  note: string
+  summary: SummaryItem[]
+  bands: Band[]
+  /** Under the institute name: address, then the institute's GSTIN. */
+  headerLines: string[]
+  closing: string
+  footer: string
+}
+
+/** `title` is the document heading: only a confirmed booking is headed "Confirmation". */
+export const STATUS_VIEW: Record<DocumentStatus, { label: string; title: string; fill: RGB; tint: RGB }> = {
+  tentative: { label: 'Tentative / On Hold', title: 'Provisional Booking', fill: rgb(0.85, 0.55, 0.02), tint: TINT_AMBER },
+  'awaiting-payment': { label: 'Awaiting Payment', title: 'Payment Request', fill: rgb(0.12, 0.39, 0.71), tint: TINT_BLUE },
+  confirmed: { label: 'Confirmed', title: 'Booking Confirmation', fill: rgb(0x2e / 255, 0x7d / 255, 0x32 / 255), tint: TINT_GREEN },
+  cancelled: { label: 'Cancelled', title: 'Cancellation Notice', fill: rgb(0.78, 0.16, 0.16), tint: TINT_RED },
 }
 
 /** Maps the stored booking status onto the four customer-facing statuses. */
@@ -47,9 +68,12 @@ export function documentStatus(status: BookingStatus): DocumentStatus {
 }
 
 const SITE_DISPLAY = site.url.replace(/^https?:\/\//, '')
-const TERMS_DISPLAY = `${SITE_DISPLAY}/legal/terms`
 const GST_PERCENT = 18
 const IST = 'Asia/Kolkata'
+const HOME_STATE = 'maharashtra'
+
+/** The institute's address line, as given for this document. */
+const INSTITUTE_ADDRESS = 'H-Block, Plot No. C-181, Chinchwad East, Mumbai–Pune Road, Pune 411019'
 
 const UNPAID_LABEL: Record<PaymentStatus, string> = {
   pending: 'Pending',
@@ -61,6 +85,15 @@ const UNPAID_LABEL: Record<PaymentStatus, string> = {
 const HALL_NAME_OVERRIDES: Record<string, string> = {
   'exhibition-hall-a': 'Exhibition Centre - Hall A',
   'exhibition-hall-b': 'Exhibition Centre - Hall B',
+}
+
+/** A value ACDRI still has to supply, written so it is obvious on the printed page. */
+function placeholder(name: string): string {
+  return `[${name.toUpperCase()}]`
+}
+
+export function isPlaceholder(value: string): boolean {
+  return /^\[[^\]]+\]$/.test(value)
 }
 
 function hallName(slug: string): string {
@@ -105,7 +138,11 @@ function money(label: string, amount: number, extra: Partial<Row> = {}): Row {
   return { label, value: rupees(amount), right: true, ...extra }
 }
 
-/** The one-line explanation under the status badge. */
+function balanceOf(booking: Booking): number {
+  return Math.max(booking.totalAmount - booking.amountPaid, 0)
+}
+
+/** The one-line explanation in the status banner. */
 export function statusNote(booking: Booking, status: DocumentStatus): string {
   const hold = booking.pencilExpiresAt ? formatDayAndTime(booking.pencilExpiresAt) : null
   if (status === 'tentative') {
@@ -116,139 +153,247 @@ export function statusNote(booking: Booking, status: DocumentStatus): string {
   if (status === 'awaiting-payment') {
     return `Payment is required to confirm this booking. Please pay by ${formatDayAndTime(booking.holdExpiresAt)}.`
   }
-  if (status === 'confirmed') return 'This is to confirm your booking for the ACDRI Hall as per the details below.'
+  if (status === 'confirmed') return 'Your booking is confirmed for the hall and date shown below.'
   return 'This booking is cancelled. The dates are no longer reserved under this booking.'
 }
 
-function summaryRows(booking: Booking, status: DocumentStatus): Row[] {
-  const lastPayment = booking.payments.at(-1)
-  const view = STATUS_VIEW[status]
-  const stateDate: Row =
-    status === 'cancelled'
-      ? { label: 'Cancellation Date', value: formatDay(new Date(booking.updatedAt)) }
-      : status === 'confirmed'
-        ? { label: 'Confirmation Date', value: formatDay(new Date(lastPayment?.paidAt ?? booking.updatedAt)) }
-        : { label: 'Confirmation Date', value: 'Pending confirmation' }
+function timingOf(booking: Booking): string {
+  if (!booking.startTime || !booking.endTime) return 'Full day'
+  return `${clockFromStored(booking.startTime)} to ${clockFromStored(booking.endTime)}`
+}
+
+function eventDateOf(booking: Booking): string {
+  const start = calendarDay(booking.eventStartDate)
+  return booking.eventStartDate === booking.eventEndDate ? start : `${start} to ${calendarDay(booking.eventEndDate)}`
+}
+
+/** The amount that matters for each status, shown in the summary strip. */
+function summaryAmount(booking: Booking, status: DocumentStatus): SummaryItem {
+  if (status === 'confirmed') return { label: 'AMOUNT RECEIVED', value: rupees(booking.amountPaid) }
+  if (status === 'cancelled') return { label: 'AMOUNT PAID', value: rupees(booking.amountPaid) }
+  const label = status === 'tentative' ? 'AMOUNT TO CONFIRM' : 'AMOUNT DUE'
+  return { label, value: rupees(balanceOf(booking)) }
+}
+
+function summaryStrip(booking: Booking, status: DocumentStatus): SummaryItem[] {
   return [
-    { label: 'Confirmation Number', value: booking.referenceCode, bold: true },
-    { label: 'Booking Request Date', value: formatDay(new Date(booking.createdAt)) },
-    stateDate,
-    { label: 'Status', value: view.label, fill: view.tint, color: view.fill, bold: true },
+    { label: 'HALL', value: hallName(booking.hallSlug) },
+    { label: 'EVENT DATE', value: eventDateOf(booking) },
+    { label: 'TIMING', value: timingOf(booking) },
+    summaryAmount(booking, status),
   ]
 }
 
-function organisationRows(booking: Booking): Row[] {
+function section(title: string, rows: Row[], columns: 1 | 2 | 3 = 2): Section {
+  return { title, panes: [{ rows, columns }], weights: [1] }
+}
+
+function organisationSection(booking: Booking): Section {
   const { company, contact } = booking
-  return [
-    { label: 'Company Name', value: company.name },
+  const address = [company.address, company.state, company.pincode].filter(Boolean).join(', ')
+  return section('Booking & Organisation Details', [
+    { label: 'Organisation', value: company.name, wide: true },
     { label: 'Contact Person', value: contact.name },
-    { label: 'Mobile Number', value: contact.phone },
+    { label: 'Designation', value: placeholder('Designation') },
+    { label: 'Mobile', value: contact.phone },
     { label: 'Email', value: contact.email },
-    { label: 'Address', value: [company.address, company.state, company.pincode].filter(Boolean).join(', ') },
-    ...(company.gstin ? [{ label: 'GSTIN', value: company.gstin }] : []),
-  ]
+    { label: 'GSTIN', value: company.gstin || 'Not provided' },
+    { label: 'Booking Date', value: formatDay(new Date(booking.createdAt)) },
+    { label: 'Address', value: address, wide: true },
+  ])
 }
 
-function eventRows(booking: Booking): Row[] {
-  const sameDay = booking.eventStartDate === booking.eventEndDate
-  return [
-    { label: 'Hall Name', value: hallName(booking.hallSlug) },
+function eventSection(booking: Booking): Section {
+  const capacity = getVenue(booking.hallSlug)?.capacity
+  return section('Event & Hall Details', [
     { label: 'Event Name', value: booking.event.name },
-    {
-      label: 'Event Date',
-      value: sameDay
-        ? calendarDay(booking.eventStartDate)
-        : `${calendarDay(booking.eventStartDate)} to ${calendarDay(booking.eventEndDate)}`,
-    },
-    ...(booking.startTime ? [{ label: 'Booking Start Time', value: clockFromStored(booking.startTime) }] : []),
-    ...(booking.endTime ? [{ label: 'Booking End Time', value: clockFromStored(booking.endTime) }] : []),
-    ...(booking.startTime ? [] : [{ label: 'Booking Timings', value: 'Full day' }]),
+    { label: 'Event Type', value: booking.expoType || placeholder('Event type') },
+    { label: 'Hall', value: hallName(booking.hallSlug) },
+    { label: 'Capacity', value: capacity ? `${capacity} persons` : placeholder('Hall capacity') },
+    { label: 'Event Date', value: eventDateOf(booking) },
+    { label: 'Timing', value: timingOf(booking) },
+    { label: 'Seating Layout', value: placeholder('Seating layout') },
+    { label: 'Expected Guests', value: placeholder('Expected guests') },
+  ])
+}
+
+/** CGST + SGST for a Maharashtra hirer, IGST for anyone else, a single GST line when the state is unknown. Only one kind is ever shown. */
+function taxRows(booking: Booking): Row[] {
+  const state = booking.company.state.trim().toLowerCase()
+  const gst = booking.gstAmount
+  if (!state) return [money(`GST (${GST_PERCENT}%)`, gst)]
+  if (state !== HOME_STATE) return [money(`IGST (${GST_PERCENT}%)`, gst)]
+  const half = Math.round(gst / 2)
+  return [money(`CGST (${GST_PERCENT / 2}%)`, half), money(`SGST (${GST_PERCENT / 2}%)`, gst - half)]
+}
+
+/** Total = Hall Rent + Additional Services + tax. */
+function chargeRows(booking: Booking): Row[] {
+  const additional = Math.max(booking.totalAmount - booking.subtotal - booking.gstAmount, 0)
+  return [
+    money('Hall Rent', booking.subtotal),
+    money('Additional Services', additional),
+    ...taxRows(booking),
+    { label: 'Refundable Deposit', value: placeholder('Amount'), right: true },
+    money('Total Amount', booking.totalAmount, { bold: true, fill: HIGHLIGHT }),
+    { label: 'In Words', value: rupeesInWords(booking.totalAmount) },
+    { label: 'SAC Code', value: placeholder('SAC code') },
   ]
 }
 
-function paymentStatusLabel(booking: Booking, status: DocumentStatus): string {
+function paymentStatusLabel(booking: Booking): string {
   const paid = booking.amountPaid
-  if (status === 'cancelled') {
-    if (booking.paymentStatus === 'refunded') return 'Refunded'
-    return paid > 0 ? 'Payment received - refund not recorded' : 'No payment received'
-  }
   if (paid > 0) return paid >= booking.totalAmount ? 'Paid' : 'Partially paid'
   return UNPAID_LABEL[booking.paymentStatus]
 }
 
-/** Amounts: Total = Hall Rent + Additional Charges + GST; Balance = Total - Amount Paid. */
-function chargesRows(booking: Booking, status: DocumentStatus): Row[] {
-  const total = booking.totalAmount
-  const additional = Math.max(total - booking.subtotal - booking.gstAmount, 0)
-  const balance = Math.max(total - booking.amountPaid, 0)
-  const emphasis = { bold: true, fill: LIGHT_BLUE }
-  const received =
-    status === 'tentative' ? 'Advance Received' : 'Amount Received'
-  const rows: Row[] = [
-    money('Hall Rent', booking.subtotal),
-    money('Additional Charges', additional),
-    money(`GST (${GST_PERCENT}%)`, booking.gstAmount),
-    money(status === 'cancelled' ? 'Original Booking Total' : 'Total Amount', total, emphasis),
-    money(received, booking.amountPaid, status === 'confirmed' ? emphasis : {}),
-  ]
-  // A cancelled booking owes nothing: the original total is not a payable amount.
-  if (status === 'tentative' || status === 'awaiting-payment') {
-    rows.push(money(status === 'tentative' ? 'Balance Payable' : 'Outstanding Payment', balance, { bold: true, fill: TINT_AMBER }))
-  } else if (status === 'confirmed') {
-    rows.push(money('Balance Remaining', balance, emphasis))
-  }
-  const lastPayment = booking.payments.at(-1)
-  if (lastPayment) {
-    rows.push({ label: 'Payment Mode', value: 'Online (Razorpay)' })
-    rows.push({ label: 'Transaction Ref.', value: booking.payments.map((p) => p.razorpayPaymentId).join(', ') })
-    rows.push({ label: 'Payment Date', value: formatDay(new Date(lastPayment.paidAt)) })
-  }
-  rows.push({ label: 'Payment Status', value: paymentStatusLabel(booking, status) })
-  return rows
-}
-
-function conditionRows(booking: Booking, status: DocumentStatus): Row[] {
-  if (status === 'tentative' && booking.pencilExpiresAt) {
-    return [{ label: 'Hold Expires', value: formatDayAndTime(booking.pencilExpiresAt), fill: TINT_AMBER, bold: true }]
-  }
-  if (status === 'awaiting-payment') {
-    return [{ label: 'Payment Due By', value: formatDayAndTime(booking.holdExpiresAt), fill: TINT_BLUE, bold: true }]
-  }
-  return []
-}
-
-function conditionNotes(booking: Booking, status: DocumentStatus): string[] {
-  // No space after the rupee sign here, so a line break can never separate it from the figure.
-  const balance = `₹${Math.max(booking.totalAmount - booking.amountPaid, 0).toLocaleString('en-IN')}`
-  const byStatus: Record<DocumentStatus, string> = {
-    tentative: `This booking is not confirmed until the balance of ${balance} is received. If it is not received by the hold expiry, the hold lapses and the dates are released.`,
-    'awaiting-payment': `Payment of ${balance} is required to confirm this booking. If it is not received by the due time, the request lapses and the dates are released.`,
-    confirmed: 'The booked dates are reserved for you under this booking.',
-    cancelled: 'No dates are reserved under this booking. A new booking request is needed to reserve the hall again.',
-  }
+function paymentTrail(booking: Booking): Row[] {
+  const last = booking.payments.at(-1)
+  if (!last) return []
   return [
-    byStatus[status],
-    `This booking is subject to ACDRI's Terms and Conditions, available at ${TERMS_DISPLAY}.`,
-    'Please quote the confirmation number in all correspondence about this booking.',
+    { label: 'Payment Date', value: formatDay(new Date(last.paidAt)) },
+    { label: 'Payment Mode', value: 'Online (Razorpay)' },
+    { label: 'Transaction Ref.', value: booking.payments.map((p) => p.razorpayPaymentId).join(', ') },
   ]
 }
 
-/**
- * The document's sections in reading order. The layout flows them down the left
- * column and then the right, choosing the split that balances the two columns.
- * (A Facilities section would slot in before the conditions once the booking
- * form collects what the customer selects.)
- */
-export function buildSections(booking: Booking, status: DocumentStatus): Block[] {
+function tentativePayment(booking: Booking): Row[] {
   return [
-    { title: '1. Booking Summary', rows: summaryRows(booking, status) },
-    { title: '2. Organisation Details', rows: organisationRows(booking) },
-    { title: '3. Event & Hall Details', rows: eventRows(booking) },
-    { title: '4. Charges & Payment', rows: chargesRows(booking, status) },
+    { label: 'Payment Status', value: paymentStatusLabel(booking) },
+    money('Amount Received', booking.amountPaid),
+    money('Needed to Confirm', balanceOf(booking), { bold: true, fill: HIGHLIGHT }),
     {
-      title: '5. Important Dates & Conditions',
-      rows: conditionRows(booking, status),
-      notes: conditionNotes(booking, status),
+      label: 'Hold Expires',
+      value: booking.pencilExpiresAt ? formatDayAndTime(booking.pencilExpiresAt) : placeholder('Hold expiry'),
+      bold: true,
     },
   ]
+}
+
+function awaitingPayment(booking: Booking): Row[] {
+  return [
+    money('Amount Due', balanceOf(booking), { bold: true, fill: HIGHLIGHT }),
+    { label: 'Due By', value: formatDayAndTime(booking.holdExpiresAt), bold: true },
+    { label: 'Bank Name', value: placeholder('Bank name') },
+    { label: 'Account No.', value: placeholder('Account number') },
+    { label: 'IFSC', value: placeholder('IFSC') },
+    { label: 'UPI ID', value: placeholder('UPI ID') },
+  ]
+}
+
+function confirmedPayment(booking: Booking): Row[] {
+  return [
+    { label: 'Receipt No.', value: placeholder('Receipt number') },
+    ...paymentTrail(booking),
+    money('Amount Received', booking.amountPaid, { bold: true, fill: HIGHLIGHT }),
+    money('Balance', balanceOf(booking), { bold: true }),
+  ]
+}
+
+/** What happened to money already paid: only what the booking records, never an assumed refund. */
+function refundStatus(booking: Booking): string {
+  if (booking.paymentStatus === 'refunded') return 'Refunded'
+  return booking.amountPaid > 0 ? 'Payment received - refund not recorded' : 'No payment received - no refund due'
+}
+
+function cancelledSection(booking: Booking): Section {
+  return section('Cancellation & Refund Details', [
+    { label: 'Cancellation Date', value: formatDay(new Date(booking.updatedAt)) },
+    { label: 'Reason', value: placeholder('Cancellation reason') },
+    money('Amount Paid', booking.amountPaid),
+    { label: 'Refund Status', value: refundStatus(booking) },
+    { label: 'Refund Details', value: placeholder('Refund amount, mode and date'), wide: true },
+  ])
+}
+
+/** Charges on the left and the payment details for the current status on the right, in one box. */
+function chargesAndPaymentSection(booking: Booking, status: DocumentStatus): Section {
+  const payment: Record<Exclude<DocumentStatus, 'cancelled'>, Row[]> = {
+    tentative: tentativePayment(booking),
+    'awaiting-payment': awaitingPayment(booking),
+    confirmed: confirmedPayment(booking),
+  }
+  return {
+    title: 'Charges & Payment Details',
+    panes: [
+      { rows: chargeRows(booking), columns: 1 },
+      { rows: payment[status as Exclude<DocumentStatus, 'cancelled'>], columns: 1 },
+    ],
+    weights: [0.54, 0.46],
+  }
+}
+
+/** When payment is still owed, or null once nothing is outstanding (the row is then left out). */
+function paymentDueValue(booking: Booking, status: DocumentStatus): string | null {
+  if (status !== 'cancelled' && balanceOf(booking) === 0) return null
+  if (status === 'tentative' && booking.pencilExpiresAt) return formatDayAndTime(booking.pencilExpiresAt)
+  if (status === 'awaiting-payment') return formatDayAndTime(booking.holdExpiresAt)
+  return placeholder('Payment due date')
+}
+
+function datesSection(booking: Booking, status: DocumentStatus): Section {
+  const due = paymentDueValue(booking, status)
+  return section('Important Dates', [
+    ...(due ? [{ label: 'Payment Due', value: due, bold: true }] : []),
+    { label: 'Setup Access', value: placeholder('Setup access') },
+    { label: 'Cancel By', value: placeholder('Cancel-by date') },
+    { label: 'Vacate By', value: placeholder('Vacate-by time') },
+  ])
+}
+
+function termsSection(): Section {
+  return section('Terms & Conditions', [
+    { label: 'Confirmation', value: 'The booking is confirmed on receipt of payment.', wide: true },
+    { label: 'Cancellation', value: placeholder('Cancellation charges') },
+    { label: 'Deposit Refund', value: placeholder('Deposit refund terms') },
+    { label: 'Overtime', value: placeholder('Overtime charges') },
+    { label: 'Premises Rules', value: placeholder('Premises rules') },
+  ])
+}
+
+function coordinatorSection(): Section {
+  return section(
+    'Booking Coordinator',
+    [
+      { label: 'Name', value: placeholder('Coordinator name') },
+      { label: 'Mobile', value: placeholder('Coordinator mobile') },
+      { label: 'Email', value: placeholder('Coordinator email') },
+    ],
+    1,
+  )
+}
+
+function visitorSection(): Section {
+  return section(
+    'Visitor Information',
+    [
+      { label: 'Entry Gate', value: placeholder('Entry gate') },
+      { label: 'Parking', value: placeholder('Parking details') },
+      { label: 'Landmark', value: 'Near D-Mart' },
+    ],
+    1,
+  )
+}
+
+/** The document, top to bottom. A cancelled booking drops its charges and dates and keeps only what concerns the cancellation. */
+export function buildDocument(booking: Booking, status: DocumentStatus): DocumentContent {
+  const single = (item: Section): Band => ({ sections: [item], weights: [1] })
+  const bands: Band[] = [single(organisationSection(booking)), single(eventSection(booking))]
+  if (status === 'cancelled') {
+    bands.push(single(cancelledSection(booking)))
+  } else {
+    bands.push(single(chargesAndPaymentSection(booking, status)), single(datesSection(booking, status)))
+  }
+  bands.push(single(termsSection()), { sections: [coordinatorSection(), visitorSection()], weights: [0.5, 0.5] })
+
+  return {
+    status,
+    title: STATUS_VIEW[status].title,
+    note: statusNote(booking, status),
+    summary: summaryStrip(booking, status),
+    bands,
+    headerLines: [INSTITUTE_ADDRESS, `GSTIN: ${placeholder('ACDRI GSTIN')}`],
+    closing: 'Computer-generated confirmation; no signature required.',
+    footer: `${site.phone.display}  |  www.${SITE_DISPLAY.replace(/^www\./, '')}`,
+  }
 }
