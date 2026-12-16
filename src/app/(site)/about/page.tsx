@@ -103,7 +103,7 @@ export default function AboutPage() {
             from the original w-12/w-20, per the client's repeated "make the
             logos more prominent" feedback - currently w-24/w-40. */}
         <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
-          <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
+          <li className="border border-rule rounded-md bg-paper-2 p-6 flex flex-col gap-4 lg:flex-row lg:items-start">
             <Image
               src={badges.nabl.src}
               alt=""
@@ -122,7 +122,7 @@ export default function AboutPage() {
               </p>
             </div>
           </li>
-          <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
+          <li className="border border-rule rounded-md bg-paper-2 p-6 flex flex-col gap-4 lg:flex-row lg:items-start">
             <Image
               src={badges.iso9001.src}
               alt=""
@@ -142,7 +142,7 @@ export default function AboutPage() {
               </p>
             </div>
           </li>
-          <li className="border border-rule rounded-md bg-paper-2 p-6 flex items-start gap-4">
+          <li className="border border-rule rounded-md bg-paper-2 p-6 flex flex-col gap-4 lg:flex-row lg:items-start">
             <div className="relative shrink-0">
               <Image
                 src={aboutPhotos.isoCertificate.src}

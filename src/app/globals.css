@@ -248,7 +248,11 @@
     text-align-last: left;
     line-height: 1.7;
     word-break: normal;
-    overflow-wrap: normal;
+    /* Words still stay whole wherever they fit. A long unbreakable token
+       (an e-mail address, a URL) is the one exception: it breaks only when
+       it cannot fit the line at all, instead of overflowing the viewport on
+       a 320-375px phone. */
+    overflow-wrap: break-word;
   }
 
   @media (max-width: 767.98px) {
@@ -408,6 +412,14 @@
     outline: 2px solid var(--color-accent-700);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+
+  /* Grid items may shrink below their content's width. Without this, a grid
+     with no base column count (only `sm:`/`lg:` ones) sizes its implicit
+     column to the widest unbreakable child - a long email or a label - and
+     pushes the whole row past a 320-375px viewport. */
+  .grid > * {
+    min-width: 0;
   }
 
   /* Digits line up in every table, spec list and stat band. */

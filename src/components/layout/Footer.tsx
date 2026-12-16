@@ -1,12 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { legalNav, logo, mainNav, site } from '@/content/site'
+import { legalNav, logo, site } from '@/content/site'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/cn'
-
-/** The top-level site sections - same 6 entries the desktop header bar shows (mainNav.slice(0,6)), Contact excluded since it's in its own column. */
-const exploreNav = mainNav.slice(0, 6)
 
 const quickLinks = [
   { label: 'Testing Labs', href: '/services/environmental-testing' },
@@ -149,33 +146,6 @@ function FooterLink({ href, children, arrow }: { href: string; children: ReactNo
   )
 }
 
-/** A small pill-style CTA for "Get directions" / "Send an enquiry" - lighter than a full Button, but still a clear call to action. */
-function FooterCta({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
-  const className =
-    'inline-flex items-center gap-2.5 rounded-full border border-rule-strong/50 bg-white px-4 py-2 ' +
-    'text-[14px] font-semibold text-brand-800 no-underline transition-colors duration-150 ' +
-    'hover:border-brand-600 hover:bg-brand-50 ' +
-    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600'
-  const content = (
-    <>
-      {children}
-      <ArrowIcon className="size-3.5 shrink-0" />
-    </>
-  )
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-        {content}
-      </a>
-    )
-  }
-  return (
-    <Link href={href} className={className}>
-      {content}
-    </Link>
-  )
-}
-
 /**
  * Site footer.
  *
@@ -194,17 +164,17 @@ export function Footer() {
           footer went up a notch on request, without changing the footer's
           overall height - trimming a little padding and a few of the
           internal gaps below is what pays for the extra line-height. */}
-      <Container className="py-5 lg:py-6">
-        <div className="grid gap-x-5.5 gap-y-5.5 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.85fr_0.9fr_1.05fr]">
+      <Container className="py-4 lg:py-5">
+        <div className="grid gap-x-5.5 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.05fr]">
           {/* Brand & Accreditation */}
-          <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
+          <div className="flex flex-col items-start gap-2.5 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block" aria-label={`${site.name}: home`}>
               <Image
                 src={logo.src}
                 alt={site.name}
                 width={logo.width}
                 height={logo.height}
-                className="h-14 w-auto"
+                className="h-11 w-auto"
               />
             </Link>
             <p className="text-[16px] leading-relaxed text-ink-600 m-0 max-w-[36ch]">{site.tagline}</p>
@@ -218,18 +188,6 @@ export function Footer() {
               </span>
               <SocialLinks />
             </div>
-          </div>
-
-          {/* Explore */}
-          <div>
-            <ColumnHeading>Explore</ColumnHeading>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[16px]">
-              {exploreNav.map((item) => (
-                <li key={item.href}>
-                  <FooterLink href={item.href}>{item.label}</FooterLink>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Quick links */}
@@ -260,15 +218,10 @@ export function Footer() {
                   <br />
                   {address.city} – {address.postalCode}, {address.region}, {address.country}
                 </address>
-                <div className="mt-2">
-                  <FooterCta href={address.mapsShareUrl} external>
-                    Get Directions
-                  </FooterCta>
-                </div>
               </div>
             </div>
 
-            <div className="mt-2.5 flex flex-col gap-2 text-[14.5px]">
+            <div className="mt-2 flex flex-col gap-1.5 text-[14.5px]">
               <div className="flex items-center gap-3">
                 <PhoneIcon className="size-4.5 shrink-0 text-brand-600" />
                 <a href={site.phone.href} className="text-brand-800 font-semibold no-underline hover:underline underline-offset-2">
@@ -310,7 +263,7 @@ export function Footer() {
         {/* Legal & copyright row */}
         <nav
           aria-label="Legal"
-          className="mt-4 pt-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          className="mt-3 pt-3 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5"
         >
           <ul className="list-none m-0 p-0 flex flex-wrap gap-x-4.5 gap-y-2">
             {legalNav.map((item) => (

@@ -130,13 +130,13 @@ export default async function ContactPage({
               <div className="flex flex-col gap-1.5">
                 <a
                   href={`mailto:${site.email.marketing}`}
-                  className="text-[17px] text-brand-800 no-underline hover:underline"
+                  className="break-all text-[17px] text-brand-800 no-underline hover:underline"
                 >
                   {site.email.marketing}
                 </a>
                 <a
                   href={`mailto:${site.email.customerSupport}`}
-                  className="text-[17px] text-brand-800 no-underline hover:underline"
+                  className="break-all text-[17px] text-brand-800 no-underline hover:underline"
                 >
                   {site.email.customerSupport}
                 </a>
@@ -186,7 +186,7 @@ export default async function ContactPage({
             then the two testing cards, then ev, venue, training,
             incubation, careers, general); `departments` itself is left
             untouched since it still drives the enquiry-form dropdown. */}
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+        <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
           {(
             [
               { key: 'prototyping', label: departmentLabels.prototyping, contact: departmentContacts.prototyping },
@@ -212,7 +212,7 @@ export default async function ContactPage({
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="block mt-1 text-[16px] text-brand-800 no-underline hover:underline"
+                    className="block mt-1 break-all text-[16px] text-brand-800 no-underline hover:underline"
                   >
                     {contact.email}
                   </a>

@@ -34,7 +34,7 @@ export default async function CareersPage({ searchParams }: { searchParams: Prom
             Use Apply For This Role to fill in the form below for that opening, or type any role there for a general
             application.
           </p>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 list-none m-0 p-0">
+          <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 list-none m-0 p-0">
             {openings.map((o) => (
               <li key={o.id} className="border border-rule rounded-md bg-white p-6">
                 <div className="flex items-start justify-between gap-3">
@@ -60,7 +60,7 @@ export default async function CareersPage({ searchParams }: { searchParams: Prom
 
       <Section tone="white">
         <h2>What You'd Be Part Of</h2>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+        <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <li>
             <h3 className="text-[18px] mb-1.5">NABL-Accredited Testing Labs</h3>
             <p className="text-ink-700 m-0">
@@ -110,7 +110,7 @@ export default async function CareersPage({ searchParams }: { searchParams: Prom
 
       <Section tone="white">
         <h2 className="text-[23px]">After You Apply</h2>
-        <ol className="mt-5 grid gap-6 sm:grid-cols-3 list-none m-0 p-0">
+        <ol className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3 list-none m-0 p-0">
           <li className="border border-rule rounded-md bg-white p-6">
             <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-brand-600">
               Step 1
