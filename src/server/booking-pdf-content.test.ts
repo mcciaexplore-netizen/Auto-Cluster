@@ -75,7 +75,7 @@ describe('buildDocument', () => {
 
   it('lists the boxes in the design order, with charges before payment', () => {
     expect(titles(build('confirmed'))).toEqual([
-      'Organisation', 'Booking', 'Contact', 'Coordinator and Remarks', 'Event', 'Hall',
+      'Organisation', 'Booking', 'Contact', 'Event', 'Hall',
       'Charges', 'Mode of Payment', 'Important Dates', 'Terms',
     ])
   })
@@ -115,9 +115,25 @@ describe('buildDocument', () => {
 
   it('keeps unknown data as bracketed placeholders', () => {
     const text = allText(build('confirmed'))
-    expect(text).toContain('[SAC CODE]')
-    expect(text).toContain('[AMOUNT]')
+    expect(text).toContain('[RECEIPT NO.]')
     expect(build('confirmed').headerLines).toContain('GSTIN: [ACDRI GSTIN]')
+  })
+
+  it('charges the security deposit for exhibition halls only', () => {
+    const auditorium = allText(build('confirmed'))
+    const exhibition = allText(build('confirmed', { hallSlug: 'exhibition-hall-a' }))
+    expect(auditorium).not.toContain('Security deposit')
+    expect(exhibition).toContain('Security deposit (refundable, not in total)')
+    expect(exhibition).toContain('2,00,000')
+  })
+
+  it('states the hall agreement policies in the terms', () => {
+    const auditorium = allText(build('confirmed'))
+    expect(auditorium).toContain('advance is non-refundable')
+    expect(auditorium).toContain('100% charges')
+    expect(auditorium).toContain('₹ 2,000 per hour')
+    expect(auditorium).toContain('statutory permissions and insurance')
+    expect(allText(build('confirmed', { hallSlug: 'exhibition-hall-a' }))).toContain('electricity charges')
   })
 
   it('shows what is owed and the deadline per status', () => {
@@ -153,9 +169,8 @@ describe('buildDocument', () => {
     expect(allText(build('confirmed', { hallSlug: 'exhibition-hall' }))).toContain('[CAPACITY]')
   })
 
-  it('ends with the visitor note and the contact footer', () => {
+  it('ends with the contact footer', () => {
     const content = build('confirmed')
-    expect(content.visitor.label).toBe('Visitor Information')
     expect(content.footer).toBe('+91 20 6633 3700 · www.autoclusterpune.org')
   })
 })

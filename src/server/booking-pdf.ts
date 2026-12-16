@@ -35,7 +35,6 @@ const SMALL = 11.5 * PX
 const NAME_SIZE = 14 * PX
 const HEADING_SIZE = 20 * PX
 const AMOUNT_SIZE = 13 * PX
-const VISITOR_SIZE = 12 * PX
 const LINE_RATIO = 1.35
 
 const BOX_BORDER = 1 * PX
@@ -364,28 +363,6 @@ function metaItem(pdf: Pdf, content: DocumentContent): Item {
   }
 }
 
-const VISITOR_PAD_Y = 6 * PX
-
-/** The visitor information box at the foot of the page. */
-function visitorItem(pdf: Pdf, content: DocumentContent): Item {
-  const x0 = PAD_X + BOX_BORDER + BOX_PAD_X
-  const inner = CONTENT_WIDTH - 2 * (BOX_BORDER + BOX_PAD_X)
-  const label = `${content.visitor.label} :`
-  const labelWidth = pdf.width(label, VISITOR_SIZE, true) + pdf.width(' ', VISITOR_SIZE)
-  const lines = pdf.wrap(content.visitor.value, VISITOR_SIZE, (n) => (n === 0 ? inner - labelWidth : inner))
-  const lh = lineHeight(VISITOR_SIZE)
-  const height = 2 * (BOX_BORDER + VISITOR_PAD_Y) + lines.length * lh
-  return {
-    height,
-    draw: (top) => {
-      pdf.outline(PAD_X, top, CONTENT_WIDTH, height, BOX_BORDER)
-      const first = top - BOX_BORDER - VISITOR_PAD_Y - baselineOffset(VISITOR_SIZE)
-      pdf.text(label, x0, first, VISITOR_SIZE, { bold: true })
-      lines.forEach((line, n) => pdf.text(line, n === 0 ? x0 + labelWidth : x0, first - n * lh, VISITOR_SIZE))
-    },
-  }
-}
-
 function footerItem(pdf: Pdf, content: DocumentContent): Item {
   return {
     height: lineHeight(SMALL),
@@ -394,8 +371,8 @@ function footerItem(pdf: Pdf, content: DocumentContent): Item {
 }
 
 /**
- * The top items are placed from the top edge with even gaps; the visitor box and
- * footer sit at the bottom, and any spare height opens up between the two.
+ * The top items are placed from the top edge with even gaps; the footer sits at
+ * the bottom, and any spare height opens up above it.
  * Refuses content that cannot fit.
  */
 function flow(topItems: Item[], bottomItems: Item[]) {
@@ -437,7 +414,7 @@ export async function renderBookingPdf(booking: Booking, generatedAt: Date = new
   pdf.watermark(mark, { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - 564.8 * PX }, markSize, 30, content.color, 0.12)
   flow(
     [headerItem(pdf, logo, content, booking.accessToken ? qrMatrix(verificationUrl(booking.accessToken)) : null), statusItem(pdf, content), metaItem(pdf, content), gridItem(pdf, content.boxes)],
-    [visitorItem(pdf, content), footerItem(pdf, content)],
+    [footerItem(pdf, content)],
   )
 
   return doc.save()
