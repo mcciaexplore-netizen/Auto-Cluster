@@ -18,7 +18,7 @@ import type { EnquiryDepartment } from '@/lib/types'
  * form that would pretend to be one.
  */
 
-export type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'design' | 'general'
+type ServiceKind = 'manufacturing' | 'testing' | 'venue' | 'training' | 'careers' | 'incubation' | 'design' | 'general'
 
 export interface Service {
   id: string

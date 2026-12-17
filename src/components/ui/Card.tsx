@@ -5,33 +5,6 @@ import type { ImageRef } from '@/lib/types'
 import { CardImage } from './Figure'
 
 /**
- * A card is a surface: soft radius, a resting elevation. No border - on
- * request, the shadow alone now does the job of separating the card from
- * the page it sits on.
- */
-export function Card({
-  children,
-  className,
-  as: As = 'article',
-}: {
-  children: ReactNode
-  className?: string
-  as?: 'article' | 'div' | 'li'
-}) {
-  return (
-    <As
-      className={cn(
-        'bg-paper rounded-lg p-7 sm:p-8 flex flex-col gap-4',
-        'shadow-[var(--shadow-card)]',
-        className,
-      )}
-    >
-      {children}
-    </As>
-  )
-}
-
-/**
  * A whole-card link. The hover state lifts the card off the page.
  *
  * Bordered, on request - a visible edge rather than the shadow alone doing
@@ -42,7 +15,7 @@ export function Card({
  * the hover shadow lives on a stacked pseudo-element that just fades in.
  * `isolate` keeps that overlay behind the content.
  */
-export function LinkCard({
+function LinkCard({
   href,
   children,
   className,
@@ -166,24 +139,5 @@ export function ServiceCard({
         {cta} <span aria-hidden="true">→</span>
       </span>
     </LinkCard>
-  )
-}
-
-/** Empty state. Says what is missing and what to do instead. */
-export function EmptyState({
-  title,
-  body,
-  action,
-}: {
-  title: string
-  body: string
-  action?: ReactNode
-}) {
-  return (
-    <div className="bg-paper-2/60 border border-dashed border-rule-strong rounded-md p-6 flex flex-col gap-3">
-      <h3 className="text-solid text-ink-500 text-[20px] m-0">{title}</h3>
-      <p className="text-[15px] text-ink-500 m-0">{body}</p>
-      {action}
-    </div>
   )
 }

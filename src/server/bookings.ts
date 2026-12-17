@@ -39,7 +39,7 @@ export type BookingStatus =
   | 'expired'
   | 'cancelled'
   | 'failed'
-export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
+type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
 
 /** One successful payment against a booking - a part-paid pencil can have a deposit AND a later balance entry. */
 export interface BookingPayment {
@@ -382,11 +382,6 @@ export async function getBooking(id: string): Promise<Booking | undefined> {
 export async function getBookingByAccessToken(token: string): Promise<Booking | undefined> {
   const all = await findAll<Booking>(COLLECTION)
   return all.find((b) => (b.accessToken ? b.accessToken === token : !b.accessToken && b.referenceCode === token))
-}
-
-export async function listBookings(): Promise<Booking[]> {
-  const all = await findAll<Booking>(COLLECTION)
-  return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
 /** The cron route's worklist: holds past their expiry, with no payment confirmed. */

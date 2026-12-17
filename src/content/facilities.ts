@@ -867,9 +867,5 @@ export const facilities: Facility[] = [
   },
 ]
 
-export function getFacility(slug: string): Facility | undefined {
-  return facilities.find((f) => f.slug === slug)
-}
-
 /** Facilities shown in the main grid - excludes the NABL scope document page. */
 export const primaryFacilities = facilities.filter((f) => f.slug !== 'nabl-scope')

@@ -61,7 +61,7 @@ export function SpecTable({
 }
 
 /** ASTM / ISO number, rendered as a scannable chip. */
-export function StandardChip({ children }: { children: string }) {
+function StandardChip({ children }: { children: string }) {
   return (
     <code className="inline-block font-mono text-[12.5px] leading-none bg-paper-2 border border-rule rounded px-2 py-1.5 text-ink-700">
       {children}

@@ -17,13 +17,13 @@ import { transaction, type Stamped } from './store'
  * `environmental-testing` (ENV) and `rubber-polymer-testing` (RPL) under
  * `department: 'testing'`. Routing by service id lets each get its own
  * address while `department` still does its original job of scoping staff
- * permissions (see server/roles.ts) unchanged.
+ * permissions unchanged.
  */
 
 const COLLECTION = 'routing-map'
 const FALLBACK_EMAIL = process.env.EMAIL_FALLBACK || 'customersupport@autoclusterpune.org'
 
-export interface RoutingMapEntry extends Stamped {
+interface RoutingMapEntry extends Stamped {
   serviceId: string
   email: string
   /** Staff id who last edited it. Null means it still holds the seed value. */
@@ -64,10 +64,6 @@ async function ensureSeeded(): Promise<RoutingMapEntry[]> {
     )
     return { records: seeded, result: seeded }
   })
-}
-
-export async function listRoutingMap(): Promise<RoutingMapEntry[]> {
-  return ensureSeeded()
 }
 
 /** Falls back to the marketing inbox and flags the enquiry for review if a service has no mapping row somehow. */

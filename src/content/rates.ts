@@ -22,7 +22,7 @@ import type { RateLine } from '@/lib/types'
 
 export const rateCardEffectiveFrom = '2026-10-16'
 
-export const rates: RateLine[] = [
+const rates: RateLine[] = [
   // Environmental testing
   { department: 'environmental', process: 'Thermal shock chamber', uom: 'Per hour', min: 190, max: 220 },
   { department: 'environmental', process: 'Water spray chamber', uom: 'Per hour', min: 400, max: 500 },
@@ -124,7 +124,7 @@ export function formatRupees(value: number): string {
  * what Razorpay actually charges) and the client (HallBookingForm's
  * pre-payment charges breakdown), so the two can't drift apart.
  */
-export const GST_RATE = 0.18
+const GST_RATE = 0.18
 
 export function gstAmountFor(subtotal: number): number {
   return Math.round(subtotal * GST_RATE)

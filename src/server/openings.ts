@@ -1,4 +1,4 @@
-import { insert, transaction, update, type Stamped } from './store'
+import { transaction, type Stamped } from './store'
 
 /**
  * Job openings shown on /careers. Editable from /staff/openings rather than
@@ -97,7 +97,7 @@ async function ensureSeeded(): Promise<JobOpening[]> {
 }
 
 /** Every opening, active or not - for the admin list. */
-export async function listOpenings(): Promise<JobOpening[]> {
+async function listOpenings(): Promise<JobOpening[]> {
   const all = await ensureSeeded()
   return all.slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
@@ -106,23 +106,4 @@ export async function listOpenings(): Promise<JobOpening[]> {
 export async function listActiveOpenings(): Promise<JobOpening[]> {
   const all = await listOpenings()
   return all.filter((o) => o.active)
-}
-
-export async function createOpening(
-  data: Omit<JobOpening, keyof Stamped | 'active'>,
-): Promise<JobOpening> {
-  await ensureSeeded()
-  return insert<JobOpening>(COLLECTION, { ...data, active: true })
-}
-
-export async function updateOpening(
-  id: string,
-  patch: Partial<Omit<JobOpening, keyof Stamped>>,
-): Promise<JobOpening | undefined> {
-  await ensureSeeded()
-  return update<JobOpening>(COLLECTION, id, patch)
-}
-
-export async function setOpeningActive(id: string, active: boolean): Promise<JobOpening | undefined> {
-  return updateOpening(id, { active })
 }

@@ -1,4 +1,5 @@
 import path from 'node:path'
+import bundleAnalyzer from '@next/bundle-analyzer'
 import { fileURLToPath } from 'node:url'
 import redirects from './redirects.mjs'
 
@@ -52,4 +53,7 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+// Run `npm run analyze` to open the bundle report; a normal build is untouched.
+const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'true' })
+
+export default withBundleAnalyzer(nextConfig)

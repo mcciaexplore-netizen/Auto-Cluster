@@ -1,44 +1,9 @@
-'use client'
 
-import { useMemo, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { stripHonorific } from '@/lib/people'
 import type { ImageRef } from '@/lib/types'
 import type { OrgPerson } from '@/content/orgChart'
 import { Avatar } from './Avatar'
-
-export interface PeopleGroup {
-  dept: string
-  members: OrgPerson[]
-}
-
-export interface PeopleCategory {
-  id: string
-  /** Filter-chip label and section eyebrow. */
-  label: string
-  heading: string
-  /** The department head(s) this category anchors on - listed first, above the roster. */
-  heads?: OrgPerson[]
-  groups: PeopleGroup[]
-  /** The Leadership category only: its one group has no `dept` tag, so it renders as a plain roster with no section label above it. */
-  featured?: boolean
-}
-
-function matches(person: OrgPerson, query: string): boolean {
-  const q = query.toLowerCase()
-  return person.name.toLowerCase().includes(q) || person.title.toLowerCase().includes(q)
-}
-
-/** A category after search has narrowed its heads/groups - `null` once nothing in it still matches. */
-function filterCategory(category: PeopleCategory, query: string): PeopleCategory | null {
-  if (!query) return category
-  const heads = category.heads?.filter((p) => matches(p, query))
-  const groups = category.groups
-    .map((g) => ({ ...g, members: g.members.filter((p) => matches(p, query)) }))
-    .filter((g) => g.members.length > 0)
-  if ((heads?.length ?? 0) === 0 && groups.length === 0) return null
-  return { ...category, heads, groups }
-}
 
 function PersonName({ person }: { person: OrgPerson }) {
   const name = stripHonorific(person.name)
@@ -77,32 +42,6 @@ function MailIcon() {
       <rect x="3" y="5" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
       <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
     </svg>
-  )
-}
-
-function BuildingIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
-      <path
-        d="M4 17V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v13M12 17v-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6M2 17h16M6.5 6h2M6.5 9h2M6.5 12h2"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-/** Marks a group of rows below it as belonging to one department/office - the
- * same "building icon + small caps label" device the reference design (MSME's
- * own "our team" page) uses to group its roster without a card per section. */
-function SectionLabel({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-2 text-ink-400">
-      <BuildingIcon />
-      <span className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em]">{label}</span>
-    </div>
   )
 }
 
@@ -207,92 +146,5 @@ export function PersonList({
         />
       ))}
     </ul>
-  )
-}
-
-export function PeopleDirectory({
-  categories,
-  photos = {},
-}: {
-  categories: PeopleCategory[]
-  /** Portraits on file, keyed by `OrgPerson.name` exactly as it appears in the category data - almost always empty; only the Managing Director has a confirmed one. */
-  photos?: Record<string, ImageRef>
-}) {
-  const [query, setQuery] = useState('')
-  const [active, setActive] = useState<string>('all')
-
-  const visible = useMemo(() => {
-    return categories
-      .filter((c) => active === 'all' || c.id === active)
-      .map((c) => filterCategory(c, query.trim()))
-      .filter((c): c is PeopleCategory => c !== null)
-  }, [categories, active, query])
-
-  return (
-    <div className="flex flex-col gap-10">
-      {/* Sticky under the masthead (--header-h), not the viewport top, so it
-          never slides under the nav bar as the page scrolls. */}
-      <div className="sticky top-[var(--header-h)] z-40 -mx-[var(--page-gutter)] border-b border-rule bg-white/95 px-[var(--page-gutter)] py-4 backdrop-blur-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {[{ id: 'all', label: 'All' }, ...categories.map((c) => ({ id: c.id, label: c.label }))].map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setActive(chip.id)}
-                aria-pressed={active === chip.id}
-                className={cn(
-                  'font-mono text-[12px] uppercase tracking-[0.08em] rounded-full border px-4 py-2 transition-colors',
-                  active === chip.id
-                    ? 'bg-brand-600 border-brand-600 text-white'
-                    : 'border-rule text-ink-600 hover:border-brand-400 hover:text-brand-600',
-                )}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-          <label className="relative block w-full sm:w-72">
-            <span className="sr-only">Search by name or role</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name or role"
-              className="w-full rounded-full border border-rule bg-white px-4 py-2 text-[14.5px] text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
-            />
-          </label>
-        </div>
-      </div>
-
-      {visible.length === 0 && (
-        <p className="text-ink-500">No one matches &ldquo;{query}&rdquo;. Try a different name or role.</p>
-      )}
-
-      {visible.map((category) => (
-        <div key={category.id} className="flex flex-col gap-6 border-t border-rule pt-10 first:border-t-0 first:pt-0">
-          <div>
-            <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-brand-400">{category.label}</p>
-            <h2 className="mt-1 font-display font-semibold text-[25px] text-ink-900">{category.heading}</h2>
-          </div>
-
-          {category.heads && category.heads.length > 0 && (
-            <div className="flex flex-col gap-3">
-              <SectionLabel label={category.heads.length > 1 ? 'Department Heads' : 'Department Head'} />
-              <PersonList people={category.heads} photos={photos} />
-            </div>
-          )}
-
-          {category.groups
-            .filter((g) => g.members.length > 0)
-            .map((group) => (
-              <div key={group.dept || '_'} className="flex flex-col gap-3">
-                {group.dept && <SectionLabel label={group.dept} />}
-                <PersonList people={group.members} photos={photos} />
-              </div>
-            ))}
-        </div>
-      ))}
-    </div>
   )
 }

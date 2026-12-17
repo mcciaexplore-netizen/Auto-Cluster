@@ -3,9 +3,8 @@ import type { EnquiryInput } from '@/lib/validation'
 import { getService } from '@/content/services'
 import { departmentTypeCode, nextReferenceCode } from './ids'
 import { resolveRouting } from './routing'
-import { findAll, findById, insert, update, type Stamped } from './store'
+import { findAll, insert, update, type Stamped } from './store'
 import { logAudit } from './audit'
-import type { StaffUser } from './roles'
 
 /**
  * Module 1 (Enquiry form), tied together: validated input in, a persisted,
@@ -15,7 +14,7 @@ import type { StaffUser } from './roles'
  * enquiry has exactly one definition.
  */
 
-export const ENQUIRY_STATUSES = [
+const ENQUIRY_STATUSES = [
   'new',
   'assigned',
   'contacted',
@@ -24,7 +23,7 @@ export const ENQUIRY_STATUSES = [
   'lost',
   'spam',
 ] as const
-export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number]
+type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number]
 
 const COLLECTION = 'enquiries'
 const FOLLOW_UP_AFTER_MS = 48 * 60 * 60 * 1000
@@ -173,40 +172,6 @@ export async function createEnquiry(
   })
 
   return record
-}
-
-export async function getEnquiry(id: string): Promise<EnquiryRecord | undefined> {
-  return findById<EnquiryRecord>(COLLECTION, id)
-}
-
-/** HOD accounts only see their own department's enquiries - enforced here, not just in the UI. */
-export async function listEnquiries(scope: { department: EnquiryDepartment | null }): Promise<EnquiryRecord[]> {
-  const all = await findAll<EnquiryRecord>(COLLECTION)
-  const scoped = scope.department ? all.filter((e) => e.department === scope.department) : all
-  return scoped.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-}
-
-export async function updateEnquiryStatus(
-  id: string,
-  status: EnquiryStatus,
-  actor: StaffUser,
-): Promise<EnquiryRecord | undefined> {
-  const before = await findById<EnquiryRecord>(COLLECTION, id)
-  if (!before) return undefined
-
-  const updated = await update<EnquiryRecord>(COLLECTION, id, { status })
-
-  await logAudit({
-    action: 'enquiry.status-changed',
-    actorId: actor.id,
-    actorEmail: actor.email,
-    actorRole: actor.role,
-    targetCollection: COLLECTION,
-    targetId: id,
-    summary: `Status changed from "${before.status}" to "${status}" on ${before.referenceCode}.`,
-  })
-
-  return updated
 }
 
 /** New, untouched, and past their 48-hour window - the cron route's worklist. */

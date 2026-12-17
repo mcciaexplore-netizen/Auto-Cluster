@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { findOne, insert, type Stamped } from './store'
@@ -90,13 +90,4 @@ export async function getUploadByToken(token: string): Promise<UploadRecord | un
 
 export async function readUploadFile(record: UploadRecord): Promise<Buffer> {
   return readFile(path.join(UPLOAD_DIR, record.storedName))
-}
-
-export async function uploadFileExists(record: UploadRecord): Promise<boolean> {
-  try {
-    await stat(path.join(UPLOAD_DIR, record.storedName))
-    return true
-  } catch {
-    return false
-  }
 }

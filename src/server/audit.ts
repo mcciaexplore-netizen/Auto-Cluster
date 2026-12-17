@@ -1,4 +1,4 @@
-import { append, findAll, type Stamped } from './store'
+import { append, type Stamped } from './store'
 
 /**
  * The immutable audit log - "on every status change, payment record,
@@ -10,7 +10,7 @@ import { append, findAll, type Stamped } from './store'
  * `store.update()` anywhere in the codebase.
  */
 
-export type AuditAction =
+type AuditAction =
   | 'enquiry.created'
   | 'enquiry.status-changed'
   | 'routing-map.updated'
@@ -45,15 +45,4 @@ const COLLECTION = 'audit-log'
 
 export async function logAudit(entry: Omit<AuditEntry, keyof Stamped>): Promise<AuditEntry> {
   return append<AuditEntry>(COLLECTION, entry)
-}
-
-export async function listAudit(filter?: {
-  targetCollection?: string
-  targetId?: string
-}): Promise<AuditEntry[]> {
-  const all = await findAll<AuditEntry>(COLLECTION)
-  return all
-    .filter((e) => !filter?.targetCollection || e.targetCollection === filter.targetCollection)
-    .filter((e) => !filter?.targetId || e.targetId === filter.targetId)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }

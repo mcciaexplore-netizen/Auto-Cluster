@@ -86,7 +86,7 @@ export function hallName(slug: string): string {
 }
 
 /** "10 Dec 2026" for an instant, read on the India calendar. */
-export function formatDay(instant: Date): string {
+function formatDay(instant: Date): string {
   return instant.toLocaleDateString('en-IN', { timeZone: IST, day: '2-digit', month: 'short', year: 'numeric' })
 }
 
@@ -115,7 +115,7 @@ function clockFromStored(hhmm: string): string {
   return `${String(hour12).padStart(2, '0')}:${String(minutes).padStart(2, '0')} ${period}`
 }
 
-export function rupees(amount: number): string {
+function rupees(amount: number): string {
   return `₹ ${amount.toLocaleString('en-IN')}`
 }
 

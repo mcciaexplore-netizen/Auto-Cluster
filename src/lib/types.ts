@@ -32,7 +32,7 @@ export interface NavItem {
  * travel, `6000C` for 600 °C). We correct them and show the trail rather than
  * amending silently - see DESIGN_DIRECTION.md §4.
  */
-export type SpecFlag =
+type SpecFlag =
   | { kind: 'corrected'; published: string; note?: string }
   | { kind: 'verify'; published?: string; note: string }
   | { kind: 'missing'; note: string }
@@ -87,13 +87,6 @@ export interface RateLine {
   uom: string
   min: number
   max: number
-}
-
-export interface TeamMember {
-  name: string
-  /** Nobody on the current site has one. CONTENT_QUESTIONS.md CQ-11. */
-  role?: string
-  facilities: string[]
 }
 
 export interface Facility {

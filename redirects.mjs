@@ -15,7 +15,7 @@
  */
 
 /** Exact-match map, written without trailing slashes. */
-export const legacyMap = {
+const legacyMap = {
   // --- Main pages ---------------------------------------------------------
   '/about-us': '/about',
   '/contact-us': '/contact',
@@ -85,7 +85,7 @@ export const legacyMap = {
  * Prefix rules, applied after the exact map misses.
  * Catches any announcement slug not enumerated above.
  */
-export const legacyPrefixes = [
+const legacyPrefixes = [
   // The old catch-all `{ from: '/announcement/', to: '/life-at-auto-cluster/' }`
   // prefix rule is gone along with that section — the 5 known announcement
   // slugs above are exact-mapped individually instead, since a prefix rule

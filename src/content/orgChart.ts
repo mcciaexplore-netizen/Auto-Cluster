@@ -17,7 +17,7 @@ export interface OrgPerson {
   phone?: string
 }
 
-export interface OrgTeam {
+interface OrgTeam {
   dept: string
   members: OrgPerson[]
 }

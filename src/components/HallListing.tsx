@@ -240,7 +240,7 @@ function HeadlineIcon({ label, className }: { label: string; className?: string 
   )
 }
 
-export function HallListingCard({ venue, photo }: HallListingItem) {
+function HallListingCard({ venue, photo }: HallListingItem) {
   const headline = pickHeadline(venue)
   const includedTags = venue.includedFacilityTags ?? []
 

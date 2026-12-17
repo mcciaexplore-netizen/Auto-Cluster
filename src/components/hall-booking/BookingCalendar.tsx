@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatRupees } from '@/content/rates'
 import { cn } from '@/lib/cn'
-import { BookingStatusBadge } from '@/components/hall-booking/BookingStatusBadge'
 import { DailyScheduleEditor, type DaySchedule } from '@/components/hall-booking/DailyScheduleEditor'
 
 export type ConflictRole = 'preparation' | 'exhibition' | 'dismantling'

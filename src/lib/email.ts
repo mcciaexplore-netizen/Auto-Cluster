@@ -297,25 +297,6 @@ export async function sendPencilExpiring(booking: Booking): Promise<void> {
   })
 }
 
-export async function sendBalanceReminder(booking: Booking): Promise<void> {
-  await deliver({
-    to: booking.contact.email,
-    subject: `Balance due on your tentative booking: ${booking.referenceCode}`,
-    text: [
-      `Dear ${booking.contact.name},`,
-      '',
-      `Your tentative ("pencil") booking ${booking.referenceCode} for ${booking.hallSlug} (${booking.blockedStartDate} to ${booking.blockedEndDate}) has a balance of ₹${(booking.totalAmount - booking.amountPaid).toLocaleString('en-IN')} due.`,
-      booking.pencilExpiresAt
-        ? `Pay by ${formatIST(booking.pencilExpiresAt)} or this hold will be released.`
-        : '',
-      '',
-      'Auto Cluster Development and Research Institute',
-    ]
-      .filter(Boolean)
-      .join('\n'),
-  })
-}
-
 /** "Automatic follow-up nudge if an enquiry sits untouched for 48 hours" - sent to the team that owns it, not the enquirer. */
 export async function sendFollowUpNudge(enquiry: EnquiryRecord): Promise<void> {
   const service = getService(enquiry.serviceId)

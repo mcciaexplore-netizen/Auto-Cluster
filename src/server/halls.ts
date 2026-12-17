@@ -1,8 +1,6 @@
 import { venues, hallTypeFor, exhibitionHallConflicts } from '@/content/venues'
 import { hallRates, venueRateConfig, type HallRateLine } from '@/content/rates'
 import { findAll, findOne, insert, update, type Stamped } from './store'
-import { logAudit } from './audit'
-import type { StaffUser } from './roles'
 
 /**
  * Bookable halls - one record per `src/content/venues.ts` entry (every one
@@ -28,7 +26,7 @@ import type { StaffUser } from './roles'
 
 const COLLECTION = 'halls'
 
-export interface HourlyTier {
+interface HourlyTier {
   label: string
   hours: number
   price: number
@@ -173,11 +171,6 @@ export async function getHallBySlug(slug: string): Promise<Hall | undefined> {
   return findOne<Hall>(COLLECTION, (h) => h.slug === slug)
 }
 
-export async function getHall(id: string): Promise<Hall | undefined> {
-  const all = await listHalls()
-  return all.find((h) => h.id === id)
-}
-
 /**
  * The ids of every `Hall` that occupies the same floor space as `hall` -
  * `exhibitionHallConflicts` (content/venues.ts) keyed by slug, resolved to
@@ -190,52 +183,4 @@ export async function getConflictingHallIds(hall: Hall): Promise<string[]> {
   if (!siblingSlugs || siblingSlugs.length === 0) return []
   const all = await listHalls()
   return all.filter((h) => siblingSlugs.includes(h.slug)).map((h) => h.id)
-}
-
-/** Staff-set price; a day-priced hall with no price yet cannot be booked (checked in the order API). */
-export async function updateHallPrice(
-  id: string,
-  basePricePerDay: number,
-  actor: StaffUser,
-): Promise<Hall | undefined> {
-  const updated = await update<Hall>(COLLECTION, id, { basePricePerDay })
-
-  await logAudit({
-    action: 'booking.status-changed',
-    actorId: actor.id,
-    actorEmail: actor.email,
-    actorRole: actor.role,
-    targetCollection: COLLECTION,
-    targetId: id,
-    summary: `Base price for "${updated?.name ?? id}" set to ₹${basePricePerDay}/day.`,
-  })
-
-  return updated
-}
-
-/** Staff-set override for one hourly tier's price (index into hall.hourlyTiers). */
-export async function updateHallTierPrice(
-  id: string,
-  tierIndex: number,
-  price: number,
-  actor: StaffUser,
-): Promise<Hall | undefined> {
-  const hall = await getHall(id)
-  if (!hall || !hall.hourlyTiers[tierIndex]) return undefined
-
-  const nextTiers = hall.hourlyTiers.slice()
-  nextTiers[tierIndex] = { ...nextTiers[tierIndex], price }
-  const updated = await update<Hall>(COLLECTION, id, { hourlyTiers: nextTiers })
-
-  await logAudit({
-    action: 'booking.status-changed',
-    actorId: actor.id,
-    actorEmail: actor.email,
-    actorRole: actor.role,
-    targetCollection: COLLECTION,
-    targetId: id,
-    summary: `"${hall.hourlyTiers[tierIndex].label}" rate for "${hall.name}" set to ₹${price}.`,
-  })
-
-  return updated
 }

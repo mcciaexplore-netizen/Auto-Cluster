@@ -12,6 +12,3 @@ export const PENCIL_PAY_LATER_EXPIRY_HOURS = 48
 
 /** A part-paid pencil must be paid in full this many days before its first blocked day, or it expires. */
 export const PENCIL_BALANCE_DUE_DAYS_BEFORE = 7
-
-/** One extra blocked (and charged) day before and after an exhibition-type hall's event dates. */
-export const EXHIBITION_PRE_POST_DAYS = 1

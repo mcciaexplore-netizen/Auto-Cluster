@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { PageHero, Section } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
@@ -59,31 +58,5 @@ export function PendingPage({
         </div>
       </Section>
     </>
-  )
-}
-
-export function PendingList({
-  heading,
-  items,
-}: {
-  heading: string
-  items: { label: string; href: string }[]
-}) {
-  return (
-    <Section tone="white">
-      <h2 className="text-[23px]">{heading}</h2>
-      <ul className="mt-5 card-grid gap-3 list-none m-0 p-0">
-        {items.map((i) => (
-          <li key={i.href}>
-            <Link
-              href={i.href}
-              className="flex items-center min-h-11 px-4 bg-white border border-rule rounded-md text-[15.5px] text-ink-900 no-underline transition-colors duration-150 hover:border-brand-600 hover:text-brand-600"
-            >
-              {i.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
   )
 }

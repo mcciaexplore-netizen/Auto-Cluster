@@ -91,7 +91,7 @@ export const venuePhotos: Record<string, ImageRef> = {
  * filenames, which are sequence numbers in scrape order and do not follow the
  * order of `expoTypes`.
  */
-export const expoTiles: Record<ExpoType, ImageRef> = {
+const expoTiles: Record<ExpoType, ImageRef> = {
   'Engineering Expo': { src: '/images/venues/expo/engineering.png', alt: '', width: 410, height: 275 },
   'Auto Ancillary Expo': { src: '/images/venues/expo/auto-ancillary.png', alt: '', width: 410, height: 275 },
   'Automotive Engineering Expo': { src: '/images/venues/expo/automotive-engineering.png', alt: '', width: 410, height: 275 },
@@ -254,26 +254,6 @@ export const facilityMegaPhotos: Partial<Record<string, ImageRef>> = {
   'skill-development': facilityPhotos['skill-development']?.[0],
 }
 
-/* ------------------------------------------------------------------------ */
-/* Home                                                                      */
-/* ------------------------------------------------------------------------ */
-
-/**
- * The hero's collage: a CNC machining close-up, a robotic welding arm, a
- * shop floor of machining centres, the institute's building exterior, and
- * precision gears and machine parts - faceted into a gear-shaped mark that
- * ties the image itself to the manufacturing it depicts.
- *
- * Pre-faceted with a flat white background (no alpha channel), which sits
- * cleanly on the hero band's own `bg-white` without a visible seam.
- */
-export const heroCollage: ImageRef = {
-  src: '/images/home/hero-collage.png',
-  alt: 'A gear-shaped collage: a CNC machine cutting metal, a robotic arm welding a vehicle frame, a shop floor of machining centres, the institute’s building exterior, and precision gears and machine parts',
-  width: 1350,
-  height: 1165,
-}
-
 /**
  * The closing CTA's badge collage - NABL accreditation, ISO 9001:2015 and
  * ISO/IEC 17025 shown together rather than as the small individual marks
@@ -364,26 +344,6 @@ export const exhibitionGallery: ImageRef[] = [
     height: 1067,
   },
 ]
-
-/**
- * Board portraits, keyed by the board member's name as it appears in
- * `about/page.tsx`.
- *
- * **Deliberately not wired into the page.** CQ-08 records that the live site
- * pairs at least one photograph with the wrong name, and these filenames come
- * from that same source - so the mapping below is exactly the thing under
- * doubt. The files are installed and ready; publish them once ACDRI has
- * confirmed each pairing, and delete this note when they do.
- */
-export const boardPortraits: Record<string, ImageRef> = {
-  'Mr. Prashant Girbane': { src: '/images/about/board/prashant-girbane.jpg', alt: 'Mr. Prashant Girbane', width: 448, height: 297 },
-  'Mr. Sanjay Kirloskar': { src: '/images/about/board/sanjay-kirloskar.jpg', alt: 'Mr. Sanjay Kirloskar', width: 312, height: 312 },
-  'Mr. Shrikrishna Gadgil': { src: '/images/about/board/shrikrishna-gadgil.jpg', alt: 'Mr. Shrikrishna Gadgil', width: 207, height: 264 },
-  'Mr. A. K. Jindal': { src: '/images/about/board/ak-jindal.jpg', alt: 'Mr. A. K. Jindal', width: 335, height: 380 },
-  'Mr. S. G. Rajput': { src: '/images/about/board/sg-rajput.jpeg', alt: 'Mr. S. G. Rajput', width: 200, height: 200 },
-  'Dr. Regi Mathai': { src: '/images/about/board/regi-mathai.jpg', alt: 'Dr. Regi Mathai', width: 1024, height: 682 },
-  'Prof. Sunil Bhirud': { src: '/images/about/board/sunil-bhirud.jpg', alt: 'Prof. Sunil Bhirud', width: 209, height: 300 },
-}
 
 /**
  * Board portraits, keyed by the BOD.pdf-confirmed slug `about/page.tsx` now

@@ -1,7 +1,4 @@
-import { randomUUID } from 'node:crypto'
-import { findAll, transaction, type Stamped } from './store'
-import { logAudit } from './audit'
-import type { StaffUser } from './roles'
+import { findAll, type Stamped } from './store'
 import { getConflictingHallIds, type Hall } from './halls'
 
 /**
@@ -28,7 +25,7 @@ export const FULL_DAY_END = '23:59'
  * full expiry window but can still be taken over by a full-payment booking -
  * see src/server/pencil-bookings.ts.
  */
-export type SlotStatus = 'available' | 'blocked' | 'held' | 'pencilled' | 'booked'
+type SlotStatus = 'available' | 'blocked' | 'held' | 'pencilled' | 'booked'
 
 export interface Slot extends Stamped {
   hallId: string
@@ -83,113 +80,5 @@ export async function getMonthAvailability(hall: Hall, month: string): Promise<D
       }
     }
     return { date, status: 'available', price: hall.basePricePerDay }
-  })
-}
-
-export async function getSlotForDate(hallId: string, date: string): Promise<Slot | undefined> {
-  const all = await findAll<Slot>(COLLECTION)
-  return all.find((s) => s.hallId === hallId && s.date === date)
-}
-
-/** Staff action: block or re-open a date. Idempotent upsert, one row per hall+date. */
-export async function setDayBlocked(
-  hall: Hall,
-  date: string,
-  blocked: boolean,
-  actor: StaffUser,
-): Promise<void> {
-  await transaction<Slot, void>(COLLECTION, (records) => {
-    const index = records.findIndex((s) => s.hallId === hall.id && s.date === date)
-    const now = new Date().toISOString()
-
-    if (!blocked) {
-      // Re-opening: only a 'blocked' row is ours to flip - never touch a
-      // 'held' or 'booked' row, those belong to a real booking in progress.
-      // The row itself is kept (not deleted) so any price override on it
-      // survives the re-open.
-      if (index === -1 || records[index].status !== 'blocked') {
-        return { records, result: undefined }
-      }
-      const next = records.slice()
-      next[index] = { ...next[index], status: 'available', updatedAt: now }
-      return { records: next, result: undefined }
-    }
-
-    if (index === -1) {
-      const row: Slot = {
-        id: randomUUID(),
-        hallId: hall.id,
-        date,
-        startTime: FULL_DAY_START,
-        endTime: FULL_DAY_END,
-        status: 'blocked',
-        priceOverride: null,
-        note: '',
-        bookingId: null,
-        createdAt: now,
-        updatedAt: now,
-      }
-      return { records: [...records, row], result: undefined }
-    }
-    if (records[index].status === 'held' || records[index].status === 'pencilled' || records[index].status === 'booked') {
-      // Already booked - a block request on a booked date is a no-op, not an overwrite.
-      return { records, result: undefined }
-    }
-    const next = records.slice()
-    next[index] = { ...next[index], status: 'blocked', updatedAt: now }
-    return { records: next, result: undefined }
-  })
-
-  await logAudit({
-    action: 'booking.status-changed',
-    actorId: actor.id,
-    actorEmail: actor.email,
-    actorRole: actor.role,
-    targetCollection: COLLECTION,
-    targetId: `${hall.id}:${date}`,
-    summary: `${date} on "${hall.name}" ${blocked ? 'blocked' : 're-opened'}.`,
-  })
-}
-
-export async function setDayPriceOverride(
-  hall: Hall,
-  date: string,
-  price: number | null,
-  actor: StaffUser,
-): Promise<void> {
-  await transaction<Slot, void>(COLLECTION, (records) => {
-    const index = records.findIndex((s) => s.hallId === hall.id && s.date === date)
-    const now = new Date().toISOString()
-
-    if (index === -1) {
-      if (price === null) return { records, result: undefined }
-      const row: Slot = {
-        id: randomUUID(),
-        hallId: hall.id,
-        date,
-        startTime: FULL_DAY_START,
-        endTime: FULL_DAY_END,
-        status: 'available',
-        priceOverride: price,
-        note: '',
-        bookingId: null,
-        createdAt: now,
-        updatedAt: now,
-      }
-      return { records: [...records, row], result: undefined }
-    }
-    const next = records.slice()
-    next[index] = { ...next[index], priceOverride: price, updatedAt: now }
-    return { records: next, result: undefined }
-  })
-
-  await logAudit({
-    action: 'booking.status-changed',
-    actorId: actor.id,
-    actorEmail: actor.email,
-    actorRole: actor.role,
-    targetCollection: COLLECTION,
-    targetId: `${hall.id}:${date}`,
-    summary: `Price override for ${date} on "${hall.name}" set to ${price === null ? '(cleared)' : `₹${price}`}.`,
   })
 }

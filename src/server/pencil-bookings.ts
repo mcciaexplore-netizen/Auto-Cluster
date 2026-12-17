@@ -10,7 +10,6 @@ import {
   sendPencilConfirmation,
   sendPencilReleased,
   sendPencilExpiring,
-  sendBalanceReminder,
   sendBookingConfirmation,
 } from '@/lib/email'
 import { sendSms } from '@/lib/sms'
@@ -798,13 +797,4 @@ export async function releaseExpiredPencils(): Promise<{ holdsReleased: number; 
   }
 
   return { holdsReleased, pencilsExpired: expired.length }
-}
-
-/** Reminder email/SMS for a pencil nearing its balance deadline - not wired to a schedule yet; exported for a future "remind N days before" cron addition. */
-export async function sendPencilBalanceReminder(booking: Booking): Promise<void> {
-  await notify(
-    sendBalanceReminder(booking),
-    booking.contact.phone,
-    `Balance of ₹${(booking.totalAmount - booking.amountPaid).toLocaleString('en-IN')} due on booking ${booking.referenceCode}.`,
-  )
 }

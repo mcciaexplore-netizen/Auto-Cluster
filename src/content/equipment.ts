@@ -1367,28 +1367,6 @@ export const equipment: Equipment[] = [
   },
 ]
 
-// ---------------------------------------------------------------------------
-// Queries. These are the seams that become Payload calls.
-// ---------------------------------------------------------------------------
-
-export function getEquipment(slug: string): Equipment | undefined {
-  return equipment.find((e) => e.slug === slug)
-}
-
 export function getEquipmentByCategory(category: EquipmentCategory): Equipment[] {
   return equipment.filter((e) => e.category === category || e.alsoIn?.includes(category))
-}
-
-/** Every distinct ASTM/ISO number in the catalogue, for the standards index. */
-export function allStandards(): string[] {
-  return [...new Set(equipment.flatMap((e) => e.standards))].sort()
-}
-
-export function allMakes(): string[] {
-  return [...new Set(equipment.map((e) => e.make).filter((m): m is string => Boolean(m)))].sort()
-}
-
-/** Records still awaiting data from ACDRI - drives the CONTENT_QUESTIONS list. */
-export function incompleteRecords(): Equipment[] {
-  return equipment.filter((e) => e.specs.some((s) => s.flag?.kind === 'missing'))
 }
