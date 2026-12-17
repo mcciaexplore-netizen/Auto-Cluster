@@ -45,7 +45,6 @@ export type DocumentContent = {
   revision: string
   confirmedOn: string | null
   boxes: Box[]
-  visitor: { label: string; value: string }
   footer: string
 }
 
@@ -71,6 +70,11 @@ const HOME_STATE = 'maharashtra'
 
 /** The institute's address line, as given in the design. */
 const INSTITUTE_ADDRESS = 'H-Block, Plot No. C-181, Chinchwad East, Mumbai–Pune Road, Pune 411019'
+
+/** Refundable deposit taken at possession of an exhibition hall (the auditorium has none). */
+const EXHIBITION_DEPOSIT = 200000
+
+const isExhibitionHall = (slug: string): boolean => slug.startsWith('exhibition')
 
 const HALL_NAME_OVERRIDES: Record<string, string> = {
   'exhibition-hall-a': 'Exhibition Centre - Hall A',
@@ -151,6 +155,7 @@ function bookingBox(booking: Booking): Box {
   }
 }
 
+/** The contact person is also the booking's coordinator, so there is no separate coordinator entry. */
 function contactBox(booking: Booking): Box {
   const { contact } = booking
   return {
@@ -159,18 +164,7 @@ function contactBox(booking: Booking): Box {
       field('Contact Person', `${contact.name}, [DESIGNATION]`),
       field('E-mail ID', contact.email),
       field('Mobile', contact.phone),
-    ],
-  }
-}
-
-function coordinatorBox(): Box {
-  return {
-    title: 'Coordinator and Remarks',
-    lines: [
       field('Special Remarks', '[REMARKS]'),
-      field('Booking Coordinator', '[NAME]'),
-      text('[MOBILE]', true),
-      text('[EMAIL]', true),
     ],
   }
 }
@@ -194,7 +188,6 @@ function hallBox(booking: Booking): Box {
     lines: [
       field('Hall', hallName(booking.hallSlug)),
       field('Capacity', capacity ? `${capacity} persons` : '[CAPACITY]'),
-      field('Seating Layout', '[LAYOUT]'),
     ],
   }
 }
@@ -220,11 +213,12 @@ function chargesBox(booking: Booking): Box {
     lines: [
       amountLine('Hall rent', booking.subtotal),
       amountLine('Additional services', additional),
-      { kind: 'split', label: 'Security deposit (refundable)', value: '₹ [AMOUNT]' },
+      ...(isExhibitionHall(booking.hallSlug)
+        ? [amountLine('Security deposit (refundable, not in total)', EXHIBITION_DEPOSIT)]
+        : []),
       ...taxLines(booking),
       { kind: 'split', label: 'Total Amount', value: rupees(booking.totalAmount), bold: true, large: true, ruleAbove: true },
       { kind: 'split', label: 'Total in words', value: rupeesInWords(booking.totalAmount) },
-      { kind: 'split', label: 'SAC Code', value: '[SAC CODE]' },
     ],
   }
 }
@@ -308,16 +302,20 @@ function datesBox(booking: Booking, status: DocumentStatus): Box {
   }
 }
 
-function termsBox(): Box {
+/** Policies from the ACDRI hall agreement guidelines. The deposit applies to exhibition halls, the hourly rate to the auditorium. */
+function termsBox(booking: Booking): Box {
+  const hallSpecific = isExhibitionHall(booking.hallSlug)
+    ? 'Security deposit is returned after handover and settlement of electricity charges.'
+    : 'Extra hours are chargeable at ₹ 2,000 per hour, GST additional.'
   return {
     title: 'Terms',
     wide: true,
     lines: [
-      text('Confirmed only on receipt of payment.'),
-      text('Cancellation charges: [POLICY].', true),
-      text('Deposit refund within [NUMBER] days, less damages.', true),
-      text('Extra hours are chargeable.', true),
-      text('Premises rules: [ACDRI RULES].', true),
+      text('Booking is confirmed on receipt of payment. The advance is non-refundable.'),
+      text('Cancellation within one month of the event date: 100% charges.', true),
+      text(hallSpecific, true),
+      text('Business events only: no personal, political, religious or banquet events. No eatables inside the halls.', true),
+      text('No sub-letting and no permanent structures. Organiser obtains all statutory permissions and insurance.', true),
     ],
   }
 }
@@ -351,13 +349,12 @@ export function buildDocument(booking: Booking, status: DocumentStatus, generate
     organisationBox(booking),
     bookingBox(booking),
     contactBox(booking),
-    coordinatorBox(),
     eventBox(booking),
     hallBox(booking),
     ...(status === 'cancelled' ? [] : [chargesBox(booking)]),
     { title: 'Mode of Payment', lines: paymentLines(booking, status) },
     datesBox(booking, status),
-    termsBox(),
+    termsBox(booking),
   ]
 
   return {
@@ -373,7 +370,6 @@ export function buildDocument(booking: Booking, status: DocumentStatus, generate
     revision: 'Revision [NUMBER], replaces copy dated [DATE]',
     confirmedOn: confirmedOn(booking, status),
     boxes,
-    visitor: { label: 'Visitor Information', value: 'Entry from [GATE]. Parking: [PARKING DETAILS]. Landmark: near D-Mart, Chinchwad.' },
     footer: `${site.phone.display} · www.${SITE_DISPLAY}`,
   }
 }
