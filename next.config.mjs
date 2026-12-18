@@ -5,6 +5,17 @@ import redirects from './redirects.mjs'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+/** Image host entry for the ERP named by ERP_BASE_URL; empty when it is unset or not a valid http(s) address. */
+function erpImagePatterns() {
+  try {
+    const { protocol, hostname, port } = new URL(process.env.ERP_BASE_URL ?? '')
+    if (protocol !== 'https:' && protocol !== 'http:') return []
+    return [{ protocol: protocol.slice(0, -1), hostname, ...(port && { port }) }]
+  } catch {
+    return []
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -27,11 +38,12 @@ const nextConfig = {
 
   images: {
     formats: ['image/avif', 'image/webp'],
-    // No remotePatterns. Every asset the site renders now lives in
-    // public/images and is listed in src/content/images.ts — the last
-    // references to the live WordPress uploads directory went with the
-    // equipment photographs. Anything reintroducing a remote host needs an
-    // entry here, which is the point of leaving the key visible and empty.
+    // The only remote host is the ERP, which serves event photos for the
+    // Events pages. It comes from ERP_BASE_URL (never hard-coded), so staging
+    // and production each allow their own ERP. Every other asset the site
+    // renders lives in public/images and is listed in src/content/images.ts;
+    // anything else reintroducing a remote host needs an entry here.
+    remotePatterns: erpImagePatterns(),
   },
 
   async redirects() {
