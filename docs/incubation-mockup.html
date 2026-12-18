@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incubation page - proposed mockup (for approval)</title>
+<style>
+  :root{--b900:#00415c;--b800:#00567a;--b600:#005d85;--b100:#d5ecf8;--b50:#eef7fc;--ink:#16161a;--ink5:#585a63;--g:#4fd98c;--rule:#d6e3ea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#e9eef2}
+  .note{background:#fff8e1;border-bottom:1px solid #f0d98a;padding:10px 24px;font-size:13px}
+  .page{max-width:1120px;margin:24px auto;background:#fff;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+  .tag{position:absolute;top:8px;left:8px;background:#000;color:#fff;font:600 11px/1 monospace;padding:4px 7px;border-radius:3px;z-index:2}
+  section{position:relative;padding:56px 48px;border-bottom:1px dashed var(--rule)}
+  h1{font-size:44px;line-height:1.1;color:var(--b900);margin:0 0 14px}
+  h2{font-size:28px;color:var(--b800);margin:0 0 6px}
+  p{color:var(--ink5);line-height:1.55;margin:0 0 16px}
+  .btn{display:inline-block;background:var(--b600);color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;font-size:14px}
+  .btn.o{background:#fff;color:var(--b600);border:1.5px solid var(--b600);margin-left:8px}
+  .ph{background:repeating-linear-gradient(45deg,var(--b50),var(--b50) 10px,#e1f0f8 10px,#e1f0f8 20px);border:1px solid var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--b800);font:600 12px monospace;text-align:center;padding:8px}
+  .top{position:relative;display:flex;align-items:center;gap:28px;padding:30px 48px 14px;border-bottom:1px solid var(--rule)}
+  .brand img{height:56px;width:auto;display:block}
+  .brand{display:flex;align-items:flex-start}
+  .tm{font-size:10px;font-weight:700;color:var(--ink5);margin-left:2px}
+  .top nav{display:flex;gap:22px;flex:1;justify-content:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+  .top nav a.on{color:var(--b600);border-bottom:2px solid var(--b600);padding-bottom:3px}
+  .btn.sm{padding:9px 16px;font-size:13px}
+  .photo{width:100%;object-fit:cover;border-radius:10px;border:1px solid var(--rule);display:block}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--b50)}
+  .hero .ph{height:300px}
+  .logos{display:flex;gap:14px;flex-wrap:wrap}
+  .logos .ph{width:120px;height:56px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;background:var(--b900)}
+  .stat{color:#fff;text-align:left;border-left:3px solid var(--g);padding-left:14px}
+  .stat b{display:block;font-size:34px}
+  .stat span{font-size:13px;opacity:.85}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .split .ph{height:260px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{border:1px solid var(--rule);border-radius:10px;padding:16px;background:#fff}
+  .card b{display:block;color:var(--b800);margin-bottom:4px}
+  .card span{font-size:13px;color:var(--ink5)}
+  .ico{width:34px;height:34px;border-radius:8px;background:var(--b100);margin-bottom:10px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  .step{border-top:3px solid var(--b600);padding-top:12px}
+  .step:before{counter-increment:s;content:"0" counter(s);font:700 13px monospace;color:var(--b600)}
+  .cta{background:var(--b900);text-align:center}
+  .cta h2,.cta p{color:#fff}
+  .cta .btn{background:var(--g);color:var(--b900)}
+  .foot{padding:18px 48px;font-size:12px;color:var(--ink5)}
+  @media(max-width:800px){.hero,.split,.stats,.grid4,.steps{grid-template-columns:1fr 1fr}.hero,.split{grid-template-columns:1fr}h1{font-size:32px}section{padding:36px 20px}}
+</style>
+</head>
+<body>
+<div class="note"><b>Proposed layout - not final.</b> Striped boxes are image slots to be filled with Auto Cluster photos. All numbers and names are placeholders until real ones are supplied. Proposed URL: <code>/incubation</code></div>
+<div class="page">
+
+<header class="top"><span class="tag">0 · HEADER (existing site header, shown for context)</span>
+  <span class="brand"><img src="incubation-mockup-images/autocluster-logo.png" alt="Auto Cluster"></span>
+  <nav><a>Services</a><a>Hall Booking</a><a class="on">Incubation</a><a>Events</a><a>Careers</a><a>About</a><a>Contact</a></nav>
+  <a class="btn sm">Enquire</a>
+</header>
+
+<section class="hero"><span class="tag">1 · HERO</span>
+  <div>
+    <h1>Where ideas become products.</h1>
+    <p>Mentoring, prototyping labs, testing and workspace for startups and MSMEs in the Pune auto and manufacturing cluster.</p>
+    <a class="btn">Apply for Incubation</a><a class="btn o">See our startups</a>
+  </div>
+  <img class="photo" style="height:300px" src="incubation-mockup-images/coworking-floor.jpg" alt="Co-working floor with workstations">
+</section>
+
+<section><span class="tag">2 · PARTNERS</span>
+  <h2>Our partners</h2><p>Government, industry and academic partners.</p>
+  <div class="logos"><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div></div>
+</section>
+
+<section class="split"><span class="tag">3 · ABOUT</span>
+  <div><h2>Building innovation at Auto Cluster</h2><p>Short intro: what the Incubation Centre is, who runs it, and how it connects startups to testing, design and prototyping facilities.</p><a class="btn">Know more</a></div>
+  <img class="photo" style="height:260px" src="incubation-mockup-images/training-hall.jpg" alt="Training and workshop hall">
+</section>
+
+<section class="stats"><span class="tag">4 · IMPACT NUMBERS</span>
+  <div class="stat"><b>00+</b><span>Startups incubated</span></div>
+  <div class="stat"><b>₹ 00 Cr+</b><span>Funding raised</span></div>
+  <div class="stat"><b>00+</b><span>Mentors</span></div>
+  <div class="stat"><b>00+</b><span>Industry partners</span></div>
+</section>
+
+<section><span class="tag">5 · FOCUS AREAS</span>
+  <h2>Focus areas</h2><p>Sectors we support.</p>
+  <div class="grid4">
+    <div class="card"><div class="ico"></div><b>EV &amp; Mobility</b><span>Powertrain, charging, components</span></div>
+    <div class="card"><div class="ico"></div><b>Advanced Manufacturing</b><span>Machining, tooling, automation</span></div>
+    <div class="card"><div class="ico"></div><b>Rubber &amp; Polymer</b><span>Materials, testing, R&amp;D</span></div>
+    <div class="card"><div class="ico"></div><b>Clean Tech</b><span>Energy and green products</span></div>
+    <div class="card"><div class="ico"></div><b>Industrial IoT</b><span>Sensors, embedded, software</span></div>
+    <div class="card"><div class="ico"></div><b>Design &amp; Prototyping</b><span>CAD/CAM, rapid prototypes</span></div>
+    <div class="card"><div class="ico"></div><b>Deep Tech</b><span>AI, robotics, new materials</span></div>
+    <div class="card"><div class="ico"></div><b>Others</b><span>Open to new domains</span></div>
+  </div>
+</section>
+
+<section><span class="tag">6 · HOW IT WORKS</span>
+  <h2>How incubation works</h2><p>Four steps from application to graduation.</p>
+  <div class="steps">
+    <div class="step"><b>Apply</b><p>Online form with idea, team and stage.</p></div>
+    <div class="step"><b>Screening</b><p>Review and pitch to the selection panel.</p></div>
+    <div class="step"><b>Incubate</b><p>Workspace, mentors, labs, testing access.</p></div>
+    <div class="step"><b>Graduate</b><p>Funding links and market access.</p></div>
+  </div>
+</section>
+
+<section><span class="tag">7 · OUR STARTUPS + STORIES</span>
+  <h2>Our startups</h2><p>Logo strip, then a story slider (logo, one-line summary, "Read story").</p>
+  <div class="logos"><div class="ph">STARTUP</div><div class="ph">STARTUP</div><div class="ph">STARTUP</div><div class="ph">STARTUP</div><div class="ph">STARTUP</div></div>
+  <br><div class="grid4"><div class="card"><b>Startup name</b><span>One-line story summary...</span></div><div class="card"><b>Startup name</b><span>One-line story summary...</span></div><div class="card"><b>Startup name</b><span>One-line story summary...</span></div><div class="card"><b>Startup name</b><span>One-line story summary...</span></div></div>
+</section>
+
+<section class="split"><span class="tag">8 · FACILITIES &amp; SUPPORT</span>
+  <img class="photo" style="height:260px" src="incubation-mockup-images/meeting-room.jpg" alt="Meeting room with display">
+  <div><h2>Infrastructure and support</h2><p>Co-working desks, 34-machine equipment catalogue, NABL testing, prototyping, mentoring, funding guidance. Links to existing Services pages.</p><a class="btn">View facilities</a></div>
+</section>
+
+<section class="cta"><span class="tag">9 · APPLY CTA</span>
+  <h2>Ready to build with us?</h2><p>Applications are reviewed on a rolling basis.</p><a class="btn">Apply for Incubation</a>
+</section>
+<div class="foot">Existing site footer follows (unchanged).</div>
+</div>
+</body>
+</html>
