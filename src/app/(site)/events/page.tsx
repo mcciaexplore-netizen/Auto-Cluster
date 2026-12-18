@@ -1,176 +1,228 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { PendingPage } from '@/components/blocks/PendingPage'
-import { BuildNote } from '@/components/blocks/BuildNote'
-import { Section } from '@/components/ui/Section'
+import type { ReactNode } from 'react'
+import Link from 'next/link'
+import { PageHero, Section } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
-import { expoTypes } from '@/content/venues'
-import { expoTile, puneExpo2026Logo } from '@/content/images'
-import { site } from '@/content/site'
-import type { ImageRef } from '@/lib/types'
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
-      <path
-        d="M4 3h3l1.5 4-2 1.5a9 9 0 0 0 4.5 4.5l1.5-2 4 1.5v3a1 1 0 0 1-1 1A14 14 0 0 1 3 4a1 1 0 0 1 1-1Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
-      <rect x="3" y="5" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-      <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/**
- * No general upcoming-exhibition schedule exists anywhere else in the
- * codebase or from ACDRI yet (CQ-55, same gap as the rest of this page).
- * Pune Expo 2026 (15th edition, MCCIA Engineering Innovation Exhibition) is
- * the one listing supplied directly by the client, at the Auto Cluster
- * Premises itself - kept as real data rather than the "none scheduled yet"
- * placeholder below.
- */
-const upcomingExhibitions: { name: string; dateLabel: string; organiser?: string; poster?: ImageRef }[] = [
-  {
-    name: 'Pune Expo 2026',
-    dateLabel: '22–24 Dec 2026',
-    organiser: 'MCCIA Engineering Innovation Exhibition, 15th edition, Auto Cluster Premises, Chinchwad, Pune',
-    poster: puneExpo2026Logo,
-  },
-]
+import { EventCard } from '@/components/events/EventCard'
+import { EventFilterPanel } from '@/components/events/EventFilterPanel'
+import { ExhibitionTypes } from '@/components/events/ExhibitionTypes'
+import { cn } from '@/lib/cn'
+import { fetchEvents, type ErpEvent } from '@/lib/erp-events'
+import {
+  DEFAULT_FILTERS,
+  eventKind,
+  eventsHref,
+  filterEvents,
+  hallOptions,
+  monthLabel,
+  monthOptions,
+  parseFilters,
+  tagOptions,
+  type EventFilters,
+} from '@/lib/events-view'
 
 export const metadata: Metadata = {
-  title: 'Events: Past and Upcoming Exhibitions',
+  title: 'Events and Exhibitions: Past and Upcoming',
   description:
-    'Exhibitions and industry events hosted at the Auto Cluster Exhibition Centre, Chinchwad, Pune.',
+    'Events and exhibitions hosted at the Auto Cluster Exhibition Centre, Chinchwad, Pune.',
+  // Every filtered view is its own address; search engines should index one.
+  alternates: { canonical: '/events' },
 }
 
-export default function EventsPage() {
+/** The first screen-ful of cards load eagerly; the rest are lazy. */
+const EAGER_CARDS = 3
+
+function PillLink({
+  href,
+  active,
+  size = 'md',
+  children,
+}: {
+  href: string
+  active: boolean
+  size?: 'md' | 'lg' | 'xl'
+  children: ReactNode
+}) {
   return (
-    <PendingPage
-      eyebrow="Events"
-      title="Exhibitions And Events"
-      subtitle="More than 100 industrial exhibitions have been held here over the last ten years, by organisers including the Machine Tools Association and the Auto Components Manufacturers Association."
-      reason="No event archive exists on the current site: a significant untapped asset. Past exhibition records, dates and photography have been requested from ACDRI."
-      question="CQ-55"
+    <Link
+      href={href}
+      aria-current={active ? 'true' : undefined}
+      className={cn(
+        'inline-flex items-center justify-center rounded-full border-2 font-semibold no-underline transition-colors duration-150',
+        size === 'xl' && 'min-h-16 w-full text-[20px] md:min-h-[72px] md:text-[24px]',
+        size === 'lg' && 'min-h-11 px-7 text-[16px]',
+        size === 'md' && 'min-h-11 px-5 text-[14.5px]',
+        active
+          ? 'border-brand-600 bg-brand-600 text-white'
+          : size === 'xl'
+            ? 'border-brand-600 bg-white text-brand-600 hover:bg-brand-600/5'
+            : 'border-brand-600/30 bg-white text-brand-600 hover:border-brand-600',
+      )}
     >
+      {children}
+    </Link>
+  )
+}
+
+function MonthBar({ months, filters }: { months: string[]; filters: EventFilters }) {
+  if (months.length === 0) return null
+  const tab = (active: boolean) =>
+    cn(
+      'inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-1 text-[16px] no-underline transition-colors duration-150',
+      active ? 'border-brand-600 font-semibold text-brand-800' : 'border-transparent text-brand-400 hover:text-brand-800',
+    )
+  return (
+    <nav aria-label="Filter by month" className="overflow-x-auto rounded-[var(--radius-lg)] bg-paper-2 px-5">
+      <div className="flex min-w-max items-center gap-6 py-2">
+        <Link
+          href={eventsHref({ ...filters, month: null })}
+          aria-current={!filters.month ? 'true' : undefined}
+          className={tab(!filters.month)}
+        >
+          All months
+        </Link>
+        {months.map((month) => (
+          <Link
+            key={month}
+            href={eventsHref({ ...filters, month })}
+            aria-current={filters.month === month ? 'true' : undefined}
+            className={tab(filters.month === month)}
+          >
+            {monthLabel(month)}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+function Heading({ kind }: { kind: EventFilters['kind'] }) {
+  return (
+    <div>
+      {/* `text-solid` opts out of the site's gradient headings: this one is a flat brand blue, like the rest of the filter column. */}
+      <h2 className="text-solid m-0 font-display text-[34px] font-bold uppercase leading-none text-brand-600 md:text-[40px]">
+        {kind === 'exhibition' ? 'Exhibitions' : 'Events'}
+      </h2>
+      <span aria-hidden="true" className="mt-3 block h-1 w-24 rounded-full bg-brand-600" />
+    </div>
+  )
+}
+
+function Notice({ children }: { children: ReactNode }) {
+  return <div className="rounded-[var(--radius-lg)] bg-paper-2 p-6 text-ink-700">{children}</div>
+}
+
+function EventGrid({ events, filters }: { events: ErpEvent[]; filters: EventFilters }) {
+  if (events.length === 0) {
+    const narrowed = Boolean(filters.month || filters.hall || filters.tag || filters.free)
+    const noun = filters.kind === 'exhibition' ? 'exhibitions' : 'events'
+    return (
+      <Notice>
+        <p className="m-0">
+          {narrowed
+            ? `No ${noun} match these filters.`
+            : filters.when === 'past'
+              ? `No past ${noun} to show yet.`
+              : `No upcoming ${noun} right now. Please check back soon.`}
+        </p>
+        {narrowed && (
+          <p className="m-0 mt-3">
+            <Link href={eventsHref({ ...DEFAULT_FILTERS, when: filters.when, kind: filters.kind })}>
+              Clear filters
+            </Link>
+          </p>
+        )}
+      </Notice>
+    )
+  }
+  return (
+    <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 xl:grid-cols-3">
+      {events.map((event, index) => (
+        <li key={event.slug}>
+          <EventCard event={event} priority={index < EAGER_CARDS} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function EventsBrowser({ events, filters }: { events: ErpEvent[]; filters: EventFilters }) {
+  // Months, halls and tags offered are those of the chosen kind, so the
+  // Exhibition button never lists a month that only has workshops in it.
+  const ofThisKind = events.filter((event) => eventKind(event) === filters.kind)
+  const whenHref = (when: EventFilters['when']) => eventsHref({ ...DEFAULT_FILTERS, kind: filters.kind, when })
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
+      <aside aria-label="Event filters" className="lg:order-first">
+        <EventFilterPanel filters={filters} halls={hallOptions(ofThisKind)} tags={tagOptions(ofThisKind)} />
+      </aside>
+
+      <div className="flex min-w-0 flex-col gap-8">
+        <MonthBar months={monthOptions(ofThisKind)} filters={filters} />
+
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <Heading kind={filters.kind} />
+          <nav aria-label="Upcoming or past" className="flex gap-2">
+            <PillLink href={whenHref('upcoming')} active={filters.when === 'upcoming'}>
+              Upcoming
+            </PillLink>
+            <PillLink href={whenHref('past')} active={filters.when === 'past'}>
+              Past
+            </PillLink>
+          </nav>
+        </div>
+
+        <EventGrid events={filterEvents(events, filters)} filters={filters} />
+      </div>
+    </div>
+  )
+}
+
+export default async function EventsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const filters = parseFilters(await searchParams)
+  const result = await fetchEvents(filters.when)
+  const kindHref = (kind: EventFilters['kind']) => eventsHref({ ...DEFAULT_FILTERS, when: filters.when, kind })
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Events"
+        title="Events and Exhibitions"
+        subtitle="Workshops, seminars and exhibitions from Auto Cluster. Browse what is coming up, or look back at past ones."
+        compact
+      >
+        <nav aria-label="Events or exhibitions" className="grid w-full grid-cols-2 gap-3 md:gap-5">
+          <PillLink href={kindHref('event')} active={filters.kind === 'event'} size="xl">
+            Event
+          </PillLink>
+          <PillLink href={kindHref('exhibition')} active={filters.kind === 'exhibition'} size="xl">
+            Exhibition
+          </PillLink>
+        </nav>
+      </PageHero>
+
       <Section tone="white">
-        <h2>Upcoming Exhibitions</h2>
-        {upcomingExhibitions.length > 0 ? (
-          <ul className="mt-6 flex flex-col gap-4 list-none m-0 p-0">
-            {upcomingExhibitions.map((e) => (
-              <li
-                key={e.name}
-                className="flex flex-col gap-4 border border-rule rounded-md bg-paper-2 p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-4">
-                  {e.poster && (
-                    <Image
-                      src={e.poster.src}
-                      alt={e.poster.alt}
-                      width={e.poster.width}
-                      height={e.poster.height}
-                      className="h-16 w-auto shrink-0 rounded-sm bg-white object-contain p-1 ring-1 ring-rule"
-                    />
-                  )}
-                  <div>
-                    <span className="block font-display font-semibold text-[17px] text-ink-900">{e.name}</span>
-                    {e.organiser && <span className="block mt-1 text-[14px] text-ink-600">{e.organiser}</span>}
-                    {/* Exhibition bookings' own inbox (site.email.admin2, per
-                        site.ts's own doc comment), not a per-event contact -
-                        no event-specific phone/email was supplied for this
-                        listing, and none is invented here. */}
-                    <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                      <a
-                        href={site.phone.href}
-                        className="flex items-center gap-1.5 text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
-                      >
-                        <PhoneIcon />
-                        {site.phone.display}
-                      </a>
-                      <a
-                        href={`mailto:${site.email.admin2}`}
-                        className="flex min-w-0 items-center gap-1.5 break-all text-[13.5px] text-ink-600 no-underline hover:text-brand-600"
-                      >
-                        <MailIcon />
-                        {site.email.admin2}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-brand-600 shrink-0">
-                  {e.dateLabel}
-                </span>
-              </li>
-            ))}
-          </ul>
+        {result.status === 'ok' ? (
+          <EventsBrowser events={result.data} filters={filters} />
         ) : (
-          <div className="mt-6 border border-rule rounded-md bg-paper-2 p-6">
-            <p className="text-ink-700 m-0">
-              No exhibitions are currently scheduled. Check back soon, or get in touch to enquire
-              about hosting your own exhibition at the Exhibition Centre.
-            </p>
+          <Notice>
+            <p className="m-0">Events are temporarily unavailable. Please try again in a few minutes.</p>
             <div className="mt-4">
               <ButtonLink href="/contact" variant="secondary">
-                Enquire About Hosting
+                Contact Us
               </ButtonLink>
             </div>
-            <BuildNote question="CQ-55">
-              No upcoming exhibition schedule has been supplied by ACDRI yet - dates, names and
-              organisers for this section have been requested.
-            </BuildNote>
-          </div>
+          </Notice>
         )}
       </Section>
 
-      <Section tone="white">
-        <h2>Types Of Exhibition</h2>
-        <p className="mt-4 text-ink-700">
-          All {expoTypes.length} categories are bookable at the Exhibition Centre. Pick one to
-          start a request with it pre-selected.
-        </p>
-        {/* Each category carries the live site's own illustration for it.
-            They are category art, not photographs of the hall itself - the
-            Dental Expo tile is a dental surgery - so they are decorative
-            and the link text is the only thing announced. The image is
-            inside the anchor so the whole tile is one target. */}
-        <ul className="mt-8 card-grid gap-4 list-none m-0 p-0">
-          {expoTypes.map((t) => {
-            const tile = expoTile(t)
-            return (
-              <li key={t}>
-                <a
-                  href={`/hall-booking/book?venue=exhibition-centre&expo=${encodeURIComponent(t)}`}
-                  className="group flex flex-col h-full bg-white border border-rule rounded-md overflow-hidden no-underline transition-colors duration-150 hover:border-brand-600"
-                >
-                  {tile && (
-                    <Image
-                      src={tile.src}
-                      alt=""
-                      width={tile.width}
-                      height={tile.height}
-                      sizes="(min-width: 1280px) 22vw, (min-width: 768px) 33vw, 100vw"
-                      className="block w-full h-auto aspect-[3/2] object-cover border-b border-rule"
-                    />
-                  )}
-                  <span className="flex items-center flex-1 min-h-11 px-4 py-3 text-[15.5px] text-ink-900 group-hover:text-brand-600">
-                    {t}
-                  </span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      </Section>
-    </PendingPage>
+      {/* Hosting your own exhibition: the booking tiles belong with the Exhibition view. */}
+      {filters.kind === 'exhibition' && <ExhibitionTypes />}
+    </>
   )
 }
