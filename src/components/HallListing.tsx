@@ -34,8 +34,7 @@ function roomTypesPresent(items: HallListingItem[]): (RoomType | typeof ALL)[] {
  * enquiry-only redirect. Each card's own rate table was removed on request -
  * pricing now lives only on the rate card page (/hall-booking/k4x92pzq),
  * reached via the "Cost" link on the About page's "Why Choose Auto Cluster?"
- * card, the same link-a-word-not-a-table convention equipment.ts's
- * `rateCardHrefFor` already uses.
+ * card.
  */
 export function HallListing({ items }: { items: HallListingItem[] }) {
   const roomTypes = roomTypesPresent(items)

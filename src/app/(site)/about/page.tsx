@@ -306,8 +306,7 @@ export default function AboutPage() {
                   Competitive &amp;{' '}
                   {/* Hall rates used to be shown inline on the Hall Booking
                       section itself; moved to the rate card page on request,
-                      reached from here instead - same link-a-word convention
-                      equipment.ts's rateCardHrefFor already uses elsewhere. */}
+                      reached from here instead. */}
                   <Link href="/hall-booking/k4x92pzq#halls" className="hover:text-brand-600">
                     Cost
                   </Link>

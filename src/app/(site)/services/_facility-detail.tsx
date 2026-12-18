@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Facility } from '@/lib/types'
 import { getServiceEquipmentByCategory } from '@/content/service-catalog'
-import { rateCardHrefFor } from '@/content/equipment'
 import { site } from '@/content/site'
 import { facilitySeniorContact, teamForFacility } from '@/content/orgChart'
 import { facilityHeroImages, facilityPhotos } from '@/content/images'
@@ -19,7 +18,6 @@ import styles from './service.module.css'
 /** The facility-kind half of `/services/[slug]` - formerly `facilities/[slug]/page.tsx`. */
 export function FacilityDetail({ facility }: { facility: Facility }) {
   const machines = facility.category ? getServiceEquipmentByCategory(facility.category) : []
-  const rateCardHref = facility.category ? rateCardHrefFor(facility.category) : undefined
   const enhanced = Boolean(facility.category)
   const photos = facilityPhotos[facility.slug] ?? []
   // Sourced from content/orgChart.ts - the same Who's Who data as
@@ -340,15 +338,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
       <Section tone="accent">
         <h2 className="text-[25px]">Talk To The {facility.name} Team</h2>
         <p className="mt-3 text-ink-700">
-          Tell us about your part or sample and we will confirm suitability, turnaround and{' '}
-          {rateCardHref ? (
-            <Link href={rateCardHref} className="text-brand-800">
-              cost
-            </Link>
-          ) : (
-            'cost'
-          )}
-          .
+          Tell us about your part or sample and we will confirm suitability, turnaround and cost.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?facility=${facility.slug}`}>Send An Enquiry</ButtonLink>

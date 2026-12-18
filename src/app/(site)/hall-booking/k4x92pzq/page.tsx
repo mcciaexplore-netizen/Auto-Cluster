@@ -30,7 +30,7 @@ const rateGroups = departments
  * Deliberately not at a "rate-card"/"cost"-named URL, and `noindex`ed above -
  * the user's own instruction was to keep this page out of search results for
  * those terms. Linked to only from within the site (VenueSummaryCard,
- * equipment.ts's rateCardHrefFor, and the "Cost" word on the About page's
+ * the "Cost" word on the About page's
  * "Why Choose Auto Cluster?" card, which points at this page's own `#halls`
  * section); not in sitemap.ts for the same reason.
  *
