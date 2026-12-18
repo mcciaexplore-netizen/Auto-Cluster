@@ -1,6 +1,6 @@
 # Where things are: the Auto Cluster website
 
-Last checked: 18 December 2026. Update this file whenever any of it changes.
+Last checked: 18 December 2026 (tester: Pratham, from 18 December). Update this file whenever any of it changes.
 
 ## What's live, and where
 
@@ -23,8 +23,8 @@ Last checked: 18 December 2026. Update this file whenever any of it changes.
 ## How a change goes live
 
 1. **Aarushi** (or whoever made it) opens a pull request into `main`.
-2. **Snahanku** tests it on the pull request's Vercel Preview link (by hand and with Claude Code) and reports problems as GitHub Issues with the labels `bug`, `website` (or `erp` if it's the ERP's side), and `blocker` if it stops release. When a fix is pushed, label the issue `retest`.
-3. **Pratik** reviews and merges the pull request.
+2. **Pratham** tests it on the pull request's Vercel Preview link (by hand and with Claude Code) and reports problems as GitHub Issues with the labels `bug`, `website` (or `erp` if it's the ERP's side), and `blocker` if it stops release. When a fix is pushed, label the issue `retest`.
+3. **Pratik** reviews and merges the pull request, only after Pratham's sign-off.
 4. **Pratik** deploys `main` to the VPS from the Mac, inside this repo:
    ```bash
    deploy/deploy.sh deploy@autoclusterpune.org main
@@ -51,7 +51,7 @@ The old `autocluster-site old` command on the VPS no longer works (the old site 
 |---|---|
 | Aarushi | Owns the website: design, content, and the website side of the ERP connection. Branch and pull request per change. |
 | Vedshri | Builds the ERP (the other repo, `autocluster-erp`). |
-| Snahanku | Tests every pull request on its Preview link; reports bugs as GitHub Issues. |
+| Pratham | Tests every pull request on its Preview link; reports bugs as GitHub Issues. **No pull request is merged until Pratham signs off on it** (a comment on the pull request). |
 | Pratik | Reviews and merges pull requests, deploys the website to the VPS, installs the ERP on AWS. |
 
 ## Checks before a pull request
