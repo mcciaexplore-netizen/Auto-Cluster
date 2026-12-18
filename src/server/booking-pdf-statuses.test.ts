@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PDFDocument } from 'pdf-lib'
-import type { Booking, BookingStatus } from './bookings'
+import type { Booking, BookingStatus } from './booking-document'
 import { documentStatus, renderBookingPdf } from './booking-pdf'
 
 /** A booking in the given stored status, with figures consistent with each other. */

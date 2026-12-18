@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getBookingByAccessToken } from '@/server/bookings'
+import { getBookingByAccessToken } from '@/server/booking-document'
 import { buildVerification } from '@/server/booking-verification'
 import { PageHero, Section } from '@/components/ui/Section'
 

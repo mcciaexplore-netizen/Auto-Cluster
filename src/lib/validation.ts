@@ -241,6 +241,8 @@ const careersSchema = z.object({
     message: 'Tell us which of these best describes you.',
   }),
   position: z.string().trim().min(2, 'Enter the role you are applying for.').max(200),
+  /** The ERP's id of the opening, set by "Apply for this role" so the application files under it even if its title changes. Empty for a general application. */
+  openingId: z.string().trim().uuid().optional().or(z.literal('')),
   education: z.string().trim().max(200).optional().or(z.literal('')),
   /** Token from a prior POST /api/upload. Required - a job application without a résumé isn't one. */
   resumeFileToken: z.string().min(1, 'Attach your résumé.'),
@@ -389,6 +391,10 @@ export const pencilBookingSchema = z.object({
     name: z.string().trim().min(2, 'Enter the event name or nature of the exhibition.').max(200),
     description: z.string().trim().max(1000).optional().or(z.literal('')),
   }),
+  /** Optional details for the venue team, stored on the ERP booking. */
+  guests: z.number().int().min(1, 'Enter at least 1 guest.').max(100000, 'Enter at most 1,00,000 guests.').optional(),
+  layout: z.string().trim().max(60).optional().or(z.literal('')),
+  needs: z.string().trim().max(1000).optional().or(z.literal('')),
   /** Descriptive only - the organiser's planned hours per day for a multi-day event. Never used for pricing or availability. */
   dailySchedule: z
     .array(

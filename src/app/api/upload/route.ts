@@ -1,30 +1,28 @@
 import { NextResponse } from 'next/server'
-import { saveUpload, UploadRejected } from '@/server/uploads'
+import { erpErrorBody } from '@/server/erp-client'
+import { forwardUploadPart, readUploadPart, UploadPartProblem } from '@/server/erp-uploads'
 
 /**
- * POST /api/upload - one file (a CAD/drawing, or a résumé on the careers
- * form), ahead of the enquiry form's own submit. The form uploads on
- * file-select and holds onto the returned token, then sends that token (not
- * the file) with the enquiry payload - keeps the enquiry POST body small
- * JSON rather than multipart, and lets the form show "uploaded" before the
- * visitor finishes typing their message.
+ * POST /api/upload (multipart: index, fileName, size, token, part)
+ * One part (up to 2.5 MB) of a file a visitor attaches. This server passes it on to the ERP, which
+ * stores the file; the answer {token, parts, complete} gives the token to send with the enquiry.
+ * Parts keep each request under Vercel's ~4.5 MB limit for functions (see src/lib/upload-parts.ts).
  */
 export async function POST(request: Request) {
-  const form = await request.formData().catch(() => null)
-  const file = form?.get('file')
-
-  if (!file || !(file instanceof File)) {
-    return NextResponse.json({ message: 'No file received.' }, { status: 400 })
-  }
-
+  let form: FormData
   try {
-    const record = await saveUpload(file)
-    return NextResponse.json({ token: record.token, name: record.originalName })
-  } catch (error) {
-    if (error instanceof UploadRejected) {
-      return NextResponse.json({ message: error.message }, { status: 422 })
-    }
-    console.error('[upload] failed', error)
-    return NextResponse.json({ message: 'Upload failed. Try again.' }, { status: 500 })
+    form = await request.formData()
+  } catch {
+    return NextResponse.json({ message: 'No file received. Please reload the page and attach the file again.' }, { status: 400 })
+  }
+  try {
+    const part = await readUploadPart(form)
+    return NextResponse.json(await forwardUploadPart(part))
+  } catch (e) {
+    if (e instanceof UploadPartProblem) return NextResponse.json({ message: e.message }, { status: 400 })
+    const { body, status } = erpErrorBody(e)
+    // A field problem in the part itself: the visitor can only try again.
+    if (status === 422) return NextResponse.json({ message: 'The file could not be uploaded. Try again.' }, { status })
+    return NextResponse.json(body, { status })
   }
 }

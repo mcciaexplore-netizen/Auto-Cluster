@@ -1,0 +1,40 @@
+# Caddy config for the AutoCluster website.
+# Install to /etc/caddy/Caddyfile, then: sudo systemctl reload caddy
+#
+# Caddy gets and renews the HTTPS certificates by itself (Let's Encrypt /
+# ZeroSSL). It needs: both DNS names pointing at this server, and ports 80
+# and 443 open. See HOSTINGER-SETUP.md section 10.
+
+{
+	# Address for certificate expiry notices. Change to a monitored inbox.
+	email it@autoclusterpune.org
+}
+
+# Canonical address: the bare domain (matches NEXT_PUBLIC_SITE_URL).
+autoclusterpune.org {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:3000
+
+	# Uploads (CAD files, CVs, pitch decks; the site allows 25 MB) pass through to the ERP.
+	request_body {
+		max_size 30MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/autocluster-access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# www sends everyone to the bare domain, keeping the path.
+www.autoclusterpune.org {
+	redir https://autoclusterpune.org{uri} permanent
+}

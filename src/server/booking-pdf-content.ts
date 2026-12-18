@@ -2,7 +2,7 @@ import { rgb, type RGB } from 'pdf-lib'
 import { getVenue } from '@/content/venues'
 import { site } from '@/content/site'
 import { rupeesInWords } from '@/lib/amount-in-words'
-import type { Booking, BookingStatus } from './bookings'
+import type { Booking, BookingStatus } from './booking-document'
 
 /**
  * What the Hall Booking document says, as plain data, following the approved
@@ -204,18 +204,25 @@ function taxLines(booking: Booking): BoxLine[] {
   return [amountLine(`CGST @ ${GST_PERCENT / 2}%`, half), amountLine(`SGST @ ${GST_PERCENT / 2}%`, gst - half)]
 }
 
+/** The ERP's security deposit when it sends one (it wins); otherwise the guideline deposit for exhibition halls. */
+function depositOf(booking: Booking): number {
+  if (booking.securityDeposit !== undefined) return booking.securityDeposit
+  return isExhibitionHall(booking.hallSlug) ? EXHIBITION_DEPOSIT : 0
+}
+
 /** Total = Hall rent + Additional services + tax. */
 function chargesBox(booking: Booking): Box {
-  const additional = Math.max(booking.totalAmount - booking.subtotal - booking.gstAmount, 0)
+  // The ERP's total includes its refundable deposit; the guideline deposit is collected separately.
+  const fromErp = booking.securityDeposit !== undefined
+  const deposit = depositOf(booking)
+  const additional = Math.max(booking.totalAmount - booking.subtotal - booking.gstAmount - (fromErp ? deposit : 0), 0)
   return {
     title: 'Charges',
     wide: true,
     lines: [
       amountLine('Hall rent', booking.subtotal),
       amountLine('Additional services', additional),
-      ...(isExhibitionHall(booking.hallSlug)
-        ? [amountLine('Security deposit (refundable, not in total)', EXHIBITION_DEPOSIT)]
-        : []),
+      ...(deposit > 0 ? [amountLine(fromErp ? 'Security deposit (refundable, in total)' : 'Security deposit (refundable, not in total)', deposit)] : []),
       ...taxLines(booking),
       { kind: 'split', label: 'Total Amount', value: rupees(booking.totalAmount), bold: true, large: true, ruleAbove: true },
       { kind: 'split', label: 'Total in words', value: rupeesInWords(booking.totalAmount) },

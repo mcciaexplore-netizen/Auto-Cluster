@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PDFDocument } from 'pdf-lib'
-import type { Booking } from './bookings'
+import type { Booking } from './booking-document'
 import { renderBookingPdf } from './booking-pdf'
 
 function sampleBooking(overrides: Partial<Booking> = {}): Booking {
