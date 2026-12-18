@@ -1,5 +1,5 @@
 import { site } from '@/content/site'
-import type { Booking } from './bookings'
+import type { Booking } from './booking-document'
 import { documentStatus, eventDateOf, formatDayAndTime, hallName, STATUS_VIEW, timingOf } from './booking-pdf-content'
 
 /**

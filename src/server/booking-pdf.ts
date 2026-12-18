@@ -1,6 +1,6 @@
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, degrees, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from 'pdf-lib'
-import type { Booking } from './bookings'
+import type { Booking } from './booking-document'
 import { qrMatrix } from './qr-matrix'
 import { verificationUrl } from './booking-verification'
 import { buildDocument, documentStatus, type Box, type BoxLine, type DocumentContent } from './booking-pdf-content'

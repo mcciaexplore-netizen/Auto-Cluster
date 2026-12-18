@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getBookingByAccessToken } from '@/server/bookings'
+import { getBookingByAccessToken } from '@/server/booking-document'
 import { renderBookingPdf } from '@/server/booking-pdf'
 import { bookingPdfFilename } from '@/lib/booking-pdf-filename'
 

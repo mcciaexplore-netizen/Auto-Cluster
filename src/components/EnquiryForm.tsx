@@ -26,6 +26,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { cn } from '@/lib/cn'
 import { GST_LOOKUP_MESSAGES, gstLookupFailureState, type GstLookupState } from '@/lib/gst-lookup-state'
+import { uploadFile, UploadError, UPLOAD_FAILED } from '@/lib/upload-parts'
 
 /** service.id -> its category's isometric illustration, for the five services
  * that are also an equipment category. */
@@ -109,7 +110,7 @@ const PROCESS_OPTIONS: Record<string, string[]> = {
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type UploadState =
   | { status: 'idle' }
-  | { status: 'uploading'; name: string }
+  | { status: 'uploading'; name: string; progress?: number }
   | { status: 'done'; name: string; token: string }
   | { status: 'error'; name: string; message: string }
 
@@ -136,13 +137,20 @@ export function EnquiryForm({
   defaultSubject = '',
   lockedServiceId,
   categoryPicker = false,
+  opening,
 }: {
   defaultServiceId?: string
   defaultSubject?: string
   lockedServiceId?: string
   categoryPicker?: boolean
+  /** Careers: the opening chosen with "Apply for this role" (its ERP id and title). */
+  opening?: { id: string; title: string }
 }) {
   const [serviceId, setServiceId] = useState(lockedServiceId ?? defaultServiceId)
+  // Careers: the role starts as the chosen opening's title. Changing it makes this a general application, so the
+  // opening's id is only sent while the role still reads as that opening.
+  const [position, setPosition] = useState(opening?.title ?? '')
+  const openingId = opening && position.trim() === opening.title.trim() ? opening.id : ''
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
@@ -235,19 +243,15 @@ export function EnquiryForm({
     if (!file) return
 
     setUpload({ status: 'uploading', name: file.name })
-    const body = new FormData()
-    body.append('file', file)
 
     try {
-      const res = await fetch('/api/upload', { method: 'POST', body })
-      const json = await res.json()
-      if (!res.ok) {
-        setUpload({ status: 'error', name: file.name, message: json.message ?? 'Upload failed.' })
-        return
-      }
-      setUpload({ status: 'done', name: json.name, token: json.token })
-    } catch {
-      setUpload({ status: 'error', name: file.name, message: 'Could not reach the server.' })
+      // In parts of 2.5 MB through this website's server, which passes them to the ERP's storage.
+      const token = await uploadFile(file, {
+        onProgress: (done) => setUpload((u) => (u.status === 'uploading' && u.name === file.name ? { ...u, progress: done } : u)),
+      })
+      setUpload({ status: 'done', name: file.name, token })
+    } catch (e) {
+      setUpload({ status: 'error', name: file.name, message: e instanceof UploadError ? e.message : UPLOAD_FAILED })
     }
   }
 
@@ -1073,9 +1077,12 @@ export function EnquiryForm({
                   id="position"
                   name="position"
                   type="text"
+                  value={position}
+                  onChange={(e) => setPosition(e.target.value)}
                   placeholder="e.g. NABL test engineer, machine operator, graduate trainee"
                   className={inputCls(errors.position)}
                 />
+                <input type="hidden" name="openingId" value={openingId} />
               </Field>
               <Field
                 id="education"
@@ -1315,7 +1322,9 @@ function FileField({
         className="text-[14.5px] file:mr-3 file:min-h-11 file:px-4 file:rounded-md file:border file:border-rule-strong file:bg-white file:text-[14.5px] file:font-semibold file:cursor-pointer"
       />
       {upload.status === 'uploading' && (
-        <p className="text-[14px] text-ink-500 m-0">Uploading {upload.name}…</p>
+        <p className="text-[14px] text-ink-500 m-0">
+          Uploading {upload.name}…{upload.progress && upload.progress < 1 ? ` ${Math.round(upload.progress * 100)}%` : ''}
+        </p>
       )}
       {upload.status === 'done' && (
         <p className="text-[14px] text-success m-0">Uploaded: {upload.name}</p>

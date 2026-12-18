@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Booking } from './bookings'
+import type { Booking } from './booking-document'
 import { buildVerification, verificationUrl } from './booking-verification'
 
 const booking = {

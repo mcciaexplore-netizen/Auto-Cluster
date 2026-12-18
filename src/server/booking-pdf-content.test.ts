@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Booking, BookingStatus } from './bookings'
+import type { Booking, BookingStatus } from './booking-document'
 import { buildDocument, documentStatus, type Box, type BoxLine, type DocumentContent } from './booking-pdf-content'
 
 function booking(status: BookingStatus, overrides: Partial<Booking> = {}): Booking {

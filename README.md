@@ -25,8 +25,37 @@ npm start          # serve the build
 npm run typecheck  # tsc --noEmit
 ```
 
-No database or mail provider is needed for local development. The enquiry API logs
-messages to the console when `RESEND_API_KEY` is unset.
+No database or mail provider is needed for the pages themselves. Every form, hall
+booking, payment, GST lookup, job opening and file upload talks to the **ERP** (ERPOne):
+set `ERP_API_URL`, `ERP_API_KEY_ID` and `ERP_API_SECRET` (see `.env.example`) to point at
+an ERP copy, for example one running on your Mac at `http://localhost:3001`.
+
+---
+
+## The ERP connection
+
+The website keeps no data of its own. Each route makes a signed call to the ERP's
+`/api/public/v1/...`:
+
+| Website | ERP | Lands in the ERP as |
+|---|---|---|
+| `/contact` form, all kinds (`POST /api/enquiry`): department, facility (`?facility=`), machine (`?machine=`) and general enquiries | `POST /enquiries` | CRM enquiry, source Website, topic = the service id (routed in Settings > Website) |
+| Careers application (`/careers`, service id `careers`) | `POST /enquiries` | CRM enquiry, topic "Careers", résumé attached |
+| Incubation Centre registration (service id `incubation-centre`) | `POST /enquiries` | CRM enquiry, topic "Incubation Centre", pitch deck attached |
+| Attachments (`POST /api/upload`, 2.5 MB parts, 25 MB max) | `POST /uploads`, `/uploads/parts` | Files in the ERP's storage, linked to the enquiry |
+| Job openings on `/careers` | `GET /openings` | Settings > Job openings (published ones) |
+| GST autofill (`/api/gst/<gstin>`) | `GET /gst/<gstin>` | |
+| Halls, calendar and price (`/hall-booking/book`, `/api/hall-booking/availability`, `pencil-availability`) | `GET /halls`, `/booking-rules`, `/halls/<slug>/availability`, `/halls/<slug>/range` | Venues > Halls ("Show on website") and Settings > Venues / Website |
+| Booking or request (`pencil-order`), paying (`pencil-balance`, `pencil-verify`, `simulate-payment`) | `POST /hall-bookings`, `/hall-bookings/<code>/payment-order`, `/verify`, `/simulate-payment` | Venue booking |
+| Manage booking (`/hall-booking/manage/<code>`), confirmation PDF | `GET /hall-bookings/<code>`, `/confirmation` | |
+| `/staff`, `/staff/...` | Redirect to `<ERP origin>/sign-in` | |
+
+With online payments off in the ERP (the go-live default) the booking button reads
+"Request booking" and the booking page shows the amount and the bank details once the
+booking is approved. Razorpay's webhook, holds that run out and enquiry reminders are
+all handled by the ERP, so this site has no cron jobs. `src/server/erp-signing.ts` must
+stay identical in behaviour to the ERP's `lib/public-api/signing.ts` (a test checks a
+signature made by the ERP).
 
 ---
 

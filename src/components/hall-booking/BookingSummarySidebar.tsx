@@ -31,11 +31,14 @@ export function BookingSummarySidebar({
   totalAmount,
   paymentChoice,
   depositAmount,
+  requestOnly = false,
+  gstPct = 18,
+  securityDeposit = 0,
 }: {
   venueName?: string
   hallConfigLabel?: string
   /** Undefined before a payment choice is meaningfully made yet. */
-  bookingType?: 'confirmed' | 'pencil'
+  bookingType?: 'confirmed' | 'pencil' | 'request'
   pencilExpiresAt?: string
   eventStartDate: string
   eventEndDate: string
@@ -55,22 +58,30 @@ export function BookingSummarySidebar({
   totalAmount?: number
   paymentChoice: PaymentChoice
   depositAmount: number | ''
+  /** A request (no payment now): the amounts are what is paid after approval. */
+  requestOnly?: boolean
+  /** The hall's GST % (from the ERP). */
+  gstPct?: number
+  /** Refundable security deposit (no GST), included in `totalAmount` when set. */
+  securityDeposit?: number
 }) {
   const hasDates = Boolean(eventStartDate && eventEndDate)
   const showDailySchedule = dailySchedule && dailySchedule.length > 1
-  const estimated = paymentChoice !== 'full'
+  const estimated = requestOnly || paymentChoice !== 'full'
 
   return (
     <div className="rounded-lg border border-rule bg-white p-5 shadow-[var(--shadow-card)]">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[11.5px] tracking-[0.12em] uppercase text-brand-600">Booking Summary</span>
-        {bookingType && <BookingStatusBadge status={bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
+        {bookingType && <BookingStatusBadge status={bookingType === 'request' ? 'requested' : bookingType === 'pencil' ? 'pencil' : 'confirmed'} />}
       </div>
 
       <dl className="mt-4 flex flex-col gap-2.5 text-[14.5px] m-0">
         <Row label="Venue" value={venueName} />
         {hallConfigLabel && <Row label="Configuration" value={hallConfigLabel} />}
-        {bookingType && <Row label="Booking Type" value={bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />}
+        {bookingType && (
+          <Row label="Booking Type" value={bookingType === 'request' ? 'Booking Request' : bookingType === 'pencil' ? 'Pencil Booking' : 'Confirmed Booking'} />
+        )}
         {hasDates ? (
           isExhibition ? (
             <>
@@ -129,7 +140,7 @@ export function BookingSummarySidebar({
         <div className="mt-4 border-t border-rule pt-4 flex flex-col gap-1.5 text-[15px]">
           {estimated && (
             <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-400">
-              Estimated, not yet collected
+              {requestOnly ? 'Payable after approval' : 'Estimated, not yet collected'}
             </span>
           )}
           <div className="flex items-center justify-between">
@@ -137,9 +148,15 @@ export function BookingSummarySidebar({
             <span className="tabular-nums">{formatRupees(subtotal)}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-ink-700">GST (18%)</span>
+            <span className="text-ink-700">GST ({gstPct}%)</span>
             <span className="tabular-nums">{formatRupees(gstAmount)}</span>
           </div>
+          {securityDeposit > 0 && (
+            <div className="flex items-center justify-between">
+              <span className="text-ink-700">Security deposit (refundable)</span>
+              <span className="tabular-nums">{formatRupees(securityDeposit)}</span>
+            </div>
+          )}
           <div className="flex items-center justify-between border-t border-rule pt-2 mt-1 font-semibold text-ink-900">
             <span>{estimated ? 'Estimated total' : 'Total payable'}</span>
             <span className="tabular-nums">{formatRupees(totalAmount)}</span>
