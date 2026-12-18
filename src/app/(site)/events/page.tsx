@@ -49,7 +49,7 @@ function PillLink({
       aria-current={active ? 'true' : undefined}
       className={cn(
         'inline-flex items-center justify-center rounded-full border-2 font-semibold no-underline transition-colors duration-150',
-        size === 'xl' && 'min-h-16 w-full text-[20px] md:min-h-[72px] md:text-[24px]',
+        size === 'xl' && 'min-h-12 w-full text-[16px] md:min-h-14 md:text-[18px]',
         size === 'lg' && 'min-h-11 px-7 text-[16px]',
         size === 'md' && 'min-h-11 px-5 text-[14.5px]',
         active
@@ -109,7 +109,11 @@ function Heading({ kind }: { kind: EventFilters['kind'] }) {
 }
 
 function Notice({ children }: { children: ReactNode }) {
-  return <div className="rounded-[var(--radius-lg)] bg-paper-2 p-6 text-ink-700">{children}</div>
+  return (
+    <div className="rounded-[var(--radius-lg)] bg-paper-2 px-6 py-10 text-center text-[17px] text-ink-700 md:py-14 [&_p]:mx-auto [&_p]:text-center">
+      {children}
+    </div>
+  )
 }
 
 function EventGrid({ events, filters }: { events: ErpEvent[]; filters: EventFilters }) {
@@ -123,7 +127,7 @@ function EventGrid({ events, filters }: { events: ErpEvent[]; filters: EventFilt
             ? `No ${noun} match these filters.`
             : filters.when === 'past'
               ? `No past ${noun} to show yet.`
-              : `No upcoming ${noun} right now. Please check back soon.`}
+              : `No ${noun} are currently scheduled. Please check back for future updates.`}
         </p>
         {narrowed && (
           <p className="m-0 mt-3">
@@ -196,7 +200,7 @@ export default async function EventsPage({
         subtitle="Workshops, seminars and exhibitions from Auto Cluster. Browse what is coming up, or look back at past ones."
         compact
       >
-        <nav aria-label="Events or exhibitions" className="grid w-full grid-cols-2 gap-3 md:gap-5">
+        <nav aria-label="Events or exhibitions" className="grid w-full max-w-[450px] grid-cols-2 gap-3">
           <PillLink href={kindHref('event')} active={filters.kind === 'event'} size="xl">
             Event
           </PillLink>
