@@ -49,7 +49,7 @@ function PillLink({
       aria-current={active ? 'true' : undefined}
       className={cn(
         'inline-flex items-center justify-center rounded-full border-2 font-semibold no-underline transition-colors duration-150',
-        size === 'xl' && 'min-h-12 w-full text-[16px] md:min-h-14 md:text-[18px]',
+        size === 'xl' && 'min-h-10 w-full text-[15px] md:min-h-11 md:text-[16px]',
         size === 'lg' && 'min-h-11 px-7 text-[16px]',
         size === 'md' && 'min-h-11 px-5 text-[14.5px]',
         active
