@@ -266,8 +266,7 @@ export function facilitySeniorContact(slug: string): OrgPerson | undefined {
  * handles what" list. Mapped from this same org chart - each entry is the
  * person who actually owns that department's mailbox, not a guess:
  * `testing`/`ev` to the RPL/ENV/EV head, `prototyping` to the RPT/PPF/Design
- * head, `venue` to BDCO (the commercial-operations team that handles hall
- * hire enquiries), `training` to Skill Development, `careers` to HR, and
+ * head, `venue` to Ram Tekale in Administration, `training` to Skill Development, `careers` to HR, and
  * `general` to the AGM's own business mailbox.
  */
 /** ENV's own asst. manager, not the shared RPL/ENV/EV head - for the Contact
@@ -284,7 +283,8 @@ export const departmentContacts: Record<
   testing: branches[0].heads![0],
   prototyping: branches[0].heads![1],
   ev: branches[0].teams.find((t) => t.dept === 'EV: Battery & Cell Testing Lab')!.members[0],
-  venue: branches[0].teams.find((t) => t.dept === 'BDCO: Business Development & Commercial Operations')!.members[0],
+  // Ram Tekale, listed under Administration, handles venue hire.
+  venue: branches[2].teams.find((t) => t.dept === 'Administration')!.members[0],
   training: branches[2].teams.find((t) => t.dept === 'Skill Development')!.members[0],
   careers: leadership[2],
   incubation: branches[2].teams.find((t) => t.dept === 'Incubation Centre')!.members[0],
