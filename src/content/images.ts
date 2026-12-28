@@ -54,25 +54,21 @@ export const venuePhotos: Record<string, ImageRef> = {
     height: 1600,
   },
   'training-seminar-hall': {
-    src: '/images/venues/training-seminar-hall.jpg',
-    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    src: '/images/venues/training-hall-classroom.jpg',
+    alt: 'The training hall, with rows of chairs facing a front desk, a whiteboard and a projector screen',
     width: 2400,
     height: 1600,
   },
-  // Neither meeting room has a photograph of its own yet - the Training and
-  // Seminar Hall's classroom photo stands in for both, on request, rather
-  // than leaving their listing cards with no image at all. Alt text
-  // describes what the photo actually shows, not the meeting room itself,
-  // since it isn't a photograph of either room.
+  // One meeting room photograph was supplied, so both rooms share it.
   'meeting-room-1': {
-    src: '/images/venues/training-seminar-hall.jpg',
-    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    src: '/images/venues/meeting-room.jpg',
+    alt: 'A meeting room with a long table, mesh chairs and a wall-mounted screen',
     width: 2400,
     height: 1600,
   },
   'meeting-room-2': {
-    src: '/images/venues/training-seminar-hall.jpg',
-    alt: 'A classroom in the training centre, with rows of desks facing a wall-mounted screen',
+    src: '/images/venues/meeting-room.jpg',
+    alt: 'A meeting room with a long table, mesh chairs and a wall-mounted screen',
     width: 2400,
     height: 1600,
   },
@@ -186,10 +182,17 @@ export const facilityPhotos: Record<string, ImageRef[]> = {
   ],
   // Design Centre, EV/battery, Skill Development and Incubation Centre each
   // had exactly one gallery photo, and the client flagged that one photo for
-  // removal in each case (client feedback items 25, 26, 28, 29) - so each
-  // list is now empty rather than missing a now-absent second photo.
+  // removal in each case (client feedback items 25, 26, 28, 29). Incubation
+  // Centre has since been given a replacement.
   'design-centre': [],
-  'incubation-centre': [],
+  'incubation-centre': [
+    {
+      src: '/images/facilities/incubation-centre-floor.jpg',
+      alt: 'The Incubation Centre floor, with a row of partitioned workstations beside a wood-panelled corridor',
+      width: 1350,
+      height: 900,
+    },
+  ],
   'battery-cell-testing-lab': [],
   'skill-development': [],
 }
