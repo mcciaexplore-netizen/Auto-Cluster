@@ -57,6 +57,24 @@ all handled by the ERP, so this site has no cron jobs. `src/server/erp-signing.t
 stay identical in behaviour to the ERP's `lib/public-api/signing.ts` (a test checks a
 signature made by the ERP).
 
+### Events (ERP feed)
+
+The `/events` pages are driven by the ERP's public, read-only events feed - staff register an
+event in the ERP (with "Show on the website" on) and it appears here within about a minute. No
+event is stored or hard-coded in this repo.
+
+| Variable | Meaning |
+|---|---|
+| `ERP_BASE_URL` | ERP address with no trailing slash, e.g. `https://autocluster-erp.vercel.app` (test). The site calls `GET <ERP_BASE_URL>/api/public/events` and also allows that host for event photos. |
+
+Set `ERP_BASE_URL` in **every** environment: local (`.env.local`), staging and production (the
+host's environment settings). Image hosts are fixed at build time, so **rebuild after changing
+it**. Before go-live, confirm `GET <ERP_BASE_URL>/api/public/events` answers JSON on the
+production ERP (a 404 means that deployment lacks the Events module). If the variable is unset or
+the ERP is unreachable, the rest of the site is unaffected and `/events` shows a friendly
+"temporarily unavailable" message (or the last good list, if the server saw one).
+
+
 ---
 
 ## Structure
