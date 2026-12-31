@@ -116,6 +116,7 @@ export function PageHero({
   image,
   children,
   compact = false,
+  short = false,
 }: {
   eyebrow?: string
   title: string
@@ -130,6 +131,9 @@ export function PageHero({
    * floor and the Container's own padding; every other call site is
    * unaffected since this defaults to off. */
   compact?: boolean
+  /** For a hero with buttons that should sit close to the content below it:
+   * no height floor, tight padding, buttons nearer the subtitle. */
+  short?: boolean
 }) {
   return (
     /* Not full-height. The home hero fills the screen because it is the
@@ -148,10 +152,12 @@ export function PageHero({
     <div
       className={cn(
         'bg-paper-2 border-b border-rule flex items-center',
-        compact ? 'min-h-[24svh]' : 'min-h-[38svh]',
+        short ? '' : compact ? 'min-h-[24svh]' : 'min-h-[38svh]',
       )}
     >
-      <Container className={compact ? 'w-full py-14 md:py-16' : 'w-full py-20 md:py-24'}>
+      <Container
+        className={short ? 'w-full py-8 md:py-10' : compact ? 'w-full py-14 md:py-16' : 'w-full py-20 md:py-24'}
+      >
         <div className={cn('grid gap-10 lg:gap-16 items-center', image && 'lg:grid-cols-2')}>
           {/* The hero is above the fold, so this reveals on mount rather than
               on scroll - the observer fires immediately at this position.
@@ -177,7 +183,7 @@ export function PageHero({
                 {subtitle}
               </p>
             )}
-            {children && <div className="mt-10">{children}</div>}
+            {children && <div className={short ? 'mt-6' : 'mt-10'}>{children}</div>}
           </Reveal>
 
           {/* Stays inside the Container's own gutter rather than bleeding to

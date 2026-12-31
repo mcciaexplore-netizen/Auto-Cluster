@@ -56,6 +56,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
           title={facility.h1}
           subtitle={facility.h2}
           image={facilityHeroImages[facility.slug]}
+          short
         >
           <div className="flex flex-wrap items-center gap-3">
             {/* The QR poster (client feedback items 28/29) now sits beside
