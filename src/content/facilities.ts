@@ -668,7 +668,7 @@ export const facilities: Facility[] = [
       "ACDRI's PCMC-area incubation centre, inaugurated November 2019, supporting manufacturing, automobile and product start-ups through an 18-month programme.",
     intro: [
       'The first incubation centre in the PCMC area, supported by PCMC and the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA), was inaugurated by Shravan Hardikar, then Commissioner of PCMC, on 14 November 2019.',
-      'The 18-month, sector-agnostic programme has graduated 95 start-ups to date, with 15 still active, 345 jobs created and ₹33.5 crore in combined start-up revenue, backed by 22 mentors.',
+      'The 18-month, sector-agnostic programme has graduated 95 start-ups to date, with 15 still active, 345 jobs created, backed by 22 mentors.',
     ],
     industries: ['Manufacturing', 'Automobile', 'Product-based start-ups'],
     // ACDRI's own equipment & services data sheet gives "85 alumni startups and 15 live
@@ -697,9 +697,8 @@ export const facilities: Facility[] = [
     sections: [
       {
         title: 'Startup Incubation Dashboard', layout: 'spotlight',
-        icons: ['briefcase', 'cap', 'bulb', 'users', 'target'], // one per figure, in order
+        icons: ['cap', 'bulb', 'users', 'target'], // one per figure, in order
         items: [
-          '₹33.5 Cr | Combined start-up revenue',
           '95 | Graduated start-ups',
           '15 | Live start-ups',
           '345 | Jobs created',
@@ -758,17 +757,6 @@ export const facilities: Facility[] = [
           'Access to Prototyping & Testing Facilities',
           'Branding & Marketing Support',
           'Business Planning & Industry Connect',
-        ],
-      },
-      {
-        title: 'Alumni Startup Success Stories', layout: 'chips',
-        items: [
-          'Cerebrospark Innovations LLP',
-          'Bamboo India',
-          'Ashya',
-          'Parking Pal',
-          'Gullakari',
-          'Pixaflip Technologies Pvt Ltd',
         ],
       },
       {

@@ -87,7 +87,7 @@ function Spotlight({ items, icons }: { items: string[]; icons: CentreIcon[] }) {
           <span className="mt-3 block text-[18px] leading-snug">{leadLabel}</span>
         </p>
       </div>
-      <ul className={cn(listReset, 'grid gap-4 sm:grid-cols-2')}>
+      <ul className={cn(listReset, 'grid gap-4')}>
         {rest.map(([value, label], i) => (
           <li key={label} className={cn(card, 'flex items-center gap-4')}>
             {icons[i + 1] && <IconBadge name={icons[i + 1]} />}
