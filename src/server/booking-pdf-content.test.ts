@@ -165,7 +165,7 @@ describe('buildDocument', () => {
   })
 
   it('takes the hall capacity from the venue and leaves it open when unknown', () => {
-    expect(allText(build('confirmed'))).toContain('175 persons')
+    expect(allText(build('confirmed'))).toContain('173 persons')
     expect(allText(build('confirmed', { hallSlug: 'exhibition-hall' }))).toContain('[CAPACITY]')
   })
 

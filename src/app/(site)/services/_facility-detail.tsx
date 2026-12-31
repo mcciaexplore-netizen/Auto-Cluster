@@ -11,6 +11,7 @@ import { CardImage, Figure } from '@/components/ui/Figure'
 import { GroupedStandardList, StandardList } from '@/components/ui/SpecTable'
 import { ButtonLink } from '@/components/ui/Button'
 import { BuildNote } from '@/components/blocks/BuildNote'
+import { CentreShowcase } from '@/components/services/CentreShowcase'
 import { NablScopeSearch } from '@/components/services/NablScopeSearch'
 import { PersonList } from '@/components/people/PeopleDirectory'
 import { cn } from '@/lib/cn'
@@ -129,7 +130,9 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </BuildNote>
       )}
 
-      {facility.intro.length > 0 && (
+      {facility.isShowcase && <CentreShowcase facility={facility} />}
+
+      {!facility.isShowcase && facility.intro.length > 0 && (
         <Section tone="white">
           <h2>About Our {facility.name}</h2>
           {enhanced ? (
@@ -146,7 +149,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
-      {photos.length > 0 && (
+      {!facility.isShowcase && photos.length > 0 && (
         <Section tone="white">
           <h2 className="text-[23px]">Photos</h2>
           <ul className="mt-5 grid gap-5 sm:grid-cols-2 list-none m-0 p-0">
@@ -199,7 +202,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
-      {facility.sections && facility.sections.length > 0 && (
+      {!facility.isShowcase && facility.sections && facility.sections.length > 0 && (
         <Section>
           <div className="grid gap-10 md:grid-cols-2">
             {facility.sections.map((sec) => (
@@ -269,7 +272,7 @@ export function FacilityDetail({ facility }: { facility: Facility }) {
         </Section>
       )}
 
-      {facility.industries.length > 0 && (
+      {!facility.isShowcase && facility.industries.length > 0 && (
         <Section tone="white">
           <h2 className="text-[23px]">Industries We Serve</h2>
           <ul className={enhanced ? cn('mt-5', styles.pointsGrid) : 'mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 list-none m-0 p-0'}>

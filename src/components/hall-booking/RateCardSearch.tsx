@@ -25,24 +25,24 @@ export function RateCardSearch({ groups }: { groups: FilterGroup<RateLine>[] }) 
           <section key={group.key} id={group.key}>
             <h3 className="text-[21px]">{group.title}</h3>
             <div className="mt-4 overflow-x-auto border border-rule rounded-md bg-white">
-              <table className="w-full text-[14.5px] border-collapse">
+              <table className="w-full text-[14.5px] border-collapse max-sm:text-[13px]">
                 <thead>
                   <tr className="border-b border-rule text-left">
-                    <th className="px-4 py-2.5 font-semibold">Machine / Process</th>
-                    <th className="px-4 py-2.5 font-semibold">Unit</th>
-                    <th className="px-4 py-2.5 font-semibold text-right">MSME</th>
-                    <th className="px-4 py-2.5 font-semibold text-right">OEM / Tier 1-2</th>
+                    <th className="px-2 py-2.5 sm:px-4 font-semibold">Machine / Process</th>
+                    <th className="px-2 py-2.5 sm:px-4 font-semibold">Unit</th>
+                    <th className="px-2 py-2.5 sm:px-4 font-semibold text-right">MSME</th>
+                    <th className="px-2 py-2.5 sm:px-4 font-semibold text-right">OEM / Tier 1-2</th>
                   </tr>
                 </thead>
                 <tbody>
                   {items.map((line) => (
                     <tr key={line.process} className="border-b border-rule last:border-0">
-                      <td className="px-4 py-2.5">{line.process}</td>
-                      <td className="px-4 py-2.5 text-ink-500">{line.uom}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
+                      <td className="px-2 py-2.5 sm:px-4">{line.process}</td>
+                      <td className="px-2 py-2.5 sm:px-4 text-ink-500">{line.uom}</td>
+                      <td className="px-2 py-2.5 sm:px-4 text-right tabular-nums">
                         {line.min === 0 && line.max === 0 ? 'N/A' : formatRupees(line.min)}
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
+                      <td className="px-2 py-2.5 sm:px-4 text-right tabular-nums">
                         {line.min === 0 && line.max === 0 ? 'N/A' : formatRupees(line.max)}
                       </td>
                     </tr>

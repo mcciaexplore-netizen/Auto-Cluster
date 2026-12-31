@@ -96,6 +96,20 @@ export interface TeamMember {
   facilities: string[]
 }
 
+export type CentreIcon =
+  | 'factory' | 'cap' | 'briefcase' | 'target' | 'bulb' | 'cube' | 'scan'
+  | 'pen' | 'wave' | 'wind' | 'bolt' | 'users' | 'desk' | 'link'
+
+export interface FacilitySection {
+  title: string
+  subtitle?: string
+  items: string[]
+  /** How a showcase page draws this section; `checks` (a half-width panel) when omitted. */
+  layout?: 'stats' | 'cards' | 'steps' | 'chips' | 'checks'
+  /** One per card for `cards`; the first is the panel icon for `checks`. */
+  icons?: CentreIcon[]
+}
+
 export interface Facility {
   slug: string
   name: string
@@ -120,11 +134,11 @@ export interface Facility {
   tests?: TestMethod[]
   projects?: string[]
   /** Structured sections for programme-style facilities (e.g. Incubation Centre). */
-  sections?: {
-    title: string
-    subtitle?: string
-    items: string[]
-  }[]
+  sections?: FacilitySection[]
+  /** Set for a "centre" page, drawn by CentreShowcase instead of the plain service layout. */
+  isShowcase?: boolean
+  /** Photograph shown beside the introduction on a showcase page. */
+  showcaseImage?: ImageRef
   /** External registration or application link. */
   registerUrl?: string
   /** A QR code image shown alongside the "Send an enquiry" button in the

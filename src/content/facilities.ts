@@ -417,9 +417,20 @@ export const facilities: Facility[] = [
       'Virtual commissioning',
       'Design automation / customisation',
     ],
+    isShowcase: true,
     sections: [
       {
-        title: 'Specialised Services', // client feedback item 27: title-case audit
+        title: 'From Digital Model To Validated Product',
+        layout: 'steps',
+        items: [
+          'Reverse Engineering | 3D scanning and modelling of existing parts.',
+          'Design Engineering | CAD modelling and detailing on Siemens NX.',
+          'CAE Simulation | FEA, CFD, electromagnetic and multiphysics analysis on Ansys.',
+          'Optimisation | Design optimisation and prototyping support using validated CAE workflows.',
+        ],
+      },
+      {
+        title: 'Specialised Services', layout: 'checks', icons: ['target'], // client feedback item 27: title-case audit
         items: [
           'Thermal simulation (heat sinks, LEDs, PCBs, enclosures) using Ansys Icepak / Fluent',
           'Signal and power integrity analysis for high-speed boards (Ansys SIwave)',
@@ -430,7 +441,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Product Design Service',
+        title: 'Product Design Service', layout: 'checks', icons: ['pen'],
         items: [
           'Component and subsystem design and development',
           'Product modification and improvements',
@@ -442,7 +453,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'FEA: Structural Analysis Capabilities',
+        title: 'FEA: Structural Analysis Capabilities', layout: 'checks', icons: ['cube'],
         items: [
           'Linear static',
           'Nonlinear static (geometric, material and contact non-linearities)',
@@ -455,7 +466,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'CFD Analysis Capabilities',
+        title: 'CFD Analysis Capabilities', layout: 'checks', icons: ['wind'],
         items: [
           'Incompressible and compressible flow simulation',
           'Steady-state analysis',
@@ -470,7 +481,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Electromagnetics Analysis Capabilities',
+        title: 'Electromagnetics Analysis Capabilities', layout: 'checks', icons: ['bolt'],
         items: [
           'Antenna design',
           'Antenna placement studies',
@@ -479,6 +490,19 @@ export const facilities: Facility[] = [
           'Signal and power integrity studies for PCBs',
           'Motor design and optimisation',
           'Power electronics',
+        ],
+      },
+      {
+        title: 'Industries We Serve',
+        layout: 'chips',
+        items: [
+          'Automotive',
+          'Electric Vehicles (EV)',
+          'Industrial Machinery',
+          'Manufacturing & Fabrication',
+          'Consumer Products',
+          'Startups',
+          'Other Engineering Industries',
         ],
       },
     ],
@@ -496,9 +520,10 @@ export const facilities: Facility[] = [
     h2: 'Training programmes for industry employees and students',
     isAccredited: false,
     summary:
-      'Soft-skills, 3D printing, rubber testing and welding training programmes, plus structured plant visits for engineering students.',
+      'Practical, industry-oriented skilling and upskilling for MSMEs, industries, professionals and students, in programmes of 1 to 15 days.',
     intro: [
-      'Auto Cluster upskills MSMEs and students through soft-skills, 3D printing and rubber testing modules, plus MoUs with educational institutes and an "Expert Guidance Series" of industry sessions. More than a thousand engineering students have visited to date.',
+      'Auto Cluster is committed to supporting MSMEs, industries, professionals and students through practical, industry-oriented skilling and upskilling programmes. They bridge the gap between industry and academia, bringing practical knowledge and industrial exposure under one roof.',
+      'We have signed 50+ MoUs with educational institutes for knowledge sharing and industry awareness.',
       'Our Basic and Advance Welding Training Centres cover ARC, MIG and TIG welding on industry-standard Fronius and Fanuc equipment, from manual technique through to simulator-based and robotic welding.',
     ],
     industries: [],
@@ -513,18 +538,102 @@ export const facilities: Facility[] = [
       'Corporate skills training',
       'Industrial safety training',
     ],
+    isShowcase: true,
+    showcaseImage: {
+      src: '/images/venues/training-hall-classroom.jpg',
+      alt: 'The training hall, with rows of chairs facing a front desk',
+      width: 1350,
+      height: 900,
+    },
     sections: [
       {
-        title: 'Achievements',
+        title: 'Our Impact, FY 2024 – 2026',
+        layout: 'stats',
         items: [
-          '393 welding beneficiaries skilled and upskilled to date',
-          '90+ training courses, technical and soft skills',
-          '25+ mentors from different domains',
-          'Customised training programmes designed around industry requirements',
+          '857+ | Students trained across all domains',
+          '619+ | MSME beneficiaries trained across all domains',
+          '405+ | Welding beneficiaries skilled and upskilled',
+          '90+ | Training courses, technical and soft skills',
+          '25+ | Expert trainers',
+          '50+ | College MoUs',
+        ],
+      },
+      {
+        title: 'Our Objective',
+        subtitle: 'To bridge the gap between industry requirements and available skills through accessible, practical and application-oriented training.',
+        layout: 'cards',
+        icons: ['factory', 'cap', 'briefcase', 'target', 'bulb'],
+        items: [
+          'MSMEs | Upgrade technical capabilities and adopt new technologies.',
+          'Students | Develop industry-relevant skills and improve employability.',
+          'Working Professionals | Enhance existing knowledge and stay updated with emerging technologies.',
+          'Organisations | Address specific skill gaps through customised training.',
+          'Industries | Access specialised training in niche and difficult-to-source technologies.',
+        ],
+      },
+      {
+        title: 'Soft Skills Training',
+        layout: 'checks',
+        icons: ['users'],
+        items: [
+          'Corporate Skills',
+          'Business Skills',
+          'POSH Training',
+        ],
+      },
+      {
+        title: 'Technical Training',
+        layout: 'checks',
+        icons: ['cube'],
+        items: [
+          'CAD/CAM/CAE',
+          '3D Printing & Additive Manufacturing Technology',
+          'Welding Technique (TIG, MIG, Arc and Robot Welding)',
+          'Polymer Chemist Lab',
+          'Electric Vehicle (EV) Technology',
+          'Basic to Advanced Excel',
+        ],
+      },
+      {
+        title: 'Flexible, Customised Training',
+        subtitle: 'From a one-day focused workshop to a 10–15 day intensive programme.',
+        layout: 'steps',
+        items: [
+          'Identify The Skill Gap | Specific industry needs, technologies, applications and project requirements.',
+          'Customise The Training | Structured for your MSME, industry, students or team.',
+          'Deliver Practical Knowledge | Application-oriented sessions, from one day to fifteen.',
+          'Create Industry-Ready Skills | Skills that can be put to work.',
+        ],
+      },
+      {
+        title: 'Training Durations',
+        subtitle: 'Chosen to suit the topic, learning objectives and your requirements.',
+        layout: 'chips',
+        items: [
+          '1 Day',
+          '2 Days',
+          '3 Days',
+          '5 Days',
+          '10 Days',
+          '15 Days',
+        ],
+      },
+      {
+        title: 'Student Visits',
+        subtitle: 'More than a thousand engineering college students have visited Auto Cluster to see the latest technologies and industrial processes.',
+        layout: 'chips',
+        items: [
+          '3D Printing',
+          'Laser Cutting',
+          'Xenon Weathering',
+          'Environmental Test Chambers',
+          'Lean Manufacturing',
+          '5S',
         ],
       },
       {
         title: 'Who Should Attend',
+        layout: 'chips',
         items: [
           'Graduate, undergraduate and postgraduate students',
           'Supervisors, managers and managing directors',
@@ -533,24 +642,19 @@ export const facilities: Facility[] = [
       },
     ],
     highlights: [
-      // Previously "1,476+" - ACDRI's own equipment & services data sheet gives "1,467+
-      // beneficiaries trained across all domains in last 3 years" for this exact figure.
-      { label: 'Participants trained', value: '1,467+' },
-      { label: 'Students visited', value: '1,000+' },
+      { label: 'Students trained', value: '857+' },
+      { label: 'MSME beneficiaries', value: '619+' },
     ],
-    // Client-supplied QR poster (client feedback item 28) - replaces the
-    // "Send an enquiry" button with scan-to-register, in place of this
-    // site's own enquiry form. Now shown alongside that button instead - see
-    // enquiryQrHref below for where it actually goes.
+    // Client-supplied QR code (client feedback item 28), shown beside "Send an
+    // enquiry". enquiryQrHref is the address encoded in the image itself.
     enquiryQr: {
-      src: '/images/facilities/skill-development-enquiry-qr.png',
-      alt: 'QR code linking to the Skill Development programme information PDF',
-      width: 107,
-      height: 82,
+      src: '/images/facilities/skill-development-qr.png',
+      alt: 'QR code for more soft skills and technical training programmes',
+      width: 533,
+      height: 490,
     },
-    enquiryQrHref: 'https://qrr.to/4d7cd2bd',
-    // This QR opens a PDF of programme information, not a registration form.
-    enquiryQrCaption: 'Scan to open the Skill Development programme PDF',
+    enquiryQrHref: 'https://q.me-qr.com/lx2m2ijg',
+    enquiryQrCaption: 'Scan for more soft skills and technical trainings',
   },
 
   {
@@ -583,19 +687,36 @@ export const facilities: Facility[] = [
     // here" button pointing at the same place was redundant.
     // QR code removed on request - "Send an enquiry" above is now the only
     // way in, now that the redundant "Register here" button is also gone.
+    isShowcase: true,
+    showcaseImage: {
+      src: '/images/facilities/incubation-centre-floor.jpg',
+      alt: 'The Incubation Centre floor, with a row of partitioned workstations beside a wood-panelled corridor',
+      width: 1350,
+      height: 900,
+    },
     sections: [
       {
-        title: 'Steps to Incubate',
-        subtitle: 'Eligibility: Validated innovative idea to incubate with the Incubation Centre (18-month programme).',
+        title: 'Startup Incubation Dashboard', layout: 'stats',
         items: [
-          '1. Submit your inquiry',
-          '2. Internal Screening',
-          '3. Jury Round Evaluation',
-          '4. Selected get incubation',
+          '95 | Graduated start-ups',
+          '15 | Live start-ups',
+          '345 | Jobs created',
+          '₹33.5 Cr | Combined start-up revenue',
+          '22 | Mentors',
         ],
       },
       {
-        title: 'Four Pillar Support',
+        title: 'Steps to Incubate', layout: 'steps',
+        subtitle: 'Eligibility: Validated innovative idea to incubate with the Incubation Centre (18-month programme).',
+        items: [
+          'Submit your inquiry',
+          'Internal Screening',
+          'Jury Round Evaluation',
+          'Selected get incubation',
+        ],
+      },
+      {
+        title: 'Four Pillar Support', layout: 'cards', icons: ['desk', 'users', 'link', 'cube'],
         items: [
           'Modern Co-Working Space',
           'Business Mentoring & Guidance',
@@ -604,7 +725,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Startup Hub Support Services',
+        title: 'Startup Hub Support Services', layout: 'checks', icons: ['briefcase'],
         items: [
           'Legal Services & CS support',
           'Financial Advisory & Accounts',
@@ -616,7 +737,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Shared Office Resources',
+        title: 'Shared Office Resources', layout: 'checks', icons: ['desk'],
         items: [
           'Office Workstations',
           'Fully equipped Meeting Rooms',
@@ -625,7 +746,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Proof of Concept to Product Market Fit',
+        title: 'Proof of Concept to Product Market Fit', layout: 'chips',
         subtitle: 'Focuses on refining the product, validating the market, and preparing for commercialization.',
         items: [
           'Ecosystem Access',
@@ -639,17 +760,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Startup Incubation Dashboard',
-        items: [
-          'Graduated Startups: 95',
-          'Live Startups: 15',
-          'Jobs Created: 345',
-          'Combined Revenue of Startups Generated: ₹33.5 Cr',
-          'Mentors: 22',
-        ],
-      },
-      {
-        title: 'Alumni Startup Success Stories',
+        title: 'Alumni Startup Success Stories', layout: 'chips',
         items: [
           'Cerebrospark Innovations LLP',
           'Bamboo India',
@@ -660,7 +771,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Access to Programs for Startups',
+        title: 'Access to Programs for Startups', layout: 'checks', icons: ['users'],
         items: [
           'Access / Entry in ACDRI events (Technology Day, MSME Conclave)',
           'Mentoring sessions',
@@ -669,7 +780,7 @@ export const facilities: Facility[] = [
         ],
       },
       {
-        title: 'Our Partners & MOUs',
+        title: 'Our Partners & MOUs', layout: 'checks', icons: ['link'],
         items: [
           'Ensin Forum: Entrepreneurship Startup and Innovation Forum',
           "KIT's Innovation and Research Foundation (KIT's IRF)",

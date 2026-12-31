@@ -60,6 +60,20 @@ for (const slug of ['exhibition-hall-a', 'exhibition-hall-b']) {
   }
 }
 
+// Open Space: the outdoor display area, offered in the same selector as
+// Hall A / B. Not air conditioned, so it has its own text and facilities.
+const openArea = exhibitionCentre.highlights.find((h) => h.label === 'Open Display Area')?.value ?? ''
+hallInfo['open-space'] = {
+  roomType: 'Open Space',
+  hallType: hallTypeFor('Open Space'),
+  summary: 'The open display area of the Exhibition Centre, booked at a flat rate per day.',
+  facilities: [`Open Display Area: ${openArea}`, 'Dedicated Visitor Parking'],
+  rates: ratesForVenue('open-space'),
+  address: exhibitionCentre.address,
+  includedFacilityTags: ['Parking'],
+  headline: openArea ? { label: 'Total Area', value: openArea } : undefined,
+}
+
 export const metadata: Metadata = {
   title: 'Hall Booking: Exhibition Centre, Auditorium, Training Hall',
   description:
