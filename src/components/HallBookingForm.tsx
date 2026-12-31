@@ -124,7 +124,8 @@ function minutesToHHMM(mins: number): string {
 
 /** Hall A, Hall B and the combined Hall A+B are three configurations of
  * the Exhibition Centre's own floor space (see `exhibitionHallConflicts`,
- * content/venues.ts) - switching between them just re-points `hallSlug` at
+ * content/venues.ts). Open Space is the outdoor display area beside them,
+ * booked separately at a flat day rate, so it conflicts with none of them - switching between them just re-points `hallSlug` at
  * a different seeded `Hall`, which the existing availability/pricing
  * effects below already react to on their own; no separate fetch logic
  * needed for this selector itself. */
@@ -132,6 +133,7 @@ const EXHIBITION_HALL_OPTIONS = [
   { slug: 'exhibition-hall-a', label: 'Hall A' },
   { slug: 'exhibition-hall-b', label: 'Hall B' },
   { slug: 'exhibition-centre', label: 'Hall A + B' },
+  { slug: 'open-space', label: 'Open Space' },
 ] as const
 const EXHIBITION_HALL_SLUGS = new Set<string>(EXHIBITION_HALL_OPTIONS.map((o) => o.slug))
 
@@ -548,7 +550,7 @@ export function HallBookingForm({
                       // facility chips just below for users to tell "this
                       // one's a control" at a glance, on request.
                       <div
-                        className="inline-flex gap-0.5 rounded-full border border-rule-strong/50 bg-paper-2 p-1"
+                        className="grid w-full grid-cols-2 gap-0.5 rounded-2xl border border-rule-strong/50 bg-paper-2 p-1 sm:inline-flex sm:w-auto sm:rounded-full"
                         role="radiogroup"
                         aria-label="Hall configuration"
                       >
@@ -560,7 +562,7 @@ export function HallBookingForm({
                             aria-checked={hallSlug === opt.slug}
                             onClick={() => setHallSlug(opt.slug)}
                             className={cn(
-                              'rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer',
+                              'whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer',
                               hallSlug === opt.slug
                                 ? 'bg-brand-600 text-white shadow-[var(--shadow-card)]'
                                 : 'text-ink-700 hover:text-brand-700',

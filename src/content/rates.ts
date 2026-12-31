@@ -156,8 +156,8 @@ export const hallRates: HallRateLine[] = [
   { facility: 'Open Space', area: '1,000 sq ft', tiers: [{ label: 'Per day', rate: 45000 }] },
   {
     facility: 'Auditorium',
-    capacity: '175, theatre style',
-    features: 'AC system, podium',
+    capacity: '173, theatre style',
+    features: 'AC system',
     tiers: [{ label: '4 hours', rate: 10000 }, { label: '8 hours', rate: 18000 }],
   },
   {
@@ -175,7 +175,7 @@ export const hallRates: HallRateLine[] = [
   {
     facility: 'Meeting Room 2',
     capacity: '10',
-    features: 'AC system, screen, whiteboard',
+    features: 'AC system, whiteboard',
     tiers: [{ label: '2 hours', rate: 2600 }, { label: '4 hours', rate: 3300 }, { label: '8 hours', rate: 5200 }],
   },
 ]
@@ -216,10 +216,10 @@ export const venueRateConfig: Record<string, VenueRateConfig> = {
   'exhibition-hall-a': { facilities: ['Hall A'], setupEventFacility: 'Hall A' },
   'exhibition-hall-b': { facilities: ['Hall B'], setupEventFacility: 'Hall B' },
   auditorium: { facilities: ['Auditorium'], hourlyFacility: 'Auditorium' },
-  'training-seminar-hall': { facilities: ['Training hall'], hourlyFacility: 'Training hall' },
-  'meeting-room-1': { facilities: ['Meeting room 1'], hourlyFacility: 'Meeting room 1' },
-  'meeting-room-2': { facilities: ['Meeting room 2'], hourlyFacility: 'Meeting room 2' },
-  'open-space': { facilities: ['Open space'], dayRateFacility: 'Open space' },
+  'training-seminar-hall': { facilities: ['Training Hall'], hourlyFacility: 'Training Hall' },
+  'meeting-room-1': { facilities: ['Meeting Room 1'], hourlyFacility: 'Meeting Room 1' },
+  'meeting-room-2': { facilities: ['Meeting Room 2'], hourlyFacility: 'Meeting Room 2' },
+  'open-space': { facilities: ['Open Space'], dayRateFacility: 'Open Space' },
 }
 
 /** The rate-card rows for one venue, in the Hall Booking listing's own rate table. */

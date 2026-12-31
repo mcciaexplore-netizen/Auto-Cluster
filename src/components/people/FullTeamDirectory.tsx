@@ -106,8 +106,8 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
         <p className="mt-8 text-ink-500">No one matches this department.</p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-2xl border border-rule shadow-[0_4px_16px_rgba(16,24,40,0.08)]">
-          <table className="w-full table-fixed border-collapse text-[14.5px] max-sm:table-auto">
-            <colgroup>
+          <table className="w-full table-fixed border-collapse text-[14.5px] max-sm:block">
+            <colgroup className="max-sm:hidden">
               <col className="w-[28%]" />
               <col className="w-[32%]" />
               <col className="w-[40%]" />
@@ -134,16 +134,16 @@ export function FullTeamDirectory({ sections }: { sections: DirectorySection[] }
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="max-sm:block">
               {visible.flatMap((section) => [
                 // Only when "All" is active - once a single department chip
                 // is picked, its name is already the active chip, so a
                 // second in-table repeat of the same label is redundant.
                 active === 'all' && (
-                  <tr key={`${section.id}-label`} className="border-t-2 border-brand-400 bg-brand-900">
+                  <tr key={`${section.id}-label`} className="border-t-2 border-brand-400 bg-brand-900 max-sm:block">
                     <th
                       colSpan={3}
-                      className="px-5 py-3 text-left font-mono text-[12.5px] font-bold uppercase tracking-[0.08em] text-white"
+                      className="px-5 py-3 max-sm:block text-left font-mono text-[12.5px] font-bold uppercase tracking-[0.08em] text-white"
                     >
                       {section.title}
                     </th>

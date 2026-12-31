@@ -28,6 +28,7 @@ const HALL_CODES: Record<string, string> = {
   'exhibition-centre': 'EXH',
   'exhibition-hall-a': 'EXA',
   'exhibition-hall-b': 'EXB',
+  'open-space': 'OPS',
   auditorium: 'AUD',
   'training-seminar-hall': 'TSH',
   'meeting-room-1': 'MR1',

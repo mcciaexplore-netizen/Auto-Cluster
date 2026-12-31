@@ -194,7 +194,7 @@ export function VenueSummaryCard({
           {info.headline && (
             <div className="absolute -bottom-6 right-6 flex size-[88px] flex-col items-center justify-center gap-0.5 rounded-full bg-brand-700 px-1 text-center text-white shadow-lg">
               <HeadlineIcon label={info.headline.label} className="size-[17px]" />
-              <span className="font-display text-[17px] font-bold leading-none tabular-nums">{info.headline.value}</span>
+              <span className="whitespace-nowrap font-display text-[15px] font-bold leading-none tabular-nums">{info.headline.value}</span>
               <span className="font-mono text-[8px] uppercase tracking-[0.06em] leading-tight">{info.headline.label}</span>
             </div>
           )}

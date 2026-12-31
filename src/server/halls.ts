@@ -159,6 +159,25 @@ async function seedIfEmpty(): Promise<Hall[]> {
       }),
     )
   }
+  // Open Space: the outdoor display area, booked from the same selector as
+  // Hall A / B but priced at one flat day rate and sharing no floor space.
+  if (!existingSlugs.has('open-space')) {
+    const facility = venueRateConfig['open-space']?.dayRateFacility ?? ''
+    seeded.push(
+      await insert<Hall>(COLLECTION, {
+        slug: 'open-space',
+        name: 'Open Space',
+        capacity: hallRates.find((h) => h.facility === facility)?.area ?? '',
+        pricingMode: 'day',
+        basePricePerDay: dayRateFromRateCard(facility),
+        hourlyTiers: [],
+        hallType: 'standard',
+        setupDayPrice: null,
+        eventDayPrice: null,
+        active: true,
+      }),
+    )
+  }
   return seeded
 }
 

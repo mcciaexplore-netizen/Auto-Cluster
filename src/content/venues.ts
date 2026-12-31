@@ -107,10 +107,7 @@ export const venues: Venue[] = [
       { label: 'Hall B', value: '1,000 sq m' },
       { label: 'Open Display Area', value: '1,000 sq m' },
       { label: 'Dedicated Visitor Parking' },
-      { label: 'Both Halls Air Conditioned' },
-      // Client feedback item 30: the cafeteria is not included by default.
-      { label: 'Not included. Additional facility as per requirement.' },
-    ],
+      { label: 'Both Halls Air Conditioned' },    ],
     expoTypes: [...expoTypes],
     // No person-capacity figure is published for the Exhibition Centre -
     // only floor area (see `specs` above) - so `capacity` stays unset
@@ -130,18 +127,18 @@ export const venues: Venue[] = [
     bookable: true,
     roomType: 'Auditorium',
     summary:
-      'A 175-seat air-conditioned auditorium with a 10.67 m stage, attached Green Room and power backup.',
+      'A 173-seat air-conditioned auditorium with a 10.67 m stage, attached Green Room and power backup.',
     intro: [
-      "Auto Cluster's auditorium has a built-in audio system and seats 175. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
+      "Auto Cluster's auditorium seats 173. Institutions, event managers, organisations, corporate companies and industry bodies all use this facility.",
     ],
     specs: [
       {
         label: 'Seating Capacity',
-        value: '175',
+        value: '173',
         flag: {
           kind: 'corrected',
-          published: '170/172 (old site); 174 (ACDRI "Website Data" doc and the signed hall rate card); 173 (Exhibition Hall Agreement Guidelines)',
-          note: 'Confirmed by the user as 175 - the figure from "Equipment INPUT DATA01.pdf" - resolving the conflict with the other three documents.',
+          published: '170/172 (old site); 174 (ACDRI "Website Data" doc and the signed hall rate card); 173 (Exhibition Hall Agreement Guidelines); 175 (Equipment INPUT DATA01.pdf)',
+          note: 'Changed to 173 on the user\'s request (previously 175, from "Equipment INPUT DATA01.pdf").',
         },
       },
       {
@@ -158,7 +155,6 @@ export const venues: Venue[] = [
       // "VIP Room & Toilet" replaced with "Green Room" on request (client feedback item 31).
       { label: 'Green Room', value: 'Attached' },
       { label: 'Power Backup', value: 'Yes' },
-      { label: 'Audio System', value: 'Built in' },
       {
         label: 'Seating Configurations',
         flag: {
@@ -175,16 +171,16 @@ export const venues: Venue[] = [
       },
     ],
     highlights: [
-      { label: 'Seating Capacity', value: '175' },
+      { label: 'Seating Capacity', value: '173' },
       { label: 'Stage', value: '10.67 m × 5.06 m' },
       { label: 'Air Conditioned' },
       { label: 'Attached Green Room' },
       { label: 'Power Backup' },
     ],
-    capacity: 175,
+    capacity: 173,
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Podium', 'Mic / PA System', 'Air Conditioning', 'Green Room'],
+    includedFacilityTags: ['Air Conditioning', 'Green Room'],
     paidFacilityTags: [],
   },
 
@@ -283,16 +279,16 @@ export const venues: Venue[] = [
     name: 'Meeting Room 2',
     navLabel: 'Meeting Room 2',
     h1: 'Meeting Room 2 In Pune',
-    h2: 'A 10-seat meeting room with centralized AC, screen and whiteboard',
+    h2: 'A 10-seat meeting room with centralized AC and whiteboard',
     bookable: true,
     roomType: 'Meeting Room',
-    summary: 'A 10-person meeting room with centralized AC, a screen and a whiteboard, for client meetings and small group discussions.',
+    summary: 'A 10-person meeting room with centralized AC and a whiteboard, for client meetings and small group discussions.',
     intro: [
-      'Meeting Room 2 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC, a screen and a whiteboard.',
+      'Meeting Room 2 is a space for small group meetings, client discussions and planning sessions, equipped with centralized AC and a whiteboard.',
     ],
     specs: [
       { label: 'Capacity', value: '10' },
-      { label: 'Facilities', value: 'Centralized AC, screen, whiteboard' },
+      { label: 'Facilities', value: 'Centralized AC, whiteboard' },
       {
         label: 'Floor Area',
         flag: {
@@ -304,12 +300,12 @@ export const venues: Venue[] = [
     highlights: [
       { label: 'Capacity', value: '10' },
       { label: 'Centralized AC' },
-      { label: 'Screen And Whiteboard' },
+      { label: 'Whiteboard' },
     ],
     capacity: 10,
     address: campusAddress,
     workingHours: defaultWorkingHours,
-    includedFacilityTags: ['Air Conditioning', 'Screen', 'Whiteboard'],
+    includedFacilityTags: ['Air Conditioning', 'Whiteboard'],
     paidFacilityTags: [],
   },
 ]

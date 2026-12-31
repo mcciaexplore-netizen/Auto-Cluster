@@ -150,7 +150,7 @@ export const mainNav: NavItem[] = [
       {
         label: 'Auditorium',
         href: '/hall-booking/auditorium',
-        description: '175 seats, air conditioned, VIP room',
+        description: '173 seats, air conditioned, VIP room',
       },
       {
         label: 'Training & Seminar Hall',
@@ -165,7 +165,7 @@ export const mainNav: NavItem[] = [
       {
         label: 'Meeting Room 2',
         href: '/hall-booking/meeting-room-2',
-        description: '10 seats, centralized AC, screen and whiteboard',
+        description: '10 seats, centralized AC and whiteboard',
       },
       { label: 'Book A Hall', href: '/hall-booking/book' },
     ],

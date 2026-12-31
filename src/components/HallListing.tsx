@@ -288,7 +288,7 @@ function HallListingCard({ venue, photo }: HallListingItem) {
               )}
             >
               <HeadlineIcon label={headline.label} className="size-[18px]" />
-              <span className="font-display font-bold text-[18px] leading-none tabular-nums">{headline.value}</span>
+              <span className="whitespace-nowrap font-display font-bold text-[15px] leading-none tabular-nums">{headline.value}</span>
               <span className="font-mono text-[8.5px] uppercase tracking-[0.06em] leading-tight">{headline.label}</span>
             </div>
           )}
