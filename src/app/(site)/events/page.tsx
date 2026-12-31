@@ -7,6 +7,7 @@ import { EventCard } from '@/components/events/EventCard'
 import { EventFilterPanel } from '@/components/events/EventFilterPanel'
 import { ExhibitionTypes } from '@/components/events/ExhibitionTypes'
 import { cn } from '@/lib/cn'
+import { withAnnounced } from '@/lib/announced-events'
 import { fetchEvents, type ErpEvent } from '@/lib/erp-events'
 import {
   DEFAULT_FILTERS,
@@ -198,6 +199,13 @@ export default async function EventsPage({
 }) {
   const filters = parseFilters(await searchParams)
   const result = await fetchEvents(filters.when)
+  // Announced exhibitions still show when the ERP is unreachable; the training view cannot, so it keeps the notice.
+  const events =
+    result.status === 'ok'
+      ? withAnnounced(result.data, filters.when)
+      : filters.kind === 'exhibition'
+        ? withAnnounced([], filters.when)
+        : null
   const kindHref = (kind: EventFilters['kind']) => eventsHref({ ...DEFAULT_FILTERS, when: filters.when, kind })
 
   return (
@@ -219,8 +227,8 @@ export default async function EventsPage({
       </PageHero>
 
       <Section tone="white">
-        {result.status === 'ok' ? (
-          <EventsBrowser events={result.data} filters={filters} />
+        {events ? (
+          <EventsBrowser events={events} filters={filters} />
         ) : (
           <Notice>
             <p className="m-0">Events are temporarily unavailable. Please try again in a few minutes.</p>

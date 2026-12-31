@@ -6,8 +6,15 @@ import { ButtonLink } from '@/components/ui/Button'
 import { EventPhoto } from '@/components/events/EventCard'
 import { EventFacts } from '@/components/events/EventFacts'
 import { fetchEvent, fetchEventPageHtml } from '@/lib/erp-events'
+import { findAnnounced } from '@/lib/announced-events'
 
 const DESCRIPTION_LIMIT = 160
+
+/** An announced exhibition is not in the ERP, so the ERP is not asked about it. */
+async function loadEvent(slug: string): ReturnType<typeof fetchEvent> {
+  const announced = findAnnounced(slug)
+  return announced ? { status: 'ok', data: announced } : fetchEvent(slug)
+}
 
 interface EventPageProps {
   params: Promise<{ slug: string }>
@@ -20,7 +27,7 @@ function shorten(text: string): string {
 
 export async function generateMetadata({ params }: EventPageProps): Promise<Metadata> {
   const { slug } = await params
-  const result = await fetchEvent(slug)
+  const result = await loadEvent(slug)
   if (result.status !== 'ok') return {}
 
   const event = result.data
@@ -58,7 +65,10 @@ function descriptionParagraphs(description: string | null): string[] {
 
 export default async function EventDetailPage({ params }: EventPageProps) {
   const { slug } = await params
-  const [eventResult, pageResult] = await Promise.all([fetchEvent(slug), fetchEventPageHtml(slug)])
+  const [eventResult, pageResult] = await Promise.all([
+    loadEvent(slug),
+    findAnnounced(slug) ? Promise.resolve({ status: 'not-found' as const }) : fetchEventPageHtml(slug),
+  ])
 
   if (eventResult.status === 'not-found') notFound()
 

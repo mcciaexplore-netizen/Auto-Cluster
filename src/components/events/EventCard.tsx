@@ -113,7 +113,7 @@ export function EventCard({ event, priority = false }: { event: ErpEvent; priori
         )}
         <div className="flex flex-col gap-1 text-[14.5px] text-ink-700">
           {event.cardDate && <p className="m-0 font-semibold text-ink-900">{event.cardDate}</p>}
-          {event.cardTime && <p className="m-0">{event.cardTime}</p>}
+          {event.cardTime && <p className="m-0 text-left">{event.cardTime}</p>}
           {(event.cardPlace || event.priceLabel) && (
             <div className="flex items-center justify-between gap-3">
               {event.cardPlace ? (
