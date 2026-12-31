@@ -22,11 +22,19 @@ import {
 } from '@/lib/events-view'
 
 export const metadata: Metadata = {
-  title: 'Events and Exhibitions: Past and Upcoming',
+  title: 'Exhibitions, Training and Events in Pune',
   description:
-    'Events and exhibitions hosted at the Auto Cluster Exhibition Centre, Chinchwad, Pune.',
+    'Industry exhibitions, training programmes, workshops and seminars at Auto Cluster, Chinchwad, Pune. See what is coming up, or book the Exhibition Centre.',
   // Every filtered view is its own address; search engines should index one.
   alternates: { canonical: '/events' },
+}
+
+/** The line under the page title, written for whichever view is open. */
+const SUMMARY: Record<EventFilters['kind'], string> = {
+  exhibition:
+    'Industry exhibitions at the Auto Cluster Exhibition Centre, Chinchwad, with two air-conditioned halls, an open display area and visitor parking. See what is coming up, revisit past shows, or book the space for your own.',
+  event:
+    'Training programmes, workshops and seminars from Auto Cluster for MSMEs, industry professionals and students, building practical, industry-ready skills. Browse upcoming sessions or look back at past ones.',
 }
 
 /** The first screen-ful of cards load eagerly; the rest are lazy. */
@@ -101,7 +109,7 @@ function Heading({ kind }: { kind: EventFilters['kind'] }) {
     <div>
       {/* `text-solid` opts out of the site's gradient headings: this one is a flat brand blue, like the rest of the filter column. */}
       <h2 className="text-solid m-0 font-display text-[34px] font-bold uppercase leading-none text-brand-600 md:text-[40px]">
-        {kind === 'exhibition' ? 'Exhibitions' : 'Events'}
+        {kind === 'exhibition' ? 'Exhibitions' : 'Training / Events'}
       </h2>
       <span aria-hidden="true" className="mt-3 block h-1 w-24 rounded-full bg-brand-600" />
     </div>
@@ -119,7 +127,7 @@ function Notice({ children }: { children: ReactNode }) {
 function EventGrid({ events, filters }: { events: ErpEvent[]; filters: EventFilters }) {
   if (events.length === 0) {
     const narrowed = Boolean(filters.month || filters.hall || filters.tag || filters.free)
-    const noun = filters.kind === 'exhibition' ? 'exhibitions' : 'events'
+    const noun = filters.kind === 'exhibition' ? 'exhibitions' : 'training programmes or events'
     return (
       <Notice>
         <p className="m-0">
@@ -195,17 +203,17 @@ export default async function EventsPage({
   return (
     <>
       <PageHero
-        eyebrow="Events"
-        title="Events and Exhibitions"
-        subtitle="Workshops, seminars and exhibitions from Auto Cluster. Browse what is coming up, or look back at past ones."
+        eyebrow="Exhibitions And Training"
+        title="Exhibitions, Training and Events"
+        subtitle={SUMMARY[filters.kind]}
         compact
       >
-        <nav aria-label="Events or exhibitions" className="grid w-full max-w-[450px] grid-cols-2 gap-3">
-          <PillLink href={kindHref('event')} active={filters.kind === 'event'} size="xl">
-            Event
-          </PillLink>
+        <nav aria-label="Exhibitions or training and events" className="grid w-full max-w-[450px] grid-cols-2 gap-3">
           <PillLink href={kindHref('exhibition')} active={filters.kind === 'exhibition'} size="xl">
             Exhibition
+          </PillLink>
+          <PillLink href={kindHref('event')} active={filters.kind === 'event'} size="xl">
+            Training / Events
           </PillLink>
         </nav>
       </PageHero>

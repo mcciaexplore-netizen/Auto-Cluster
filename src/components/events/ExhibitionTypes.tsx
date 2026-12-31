@@ -7,7 +7,7 @@ import { expoTile } from '@/content/images'
 export function ExhibitionTypes() {
   return (
     <Section tone="white">
-      <h2>Types Of Exhibition</h2>
+      <h2>Exhibition Category</h2>
       <p className="mt-4 text-ink-700">
         All {expoTypes.length} categories are bookable at the Exhibition Centre. Pick one to
         start a request with it pre-selected.

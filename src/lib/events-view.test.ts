@@ -48,6 +48,9 @@ const events: ErpEvent[] = [
   makeEvent({ slug: 'd', startDate: '2027-01-20', category: null, cardPlace: '', price: 0 }),
 ]
 
+/** The Training / Events view, which is not the default one. */
+const EVENTS = { ...DEFAULT_FILTERS, kind: 'event' as const }
+
 describe('option lists', () => {
   it('lists each month once, in feed order', () => {
     expect(monthOptions(events)).toEqual(['2026-12', '2027-01'])
@@ -77,28 +80,28 @@ describe('eventKind and the Event / Exhibition split', () => {
 
   it('keeps each kind in its own view', () => {
     const all = [...events, expo]
-    expect(filterEvents(all, DEFAULT_FILTERS)).toHaveLength(4)
+    expect(filterEvents(all, EVENTS)).toHaveLength(4)
     expect(filterEvents(all, { ...DEFAULT_FILTERS, kind: 'exhibition' }).map((e) => e.slug)).toEqual(['expo'])
   })
 })
 
 describe('filterEvents', () => {
   it('returns everything for the default filters', () => {
-    expect(filterEvents(events, DEFAULT_FILTERS)).toHaveLength(4)
+    expect(filterEvents(events, EVENTS)).toHaveLength(4)
   })
 
   it('narrows by month, hall and tag together', () => {
-    const result = filterEvents(events, { ...DEFAULT_FILTERS, month: '2027-01', hall: 'Auditorium', tag: 'Workshop' })
+    const result = filterEvents(events, { ...EVENTS, month: '2027-01', hall: 'Auditorium', tag: 'Workshop' })
     expect(result.map((e) => e.slug)).toEqual(['c'])
   })
 
   it('treats Free as a fee of exactly 0, not a missing fee', () => {
-    const result = filterEvents(events, { ...DEFAULT_FILTERS, free: true })
+    const result = filterEvents(events, { ...EVENTS, free: true })
     expect(result.map((e) => e.slug)).toEqual(['b', 'd'])
   })
 
   it('returns an empty list when nothing matches', () => {
-    expect(filterEvents(events, { ...DEFAULT_FILTERS, hall: 'Nowhere' })).toEqual([])
+    expect(filterEvents(events, { ...EVENTS, hall: 'Nowhere' })).toEqual([])
   })
 })
 
@@ -127,6 +130,14 @@ describe('parseFilters', () => {
 
   it('uses the first value when a parameter is repeated', () => {
     expect(parseFilters({ hall: ['Online', 'Auditorium'] }).hall).toBe('Online')
+  })
+})
+
+describe('the Exhibition view comes first', () => {
+  it('opens on exhibitions, and addresses the Training / Events view explicitly', () => {
+    expect(parseFilters({}).kind).toBe('exhibition')
+    expect(parseFilters({ kind: 'event' }).kind).toBe('event')
+    expect(eventsHref({ ...DEFAULT_FILTERS, kind: 'event' })).toBe('/events?kind=event')
   })
 })
 

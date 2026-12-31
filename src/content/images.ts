@@ -100,7 +100,7 @@ export const expoTiles: Record<ExpoType, ImageRef> = {
   'Education Expo': { src: '/images/venues/expo/education.png', alt: '', width: 410, height: 275 },
   'Property Expo': { src: '/images/venues/expo/property.png', alt: '', width: 410, height: 275 },
   'Jewellery Expo': { src: '/images/venues/expo/jewellery.png', alt: '', width: 410, height: 275 },
-  'Defence Expo': { src: '/images/venues/expo/defence.png', alt: '', width: 410, height: 275 },
+  'Defence, Aerospace & Space Expo': { src: '/images/venues/expo/defence.png', alt: '', width: 410, height: 275 },
 }
 
 /**

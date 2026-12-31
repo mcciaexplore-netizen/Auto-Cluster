@@ -14,7 +14,7 @@ export type EventKind = 'event' | 'exhibition'
 
 export interface EventFilters {
   when: EventWhen
-  /** The Event / Exhibition buttons: exhibitions are the events whose program tag says so. */
+  /** The Exhibition / Training and Events buttons: exhibitions are the events whose program tag says so. */
   kind: EventKind
   /** `YYYY-MM` of an event's start date. */
   month: string | null
@@ -26,7 +26,7 @@ export interface EventFilters {
   free: boolean
 }
 
-export const DEFAULT_FILTERS: EventFilters = { when: 'upcoming', kind: 'event', month: null, hall: null, tag: null, free: false }
+export const DEFAULT_FILTERS: EventFilters = { when: 'upcoming', kind: 'exhibition', month: null, hall: null, tag: null, free: false }
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -92,7 +92,7 @@ export function parseFilters(params: RawParams): EventFilters {
   const month = readParam(params, 'month')
   return {
     when: readParam(params, 'when') === 'past' ? 'past' : 'upcoming',
-    kind: readParam(params, 'kind') === 'exhibition' ? 'exhibition' : 'event',
+    kind: readParam(params, 'kind') === 'event' ? 'event' : 'exhibition',
     month: month && MONTH_KEY.test(month) ? month : null,
     hall: readParam(params, 'hall'),
     tag: readParam(params, 'tag'),
@@ -104,7 +104,7 @@ export function parseFilters(params: RawParams): EventFilters {
 export function eventsHref(filters: EventFilters): string {
   const query = new URLSearchParams()
   if (filters.when === 'past') query.set('when', 'past')
-  if (filters.kind === 'exhibition') query.set('kind', 'exhibition')
+  if (filters.kind === 'event') query.set('kind', 'event')
   if (filters.month) query.set('month', filters.month)
   if (filters.hall) query.set('hall', filters.hall)
   if (filters.tag) query.set('tag', filters.tag)

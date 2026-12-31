@@ -79,6 +79,7 @@ const isExhibitionHall = (slug: string): boolean => slug.startsWith('exhibition'
 const HALL_NAME_OVERRIDES: Record<string, string> = {
   'exhibition-hall-a': 'Exhibition Centre - Hall A',
   'exhibition-hall-b': 'Exhibition Centre - Hall B',
+  'open-space': 'Open Space',
 }
 
 export function hallName(slug: string): string {
