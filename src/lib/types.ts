@@ -105,8 +105,8 @@ export interface FacilitySection {
   subtitle?: string
   items: string[]
   /** How a showcase page draws this section; `checks` (a half-width panel) when omitted. */
-  layout?: 'stats' | 'cards' | 'steps' | 'chips' | 'checks'
-  /** One per card for `cards`; the first is the panel icon for `checks`. */
+  layout?: 'stats' | 'spotlight' | 'cards' | 'steps' | 'chips' | 'checks'
+  /** One per card for `cards` and per figure for `spotlight`; the first is the panel icon for `checks`. */
   icons?: CentreIcon[]
 }
 

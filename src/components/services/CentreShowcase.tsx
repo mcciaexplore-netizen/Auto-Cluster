@@ -73,6 +73,37 @@ function Stats({ items }: { items: string[] }) {
   )
 }
 
+/** The first figure large on a brand panel, the rest as icon tiles beside it. */
+function Spotlight({ items, icons }: { items: string[]; icons: CentreIcon[] }) {
+  const [[leadValue, leadLabel], ...rest] = items.map(splitItem)
+  return (
+    <div className="mt-8 grid gap-4 lg:grid-cols-[2fr_3fr]">
+      <div className="flex flex-col justify-between gap-8 rounded-lg bg-brand-600 p-8 text-white">
+        {icons[0] && <IconBadge name={icons[0]} />}
+        <p className="m-0">
+          <span className="block font-display font-semibold text-[clamp(44px,6vw,84px)] leading-none tabular-nums">
+            {leadValue}
+          </span>
+          <span className="mt-3 block text-[18px] leading-snug">{leadLabel}</span>
+        </p>
+      </div>
+      <ul className={cn(listReset, 'grid gap-4 sm:grid-cols-2')}>
+        {rest.map(([value, label], i) => (
+          <li key={label} className={cn(card, 'flex items-center gap-4')}>
+            {icons[i + 1] && <IconBadge name={icons[i + 1]} />}
+            <span>
+              <span className="block font-display font-semibold text-[clamp(30px,3vw,42px)] leading-none tabular-nums text-brand-800">
+                {value}
+              </span>
+              <span className="mt-2 block text-[15px] leading-snug text-ink-500">{label}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Cards({ items, icons }: { items: string[]; icons: CentreIcon[] }) {
   return (
     <ul className={cn(listReset, 'mt-8 flex flex-wrap gap-4')}>
@@ -144,7 +175,7 @@ function Panel({ section }: { section: FacilitySection }) {
   )
 }
 
-const FULL_WIDTH_LAYOUTS = { stats: Stats, cards: Cards, steps: Steps, chips: Chips }
+const FULL_WIDTH_LAYOUTS = { stats: Stats, spotlight: Spotlight, cards: Cards, steps: Steps, chips: Chips }
 
 /** Runs of consecutive `checks` sections share one band; every other section gets its own. */
 function groupSections(sections: FacilitySection[]): FacilitySection[][] {

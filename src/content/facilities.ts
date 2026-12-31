@@ -696,12 +696,13 @@ export const facilities: Facility[] = [
     },
     sections: [
       {
-        title: 'Startup Incubation Dashboard', layout: 'stats',
+        title: 'Startup Incubation Dashboard', layout: 'spotlight',
+        icons: ['briefcase', 'cap', 'bulb', 'users', 'target'], // one per figure, in order
         items: [
+          '₹33.5 Cr | Combined start-up revenue',
           '95 | Graduated start-ups',
           '15 | Live start-ups',
           '345 | Jobs created',
-          '₹33.5 Cr | Combined start-up revenue',
           '22 | Mentors',
         ],
       },
